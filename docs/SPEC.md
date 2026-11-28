@@ -453,6 +453,12 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
     CORS, the sign-in cookie unchanged). RDKit.js and the editor stay off the learner host. Until the domain is
     bought, Create stays at the `onrender.com` address. The Create pages reuse the learner site's header and styles
     and link back to it.
+  - **Search and link previews (decided 2026-11-29 by the owner):** the learner site's title is
+    "ArrowPush – practise organic reaction mechanisms" (an en dash, not an em dash) and its description, used by
+    search engines and link previews alike, is "Learn organic reaction mechanisms by drawing the curved arrows
+    yourself, one step at a time, with instant feedback. Daily puzzle, practice and guided tracks." (at most 160
+    characters). It names `https://arrowpushing.com/` as canonical, carries Open Graph tags and a `<noscript>`
+    summary. Create's pages are `noindex`. Routes are in the hash, so only the home page can be indexed.
   - **One top bar for both (changed 2026-11-26 by the owner, replacing "learners see no Create tab"):**
     Home · Daily · Learn · Practice · Progress · **Create** on the learner site and on Create alike
     (`learnerSite/model/siteNavigation.ts`, `SiteHeader.svelte`), so they read as one site. The learner site's Create
