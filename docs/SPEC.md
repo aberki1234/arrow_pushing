@@ -28,6 +28,15 @@ next state, with origin/verdict tracking.
     like the suggested difficulty tier; the author decides.
   - **Learn (decided 2026-11-25, item 9):** guided **tracks** of **problem sets**, each teaching one concept
     (§5 "Learn"). Practice is the library, organised by reaction; Learn is the path, organised by concept.
+  - **Challenge (decided 2026-11-29, not yet built):** a separate tab with **one graduate problem a week**, built on
+    the same engine. A Learn graduate track teaches; a challenge tests: no warm-ups, the daily scoring rules (3
+    attempts per step, −1 per wrong check or hint), and a **debrief** after finishing (what the authors did, why, the
+    history, the reference) in place of a concept card before. Two formats: a **synthesis week** (one natural-product
+    synthesis as a **route map**: its scheme with the 3–5 mechanistically interesting steps as playable nodes, each an
+    ordinary reaction; routine steps shown as "not drawn" arrows with conditions; a node's product appears once it is
+    finished) and a **mechanism puzzle week** (one to three surprising literature transformations). Weeks come from
+    the frozen calendar like the daily; earlier weeks stay playable in an archive. Content and open details:
+    `docs/curriculum.md` "Challenges".
 
 ## 2. Content scope v1
 
@@ -137,6 +146,11 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
   step** moves on with a short cross-fade (none under reduced motion). A change step is an **event card** with
   Continue (no tile, no score). Hints are free; the **third hint shows the canonical arrows as ghost arrows**, which
   the learner draws over and checks (no separate reveal). Outcome per step: first try / after retry / after hint.
+- **Conditions shown prominently (decided 2026-11-29, not yet built):** the conditions decide the mechanism (acid or
+  base, which proton, kinetic or thermodynamic), so the step screen shows `conditionsLabel` beside the reaction at
+  reading size, in every mode, instead of the small muted "Conditions: …" text beside the step tiles. Needed before
+  the Concepts track "Reading the conditions" (`docs/curriculum.md` X2). The exact layout is settled with a mockup
+  when built.
 - **Arrow types in the data model from the start:** full arrow = electron **pair** (2 e⁻); half-headed **fish-hook** = 1 e⁻.
   A step is a list of typed arrows (so concerted steps work).
 - **Accessibility:** touch first-class, keyboard operable, colour-blind-safe palette, shape+colour in share grid, light/dark theme,
@@ -278,6 +292,11 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
     build; a problem set with no published item is hidden. A push changing `content/tracks/` also rebuilds the
     site, and so does one changing the code or settings the build uses (2026-11-28: the About page reached Create,
     which Render redeploys on every push, but not the learner site). Tracks move into Postgres with an editor screen only when contributors author problem sets.
+  - **Concepts level (decided 2026-11-29, not yet built):** a fifth level of cross-cutting tracks (stereochemical
+    outcomes, reading the conditions, kinetic and thermodynamic control, polarity and disconnections), built mostly
+    from published reactions with new concept cards, contrast pairs and misconception entries (`docs/curriculum.md`
+    "Concepts"). Track files gain the level `concepts` (code letter X, provisional) and Learn gains its level card.
+    The **Challenge** tab (§1) joins the header; its position is settled with its mockup.
   - **Pages:** header order Home · Daily · **Learn** · Practice · Progress. `#/learn` (revised 2026-11-26, item 11,
     `mockups/layout.html`): one **level card** per curriculum level (Foundations · First year, Core · Second year,
     Advanced · Third and fourth year, Graduate · Synthesis case studies) holding its tracks in curriculum order
@@ -637,6 +656,13 @@ Publish stage, the review queue, the review screen (only what changed, notes) an
 - **Curriculum roadmap (decided 2026-11-26):** `docs/curriculum.md` / `docs/curriculum.html` list the Learn tracks
   from first year to graduate synthesis case studies, with prerequisites, problem sets, the capabilities each needs and
   the authoring order (Foundations first). The items below are settled there, track by track, when each is drafted.
+  **Revised 2026-11-29:** every track is live except A9; the next work, in order, is stereo questions on published
+  reactions, then conditions shown prominently and the Concepts strand, then the Challenge tab, then single-electron
+  transfer and transition metals (`docs/curriculum.md` "Next work").
+- Challenge details (settled when built): the weekday it changes, its file format, whether route-map nodes must be
+  played in order, a weekly streak, where the tab sits in the header.
+- **Not planned (2026-11-29):** a retrosynthesis interface, drawing chair conformations, multiple-choice reagent
+  questions, free drawing of products, energy diagrams.
 - Tracks after "Electrophilic aromatic substitution" (e.g. Zaitsev versus Hofmann, kinetic versus thermodynamic enolates) and their
   problem sets. (Problem sets themselves were scoped on 2026-11-25: §1, §2, §5 "Learn".)
 - Deferred features: whole-mechanism mode, learner accounts/leaderboards/sync, visual editor polish (v2).
