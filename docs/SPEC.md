@@ -37,20 +37,61 @@ next state, with origin/verdict tracking.
     finished) and a **mechanism puzzle week** (one to three surprising literature transformations). Weeks come from
     the frozen calendar like the daily; earlier weeks stay playable in an archive. Content and open details:
     `docs/curriculum.md` "Challenges".
-  - **Review (decided 2026-11-29, issue #24, not yet built):** a tab that brings the learner's **past mistakes** back
-    on a spaced schedule. One mixed queue of two kinds of review item: a **reaction got wrong** comes back as itself,
-    after a longer gap each time it is done cleanly (Anki-style); a **mistake made** (a misconception tag the learner
-    fell for) comes back **in a different reaction** that carries the same tag, preferably one not played before.
-    Within one review, a fall brings in another reaction with the same tag; a slip brings the same reaction back.
-    **Mixed only** (owner): no choice between reviewing reactions and reviewing mistakes, to avoid choice paralysis.
-    **Stacks** narrow the review: everything, one mechanism family (polar, radical, pericyclic), or one reaction type
-    within a family. **Layout: prototype variant A** ("One button"): the number due today with an estimate in
-    minutes and one **Review past mistakes** button; "Only review" chips for the families, then the chosen family's
-    types, each with its due count; the queue as reaction cards labelled "You got this wrong …" or "A past mistake, in
-    a new reaction"; a seven-day "Coming up" strip; "All caught up" when nothing is due. **The mistake a review item
-    tests is not named until the play ends** (naming it first would be a hint). Prototypes (throwaway, branch
-    `worktree-prototype-issue-24-mistake-stack`): the schedule in `mockups/mistake-stack/index.html` and
-    `review.html`, the page at `#/review-prototype` in the learner site's development server. Open details: §9.
+  - **Review (decided 2026-11-29, issue #24, not yet built; terms in `docs/schema-design.md` §0):** a tab that
+    brings the learner's **past mistakes** back on a spaced schedule (**spaced review**). Agreed with the owner after
+    the prototypes and a grilling session, 2026-11-29.
+    - **Two kinds of spaced-review item, one mixed queue** (no choice between them, to avoid choice paralysis). A
+      **reaction redo** is made when any step of a reaction is not first try (a retry, a hint or a missed step); the
+      reaction comes back as itself. A **mistake retest** is made only by falling for an **authored, tagged
+      misconception** (a generic rule makes only a reaction redo); it comes back **in a different reaction** carrying
+      the same **mistake family**. One mistake retest per mistake family and **mechanism family**: falling for it in a
+      polar and in a pericyclic reaction makes two. Clean runs make nothing.
+    - **Every mode feeds it:** Practice, Daily, Learn, checkpoints and Review itself. Review plays are a new run mode,
+      `spacedReview`, and count towards mastery like any run.
+    - **Spacing levels:** gaps of 1, 3, 7, 14 and 30 days (the learner's local days, as the daily puzzle). A clean
+      pass moves an item up a level; a clean pass at 30 days **retires** it; any mistake sends it back to 1 day. A
+      **mistake retest moves on only in its own review play**; avoiding the trap elsewhere does not count, falling for
+      it anywhere sends it back. A due reaction redo moves on when that reaction is done cleanly anywhere.
+    - **Nothing new is stored for the schedule:** every item's level and due day is worked out from the stored runs.
+      A run gains only the mode `spacedReview` and an optional `retestedMistakeFamily` (the mistake family a review
+      play was for). An item belongs to a reaction slug and plays the latest version; a reaction that leaves the
+      catalogue drops its item quietly.
+    - **Review sittings of 10 plays,** with "Review 10 more" at the end; no daily cap. Overdue first, then due today,
+      the two kinds alternating. Within a sitting, a fall brings in another reaction with the same mistake family 3
+      plays later, a slip brings the same reaction back 3 plays later; at most one repeat per item, and repeats may
+      take a sitting past 10. Played with the **practice rules** (unlimited attempts, hints); a retry or a hint makes a
+      play not clean. The reaction's name is shown; **the mistake being retested is not named until the play ends**
+      (naming it first would be a hint).
+    - **The reaction for a mistake retest:** from its home mechanism family, a reaction carrying a tag of the mistake
+      family, never played first; then the difficulty tier closest to the reaction where the mistake was made; then
+      the one played longest ago (reused once all have been played).
+    - **Stacks** narrow a sitting: everything, one mechanism family (polar, radical, pericyclic, from reaction
+      classes: radical if they include radical, which matches the step kinds exactly; pericyclic if they include
+      pericyclic, whose steps are recorded as polar; otherwise polar), or one reaction type within it. A mistake retest
+      counts only in its home mechanism family, so the family counts add up to everything; type counts may overlap (an
+      aldol is carbonyl and addition).
+    - **Page: prototype variant A** ("One button"): the number due today with an estimate in minutes and one **Review
+      past mistakes** button; "Only review" chips for the families, then the chosen family's types, each with its due
+      count; the queue as reaction cards labelled "You got this wrong …" or "A past mistake, in a new reaction"; a
+      seven-day "Coming up" strip; "All caught up" (with the next due day) when nothing is due; "Nothing to review
+      yet" with links to Daily and Practice before the first mistake. The tab sits between Practice and Progress and
+      is always shown; Home shows "N to review" when something is due.
+    - **Finished view of a Review play** (in place of the related reactions): a mistake retest says "This tested:
+      <mistake family> — <its rule>" with "✓ avoided · next check in N days" or "✕ back tomorrow"; a reaction redo
+      says "next review in N days", "Retired" or "Back tomorrow"; another mistake made on the way adds "Also made: X
+      (added to Review)".
+    - **Progress page:** "recurring misconceptions" is grouped by mistake family, and a **Beaten** list shows mistake
+      families whose retests retired.
+    - **Mistake families:** the 265 misconception tags (many near-duplicates, 140 used once) are grouped into about
+      30–40 named families in a new hand-written file, `content/mistakeFamilies.json`: a learner-facing name and a
+      one-line rule each. The reaction linter checks that every tag belongs to a family; tags stay as they are in the
+      reaction files.
+    - **Build order:** the assistant drafts the mistake families and the owner reviews them as an HTML page; then the
+      linter check; then the schedule logic (test first); then the page. The tab does not ship before the owner has
+      reviewed the families.
+    - Prototypes (throwaway, branch `worktree-prototype-issue-24-mistake-stack`): the schedule in
+      `mockups/mistake-stack/index.html` and `review.html`, the page at `#/review-prototype` in the learner site's
+      development server.
 
 ## 2. Content scope v1
 
@@ -687,13 +728,6 @@ Publish stage, the review queue, the review screen (only what changed, notes) an
   **Revised 2026-11-29:** every track is live except A9; the next work, in order, is stereo questions on published
   reactions, then conditions shown prominently and the Concepts strand, then the Challenge tab, then single-electron
   transfer and transition metals (`docs/curriculum.md` "Next work").
-- Review details (§1 "Review"; the prototypes' defaults, not yet confirmed): only mistakes are scheduled, not every
-  reaction played; gaps of 1, 2, 4, 8 and 16 days, back to the first after a mistake; a mistake item moves on only in
-  its own review play, not when the tag is avoided elsewhere; a daily limit (12 in the prototype); the tab between
-  Practice and Progress; how stack counts are shown when one mistake can be tested in several families and a reaction
-  sits in several types; learner-facing names for the misconception tags (265 tags, many near-duplicates, need a
-  short tidy list first); polar / radical / pericyclic taken from step kinds rather than reaction classes; what the
-  finished view says when it reveals the mistake tested; the new fields in `schema/progress.schema.json`.
 - Challenge details (settled when built): the weekday it changes, its file format, whether route-map nodes must be
   played in order, a weekly streak, where the tab sits in the header.
 - **Not planned (2026-11-29):** a retrosynthesis interface, drawing chair conformations, multiple-choice reagent

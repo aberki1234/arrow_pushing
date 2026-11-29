@@ -59,7 +59,15 @@ Each term below means exactly one thing in the docs, the JSON and the code.
 | **checkpoint** | A problem set marked `checkpoint: true` that ends a track: earlier reactions shuffled, names hidden, played in the `checkpoint` run mode with the daily rules. |
 | **mechanism** | A reaction file's start state, states, steps, atom roles and abbreviated groups (`ReactionMechanism`, `core/reactionFiles/reactionFile.ts`): what assessing, drawing and Create's checks read. An unfinished draft always has a valid mechanism even while its Publish fields are empty; a **reaction file** (`ReactionFile`) is the mechanism plus everything else, valid against the whole schema. |
 | **run** | One play-through of a reaction version in one run mode, from its start time to completion. It is recorded in learner progress once, when complete; an unfinished daily run is saved and can be resumed (`learnerSite/model/learnerRun.ts`). |
-| **run mode** | How a run is played and scored: `practice`, `daily` or `checkpoint` (§7). |
+| **run mode** | How a run is played and scored: `practice`, `daily` or `checkpoint` (§7); `spacedReview` is decided (2026-11-29) but not built. |
+| **spaced review** | The Review tab's feature (SPEC §1 "Review", not built): past mistakes brought back on a schedule worked out from the stored runs. Never bare "review", which means moderation (review queue, review screen, **review decision**). |
+| **spaced-review item** | One scheduled thing in spaced review: a **reaction redo** or a **mistake retest**. Derived from runs, never stored. Not a **reaction card**, which is the drawn card of a reaction on a page. |
+| **reaction redo** | A spaced-review item made when a step of a reaction is not first try; the same reaction (its slug, latest version) comes back. |
+| **mistake retest** | A spaced-review item made by falling for a tagged misconception; it comes back in a different reaction carrying the same **mistake family**, within its home **mechanism family**. |
+| **mistake family** | A named group of misconception tags (`content/mistakeFamilies.json`, not yet written) with a learner-facing name and a one-line rule. Not a **mechanism family**. |
+| **mechanism family** | `polar`, `radical` or `pericyclic`, read from a reaction's classes (radical, then pericyclic, else polar). Not a reaction class, which is one of the authored `reactionClasses`. |
+| **spacing level** | How far a spaced-review item has got: 0–4, with gaps of 1, 3, 7, 14 and 30 days; a clean pass at level 4 retires it. |
+| **review sitting** | One go at the Review tab: up to 10 plays plus repeats. Not a **run**, which is one reaction. |
 | **access token** | A personal token (`Authorization: Bearer …`) standing for one user, stored hashed, revocable, expiring; it may only read that user's reactions and save drafts (item 10). Not a session, which a browser holds. |
 | **draft sync** | Pushing a local, lint-clean reaction file to the server as a draft (`push-draft`) and fetching a draft back (`pull-draft`), refused when the draft changed since it was last seen (item 10). |
 | **creation stage** | One of Create's four stages: `start`, `mechanism`, `teaching`, `publish` (SPEC §5 "Create"). |
