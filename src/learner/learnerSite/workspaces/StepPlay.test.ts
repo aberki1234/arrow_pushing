@@ -4,7 +4,7 @@
  * modules; these check the wiring): drawing arrows with the keyboard alone, checking, the
  * feedback panel, moving on, and Escape. Layout is checked by eye in a browser, not here.
  */
-import { fireEvent, render, screen } from "@testing-library/svelte";
+import { fireEvent, render, screen, within } from "@testing-library/svelte";
 import { beforeAll, expect, test } from "vitest";
 import type { StepSession } from "../../stepSession/stepSession.js";
 import { startStepSession } from "../../stepSession/stepSession.js";
@@ -62,6 +62,31 @@ test("arrows drawn with the keyboard alone are listed, checked and explained", a
   expect(screen.getByRole("status").textContent).toContain("Correct");
   await fireEvent.click(screen.getByRole("button", { name: "Next step →" }));
   expect(screen.getByRole("status").textContent).toContain("Mechanism complete");
+});
+
+test("the step buttons and the result of a check sit together in the step action bar", async () => {
+  // Issue #30: on a phone this bar is pinned to the bottom of the screen (site.css), so Undo,
+  // Check and the result stay beside the drawing. Here only the grouping is checked.
+  renderSn2();
+  const actionBar = (): HTMLElement => screen.getByRole("region", { name: "Step actions" });
+  for (const buttonName of ["↶ Undo", "Clear", "Check"]) {
+    expect(within(actionBar()).getByRole("button", { name: buttonName })).toBeTruthy();
+  }
+  expect(actionBar().textContent).not.toContain("Ready");
+  await pressEnterOn("lone pair on O1");
+  await pressEnterOn("Br3");
+  await fireEvent.click(within(actionBar()).getByRole("button", { name: "Check" }));
+  expect(actionBar().textContent).toContain(
+    screen.getByRole("status").querySelector("h3")?.textContent,
+  );
+  await fireEvent.click(within(actionBar()).getByRole("button", { name: "Clear" }));
+  await pressEnterOn("lone pair on O1");
+  await pressEnterOn("C2");
+  await pressEnterOn("bond C2–Br3");
+  await pressEnterOn("Br3");
+  await fireEvent.click(within(actionBar()).getByRole("button", { name: "Check" }));
+  expect(actionBar().textContent).toContain("Correct");
+  expect(within(actionBar()).getByRole("button", { name: "Next step →" })).toBeTruthy();
 });
 
 test("Escape drops a picked source", async () => {

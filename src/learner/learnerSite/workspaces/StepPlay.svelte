@@ -9,7 +9,6 @@
     DAILY_ATTEMPTS_PER_STEP,
     type StepSession,
     cancelPick,
-    checkStereo,
     ghostArrows,
     hasLimitedAttempts,
     revealedArrows,
@@ -21,6 +20,7 @@
   import ArrowControls from "../components/ArrowControls.svelte";
   import FeedbackPanel from "../components/FeedbackPanel.svelte";
   import MoleculeCanvas from "../components/MoleculeCanvas.svelte";
+  import StepActionBar from "../components/StepActionBar.svelte";
   import StepTiles from "../components/StepTiles.svelte";
   import {
     canvasInstruction,
@@ -237,16 +237,6 @@
             Both enantiomers form, 50 : 50 (a racemic mixture)
           </label>
         {/if}
-        <button
-          type="button"
-          class="btn primary mt"
-          disabled={!canCheckProduct}
-          onclick={() => {
-            update(checkStereo(session));
-          }}
-        >
-          Check product
-        </button>
       </div>
     {:else}
       <ArrowControls
@@ -256,6 +246,12 @@
         onArrowsChanged={() => (pendingTargetId = null)}
       />
     {/if}
+    <StepActionBar
+      {session}
+      {update}
+      onArrowsChanged={() => (pendingTargetId = null)}
+      {canCheckProduct}
+    />
     <FeedbackPanel feedback={feedbackPanelText(session)} />
   </aside>
 </div>
