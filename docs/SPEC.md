@@ -37,6 +37,20 @@ next state, with origin/verdict tracking.
     finished) and a **mechanism puzzle week** (one to three surprising literature transformations). Weeks come from
     the frozen calendar like the daily; earlier weeks stay playable in an archive. Content and open details:
     `docs/curriculum.md` "Challenges".
+  - **Review (decided 2026-11-29, issue #24, not yet built):** a tab that brings the learner's **past mistakes** back
+    on a spaced schedule. One mixed queue of two kinds of review item: a **reaction got wrong** comes back as itself,
+    after a longer gap each time it is done cleanly (Anki-style); a **mistake made** (a misconception tag the learner
+    fell for) comes back **in a different reaction** that carries the same tag, preferably one not played before.
+    Within one review, a fall brings in another reaction with the same tag; a slip brings the same reaction back.
+    **Mixed only** (owner): no choice between reviewing reactions and reviewing mistakes, to avoid choice paralysis.
+    **Stacks** narrow the review: everything, one mechanism family (polar, radical, pericyclic), or one reaction type
+    within a family. **Layout: prototype variant A** ("One button"): the number due today with an estimate in
+    minutes and one **Review past mistakes** button; "Only review" chips for the families, then the chosen family's
+    types, each with its due count; the queue as reaction cards labelled "You got this wrong …" or "A past mistake, in
+    a new reaction"; a seven-day "Coming up" strip; "All caught up" when nothing is due. **The mistake a review item
+    tests is not named until the play ends** (naming it first would be a hint). Prototypes (throwaway, branch
+    `worktree-prototype-issue-24-mistake-stack`): the schedule in `mockups/mistake-stack/index.html` and
+    `review.html`, the page at `#/review-prototype` in the learner site's development server. Open details: §9.
 
 ## 2. Content scope v1
 
@@ -673,6 +687,13 @@ Publish stage, the review queue, the review screen (only what changed, notes) an
   **Revised 2026-11-29:** every track is live except A9; the next work, in order, is stereo questions on published
   reactions, then conditions shown prominently and the Concepts strand, then the Challenge tab, then single-electron
   transfer and transition metals (`docs/curriculum.md` "Next work").
+- Review details (§1 "Review"; the prototypes' defaults, not yet confirmed): only mistakes are scheduled, not every
+  reaction played; gaps of 1, 2, 4, 8 and 16 days, back to the first after a mistake; a mistake item moves on only in
+  its own review play, not when the tag is avoided elsewhere; a daily limit (12 in the prototype); the tab between
+  Practice and Progress; how stack counts are shown when one mistake can be tested in several families and a reaction
+  sits in several types; learner-facing names for the misconception tags (265 tags, many near-duplicates, need a
+  short tidy list first); polar / radical / pericyclic taken from step kinds rather than reaction classes; what the
+  finished view says when it reveals the mistake tested; the new fields in `schema/progress.schema.json`.
 - Challenge details (settled when built): the weekday it changes, its file format, whether route-map nodes must be
   played in order, a weekly streak, where the tab sits in the header.
 - **Not planned (2026-11-29):** a retrosynthesis interface, drawing chair conformations, multiple-choice reagent
