@@ -214,6 +214,37 @@ describe("a checkpoint run", () => {
   });
 });
 
+describe("a Review run (SPEC §1 Review)", () => {
+  test("is played by the practice rules and records the mistake family it retested", async () => {
+    const deps = dependencies();
+    const setting: RunSetting = {
+      runMode: "spacedReview",
+      reactionVersionRef: SN2_REF,
+      retestedMistakeFamily: "a-leaving-group-must-be-able-to-leave",
+    };
+    expect(sessionOf(await loadRun(setting, deps)).mode).toBe("spacedReview");
+    const finished = await finishedSn2(setting, deps);
+    expect(readProgress(deps.storage).runs.at(-1)).toMatchObject({
+      mode: "spacedReview",
+      retestedMistakeFamily: "a-leaving-group-must-be-able-to-leave",
+    });
+    expect(finished).toMatchObject({ runPhase: "finished", extras: { relatedCards: [] } });
+  });
+
+  test("a reaction redo records no mistake family", async () => {
+    const deps = dependencies();
+    const setting: RunSetting = {
+      runMode: "spacedReview",
+      reactionVersionRef: SN2_REF,
+      retestedMistakeFamily: null,
+    };
+    await finishedSn2(setting, deps);
+    const recorded = readProgress(deps.storage).runs.at(-1);
+    expect(recorded?.mode).toBe("spacedReview");
+    expect(recorded !== undefined && "retestedMistakeFamily" in recorded).toBe(false);
+  });
+});
+
 const PUZZLE = { localDate: "2026-12-01", puzzleNumber: 7, reactionVersionRef: SN2_REF };
 const DAILY: RunSetting = { runMode: "daily", puzzle: PUZZLE };
 

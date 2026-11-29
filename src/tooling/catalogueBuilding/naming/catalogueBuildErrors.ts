@@ -19,6 +19,8 @@
  *   track-file-has-lint-errors         a track file fails the schema or has a track lint error
  *                                      (docs/schema-design.md §6.1)
  *   track-slug-duplicated              two track files share a trackSlug
+ *   mistake-families-not-valid         --mistake-families cannot be read or has a lint error
+ *                                      (docs/schema-design.md §6.2)
  */
 
 /** `errorCode` is one of the codes above; the message says where and why, for people. */

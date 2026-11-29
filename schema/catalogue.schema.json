@@ -23,6 +23,21 @@
       "type": "array",
       "items": {"$ref": "#/$defs/catalogueTrack"}
     },
+    "mistakeFamilies": {
+      "description": "The mistake families of content/mistakeFamilies.json without their tags (docs/schema-design.md section 6.2), in their order: what the Review tab names and retests. Absent in catalogues built without --mistake-families.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["mistakeFamilySlug", "name", "rule", "retested"],
+        "properties": {
+          "mistakeFamilySlug": {"$ref": "#/$defs/slug"},
+          "name": {"type": "string", "minLength": 1},
+          "rule": {"type": "string", "minLength": 1},
+          "retested": {"type": "boolean"}
+        }
+      }
+    },
     "dateToDailyReactionVersionRef": {
       "description": "The daily calendar: a learner's local date to the reaction version played that day. Dates are never removed or changed by a later build.",
       "type": "object",
@@ -88,6 +103,12 @@
         "startState": {
           "description": "The latest version's start state as the reaction's card draws it. Absent in catalogues built before item 11.",
           "$ref": "#/$defs/schemeState"
+        },
+        "misconceptionIdToMistakeFamilySlug": {
+          "description": "The latest version's misconceptions whose tag is in a mistake family, by misconception id (docs/schema-design.md section 6.2). Absent in catalogues built without --mistake-families.",
+          "type": "object",
+          "propertyNames": {"type": "string", "minLength": 1},
+          "additionalProperties": {"$ref": "#/$defs/slug"}
         },
         "abbreviatedGroups": {
           "description": "The latest version's abbreviatedGroups (schema/reaction.schema.json), when it has any.",

@@ -26,6 +26,12 @@ import { CatalogueBuildError } from "../naming/catalogueBuildErrors.js";
 import { appendedDailyCalendar } from "../naming/dailyCalendar.js";
 import type { PublishedVersion } from "./publishedVersions.js";
 import { reactionVersionRef } from "../../../core/catalogue/reactionVersionRefs.js";
+import type { MistakeFamiliesDocument } from "../../../core/mistakeFamilyFiles/mistakeFamilySchemaViolations.js";
+import {
+  catalogueMistakeFamiliesOf,
+  misconceptionIdToMistakeFamilySlugOf,
+  tagToMistakeFamilySlugOf,
+} from "./mistakeFamilyCompiling.js";
 
 const CATALOGUE_FORMAT_VERSION = 1;
 
@@ -139,8 +145,14 @@ function schemeFieldsOf(
   };
 }
 
-/** One entry per slug, sorted by slug; its texts and facets come from the latest version. */
-export function catalogueEntries(publishedVersions: readonly PublishedVersion[]): CatalogueEntry[] {
+/**
+ * One entry per slug, sorted by slug; its texts and facets come from the latest version. With
+ * `tagToMistakeFamilySlug`, each entry also maps its misconception ids to mistake families.
+ */
+export function catalogueEntries(
+  publishedVersions: readonly PublishedVersion[],
+  tagToMistakeFamilySlug?: ReadonlyMap<string, string>,
+): CatalogueEntry[] {
   return latestVersions(publishedVersions).map((latest) => {
     const versionToHash = Object.fromEntries(
       publishedVersions
@@ -159,6 +171,14 @@ export function catalogueEntries(publishedVersions: readonly PublishedVersion[])
       difficultyTier: document.difficultyTier,
       dailyPuzzleEligible: document.dailyPuzzleEligible,
       ...schemeFieldsOf(document),
+      ...(tagToMistakeFamilySlug === undefined
+        ? {}
+        : {
+            misconceptionIdToMistakeFamilySlug: misconceptionIdToMistakeFamilySlugOf(
+              document,
+              tagToMistakeFamilySlug,
+            ),
+          }),
     };
   });
 }
@@ -210,8 +230,9 @@ function validPreviousCatalogue(previousCatalogue: unknown): BuiltCatalogue {
 
 /**
  * The new catalogue. `previousCatalogue` undefined starts a new calendar on `buildDate`.
- * `tracks`: the compiled Learn tracks (trackCompiling.ts). Throws CatalogueBuildError
- * (previous-catalogue-invalid, the checks above, or no-eligible-reactions).
+ * `tracks`: the compiled Learn tracks (trackCompiling.ts). `mistakeFamilies`: the linted
+ * content/mistakeFamilies.json, or undefined for a catalogue without them. Throws
+ * CatalogueBuildError (previous-catalogue-invalid, the checks above, or no-eligible-reactions).
  */
 export function assembleCatalogue(
   publishedVersions: readonly PublishedVersion[],
@@ -219,6 +240,7 @@ export function assembleCatalogue(
   buildDate: string,
   builtAt: string,
   tracks: readonly CatalogueTrack[] = [],
+  mistakeFamilies?: MistakeFamiliesDocument,
 ): BuiltCatalogue {
   let previousDateToRef: Readonly<Record<string, string>> = {};
   if (previousCatalogue !== undefined) {
@@ -226,11 +248,16 @@ export function assembleCatalogue(
     checkAgainstPreviousCatalogue(previous, publishedVersions);
     previousDateToRef = previous.dateToDailyReactionVersionRef;
   }
+  const tagToFamily =
+    mistakeFamilies === undefined ? undefined : tagToMistakeFamilySlugOf(mistakeFamilies);
   return {
     formatVersion: CATALOGUE_FORMAT_VERSION,
     builtAt,
-    reactions: catalogueEntries(publishedVersions),
+    reactions: catalogueEntries(publishedVersions, tagToFamily),
     tracks: withShowcaseProducts(tracks, publishedVersions),
+    ...(mistakeFamilies === undefined
+      ? {}
+      : { mistakeFamilies: catalogueMistakeFamiliesOf(mistakeFamilies) }),
     dateToDailyReactionVersionRef: appendedDailyCalendar(
       previousDateToRef,
       eligibleVersionRefs(publishedVersions),

@@ -48,7 +48,11 @@
       "required": ["reactionVersionRef", "mode", "startedAt", "stepResults"],
       "properties": {
         "reactionVersionRef": { "$ref": "#/$defs/reactionVersionRef" },
-        "mode": { "enum": ["practice", "daily", "checkpoint"] },
+        "mode": { "enum": ["practice", "daily", "checkpoint", "spacedReview"] },
+        "retestedMistakeFamily": {
+          "description": "A spacedReview run played for a mistake retest: the mistake family it retested (content/mistakeFamilies.json; docs/SPEC.md section 1, Review).",
+          "$ref": "#/$defs/slug"
+        },
         "problemSetRef": {
           "description": "A checkpoint run's problem set, <trackSlug>/<problemSetSlug> (item 9c).",
           "type": "string",

@@ -59,7 +59,15 @@ Each term below means exactly one thing in the docs, the JSON and the code.
 | **checkpoint** | A problem set marked `checkpoint: true` that ends a track: earlier reactions shuffled, names hidden, played in the `checkpoint` run mode with the daily rules. |
 | **mechanism** | A reaction file's start state, states, steps, atom roles and abbreviated groups (`ReactionMechanism`, `core/reactionFiles/reactionFile.ts`): what assessing, drawing and Create's checks read. An unfinished draft always has a valid mechanism even while its Publish fields are empty; a **reaction file** (`ReactionFile`) is the mechanism plus everything else, valid against the whole schema. |
 | **run** | One play-through of a reaction version in one run mode, from its start time to completion. It is recorded in learner progress once, when complete; an unfinished daily run is saved and can be resumed (`learnerSite/model/learnerRun.ts`). |
-| **run mode** | How a run is played and scored: `practice`, `daily` or `checkpoint` (§7). |
+| **run mode** | How a run is played and scored: `practice`, `daily` or `checkpoint` (§7); `spacedReview` is decided (2026-11-29) but not built. |
+| **spaced review** | The Review tab's feature (SPEC §1 "Review", not built): past mistakes brought back on a schedule worked out from the stored runs. Never bare "review", which means moderation (review queue, review screen, **review decision**). |
+| **spaced-review item** | One scheduled thing in spaced review: a **reaction redo** or a **mistake retest**. Derived from runs, never stored. Not a **reaction card**, which is the drawn card of a reaction on a page. |
+| **reaction redo** | A spaced-review item made when a step of a reaction is not first try; the same reaction (its slug, latest version) comes back. |
+| **mistake retest** | A spaced-review item made by falling for a tagged misconception; it comes back in a different reaction carrying the same **mistake family**, within its home **mechanism family**. |
+| **mistake family** | A named group of misconception tags (`content/mistakeFamilies.json`, not yet written) with a learner-facing name and a one-line rule. Not a **mechanism family**. |
+| **mechanism family** | `polar`, `radical` or `pericyclic`, read from a reaction's classes (radical, then pericyclic, else polar). Not a reaction class, which is one of the authored `reactionClasses`. |
+| **spacing level** | How far a spaced-review item has got: 0–4, with gaps of 1, 3, 7, 14 and 30 days; a clean pass at level 4 retires it. |
+| **review sitting** | One go at the Review tab: up to 10 plays plus repeats. Not a **run**, which is one reaction. |
 | **access token** | A personal token (`Authorization: Bearer …`) standing for one user, stored hashed, revocable, expiring; it may only read that user's reactions and save drafts (item 10). Not a session, which a browser holds. |
 | **draft sync** | Pushing a local, lint-clean reaction file to the server as a draft (`push-draft`) and fetching a draft back (`pull-draft`), refused when the draft changed since it was last seen (item 10). |
 | **creation stage** | One of Create's four stages: `start`, `mechanism`, `teaching`, `publish` (SPEC §5 "Create"). |
@@ -590,6 +598,39 @@ One hand-written file per track, `content/tracks/<trackSlug>.json` (shape: `sche
   option, or if the folder does not exist, `tracks` is `[]`; catalogues built before item 9 have no `tracks` key,
   read as none (`catalogueTracks`). A push to `main` changing `content/tracks/` also runs the deploy workflow.
 * Tracks move into Postgres, with an editor screen, only once contributors author problem sets.
+
+### 6.2 Mistake families (decided 2026-11-29, issue #24; SPEC §1 "Review")
+
+One hand-written file, **`content/mistakeFamilies.json`** (shape: `schema/mistakeFamilies.schema.json`), in git. It
+groups every **misconception tag** into a named **mistake family**, which the Review tab names and retests:
+
+```json
+{ "formatVersion": 1,
+  "mistakeFamilies": [
+    { "mistakeFamilySlug": "a-leaving-group-must-be-able-to-leave",
+      "name": "A leaving group must be able to leave",
+      "rule": "Only a weak base leaves (water, a halide, a carboxylate, N₂): …",
+      "misconceptionTags": ["bad-leaving-group", "poor-leaving-group", "…"] },
+    { "mistakeFamilySlug": "possible-but-not-the-main-route", "name": "…", "rule": "…",
+      "retested": false, "misconceptionTags": ["…"] } ] }
+```
+
+* `name` and `rule` are learner-facing ("This tested: <name>", then the rule). Families are listed in the order a
+  learner meets the ideas. `retested: false` (default true) means falling for one of its misconceptions makes only
+  a reaction redo, no mistake retest. A misconception's `severity` plays no part.
+* The tags stay as authored in the reaction files; the file maps them. Owner-reviewed on 2026-11-29: 35 families
+  covering all 265 tags of the published reactions.
+* **Lint** (`lint-mistake-families FILE --published-folder FOLDER`, in `make lint`,
+  `src/tooling/reactionLinting/mistakeFamilies/`): `schema-violation` (error, nothing else checked then),
+  `mistake-family-slug-repeated` (error), `misconception-tag-in-two-families` (error),
+  `misconception-tag-in-no-family` (warning: a tag used by any version of a published reaction that no family lists;
+  a warning so that a contributor's new tag does not block the build, and until it is placed it makes no mistake
+  retest), `misconception-tag-not-published` (warning).
+* **In the catalogue** (built 2026-11-29, `--mistake-families FILE`, also in the deploy workflow and `make catalogue`;
+  a lint error refuses the build as `mistake-families-not-valid`): a top-level `mistakeFamilies` list (slug, name,
+  rule, `retested` written out, no tags) and, on each entry, `misconceptionIdToMistakeFamilySlug` for its latest
+  version's misconceptions whose tag is in a family. Both are optional, so older catalogues still read; the learner
+  site turns them into the schedule's lookup (`learner/spacedReview/catalogueMistakeFamilies.ts`).
 
 ## 7. Learner progress (`localStorage`, key `arrowpush.progress`)
 

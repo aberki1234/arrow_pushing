@@ -34,6 +34,12 @@
     masteryBySlug,
   } from "../../learnerStatistics/reactionMastery.js";
   import { practiseNext } from "../../learnerStatistics/practiseNext.js";
+  import {
+    beatenMistakeFamilies,
+    mistakeFamilyOfMisconceptionIn,
+  } from "../../spacedReview/catalogueMistakeFamilies.js";
+  import { spacedReviewItems } from "../../spacedReview/spacingSchedule.js";
+  import { scheduleInputsOf } from "../model/reviewView.js";
   import { browserStorage } from "../io/browserStorage.js";
   import { loadMisconceptionInfo } from "../io/misconceptionLoading.js";
   import ResultTiles from "../components/ResultTiles.svelte";
@@ -57,7 +63,13 @@
 
   const mastery = $derived(masteryBySlug(progress));
   const rates = $derived(firstTryRates(progress, new Date()));
-  const recurring = $derived(recurringFeedback(progress, slugToInfo));
+  // Grouped by mistake family where the catalogue has them (SPEC §1 "Review").
+  const recurring = $derived(
+    recurringFeedback(progress, slugToInfo, null, mistakeFamilyOfMisconceptionIn(catalogue)),
+  );
+  const beaten = $derived(
+    beatenMistakeFamilies(spacedReviewItems(scheduleInputsOf(catalogue, progress.runs)), catalogue),
+  );
   const titleOf = (reactionSlug: string): string =>
     catalogue.reactions.find((entry) => entry.reactionSlug === reactionSlug)?.title ?? reactionSlug;
   const weakest = $derived(practiseNext(mastery, catalogue));
@@ -188,6 +200,18 @@
     </table>
   {/if}
 </section>
+
+{#if beaten.length > 0}
+  <section class="card flat mt" aria-labelledby="beaten-heading">
+    <h2 id="beaten-heading">Beaten</h2>
+    <p class="small muted">Mistakes you kept avoiding in Review until they retired.</p>
+    <ul class="beaten">
+      {#each beaten as family (family.mistakeFamilySlug)}
+        <li><span class="pill good">✓</span> <b>{family.name}</b></li>
+      {/each}
+    </ul>
+  </section>
+{/if}
 
 <section class="card flat mt" aria-labelledby="practise-next-heading">
   <h2 id="practise-next-heading">Practise next</h2>

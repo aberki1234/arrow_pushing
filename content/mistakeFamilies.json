@@ -1,0 +1,516 @@
+{
+  "formatVersion": 1,
+  "mistakeFamilies": [
+    {
+      "mistakeFamilySlug": "arrows-start-at-electrons",
+      "name": "Arrows start at electrons",
+      "rule": "A curved arrow starts at a lone pair or a bond on the electron-rich partner and points at the electron-poor one.",
+      "misconceptionTags": [
+        "arrow-starts-at-electrons",
+        "electron-flow-reversed",
+        "electrons-from-wrong-end",
+        "wrong-electron-sink",
+        "wrong-electron-source"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "electrons-go-to-the-electronegative-atom",
+      "name": "Electrons go to the more electronegative atom",
+      "rule": "When a bond breaks or a π bond shifts, the pair moves onto the more electronegative atom or the leaving group, never onto the atom that already shares it.",
+      "misconceptionTags": [
+        "bond-breaks-wrong-way",
+        "electrons-to-less-electronegative-atom",
+        "electrons-toward-less-electronegative-atom",
+        "pi-to-own-atom",
+        "wrong-direction",
+        "wrong-direction-of-cleavage",
+        "wrong-end-of-bond"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "no-fifth-bond",
+      "name": "No fifth bond on carbon",
+      "rule": "A second-row atom never holds more than eight electrons: a full-octet atom takes a new bond only if one of its bonds leaves.",
+      "misconceptionTags": [
+        "attack-at-heteroatom",
+        "attack-central-atom",
+        "attack-full-octet",
+        "attack-saturated-atom",
+        "hypervalent-product",
+        "octet",
+        "octet-exceeded",
+        "wrong-electron-count"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "resonance-moves-only-electrons",
+      "name": "Resonance moves electrons, never atoms",
+      "rule": "Resonance arrows move only lone pairs and π bonds: σ bonds and atoms stay where they are, and charges move rather than multiply.",
+      "misconceptionTags": [
+        "creates-charges",
+        "resonance-moves-atoms",
+        "wrong-arrow-pattern"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "undoing-the-last-step",
+      "name": "Undoing the last step",
+      "rule": "An arrow that runs the previous step backwards only returns you to where you were: look for the move forward.",
+      "misconceptionTags": [
+        "reverse-step"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "bond-to-the-electron-poor-atom",
+      "name": "Bond to the electron-poor atom",
+      "rule": "A nucleophile bonds to an electron-poor atom (a C=O carbon, a cation, a carbon with a leaving group), not to an electron-rich atom or a plain C–H carbon.",
+      "misconceptionTags": [
+        "attack-electron-rich-atom",
+        "attack-leaving-group",
+        "attack-neutral-carbon",
+        "attack-non-electrophile",
+        "attack-saturated-carbon",
+        "attack-wrong-atom",
+        "attack-wrong-bromine",
+        "attack-wrong-carbon",
+        "masked-aldehyde",
+        "unactivated-alkene",
+        "wrong-atom",
+        "wrong-atom-attacked",
+        "wrong-electrophile",
+        "wrong-electrophilic-atom",
+        "wrong-electrophilic-carbon",
+        "wrong-end",
+        "wrong-oxygen",
+        "wrong-substrate"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "a-bond-needs-a-nucleophile-and-an-electrophile",
+      "name": "A bond needs a nucleophile and an electrophile",
+      "rule": "Two electron-rich partners (or two electron-poor ones) do not bond: first turn the weak partner into a real nucleophile (deprotonate it, enolise it, make the enamine).",
+      "misconceptionTags": [
+        "attack-before-enolising",
+        "electrophile-too-early",
+        "ketone-as-nucleophile",
+        "no-nucleophile-yet",
+        "nucleophile-attacks-nucleophile",
+        "nucleophile-before-activation",
+        "nucleophile-not-activated",
+        "wrong-electrophile-pair"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "pick-the-real-nucleophile",
+      "name": "Pick the real nucleophile",
+      "rule": "Of the species present, the nucleophile is the one with available electrons that leads on: not the acid, the leaving group, an inert by-product or a weaker, crowded species.",
+      "misconceptionTags": [
+        "alcohol-first",
+        "attack-weak-nucleophile",
+        "inert-species",
+        "leaving-group-as-nucleophile",
+        "other-nucleophile",
+        "weak-nucleophile",
+        "weaker-nucleophile",
+        "wrong-nucleophile"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "acid-base-or-nucleophile",
+      "name": "Acid, base or nucleophile?",
+      "rule": "Decide each species' role first: a strong or hindered base usually takes a proton, and a proton transfer beats a slow addition.",
+      "misconceptionTags": [
+        "acid-as-nucleophile",
+        "addition-instead",
+        "addition-instead-of-proton-transfer",
+        "addition-not-deprotonation",
+        "base-acts-as-nucleophile",
+        "base-as-nucleophile",
+        "carbonyl-addition-instead",
+        "deprotonation-instead-of-addition",
+        "hindered-base",
+        "hydride-as-nucleophile",
+        "hydrolysis-instead",
+        "slow-step",
+        "slower-path",
+        "unproductive-deprotonation",
+        "wrong-acid-base-direction",
+        "wrong-role"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "which-atom-of-the-nucleophile",
+      "name": "Which atom of the nucleophile attacks",
+      "rule": "Enolates, enamines and other ambident nucleophiles usually bond through carbon; pick the atom (and the side) whose new bond leads to the product.",
+      "misconceptionTags": [
+        "ambident-wrong-end",
+        "enamine-wrong-end",
+        "heteroatom-attack",
+        "wrong-alpha-carbon",
+        "wrong-enolate-atom",
+        "wrong-lone-pair",
+        "wrong-nucleophilic-atom"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "delocalised-lone-pairs-are-not-available",
+      "name": "A delocalised lone pair is not the reactive one",
+      "rule": "A lone pair that is part of an aromatic ring, or shared with a C=O as in an amide or ester, is much less basic and nucleophilic.",
+      "misconceptionTags": [
+        "amide-nitrogen-not-basic",
+        "aromatic-lone-pair",
+        "heteroatom-lone-pair-is-aromatic"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "aromaticity-is-restored",
+      "name": "Aromaticity comes back",
+      "rule": "After an electrophile adds to an aromatic ring, the ring loses H⁺ and becomes aromatic again; do not spend a ring π bond or add a nucleophile instead.",
+      "misconceptionTags": [
+        "addition-instead-of-substitution",
+        "loses-aromaticity"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "directing-effects",
+      "name": "Directing effects in aromatic substitution",
+      "rule": "Donors (OR, NR₂, alkyl, halogen) direct ortho and para; acceptors (C=O, NO₂, N⁺) direct meta, because of where the cation's charge can be stabilised.",
+      "misconceptionTags": [
+        "wrong-regiochemistry-meta",
+        "wrong-regiochemistry-ortho",
+        "wrong-regiochemistry-para",
+        "wrong-ring-position"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "put-charges-where-they-are-stabilised",
+      "name": "Put charges where they are stabilised",
+      "rule": "A step puts a positive charge on the more substituted or resonance-stabilised atom and a negative charge where it can spread out, never a bare, unstabilised ion.",
+      "misconceptionTags": [
+        "anti-markovnikov-closure",
+        "bent-vinyl-cation",
+        "charge-cannot-reach-heteroatom",
+        "markovnikov-for-borane",
+        "no-sink",
+        "unstabilised-anion",
+        "unstable-cation",
+        "wrong-regiochemistry"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "a-leaving-group-must-be-able-to-leave",
+      "name": "A leaving group must be able to leave",
+      "rule": "Only a weak base leaves (water, a halide, a carboxylate, N₂): O²⁻, HO⁻, RO⁻, H⁻ and carbanions do not leave a neutral molecule, so protonate or activate first.",
+      "misconceptionTags": [
+        "amide-anion-leaving-group",
+        "anionic-leaving-group",
+        "bad-leaving-group",
+        "carbanion-leaving-group",
+        "e2-instead-of-enol",
+        "heterolysis-without-help",
+        "no-activation",
+        "no-leaving-group",
+        "poor-leaving-group",
+        "wrong-group-leaves",
+        "wrong-leaving-group"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "activate-the-electrophile-first",
+      "name": "Activate the electrophile first",
+      "rule": "A neutral carbonyl, ester or epoxide is a poor electrophile for a weak nucleophile: protonate it or bind a Lewis acid first, and only when it is needed.",
+      "misconceptionTags": [
+        "attack-before-activating",
+        "attack-before-activation",
+        "deprotonate-before-activation",
+        "electrophile-not-activated",
+        "skip-activation",
+        "unactivated-electrophile",
+        "unactivated-ring",
+        "uncatalysed-route",
+        "unneeded-activation"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "one-step-sets-up-the-next",
+      "name": "One step sets up the next",
+      "rule": "Do the steps in order: a proton transfer, a departing leaving group or an enol often has to come before the bond you are aiming for.",
+      "misconceptionTags": [
+        "attack-before-ionising",
+        "deprotonate-too-early",
+        "nothing-to-remove",
+        "order",
+        "order-of-events",
+        "order-of-steps",
+        "other-order",
+        "other-route",
+        "premature-cyclisation",
+        "premature-hydrolysis",
+        "premature-trapping",
+        "skip-ahead",
+        "wrong-order"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "choose-the-step-that-leads-on",
+      "name": "Choose the step that leads on",
+      "rule": "A step can be possible and still go nowhere: reversible additions, dead-end adducts and ion pairs that just re-form do not move towards the product.",
+      "misconceptionTags": [
+        "acid-base-dead-end",
+        "attack-carbonyl",
+        "dead-end-iminium",
+        "hemiacetal-dead-end",
+        "ion-pair-return",
+        "reversible-addition",
+        "reversible-capture",
+        "transaldimination",
+        "unproductive-addition",
+        "unproductive-proton-transfer",
+        "wrong-reagent"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "protonate-the-atom-that-leads-on",
+      "name": "Protonate the atom that leads on",
+      "rule": "Put the proton (or the Lewis acid) on the atom that creates the leaving group, the electrophile or the product: often a carbonyl oxygen or a carbon, not the first lone pair you see.",
+      "misconceptionTags": [
+        "alternative-protonation-site",
+        "enol-instead-of-keto",
+        "enol-not-ketone",
+        "keto-instead-of-enol",
+        "less-basic-site",
+        "n-not-c-protonation",
+        "protonate-alkene",
+        "ring-oxygen-protonated",
+        "unproductive-lewis-complex",
+        "unproductive-protonation",
+        "wrong-atom-protonated",
+        "wrong-oxygen-protonated",
+        "wrong-site",
+        "wrong-site-protonated"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "acids-and-bases-by-strength",
+      "name": "Match the acid and the base",
+      "rule": "A proton moves only to a base strong enough to take it (compare pKa values): take the most acidic proton first, using a base that is really there.",
+      "misconceptionTags": [
+        "acid-base-direction",
+        "base-too-weak",
+        "full-deprotonation",
+        "full-protonation",
+        "less-acidic-proton",
+        "less-plentiful-base",
+        "no-acid",
+        "no-acid-yet",
+        "other-base",
+        "weak-base",
+        "weaker-base",
+        "wrong-base",
+        "wrong-proton"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "protons-move-through-the-solvent",
+      "name": "Protons move through the solvent",
+      "rule": "A proton does not hop across a molecule through a strained four-membered path: a solvent or base molecule takes it and another gives it back.",
+      "misconceptionTags": [
+        "intramolecular-proton-shift",
+        "proton-shuttle",
+        "proton-transfer-too-far"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "direct-or-conjugate-addition",
+      "name": "1,2- or 1,4-addition",
+      "rule": "Hard, fast nucleophiles (organolithiums, hydride on a Lewis-acid-bound C=O) add to the C=O; soft ones (enamines, amines, stabilised enolates) add to the far end of C=C–C=O.",
+      "misconceptionTags": [
+        "1-2-addition",
+        "1-4-addition",
+        "conjugate-addition",
+        "conjugate-instead-of-direct",
+        "conjugate-reduction",
+        "direct-instead-of-conjugate",
+        "wrong-end-of-acceptor"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "no-backside-attack-on-a-crowded-carbon",
+      "name": "No backside attack on a crowded carbon",
+      "rule": "SN2 needs room behind the C–leaving group bond: tertiary, caged, ring and heavily substituted carbons ionise first instead (SN1), if they react at all.",
+      "misconceptionTags": [
+        "attack-on-crowded-carbon",
+        "blocked-backside-attack",
+        "concerted-instead-of-stepwise",
+        "crowded-tertiary-carbon",
+        "sn2-at-acetal",
+        "sn2-at-hindered-carbon",
+        "sn2-at-tertiary-carbon",
+        "sn2-instead-of-sn1",
+        "substitution-instead"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "substitution-or-elimination",
+      "name": "Substitution or elimination, and which elimination",
+      "rule": "A strong base and a hindered carbon favour elimination; E2 needs a strong base and an anti-periplanar H, E1 a stable cation, E1cB a stabilised anion first.",
+      "misconceptionTags": [
+        "e2-instead-of-e1",
+        "e2-instead-of-e1cb",
+        "elimination-instead-of-substitution",
+        "substitution-instead-of-elimination",
+        "syn-clinal-hydrogen"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "add-first-then-leave",
+      "name": "At a C=O: add first, then leave",
+      "rule": "Substitution at a carbonyl carbon is two steps: the nucleophile adds and the π pair moves onto oxygen, then the leaving group goes.",
+      "misconceptionTags": [
+        "concerted-substitution-at-carbonyl",
+        "leaving-group-first",
+        "sn2-instead"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "concerted-or-stepwise",
+      "name": "Concerted or stepwise",
+      "rule": "Pericyclic steps (Diels–Alder, [3,3] shifts, ene reactions) make and break their bonds together; do not split them into ions.",
+      "misconceptionTags": [
+        "stepwise-instead-of-concerted",
+        "stepwise-ionisation",
+        "stepwise-not-concerted",
+        "wrong-mechanism"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "which-atoms-bond-in-a-pericyclic-step",
+      "name": "Which atoms bond in a pericyclic step",
+      "rule": "Only the ends of the π systems make new bonds, round a six-membered ring of moving electrons; thermal [2+2] cycloadditions and [1,3] H shifts do not happen.",
+      "misconceptionTags": [
+        "forbidden-shift",
+        "two-plus-two-cycloaddition",
+        "wrong-atom-bonds",
+        "wrong-dienophile",
+        "wrong-pi-bond",
+        "wrong-ring-size"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "break-only-the-bonds-that-change",
+      "name": "Break only the bonds that change",
+      "rule": "Compare the start and the product: the bonds that are still there at the end stay, so break only the ones that differ.",
+      "misconceptionTags": [
+        "wrong-bond",
+        "wrong-bond-breaks",
+        "wrong-bond-broken"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "which-group-migrates",
+      "name": "Which group migrates, and where",
+      "rule": "In a rearrangement the group best able to carry positive charge (aryl, H, the more substituted carbon) moves to the electron-poor atom next door, and only when the new cation is better.",
+      "misconceptionTags": [
+        "carbene-as-base",
+        "cation-trapped-before-rearranging",
+        "migratory-aptitude",
+        "missed-rearrangement",
+        "rearrangement-without-gain",
+        "trap-cation",
+        "wrong-migrating-group",
+        "wrong-migration-terminus"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "five-and-six-membered-rings-close",
+      "name": "Five- and six-membered rings close",
+      "rule": "Rings of five and six atoms form fastest; three-, four- and seven-membered closures are strained or slow.",
+      "misconceptionTags": [
+        "ring-size",
+        "ring-too-large",
+        "seven-membered-ring",
+        "three-membered-ring",
+        "wrong-neighbouring-atom",
+        "wrong-nucleophile-site"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "nearby-groups-react-first",
+      "name": "Nearby groups react first",
+      "rule": "A nucleophile, base or hydride held in the same molecule beats one that must arrive from the solution.",
+      "misconceptionTags": [
+        "external-nucleophile",
+        "intermolecular-competition",
+        "intermolecular-hydride",
+        "intermolecular-instead-of-intramolecular"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "follow-the-radical-chain",
+      "name": "Follow the radical chain",
+      "rule": "A chain starts at the weakest bond (the initiator), is carried by a radical that abstracts an atom, and rarely terminates: follow one radical, with fish-hooks.",
+      "misconceptionTags": [
+        "follow-the-chain",
+        "less-stable-radical",
+        "polar-addition-of-bromine",
+        "polar-mechanism",
+        "radical-addition-instead",
+        "termination",
+        "too-early-hydrogen-transfer",
+        "wrong-arrow-type",
+        "wrong-atom-transferred",
+        "wrong-chain-carrier",
+        "wrong-end-of-pi-bond",
+        "wrong-initiation",
+        "wrong-partner",
+        "wrong-sulfur"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "go-through-the-catalyst",
+      "name": "Go through the catalyst",
+      "rule": "A catalyst (pyridine, DMAP, imidazole, a Lewis acid, an enzyme's cofactor) reacts first and is given back: draw the route through it.",
+      "misconceptionTags": [
+        "missing-hydride-source",
+        "no-nucleophilic-catalysis",
+        "nucleophilic-catalysis",
+        "other-plp-reaction"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "which-group-reacts-first",
+      "name": "Which group reacts first",
+      "rule": "The more reactive, less hindered group reacts first: an aldehyde before a ketone before an ester, a primary OH before a secondary one, the right C=C or C=O for the reagent.",
+      "misconceptionTags": [
+        "chemoselectivity",
+        "hindered-carbonyl",
+        "less-electrophilic-carbonyl",
+        "wrong-carbonyl",
+        "wrong-hydroxyl",
+        "wrong-reaction-type"
+      ]
+    },
+    {
+      "mistakeFamilySlug": "possible-but-not-the-main-route",
+      "name": "Possible, but not the main route",
+      "rule": "A side reaction can be real and still not be the answer: the main route is the fastest one under these conditions.",
+      "retested": false,
+      "misconceptionTags": [
+        "ambident-nucleophile",
+        "attack-at-acyl-carbon",
+        "cation-trapped",
+        "competing-nucleophile",
+        "free-carbene",
+        "hypoiodite",
+        "n-acylurea",
+        "neighbouring-oxygen-attacks",
+        "phosphorus-analogy",
+        "protic-route",
+        "side-reaction",
+        "spend-the-ylide",
+        "wrong-push",
+        "wrong-step"
+      ]
+    }
+  ]
+}

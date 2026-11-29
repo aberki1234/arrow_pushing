@@ -15,6 +15,10 @@
  *     Lint each track file (schema/track.schema.json; docs/schema-design.md §6.1). The published
  *     reactions are the reaction files anywhere under FOLDER, by their reactionSlug. Prints one
  *     line per lint finding, as lint does. Exit status 1 if any file has an error.
+ *   lint-mistake-families FILE --published-folder FOLDER
+ *     Lint the mistake-families file (schema/mistakeFamilies.schema.json; docs/schema-design.md
+ *     §6.2) against the misconception tags of every reaction file anywhere under FOLDER. Prints one
+ *     line per lint finding, as lint does. Exit status 1 if it has an error.
  * A malformed command prints the usage and exits with 2.
  */
 import { readFileSync, writeFileSync } from "node:fs";
@@ -24,6 +28,10 @@ import { seedMissingCoordinates } from "../../chemistryToolkit/coordinateSeeding
 import type { LintFinding } from "../findings/lintFindings.js";
 import { lintReaction } from "../rules/reactionLint.js";
 import { lintTrackFile, publishedReactionSlugsInFolder } from "../tracks/trackFileLint.js";
+import {
+  lintMistakeFamiliesFile,
+  publishedMisconceptionTagsInFolder,
+} from "../mistakeFamilies/mistakeFamilyFileLint.js";
 import { isRecord } from "../../../core/jsonValues/jsonValues.js";
 
 const EXIT_SUCCESS = 0;
@@ -33,6 +41,7 @@ const USAGE = [
   "usage: reaction-linting lint FILE... [--json]",
   "       reaction-linting seed-coordinates FILE...",
   "       reaction-linting lint-tracks FILE... --published-folder FOLDER",
+  "       reaction-linting lint-mistake-families FILE --published-folder FOLDER",
 ].join("\n");
 
 type PrintLine = (line: string) => void;
@@ -128,10 +137,14 @@ async function runSeedCoordinates(
   return exitStatus;
 }
 
-/** The track paths and published folder of lint-tracks, or undefined if malformed. */
-function parsedLintTracksCommand(
+/**
+ * The file paths and published folder of lint-tracks or lint-mistake-families, or undefined if
+ * malformed (no file, no --published-folder, or more files than `maximumFileCount`).
+ */
+function parsedFilesAndPublishedFolder(
   argumentTexts: readonly string[],
-): { trackPaths: string[]; publishedFolder: string } | undefined {
+  maximumFileCount: number,
+): { filePaths: string[]; publishedFolder: string } | undefined {
   try {
     const { positionals, values } = parseArgs({
       args: [...argumentTexts],
@@ -139,31 +152,58 @@ function parsedLintTracksCommand(
       options: { "published-folder": { type: "string" } },
     });
     const publishedFolder = values["published-folder"];
-    return positionals.length > 0 && publishedFolder !== undefined
-      ? { trackPaths: positionals, publishedFolder }
+    const fileCountAllowed = positionals.length > 0 && positionals.length <= maximumFileCount;
+    return fileCountAllowed && publishedFolder !== undefined
+      ? { filePaths: positionals, publishedFolder }
       : undefined;
   } catch {
     return undefined;
   }
 }
 
+/** Prints each finding of a file; returns EXIT_FAILURE if any is an error, else EXIT_SUCCESS. */
+function printedFindingsStatus(
+  filePath: string,
+  findings: readonly LintFinding[],
+  printLine: PrintLine,
+): number {
+  for (const finding of findings) {
+    printLine(findingLine(filePath, finding));
+  }
+  return findings.some((finding) => finding.lintLevel === "error") ? EXIT_FAILURE : EXIT_SUCCESS;
+}
+
 function runLintTracks(argumentTexts: readonly string[], printLine: PrintLine): number {
-  const command = parsedLintTracksCommand(argumentTexts);
+  const command = parsedFilesAndPublishedFolder(argumentTexts, Number.POSITIVE_INFINITY);
   if (command === undefined) {
     printLine(USAGE);
     return EXIT_MALFORMED_COMMAND;
   }
   const publishedReactionSlugs = publishedReactionSlugsInFolder(command.publishedFolder);
-  let exitStatus = EXIT_SUCCESS;
-  for (const trackPath of command.trackPaths) {
-    for (const finding of lintTrackFile(trackPath, publishedReactionSlugs).lintFindings) {
-      printLine(findingLine(trackPath, finding));
-      if (finding.lintLevel === "error") {
-        exitStatus = EXIT_FAILURE;
-      }
-    }
+  const statuses = command.filePaths.map((trackPath) =>
+    printedFindingsStatus(
+      trackPath,
+      lintTrackFile(trackPath, publishedReactionSlugs).lintFindings,
+      printLine,
+    ),
+  );
+  return Math.max(EXIT_SUCCESS, ...statuses);
+}
+
+function runLintMistakeFamilies(argumentTexts: readonly string[], printLine: PrintLine): number {
+  const onlyOneFile = 1; // the site has one mistake-families file
+  const command = parsedFilesAndPublishedFolder(argumentTexts, onlyOneFile);
+  const mistakeFamiliesPath = command?.filePaths[0];
+  if (command === undefined || mistakeFamiliesPath === undefined) {
+    printLine(USAGE);
+    return EXIT_MALFORMED_COMMAND;
   }
-  return exitStatus;
+  const publishedMisconceptionTags = publishedMisconceptionTagsInFolder(command.publishedFolder);
+  return printedFindingsStatus(
+    mistakeFamiliesPath,
+    lintMistakeFamiliesFile(mistakeFamiliesPath, publishedMisconceptionTags),
+    printLine,
+  );
 }
 
 /** Run one command; returns the exit status. */
@@ -174,6 +214,9 @@ export async function runReactionLinting(
   const [command, ...rest] = argumentTexts;
   if (command === "lint-tracks") {
     return runLintTracks(rest, printLine);
+  }
+  if (command === "lint-mistake-families") {
+    return runLintMistakeFamilies(rest, printLine);
   }
   const options = rest.filter((text) => text.startsWith("--"));
   const reactionPaths = rest.filter((text) => !text.startsWith("--"));

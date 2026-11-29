@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mech-training:schema:mistake-families:1",
+  "title": "Mistake families",
+  "description": "content/mistakeFamilies.json: every misconception tag grouped into a named mistake family, which the Review tab names and retests (docs/SPEC.md section 1, Review; docs/schema-design.md section 6.2). The linter checks that each tag of the published reactions is in exactly one family.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["formatVersion", "mistakeFamilies"],
+  "properties": {
+    "formatVersion": { "const": 1 },
+    "mistakeFamilies": {
+      "description": "In the order a learner meets the ideas.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/mistakeFamily" }
+    }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "mistakeFamily": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mistakeFamilySlug", "name", "rule", "misconceptionTags"],
+      "properties": {
+        "mistakeFamilySlug": { "$ref": "#/$defs/slug" },
+        "name": {
+          "description": "The learner-facing heading, e.g. on a Review play's finished view: \"This tested: <name>\".",
+          "type": "string",
+          "minLength": 1
+        },
+        "rule": {
+          "description": "One learner-facing line stating the idea, shown under the name.",
+          "type": "string",
+          "minLength": 1
+        },
+        "retested": {
+          "description": "false: falling for one of its misconceptions makes no mistake retest (only a reaction redo). Absent means true.",
+          "type": "boolean"
+        },
+        "misconceptionTags": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/slug" }
+        }
+      }
+    }
+  }
+}

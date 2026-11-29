@@ -90,7 +90,15 @@
       <tr><td><b>checkpoint</b></td><td>The problem set that ends a track: earlier reactions shuffled, names hidden, scored by the daily rules.</td></tr>
       <tr><td><b>mechanism</b></td><td>A reaction file's start state, states, steps, atom roles and abbreviated groups: what assessing, drawing and Create's checks read. An unfinished draft always has a valid mechanism even while its Publish fields are empty; a reaction file is the mechanism plus everything else, valid against the whole schema.</td></tr>
       <tr><td><b>run</b></td><td>One play-through of a reaction version in one run mode, from its start time to completion. It is recorded in learner progress once, when complete; an unfinished daily run is saved and can be resumed.</td></tr>
-      <tr><td><b>run mode</b></td><td>How a run is played and scored: practice, daily or checkpoint.</td></tr>
+      <tr><td><b>run mode</b></td><td>How a run is played and scored: practice, daily or checkpoint; <code>spacedReview</code> is decided (2026-11-29) but not built.</td></tr>
+      <tr><td><b>spaced review</b></td><td>The Review tab's feature (not built): past mistakes brought back on a schedule worked out from the runs already kept. Never just “review”, which means checking submitted reactions (review queue, review screen, <b>review decision</b>).</td></tr>
+      <tr><td><b>spaced-review item</b></td><td>One scheduled thing in spaced review: a <b>reaction redo</b> or a <b>mistake retest</b>. Worked out from runs, never stored. Not a <b>reaction card</b>, which is a reaction's drawn card on a page.</td></tr>
+      <tr><td><b>reaction redo</b></td><td>Made when a step of a reaction isn't first try; the same reaction comes back (its latest version).</td></tr>
+      <tr><td><b>mistake retest</b></td><td>Made by falling for a tagged wrong answer; it comes back in a different reaction with the same <b>mistake family</b>, within its own <b>mechanism family</b>.</td></tr>
+      <tr><td><b>mistake family</b></td><td>A named group of misconception tags (<code>content/mistakeFamilies.json</code>, not yet written), with a learner-facing name and a one-line rule. Not a mechanism family.</td></tr>
+      <tr><td><b>mechanism family</b></td><td>Polar, radical or pericyclic, read from a reaction's classes. Not a reaction class (carbonyl, addition …).</td></tr>
+      <tr><td><b>spacing level</b></td><td>How far a spaced-review item has got: 0–4, gaps of 1, 3, 7, 14 and 30 days; a clean pass at the last level retires it.</td></tr>
+      <tr><td><b>review sitting</b></td><td>One go at the Review tab: up to 10 plays plus repeats. Not a run, which is one reaction.</td></tr>
       <tr><td><b>access token</b></td><td>A personal token (<code>Authorization: Bearer …</code>) standing for one user, stored hashed, revocable, expiring; it may only read that user's reactions and save drafts (item 10). Not a session, which a browser holds.</td></tr>
       <tr><td><b>draft sync</b></td><td>Pushing a local, lint-clean reaction file to the server as a draft and fetching a draft back, refused when the draft changed since it was last seen (item 10).</td></tr>
           <tr><td><b>creation stage</b></td><td>One of Create's four stages: start, mechanism, teaching, publish.</td></tr>
@@ -428,6 +436,23 @@ atomSelector        := O1 | O* (any O) | @nucleophile (a role) | *</code></pre>
       <li><b>Lint</b> <span class="tag ok">built</span> (<code>make lint-tracks</code>): the schema; problem-set slugs unique in the track; a reaction at most once per problem set; an item whose reaction isn't published is a <b>warning</b>; a checkpoint comes last and uses only reactions from the track's earlier problem sets; every figure exists. Since item 11: the curriculum code's letter (F, C, A, G) matches the level, and the showcase is one of the track's reactions.</li>
       <li><b>Catalogue build</b> <span class="tag ok">built</span>: tracks are compiled into <code>catalogue.json</code>, and figures are copied to <code>t/&lt;track&gt;/figures/</code>. Unpublished items are left out, then empty problem sets, then empty tracks (and an unpublished showcase). Tracks are listed by level, then by code (F2 before F10); two files with one code stop the build. A lint error in a track file stops the build. A push changing <code>content/tracks/</code> also rebuilds the site.</li>
       <li>Tracks move into Postgres, with an editor screen, only once contributors write problem sets.</li>
+    </ul>
+
+    <h3 id="mistake-families">6.2 · Mistake families <span class="tag ok">decided 2026-11-29</span></h3>
+    <p>One hand-written file, <code>content/mistakeFamilies.json</code> (shape: <code>schema/mistakeFamilies.schema.json</code>), kept in git. It groups every misconception tag into a named <b>mistake family</b>, which the Review tab names and retests (issue #24):</p>
+<pre><code>{ "formatVersion": 1,
+  "mistakeFamilies": [
+    { "mistakeFamilySlug": "a-leaving-group-must-be-able-to-leave",
+      "name": "A leaving group must be able to leave",
+      "rule": "Only a weak base leaves (water, a halide, a carboxylate, N₂): …",
+      "misconceptionTags": ["bad-leaving-group", "poor-leaving-group", "…"] },
+    { "mistakeFamilySlug": "possible-but-not-the-main-route", "name": "…", "rule": "…",
+      "retested": false, "misconceptionTags": ["…"] } ] }</code></pre>
+    <ul>
+      <li>The name and the rule are what a learner reads (“This tested: &lt;name&gt;”, then the rule). Families are in the order a learner meets the ideas. <code>"retested": false</code> means falling for one of its wrong answers only brings the reaction back. Whether a wrong answer was marked “wrong” or “plausible” makes no difference.</li>
+      <li>Tags stay as written in the reaction files; this file maps them. You reviewed it on 2026-11-29: 35 families covering all 265 tags.</li>
+      <li><b>Lint</b> <span class="tag ok">built</span> (<code>make lint-mistake-families</code>): the schema; family slugs unique; no tag in two families (errors). A tag used by a published reaction but in no family is a <b>warning</b>, so a contributor's new tag doesn't block the build; until it is placed it isn't retested. A listed tag that no published reaction uses is also a warning.</li>
+      <li><b>In the catalogue</b> <span class="tag ok">built</span>: the site build reads the file (a lint error stops the build). The catalogue then lists the families (name, rule, whether retested; no tags), and each reaction says which of its wrong answers belong to which family. Older catalogues without them still work.</li>
     </ul>
 
     <h2 id="progress">7 · Learner progress (<code>localStorage</code>)</h2>

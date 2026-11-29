@@ -54,6 +54,20 @@ export interface CatalogueEntry {
   /** The start state the card draws; absent in catalogues built before item 11. */
   readonly startState?: SchemeState;
   readonly abbreviatedGroups?: readonly CatalogueAbbreviatedGroup[];
+  /**
+   * The latest version's misconceptions whose tag is in a mistake family: misconception id to
+   * mistake family slug. Absent in catalogues built without mistake families.
+   */
+  readonly misconceptionIdToMistakeFamilySlug?: Readonly<Record<string, string>>;
+}
+
+/** A mistake family as the catalogue carries it: its tags stay in content/mistakeFamilies.json. */
+export interface CatalogueMistakeFamily {
+  readonly mistakeFamilySlug: string;
+  readonly name: string;
+  readonly rule: string;
+  /** false: falling for it makes no mistake retest, only a reaction redo. */
+  readonly retested: boolean;
 }
 
 /** A track as the catalogue holds it: only published set items, no empty problem set. */
@@ -78,6 +92,8 @@ export interface Catalogue {
   readonly reactions: readonly CatalogueEntry[];
   /** Absent in catalogues built before item 9. */
   readonly tracks?: readonly CatalogueTrack[];
+  /** In their order; absent in catalogues built without mistake families. */
+  readonly mistakeFamilies?: readonly CatalogueMistakeFamily[];
   readonly dateToDailyReactionVersionRef: Readonly<Record<string, string>>;
 }
 

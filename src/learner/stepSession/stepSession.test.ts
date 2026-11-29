@@ -76,6 +76,13 @@ describe("starting", () => {
       expect(revealsReactionClass(mode)).toBe(false);
     },
   );
+
+  test("a Review play follows the practice rules (SPEC §1 Review): fish-hooks, no limit", () => {
+    const radical = exampleSessionReaction("radical-bromination-methane");
+    expect(startStepSession(radical, "spacedReview").arrowType).toBe("fishHook");
+    expect(revealsReactionClass("spacedReview")).toBe(true);
+    expect(hasLimitedAttempts("spacedReview")).toBe(false);
+  });
 });
 
 describe("drawing", () => {

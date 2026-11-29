@@ -185,6 +185,28 @@ test("a checkpoint run records its problem set and is saved and read back", () =
   expect(readProgress(storage).runs).toEqual([run]);
 });
 
+test("a Review run and the mistake family it retested are saved and read back", () => {
+  // SPEC §1 "Review": run mode spacedReview, optional retestedMistakeFamily.
+  const run: RunRecord = {
+    ...SN2_RUN,
+    mode: "spacedReview",
+    retestedMistakeFamily: "a-leaving-group-must-be-able-to-leave",
+  };
+  const storage = memoryStorage();
+  writeProgress(storage, withRun(emptyProgress(), run));
+  expect(readProgress(storage).runs).toEqual([run]);
+});
+
+test("a retested mistake family that is not a slug makes the progress unreadable", () => {
+  const storage = memoryStorage({
+    [PROGRESS_STORAGE_KEY]: JSON.stringify({
+      ...emptyProgress(),
+      runs: [{ ...SN2_RUN, mode: "spacedReview", retestedMistakeFamily: "Not A Slug" }],
+    }),
+  });
+  expect(readProgress(storage)).toEqual(emptyProgress());
+});
+
 test("a run outside a checkpoint records no problem set", () => {
   const session = startStepSession(exampleSessionReaction("sn2-hydroxide-bromomethane"));
   expect("problemSetRef" in runRecordOf(session, "2026-12-01T09:00:00.000Z")).toBe(false);

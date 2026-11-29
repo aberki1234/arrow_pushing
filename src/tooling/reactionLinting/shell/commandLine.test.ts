@@ -3,7 +3,11 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } fro
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { beforeEach, expect, it } from "vitest";
-import { exampleReactionPaths, exampleReactionPath } from "../../../testSupport/fixtureFiles.js";
+import {
+  exampleReactionPaths,
+  exampleReactionPath,
+  fixturesFolderPath,
+} from "../../../testSupport/fixtureFiles.js";
 import { exampleTracksFolder } from "../../../testSupport/trackEdits.js";
 import { runReactionLinting } from "./commandLine.js";
 
@@ -170,4 +174,59 @@ it("lint-tracks: a file that is not JSON exits 1", async () => {
   writeFileSync(trackPath, "{ not json", "utf-8");
   expect(await run(["lint-tracks", trackPath, "--published-folder", PUBLISHED_FOLDER])).toBe(1);
   expect(printedLines.join("\n")).toContain("error file-not-readable");
+});
+
+// lint-mistake-families
+// The example mistake families place exactly the tags of the example reactions (PUBLISHED_FOLDER).
+const EXAMPLE_MISTAKE_FAMILIES_PATH = join(
+  fixturesFolderPath(),
+  "mistake_families",
+  "mistakeFamilies.json",
+);
+
+it.each([
+  [["lint-mistake-families", "mistakeFamilies.json"]],
+  [["lint-mistake-families", "--published-folder", "published"]],
+])("a malformed lint-mistake-families command %j exits 2 with the usage", async (argumentTexts) => {
+  expect(await run(argumentTexts)).toBe(2);
+  expect(printedLines.join("\n")).toContain("lint-mistake-families FILE --published-folder FOLDER");
+});
+
+it("lint-mistake-families: the example files exit 0 and print nothing", async () => {
+  expect(
+    await run([
+      "lint-mistake-families",
+      EXAMPLE_MISTAKE_FAMILIES_PATH,
+      "--published-folder",
+      PUBLISHED_FOLDER,
+    ]),
+  ).toBe(0);
+  expect(printedLines).toEqual([]);
+});
+
+it("lint-mistake-families: an unpublished tag is a printed warning and still exits 0", async () => {
+  // An empty published folder: every listed tag is unpublished, which is only a warning.
+  const emptyPublishedFolder = mkdtempSync(join(tmpdir(), "published-"));
+  expect(
+    await run([
+      "lint-mistake-families",
+      EXAMPLE_MISTAKE_FAMILIES_PATH,
+      "--published-folder",
+      emptyPublishedFolder,
+    ]),
+  ).toBe(0);
+  expect(printedLines[0]).toBe(
+    `${EXAMPLE_MISTAKE_FAMILIES_PATH}: warning misconception-tag-not-published at ` +
+      "/mistakeFamilies/0/misconceptionTags/0: electrons-toward-less-electronegative-atom is " +
+      "in no published reaction",
+  );
+});
+
+it("lint-mistake-families: an error exits 1", async () => {
+  const brokenPath = join(folder, "mistakeFamilies.json");
+  writeFileSync(brokenPath, JSON.stringify({ formatVersion: 1, mistakeFamilies: [] }), "utf-8");
+  expect(
+    await run(["lint-mistake-families", brokenPath, "--published-folder", PUBLISHED_FOLDER]),
+  ).toBe(1);
+  expect(printedLines.join("\n")).toContain("error schema-violation at /mistakeFamilies");
 });

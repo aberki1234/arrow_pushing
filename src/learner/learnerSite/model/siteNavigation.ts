@@ -1,6 +1,6 @@
 /**
  * The tabs of the top bar, the same on the learner site and on Create (docs/SPEC.md §5, "Create"),
- * so that the two read as one site: Home · Daily · Learn · Practice · Progress · Create.
+ * so that the two read as one site: Home · Daily · Learn · Practice · Review · Progress · Create.
  *
  * Addresses
  *   learnerSiteAddress  "" on the learner site (its pages are hash routes); the site's address on
@@ -16,7 +16,7 @@
  */
 
 export type NavigationTabName =
-  "home" | "daily" | "learn" | "practice" | "progress" | "create" | "about";
+  "home" | "daily" | "learn" | "practice" | "review" | "progress" | "create" | "about";
 
 /** The public repository: the source code of both sites. */
 export const SOURCE_CODE_ADDRESS = "https://github.com/aberki1234/arrow_pushing";
@@ -32,6 +32,7 @@ const LEARNER_TABS: readonly { tabName: NavigationTabName; label: string; hash: 
   { tabName: "daily", label: "Daily", hash: "#/daily" },
   { tabName: "learn", label: "Learn", hash: "#/learn" },
   { tabName: "practice", label: "Practice", hash: "#/practice" },
+  { tabName: "review", label: "Review", hash: "#/review" },
   { tabName: "progress", label: "Progress", hash: "#/progress" },
 ];
 

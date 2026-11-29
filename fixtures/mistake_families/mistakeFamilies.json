@@ -1,0 +1,54 @@
+{
+  "formatVersion": 1,
+  "mistakeFamilies": [
+    {
+      "mistakeFamilySlug": "electrons-go-to-the-electronegative-atom",
+      "name": "Electrons go to the more electronegative atom",
+      "rule": "When a bond breaks or a π bond shifts, the pair moves onto the more electronegative atom.",
+      "misconceptionTags": ["electrons-toward-less-electronegative-atom", "pi-to-own-atom"]
+    },
+    {
+      "mistakeFamilySlug": "no-fifth-bond",
+      "name": "No fifth bond on carbon",
+      "rule": "A second-row atom never holds more than eight electrons.",
+      "misconceptionTags": ["hypervalent-product"]
+    },
+    {
+      "mistakeFamilySlug": "undoing-the-last-step",
+      "name": "Undoing the last step",
+      "rule": "An arrow that runs the previous step backwards only returns you to where you were.",
+      "misconceptionTags": ["reverse-step"]
+    },
+    {
+      "mistakeFamilySlug": "bond-to-the-electron-poor-atom",
+      "name": "Bond to the electron-poor atom",
+      "rule": "A nucleophile bonds to an electron-poor atom, not to an electron-rich one.",
+      "misconceptionTags": ["attack-electron-rich-atom", "attack-leaving-group", "attack-non-electrophile"]
+    },
+    {
+      "mistakeFamilySlug": "pick-the-real-nucleophile",
+      "name": "Pick the real nucleophile",
+      "rule": "The nucleophile is the species with available electrons that leads on, not the leaving group.",
+      "misconceptionTags": ["leaving-group-as-nucleophile"]
+    },
+    {
+      "mistakeFamilySlug": "which-atom-of-the-nucleophile",
+      "name": "Which atom of the nucleophile attacks",
+      "rule": "Enolates and other ambident nucleophiles usually bond through carbon.",
+      "misconceptionTags": ["ambident-wrong-end"]
+    },
+    {
+      "mistakeFamilySlug": "choose-the-step-that-leads-on",
+      "name": "Choose the step that leads on",
+      "rule": "A step can be possible and still go nowhere.",
+      "misconceptionTags": ["unproductive-addition"]
+    },
+    {
+      "mistakeFamilySlug": "substitution-or-elimination",
+      "name": "Substitution or elimination, and which elimination",
+      "rule": "E2 needs a strong base and an anti-periplanar hydrogen.",
+      "retested": false,
+      "misconceptionTags": ["not-anti-periplanar"]
+    }
+  ]
+}

@@ -54,8 +54,11 @@ export const DAILY_ATTEMPTS_PER_STEP = 3;
 export const STEREO_UNSET_MESSAGE =
   "Set every highlighted centre (or tick the racemic mixture), then check.";
 
-/** practice: unlimited attempts, free hints. daily and checkpoint: the daily rules (item 9c). */
-export type SessionMode = "practice" | "daily" | "checkpoint";
+/**
+ * practice: unlimited attempts, free hints. daily and checkpoint: the daily rules (item 9c).
+ * spacedReview: a Review play (SPEC §1 "Review"), played by the practice rules.
+ */
+export type SessionMode = "practice" | "daily" | "checkpoint" | "spacedReview";
 export type SessionPhase =
   "drawing" | "stereoQuestion" | "stepCorrect" | "stepMissed" | "changeEvent" | "complete";
 export type StepOutcome = "firstTry" | "afterRetry" | "afterHint" | "missed";
@@ -248,12 +251,12 @@ function stepResultOf(session: StepSession, stepKey: string, stepOutcome: StepOu
  * pairs with no tag, since telling radical from polar is part of the puzzle.
  */
 export function revealsReactionClass(mode: SessionMode): boolean {
-  return mode === "practice";
+  return mode === "practice" || mode === "spacedReview";
 }
 
 /** Whether the mode allows DAILY_ATTEMPTS_PER_STEP checks per step (daily and checkpoint). */
 export function hasLimitedAttempts(mode: SessionMode): boolean {
-  return mode !== "practice";
+  return mode === "daily" || mode === "checkpoint";
 }
 
 /** A check that was not correct; in daily mode the last allowed one misses the step. */

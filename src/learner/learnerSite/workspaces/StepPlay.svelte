@@ -140,7 +140,7 @@
       {:else if session.mode === "checkpoint"}
         <span class="pill warn">Checkpoint</span>
       {:else}
-        <span class="pill">Practice</span>
+        <span class="pill">{session.mode === "spacedReview" ? "Review" : "Practice"}</span>
         {#each reaction.reactionClasses as reactionClass (reactionClass)}
           <span class="pill" class:rad={reactionClass === "radical"}>{reactionClass}</span>
         {/each}
