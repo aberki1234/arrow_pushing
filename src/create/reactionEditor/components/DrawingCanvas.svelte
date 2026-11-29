@@ -18,6 +18,7 @@
     updateArrowDrawing,
   } from "../model/editorSession.js";
   import { draftDrawing, drawnArrowsOn } from "../model/editorView.js";
+  import { stepArrowTurn } from "../../../drawing/moleculeDrawing/state/stepArrowTurn.js";
 
   const { session, update }: { session: EditorSession; update: (next: EditorSession) => void } =
     $props();
@@ -36,6 +37,7 @@
       arrowType: drawing.arrowType,
       drawnArrows: drawing.drawnArrows,
       formingAtomChoice: drawing.formingAtomChoice,
+      arrowTurn: stepArrowTurn(shown.drawing, drawing.drawnArrows),
     });
   });
 

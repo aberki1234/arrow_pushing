@@ -18,6 +18,7 @@
 import type { CurvedArrow, ElectronLocus } from "../../core/arrowNotation/curvedArrowNotation.js";
 import {
   type DrawnCurvedArrow,
+  type ArrowTurn,
   drawCurvedArrow,
 } from "../../drawing/moleculeDrawing/state/curvedArrowGeometry.js";
 import { BOND_LENGTH_PIXELS } from "../../drawing/moleculeDrawing/shared/drawingLayout.js";
@@ -89,6 +90,8 @@ export interface PickedSource {
   readonly drawnArrows: readonly CurvedArrow[];
   /** The forming atom choice the learner is asked, or null. */
   readonly formingAtomChoice: FormingAtomChoice | null;
+  /** The way the step's arrows turn (stepArrowTurn.ts); each preview is drawn alone without. */
+  readonly arrowTurn?: ArrowTurn | undefined;
 }
 
 function placeOf(target: PickTarget): TappedPlace | null {
@@ -125,7 +128,7 @@ function optionOf(
   };
   return {
     destination,
-    preview: drawCurvedArrow(drawing, curvedArrow),
+    preview: drawCurvedArrow(drawing, curvedArrow, picked.arrowTurn),
     newBondLine: newBondLineOf(drawing, destination),
   };
 }

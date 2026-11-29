@@ -17,7 +17,10 @@ import type {
   PickTarget,
   PickTargetKind,
 } from "../../../drawing/moleculeDrawing/state/stateDrawing.js";
+import { stepArrowTurn } from "../../../drawing/moleculeDrawing/state/stepArrowTurn.js";
+import { stepsLeaving } from "../../stepSession/sessionReaction.js";
 import {
+  arrowTurnOf,
   canvasInstruction,
   tappedPlaceOf,
   currentStateDrawing,
@@ -164,6 +167,21 @@ test("the drawing uses one scale for the whole reaction", () => {
   expect(scale).toBeGreaterThan(0);
   const later = continueToNextState(continueToNextState(aldolFirstStepChecked(session)));
   expect(currentStateDrawing(later, scale).atoms.map((drawn) => drawn.mapNumber)).toContain(9);
+});
+
+describe("the way the step's arrows turn (issue #34)", () => {
+  test("comes from the step's preferred arrows and stays while the learner draws", () => {
+    const session = aldolSession();
+    const scale = drawingScaleOf(session.reaction);
+    const drawing = currentStateDrawing(session, scale);
+    const [preferred] = stepsLeaving(session.reaction, session.currentStateId);
+    const turn = arrowTurnOf(session, drawing);
+    expect(turn).toBeDefined();
+    expect(turn).toBe(stepArrowTurn(drawing, preferred?.canonicalArrows ?? []));
+    const oneArrowDrawn = [lonePair(1), atom(4)].reduce(tapPlace, session);
+    expect(oneArrowDrawn.drawnArrows).toHaveLength(1);
+    expect(arrowTurnOf(oneArrowDrawn, drawing)).toBe(turn);
+  });
 });
 
 describe("canvas helpers", () => {
