@@ -3,8 +3,9 @@
  * routes (/api/auth/*), the reaction API, then the built editor's files at every other address.
  *
  * Cross-site requests: the session cookie is SameSite=Lax, so other sites' POSTs carry no session;
- * Hono's csrf() also refuses (403) a form-type POST whose Origin is not the server's own, and
- * Better Auth checks the Origin of its own POSTs.
+ * Hono's csrf() also refuses (403) a form-type POST whose Origin is not the server's own, except
+ * the learner site's weekly return ping (weeklyReturnRoutes.ts), and Better Auth checks the Origin
+ * of its own POSTs.
  *
  * Request size: an API body over MAXIMUM_REQUEST_BYTES is refused (413) before any route reads it,
  * so a contributor cannot fill the server's memory or the database with one huge draft.
@@ -24,6 +25,7 @@ import {
 } from "./authentication.js";
 import { contributorRoutes } from "./contributorRoutes.js";
 import { reactionRoutes } from "./reactionRoutes.js";
+import { crossSiteRequestAllowed, weeklyReturnRoutes } from "./weeklyReturnRoutes.js";
 import { refusalBody, refusalHttpStatus } from "../requests/refusalAnswers.js";
 import type { ServerDependencies, ServerEnvironment } from "../settings/serverDependencies.js";
 import { siteActionsOf } from "../../reactionDatabase/model/sitePermissions.js";
@@ -44,7 +46,17 @@ export function createServerApplication(dependencies: ServerDependencies): Hono<
   const { settings } = dependencies;
   const authentication = createAuthentication(dependencies.database, settings);
   const application = new Hono<ServerEnvironment>();
-  application.use(csrf({ origin: settings.publicBaseUrl }));
+  application.use(
+    csrf({
+      origin: (origin, context) =>
+        crossSiteRequestAllowed(
+          origin,
+          context.req.path,
+          settings.publicBaseUrl,
+          settings.learnerSiteAddress,
+        ),
+    }),
+  );
   application.use("/api/*", requestSizeLimit);
   application.on(["GET", "POST"], `${AUTHENTICATION_BASE_PATH}/*`, (context) =>
     authentication.handler(context.req.raw),
@@ -56,6 +68,7 @@ export function createServerApplication(dependencies: ServerDependencies): Hono<
   });
   application.route("/api", reactionRoutes(dependencies, authentication));
   application.route("/api", contributorRoutes(dependencies, authentication));
+  application.route("/api", weeklyReturnRoutes(dependencies, authentication));
   application.all("/api/*", (context) => context.json({ error: "no such API route" }, 404));
   // Without a built editor (tests, the API alone) every other address is 404.
   if (existsSync(settings.editorFilesFolder)) {

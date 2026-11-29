@@ -39,6 +39,8 @@ const TABLE_NAMES = [
   "sessions",
   "users",
   "verifications",
+  "weekly_return_ping_counts",
+  "weekly_return_refusal_counts",
 ];
 
 describe("applying the migrations", () => {
@@ -48,6 +50,7 @@ describe("applying the migrations", () => {
       "0002_read_only_role.sql",
       "0003_contributors.sql",
       "0004_access_tokens.sql",
+      "0005_weekly_return_counters.sql",
     ]);
     expect(await applyMigrations(connection)).toEqual([]);
   });

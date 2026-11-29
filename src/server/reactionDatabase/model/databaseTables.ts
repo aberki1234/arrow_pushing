@@ -13,6 +13,7 @@
  * keys inside JSONB values (the reaction document, the lint report) as they are.
  */
 import { CamelCasePlugin, type ColumnType, type Generated, type Kysely } from "kysely";
+import type { PingRefusalKind } from "../../../core/weeklyReturn/weeklyReturnTables.js";
 
 export type SiteRole = "contributor" | "reviewer" | "owner" | "blocked";
 
@@ -130,6 +131,21 @@ export interface AccessTokensTable {
   revokedAt: Date | null;
 }
 
+/** One weekly return ping counter (weeklyReturnCounters/pingCounting.ts): no row per ping. */
+export interface WeeklyReturnPingCountsTable {
+  isoWeek: string;
+  playedInPreviousWeek: boolean;
+  firstPlayedWeek: string;
+  pingCount: number;
+}
+
+/** Refused pings per week of arrival and refusal kind. */
+export interface WeeklyReturnRefusalCountsTable {
+  isoWeek: string;
+  refusalKind: PingRefusalKind;
+  refusalCount: number;
+}
+
 export interface AppliedMigrationsTable {
   migrationName: string;
   appliedAt: TimestampWithDefault;
@@ -145,6 +161,8 @@ export interface ArrowpushTables {
   "arrowpush.accounts": AccountsTable;
   "arrowpush.verifications": VerificationsTable;
   "arrowpush.accessTokens": AccessTokensTable;
+  "arrowpush.weeklyReturnPingCounts": WeeklyReturnPingCountsTable;
+  "arrowpush.weeklyReturnRefusalCounts": WeeklyReturnRefusalCountsTable;
   "arrowpush.appliedMigrations": AppliedMigrationsTable;
 }
 

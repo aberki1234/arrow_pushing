@@ -38,10 +38,11 @@ Do not change agreed decisions without asking; update `docs/SPEC.md` and `docs/s
     mapped-SMILES parser, applying arrows), `reactionFiles/` (the typed reaction file and its two readers, Ajv, the
     preferred route), `attemptAssessment/` (the validator's decision), `stereoQuestions/` (the stereo question:
     question centres, assessing a drawn arrangement, its lint problems), `trackFiles/` (the track schema and types),
-    `mistakeFamilyFiles/` (the mistake-families schema and types), `catalogue/` (reading `catalogue.json`, reaction version refs).
+    `mistakeFamilyFiles/` (the mistake-families schema and types), `catalogue/` (reading `catalogue.json`, reaction version refs),
+    `weeklyReturn/` (the weekly return ping: UTC ISO weeks, the ping and the server's check, the owner page's tables).
   - `drawing/`: `moleculeDrawing/` (state → SVG primitives and pick targets, curved-arrow geometry, the scheme).
   - `learner/`: `stepSession/` (taps → arrows, a run through a reaction, scoring, snapshots, feedback text),
-    `learnerProgress/` (`localStorage` progress, export / import), `dailyPuzzle/` (today's puzzle, streak, share
+    `weeklyReturnPing/` (the device's attempted weeks, spotting a check, sending the ping), `learnerProgress/` (`localStorage` progress, export / import), `dailyPuzzle/` (today's puzzle, streak, share
     text), `learnerStatistics/` (mastery, history, recurring feedback, the practice list), `spacedReview/` (the
     Review tab's schedule from the runs, review sittings and repeats), `learnTracks/` (Learn:
     done and mastered per set item, Next up, Next in set, the concept card's text), `siteData/` (loading the
@@ -62,7 +63,8 @@ Do not change agreed decisions without asking; update `docs/SPEC.md` and `docs/s
     http://localhost:5174/ on `content/reactions/`; built for the Render server), `editorFileServer/` (the dev
     server's reading and saving of `content/reactions/`).
   - `server/`: `reactionDatabase/` (8c: Postgres via Kysely, schema `arrowpush`; SQL migrations, drafts, versions,
-    publishing, export, import; tests on PGlite with `testSupport/temporaryDatabase.ts`), `backendServer/`.
+    publishing, export, import; tests on PGlite with `testSupport/temporaryDatabase.ts`), `weeklyReturnCounters/`
+    (the weekly return ping's counters, per-address rate limit, receiving a ping), `backendServer/`.
 
   `testSupport/` (fixture reading for tests) sits outside the tiers. Tests sit beside the code as `*.test.ts`; Svelte
   component tests start with `// @vitest-environment jsdom`. Tests that load RDKit.js get it once with

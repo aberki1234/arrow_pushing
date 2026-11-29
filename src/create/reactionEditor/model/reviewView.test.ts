@@ -114,6 +114,12 @@ describe("Create's sub-navigation", () => {
     expect(createSections(["createReactions", "submitForReview"])).toEqual(["mine"]);
     expect(createSections(["createReactions", "review"])).toEqual(["mine", "review"]);
     expect(createSections(["review", "manageUsers"])).toEqual(["mine", "review", "users"]);
+    expect(createSections(["review", "manageUsers", "seeWeeklyReturn"])).toEqual([
+      "mine",
+      "review",
+      "users",
+      "weeklyReturn",
+    ]);
   });
 });
 

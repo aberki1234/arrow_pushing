@@ -4,12 +4,15 @@
  * learner's weakest reactions in place of the Tracks section and the reaction library. The
  * choice itself is tested in src/learner/learnerStatistics/practiseNext.test.ts.
  */
-import { render, screen, within } from "@testing-library/svelte";
+import { fireEvent, render, screen, within } from "@testing-library/svelte";
 import { beforeEach, expect, test } from "vitest";
 import {
   PROGRESS_STORAGE_KEY,
   emptyProgress,
+  readProgress,
+  sendsAnonymousUsageCounts,
   withRun,
+  withSendAnonymousUsageCounts,
   writeProgress,
 } from "../../learnerProgress/learnerProgress.js";
 import { runOf, stepOf } from "../../../testSupport/progressExamples.js";
@@ -57,4 +60,21 @@ test("the Tracks section and the reaction library are gone", () => {
   render(ProgressPage, { props: { catalogue: exampleLearnCatalogue() } });
   expect(screen.queryByRole("heading", { name: "Tracks" })).toBeNull();
   expect(screen.queryByRole("heading", { name: /Reaction library/ })).toBeNull();
+});
+
+test("the usage counts toggle is on by default, and turning it off is saved", async () => {
+  render(ProgressPage, { props: { catalogue: exampleLearnCatalogue() } });
+  const toggle = screen.getByRole("checkbox", { name: /Send anonymous usage counts/ });
+  expect((toggle as HTMLInputElement).checked).toBe(true);
+  await fireEvent.click(toggle);
+  expect((toggle as HTMLInputElement).checked).toBe(false);
+  expect(sendsAnonymousUsageCounts(readProgress(browserStorage))).toBe(false);
+});
+
+test("the toggle shows a saved choice and links to what is sent", () => {
+  writeProgress(browserStorage, withSendAnonymousUsageCounts(emptyProgress(), false));
+  render(ProgressPage, { props: { catalogue: exampleLearnCatalogue() } });
+  const toggle = screen.getByRole("checkbox", { name: /Send anonymous usage counts/ });
+  expect((toggle as HTMLInputElement).checked).toBe(false);
+  expect(screen.getByRole("link", { name: /what is sent/i }).getAttribute("href")).toBe("#/about");
 });

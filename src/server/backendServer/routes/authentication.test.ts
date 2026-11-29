@@ -243,6 +243,7 @@ describe("the session", () => {
         "publish",
         "review",
         "manageUsers",
+        "seeWeeklyReturn",
         "keepUnlimitedDrafts",
       ],
     });

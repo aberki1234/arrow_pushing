@@ -4,6 +4,7 @@
  * The adapter over HTTP is io/contributorClient.ts.
  */
 import type { ReactionDocument } from "../../reactionEditing/draft/reactionDraft.js";
+import type { WeeklyReturnCountsAnswer } from "../../../core/weeklyReturn/weeklyReturnTables.js";
 
 export type SignInProvider = "github" | "google";
 
@@ -88,4 +89,6 @@ export interface ContributorClient {
   ): Promise<RequestOutcome>;
   users(): Promise<SiteUser[]>;
   setRole(userId: string, siteRole: EditableRole): Promise<RequestOutcome>;
+  /** The owner's Weekly return page's counters (docs/SPEC.md §5). */
+  weeklyReturnCounts(): Promise<WeeklyReturnCountsAnswer>;
 }

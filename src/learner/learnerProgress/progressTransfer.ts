@@ -4,17 +4,21 @@
  *
  * Import checks the file against schema/progress.schema.json and merges it into the progress in
  * the browser: runs are added unless one with the same ref and start time is there; a daily result
- * is added for a date that has none (the browser's own result wins); settings are kept. A file
- * that is not valid progress changes nothing.
+ * is added for a date that has none (the browser's own result wins); settings are kept; the weekly
+ * return ping's attempted weeks merge as one learner's (attemptedWeeks.mergedAttemptedWeeks). A
+ * file that is not valid progress changes nothing.
  */
 import {
   DAILY_IN_PROGRESS_STORAGE_KEY,
   type LearnerProgress,
   PROGRESS_STORAGE_KEY,
   type ProgressStorage,
+  attemptedWeeksOf,
   progressFromText,
+  withAttemptedWeeks,
   withRun,
 } from "./learnerProgress.js";
+import { mergedAttemptedWeeks } from "../weeklyReturnPing/attemptedWeeks.js";
 
 export type ImportOutcome =
   | {
@@ -52,12 +56,16 @@ export function importProgress(current: LearnerProgress, fileText: string): Impo
   const newDates = Object.entries(imported.dateToDailyResult).filter(
     ([localDate]) => !Object.hasOwn(current.dateToDailyResult, localDate),
   );
+  const mergedWithoutWeeks: LearnerProgress = {
+    ...newRuns.reduce(withRun, current),
+    dateToDailyResult: { ...current.dateToDailyResult, ...Object.fromEntries(newDates) },
+  };
   return {
     importOutcome: "merged",
-    mergedProgress: {
-      ...newRuns.reduce(withRun, current),
-      dateToDailyResult: { ...current.dateToDailyResult, ...Object.fromEntries(newDates) },
-    },
+    mergedProgress: withAttemptedWeeks(
+      mergedWithoutWeeks,
+      mergedAttemptedWeeks(attemptedWeeksOf(current), attemptedWeeksOf(imported)),
+    ),
     addedRunCount: newRuns.length,
     addedDailyResultCount: newDates.length,
   };

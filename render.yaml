@@ -23,6 +23,9 @@ services:
       # built, so a change needs a new build.
       - key: VITE_LEARNER_SITE_ADDRESS
         value: https://arrowpushing.com
+      # The one other site allowed to send the weekly return ping (docs/SPEC.md §5); read at start.
+      - key: LEARNER_SITE_ADDRESS
+        value: https://arrowpushing.com
       - key: BETTER_AUTH_SECRET
         generateValue: true
       # Ends in ?sslmode=verify-full&sslrootcert=deploy/supabase-root-ca.crt (Supabase's root CA).

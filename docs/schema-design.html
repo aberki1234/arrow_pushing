@@ -113,6 +113,10 @@
       <tr><td><b>drawn arrangement</b></td><td>The arrangement the learner has drawn.</td></tr>
       <tr><td><b>stereo answer assessment</b></td><td>The verdict on one drawn arrangement or on the racemic-mixture answer. Not an attempt assessment, which judges arrows.</td></tr>
       <tr><td><b>change key / version change</b></td><td>What the review screen compares between two versions: each reaction detail, each state's structure and texts (each hint, each wrong answer), each step's arrows and texts. A change key names one of them in both versions, and a pinned note points at it.</td></tr>
+      <tr><td><b>active week</b></td><td>A UTC week in which a device made at least one check (an arrow or stereo check that was assessed, right or wrong) in any run, finished or not.</td></tr>
+      <tr><td><b>weekly return ping</b></td><td>The one anonymous message a device sends per UTC week, on its first check that week: the week, whether it also played the week before, and the week it first played. No identifier; the server keeps only counters.</td></tr>
+      <tr><td><b>attempted weeks</b></td><td>The four optional progress fields the ping is worked out from: the first week with a check (the cohort), the last, the one before the last (so a retried ping knows the week before), and the last week a ping was delivered.</td></tr>
+      <tr><td><b>cohort / return rate</b></td><td>A cohort is the devices whose first played week is the same; the return rate of week W is the devices active in W that were also active in W−1, over those active in W−1.</td></tr>
     </tbody></table></div>
     <p class="muted">Abbreviations: lp = lone pair; rad = radical (unpaired electron); SMILES = simplified molecular-input line-entry system; e⁻ = electron.</p>
 
@@ -465,7 +469,11 @@ atomSelector        := O1 | O* (any O) | @nucleophile (a role) | *</code></pre>
                                                     "rule:octet-exceeded"] }] }],
   "dateToDailyResult": { "2026-12-01": { "reactionVersionRef": "…@2", "puzzleNumber": 142,
                                          "runStartedAt": "2026-12-01T…", "shareGrid": "🟩🟨🟩", "score": 4 } },
-  "settings": { "theme": "auto" } }</code></pre>
+  "settings": { "theme": "auto", "sendAnonymousUsageCounts": true },   // absent = on
+  // The weekly return ping's attempted weeks (spec §5), all optional:
+  "firstAttemptedUtcWeek": "2026-W48", "lastAttemptedUtcWeek": "2026-W50",
+  "attemptedUtcWeekBeforeLast": "2026-W49", "lastPingedUtcWeek": "2026-W50" }</code></pre>
+    <p>The attempted weeks update on every check (not only when a run completes), are worked out from the runs and daily results for progress saved before they existed, and merge on import as one learner's: the earlier first week, the more recent side's last weeks, the later pinged week.</p>
     <p><span class="tag ok">built</span> in item 7b. The saved progress is checked against <code>schema/progress.schema.json</code>; if it can't be read, the site starts afresh and keeps the old text aside. An unfinished daily puzzle is saved separately after every check and step, and resumes where the learner left off (only the arrows being drawn are lost).</p>
     <ul>
       <li>A run's step results are the steps the learner actually took, so a run records its route. Runs are saved when they complete, in both modes.</li>
@@ -587,6 +595,7 @@ verifications(id uuid pk, identifier, value, expires_at, …)   -- the OAuth sta
           <li><b>12e</b> First content: SN2, E2 and bromination drafts with stereo.</li>
           <li><span class="tag ok">done</span> <b>12f</b> The stereo question (<a href="stereo-question.html">design</a>): after correct arrows, the learner taps each new stereocentre to a wedge or a dash (a new C=C flips between its geometries), may tick “racemic mixture”, and checks the product; a wrong answer is a wrong attempt. Eleven lint checks. In Create, the Teaching item “Stereo question” on steps that set a stereocentre, with arrangements drawn by tapping like the learner; editing an earlier state keeps each arrangement's inverted centres; the question shows in version changes. The SN2 example asks one.</li>
         </ul></li>
+      <li value="13"><b>Weekly return ping</b> (decided 2026-11-29, <a href="spec.html#architecture">spec §5</a>). One folder per tier: <code>core/weeklyReturn/</code> (weeks, the ping and the server's check, the owner page's tables), <code>learner/weeklyReturnPing/</code> (attempted weeks, spotting a check, sending), <code>server/weeklyReturnCounters/</code> (counters, rate limit, receiving); migration 0005; the Progress page toggle, the About page's privacy note and Create's Weekly return page. Pings are accepted once <code>LEARNER_SITE_ADDRESS</code> is set on Render.</li>
     </ol>
 
     <h2 id="fixes">12 · Corrections to the mockup content</h2>

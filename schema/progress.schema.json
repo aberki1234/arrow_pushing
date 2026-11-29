@@ -19,15 +19,38 @@
       "type": "string",
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*/[a-z0-9]+(-[a-z0-9]+)*$"
     },
+    "firstAttemptedUtcWeek": {
+      "description": "Weekly return ping (docs/SPEC.md section 5): the UTC ISO week of the device's first check, its cohort.",
+      "$ref": "#/$defs/isoWeekText"
+    },
+    "lastAttemptedUtcWeek": {
+      "description": "Weekly return ping: the latest UTC ISO week with a check.",
+      "$ref": "#/$defs/isoWeekText"
+    },
+    "attemptedUtcWeekBeforeLast": {
+      "description": "Weekly return ping: the active week before lastAttemptedUtcWeek, so a retried ping still knows whether the device played the week before.",
+      "$ref": "#/$defs/isoWeekText"
+    },
+    "lastPingedUtcWeek": {
+      "description": "Weekly return ping: the last week whose ping the server accepted.",
+      "$ref": "#/$defs/isoWeekText"
+    },
     "settings": {
       "type": "object",
       "additionalProperties": false,
       "required": ["theme"],
-      "properties": { "theme": { "enum": ["auto", "light", "dark"] } }
+      "properties": {
+        "theme": { "enum": ["auto", "light", "dark"] },
+        "sendAnonymousUsageCounts": {
+          "description": "The Progress page's Send anonymous usage counts toggle (docs/SPEC.md section 5, Weekly return ping); absent means on.",
+          "type": "boolean"
+        }
+      }
     }
   },
   "$defs": {
     "dateText": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "isoWeekText": { "type": "string", "pattern": "^[0-9]{4}-W(0[1-9]|[1-4][0-9]|5[0-3])$" },
     "reactionVersionRef": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*@[1-9][0-9]*$" },
     "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
     "stepResult": {

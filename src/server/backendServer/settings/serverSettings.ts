@@ -23,6 +23,9 @@
  *                             answer "Error 401: invalid_client", so it is refused at start).
  *   DEPLOY_REPOSITORY         Optional, together: "owner/name" of the repository whose deploy
  *   DEPLOY_DISPATCH_TOKEN     workflow Publish starts, and a token allowed to start it.
+ *   LEARNER_SITE_ADDRESS      Optional: the learner site's address, "https://arrowpushing.com", the
+ *                             one other site allowed to send the weekly return ping
+ *                             (docs/SPEC.md §5); without it the ping route accepts nothing.
  *   EDITOR_FILES_FOLDER       Optional: the built editor (default "build/editor").
  *   PORT                      Optional: the port to listen on (default 3000; Render sets it).
  */
@@ -53,6 +56,8 @@ export interface ServerSettings {
   readonly signIn: SignInSettings;
   /** null when Publish should not start a deploy (development). */
   readonly deploy: DeploySettings | null;
+  /** The learner site's address without a trailing slash, or null (LEARNER_SITE_ADDRESS). */
+  readonly learnerSiteAddress: string | null;
   readonly editorFilesFolder: string;
   readonly port: number;
 }
@@ -103,6 +108,16 @@ function isHttpAddress(address: string): boolean {
   return /^https?:\/\/[^/]+/.test(address);
 }
 
+/** The address variables, when given, must be http(s) addresses. */
+function addressProblems(environment: Environment): string[] {
+  return ["PUBLIC_BASE_URL", "LEARNER_SITE_ADDRESS"]
+    .filter((variableName) => {
+      const address = trimmedValue(environment, variableName);
+      return address !== "" && !isHttpAddress(address);
+    })
+    .map((variableName) => `${variableName} must start with http:// or https://`);
+}
+
 /** A description of each problem with the variables (none when they can be used). */
 function settingsProblems(environment: Environment): string[] {
   const missingVariables = REQUIRED_VARIABLES.filter(
@@ -120,10 +135,7 @@ function settingsProblems(environment: Environment): string[] {
   if (allowListText !== "" && parsedGithubUserIds(allowListText) === null) {
     problems.push("ALLOWED_GITHUB_USER_IDS must be comma-separated numeric GitHub user ids");
   }
-  const baseAddress = trimmedValue(environment, "PUBLIC_BASE_URL");
-  if (baseAddress !== "" && !isHttpAddress(baseAddress)) {
-    problems.push("PUBLIC_BASE_URL must start with http:// or https://");
-  }
+  problems.push(...addressProblems(environment));
   if (parsedPort(trimmedValue(environment, "PORT")) === null) {
     problems.push("PORT must be a port number");
   }
@@ -180,6 +192,8 @@ export function readServerSettings(environment: Environment): ServerSettings {
       repository === ""
         ? null
         : { repository, dispatchToken: trimmedValue(environment, "DEPLOY_DISPATCH_TOKEN") },
+    learnerSiteAddress:
+      trimmedValue(environment, "LEARNER_SITE_ADDRESS").replace(/\/+$/, "") || null,
     editorFilesFolder: editorFilesFolder === "" ? DEFAULT_EDITOR_FILES_FOLDER : editorFilesFolder,
     port: parsedPort(trimmedValue(environment, "PORT")) ?? DEFAULT_PORT,
   };

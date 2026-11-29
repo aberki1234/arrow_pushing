@@ -3,8 +3,8 @@
   // draft open in its stages (CreateWorkspace.svelte); "Play as learner" shows the learner's own
   // step screen (learnerSite/workspaces/StepPlay.svelte) on the draft. A draft is saved by itself
   // about autosaveDelayMilliseconds after the last edit (on the server, or in content/reactions/).
-  // On the server, Create's sub-navigation adds Review (reviewers) and Users (the owner), and the
-  // Publish stage submits for review for anyone but the owner (docs/SPEC.md §6, "Contributors").
+  // On the server, Create's sub-navigation adds Review (reviewers), Users and Weekly return (the
+  // owner); Publish submits for review for anyone but the owner (docs/SPEC.md §6, "Contributors").
   import { onMount } from "svelte";
   import type { ChemistryToolkit } from "../../../tooling/chemistryToolkit/chemistryToolkit.js";
   import StepPlay from "../../../learner/learnerSite/workspaces/StepPlay.svelte";
@@ -39,7 +39,7 @@
   import ReviewScreen from "../pages/ReviewScreen.svelte";
   import { type CreateSection, createSections, type SubmitControls } from "../model/reviewView.js";
   import StageStepper from "../components/StageStepper.svelte";
-  import UsersPage from "../pages/UsersPage.svelte";
+  import OwnerSectionPage from "../pages/OwnerSectionPage.svelte";
   import StartStage from "../workspaces/StartStage.svelte";
   import type { DraftLinter } from "../io/workerLinter.js";
 
@@ -413,8 +413,8 @@
         }}
       />
     {/if}
-  {:else if view === "home" && section === "users" && contributing !== undefined}
-    <UsersPage client={contributing} />
+  {:else if view === "home" && (section === "users" || section === "weeklyReturn") && contributing}
+    <OwnerSectionPage ownerSection={section} client={contributing} />
   {:else if view === "home"}
     <CreateHome
       {files}

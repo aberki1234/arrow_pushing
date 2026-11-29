@@ -15,11 +15,14 @@ import {
   type LearnerProgress,
   type ProgressStorage,
   type RunRecord,
+  attemptedWeeksOf,
   clearDailyInProgress,
   readDailyInProgress,
   readProgress,
   runOfDailyResult,
   runRecordOf,
+  sendsAnonymousUsageCounts,
+  withAttemptedWeeks,
   withDailyResult,
   withRun,
   writeDailyInProgress,
@@ -32,6 +35,14 @@ import {
   type StepSession,
   startStepSession,
 } from "../../stepSession/stepSession.js";
+import { utcIsoWeekOf } from "../../../core/weeklyReturn/utcIsoWeeks.js";
+import {
+  pingToSend,
+  withCheckInWeek,
+  withPingDelivered,
+} from "../../weeklyReturnPing/attemptedWeeks.js";
+import { sessionMadeCheck } from "../../weeklyReturnPing/checkDetection.js";
+import type { WeeklyReturnPinger } from "../../weeklyReturnPing/pingSending.js";
 import { type FinishedViewExtras, finishedViewExtras } from "./runSummaryView.js";
 
 /** Which reaction is played, in which run mode, and where from. */
@@ -66,6 +77,8 @@ export interface RunDependencies {
   readonly storage: ProgressStorage;
   readonly loadReaction: (reactionVersionRef: string) => Promise<SessionReaction>;
   readonly now: () => Date;
+  /** Sends the weekly return ping (docs/SPEC.md §5); null when the site has no server address. */
+  readonly pingWeeklyReturn: WeeklyReturnPinger | null;
 }
 
 export type LearnerRun = {
@@ -218,6 +231,9 @@ export function runAfterStep(
   if (run.runPhase !== "playing") {
     return run;
   }
+  if (sessionMadeCheck(run.session, next)) {
+    recordCheckForWeeklyReturn(dependencies);
+  }
   if (next.phase !== "complete") {
     const playing: LearnerRun = { ...run, session: next };
     saveUnfinishedDaily(playing, dependencies);
@@ -249,6 +265,33 @@ export function runAfterStep(
       finishedViewExtras(dependencies.catalogue, run.reaction, before, after),
     ),
   };
+}
+
+/**
+ * A check was made (docs/SPEC.md §5, "Weekly return ping"): record its UTC week in progress and,
+ * on the week's first check, send the ping. The ping goes in the background: it never delays
+ * play, and its week is recorded as pinged only once the server accepts it.
+ */
+function recordCheckForWeeklyReturn(dependencies: RunDependencies): void {
+  const checkWeek = utcIsoWeekOf(dependencies.now());
+  const progress = readProgress(dependencies.storage);
+  const attemptedWeeks = withCheckInWeek(attemptedWeeksOf(progress), checkWeek);
+  writeProgress(dependencies.storage, withAttemptedWeeks(progress, attemptedWeeks));
+  const { pingWeeklyReturn } = dependencies;
+  const sendingAllowed = pingWeeklyReturn !== null && sendsAnonymousUsageCounts(progress);
+  const ping = pingToSend(attemptedWeeks, checkWeek, sendingAllowed);
+  if (ping === null || pingWeeklyReturn === null) {
+    return;
+  }
+  void pingWeeklyReturn(ping).then((delivered) => {
+    if (!delivered) {
+      return;
+    }
+    // Read again: the run may have saved progress while the ping was on its way.
+    const latest = readProgress(dependencies.storage);
+    const pinged = withPingDelivered(attemptedWeeksOf(latest), ping.isoWeek);
+    writeProgress(dependencies.storage, withAttemptedWeeks(latest, pinged));
+  });
 }
 
 function problemSetRefOf(setting: RunSetting): string | null {

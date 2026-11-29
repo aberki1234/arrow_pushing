@@ -16,6 +16,7 @@ const COMPLETE_ENVIRONMENT = {
   DEPLOY_DISPATCH_TOKEN: "dispatch-token",
   GOOGLE_CLIENT_ID: "1234-abc.apps.googleusercontent.com",
   GOOGLE_CLIENT_SECRET: "google-client-secret",
+  LEARNER_SITE_ADDRESS: "https://arrowpushing.com/",
   EDITOR_FILES_FOLDER: "/srv/editor",
   PORT: "10000",
 };
@@ -46,6 +47,7 @@ describe("reading the settings", () => {
         },
       },
       deploy: { repository: "owner/mech_training", dispatchToken: "dispatch-token" },
+      learnerSiteAddress: "https://arrowpushing.com",
       editorFilesFolder: "/srv/editor",
       port: 10000,
     });
@@ -59,14 +61,16 @@ describe("reading the settings", () => {
       GOOGLE_CLIENT_SECRET: googleClientSecret,
       EDITOR_FILES_FOLDER: editorFilesFolder,
       PORT: port,
+      LEARNER_SITE_ADDRESS: learnerSiteAddress,
       ...required
     } = COMPLETE_ENVIRONMENT;
     expect([deployRepository, dispatchToken, googleClientId, googleClientSecret]).toHaveLength(4);
-    expect([editorFilesFolder, port]).toHaveLength(2);
+    expect([editorFilesFolder, port, learnerSiteAddress]).toHaveLength(3);
     const settings = readServerSettings(required);
     expect(settings.signIn.google).toBeNull();
     expect(settings).toMatchObject({
       deploy: null,
+      learnerSiteAddress: null,
       editorFilesFolder: "build/editor",
       port: 3000,
     });
@@ -74,6 +78,12 @@ describe("reading the settings", () => {
 });
 
 describe("refusing settings", () => {
+  it("refuses a learner site address that is not http(s)", () => {
+    expect(
+      settingsProblem({ ...COMPLETE_ENVIRONMENT, LEARNER_SITE_ADDRESS: "arrowpushing.com" }),
+    ).toContain("LEARNER_SITE_ADDRESS");
+  });
+
   it("names every missing required variable at once", () => {
     const problem = settingsProblem({
       ...COMPLETE_ENVIRONMENT,

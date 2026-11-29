@@ -323,6 +323,65 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
   page and `localStorage` progress, **7c** home, practice list and progress page.
 - **Learner progress:** `localStorage` only, with export/import; **no learner accounts in v1**. Built in item 7b
   (`src/learner/learnerProgress/`, `schema/progress.schema.json`; export/import arrives with the progress page in 7c).
+- **Weekly return ping (decided 2026-11-29; built 2026-11-29, build item 13):** measures how many learners come back week to week,
+  **with no cookie banner**. Cookieless analytics tools (Plausible, Cloudflare Web Analytics) cannot measure return
+  by design, because they never recognise a visitor across days. Instead the device works out the answer from its
+  own `localStorage` progress and sends only that:
+  - **Active week (decided 2026-11-29):** an ISO week, in **UTC**, in which the device attempted at least one
+    reaction, i.e. made at least one check on any reaction in any mode. Opening the site without attempting
+    anything does not count.
+  - **On the device:** learner progress gains four optional fields (four, not three: decided 2026-11-29 during
+    the build), `firstAttemptedUtcWeek`, `lastAttemptedUtcWeek`, `attemptedUtcWeekBeforeLast` and
+    `lastPingedUtcWeek`. Runs are recorded only when finished, so these are updated on the **first check** of any
+    run, finished or not. On the first check of a new week W, `lastAttemptedUtcWeek` moves to
+    `attemptedUtcWeekBeforeLast` and becomes W; the ping's `playedInPreviousWeek` = (`attemptedUtcWeekBeforeLast`
+    is W−1), so a ping retried later that week still knows it. For existing devices, the weeks are filled in from
+    stored runs' start times and the daily results' dates. They go into export and import with the rest of
+    progress, and keep updating locally while the toggle is off (so turning it back on reports accurately and
+    nobody is counted twice as a new cohort member). **Import merges them as one learner's** (decided 2026-11-29):
+    the earlier first week; the last and before-last weeks of whichever side played more recently; the later
+    pinged week, so moving to a new device is not counted twice in one week.
+  - **The ping:** at most **once per UTC ISO week**, on the first check that week, the learner site sends
+    `{isoWeek: "2026-W49", playedInPreviousWeek: true, firstPlayedWeek: "2026-W47"}` and nothing else: no
+    identifier, no attempt data, no reaction slugs. It goes by `fetch` with `keepalive`, no credentials, as a
+    `text/plain` body (a simple cross-origin request: no preflight) to `POST /api/weekly-return-ping` on
+    `create.<domain>` (the Render server, `LEARNER_SITE_ADDRESS` set there); only the learner site's origin is let
+    through the cross-site check (any other origin, or every origin when the setting is missing, gets 403), and the
+    answer carries CORS headers so the learner site can read its status. One ping at a time per visit. The week is
+    recorded in `lastPingedUtcWeek` **only after a success response**; if the server is asleep or unreachable, the
+    next check that week tries again. It never shows an error and never delays play.
+  - **Refused as impossible (400, nothing counted):** `isoWeek` is not the current UTC week (the previous week is
+    also accepted on Monday before 01:00 UTC, for clock skew); `firstPlayedWeek` is later than `isoWeek` or earlier
+    than **2026-W48** (the week the learner site first went live, so early learners keep their true cohort);
+    `playedInPreviousWeek` is true although `firstPlayedWeek` equals `isoWeek`; any extra field in the body.
+  - **Rate limit:** **120 pings per client address per hour**, then 429. Counted in memory only, never stored, with
+    the address source sign-in already uses (`CF-Connecting-IP`). Generous on purpose: a university network can put
+    a whole lecture behind one address, and each honest device sends at most one ping a week.
+  - **The server keeps counters, not rows:** one count per (`isoWeek`, `playedInPreviousWeek`, `firstPlayedWeek`),
+    plus weekly counts of pings refused as impossible (400) and as rate-limited (429; counted once per address per
+    hour, so a flood is not a flood of writes), to reveal a bot or a client bug. No IP address, user agent or row per ping. Counters are **kept indefinitely** and are part of the database
+    export and backup.
+  - **The Weekly return page:** owner-only, in Create beside the Users page (reviewers do not see it). Two tables,
+    no charts at first, covering every week since the ping launched (the launch week = the earliest week with a
+    ping counted; `GET /api/weekly-return`, site action `seeWeeklyReturn`): (1) **weekly return**, one row per UTC week,
+    newest first: active devices, devices that also played the week before, the return rate (= pings in week W+1
+    with `playedInPreviousWeek` ÷ pings in week W) and its interval; (2) **cohort retention**, one row per
+    `firstPlayedWeek`, columns weeks 0–12 since, the share of that cohort active. A line below gives the refused
+    and rate-limited counts. Anything quoted publicly is copied from here by hand.
+  - **Small-count threshold:** every count is shown; every rate shows its **Wilson 95% interval**; a rate whose
+    denominator is **under 20 devices** is greyed and marked "too few to quote" (at 20 devices a 30% rate is about
+    ±20 points). Cohort cells for weeks before the ping launched are shown as **not measured**, not 0%.
+  - **Consent basis:** first-party, aggregate only, one purpose, not linkable to a person or shared: the CNIL
+    audience-measurement exemption from consent, designed to the EU ePrivacy standard because the audience is
+    international (Australian law does not itself require a banner). Not a legal opinion.
+  - **Disclosure and opt-out:** a short privacy note on `#/about` saying exactly what is sent and that the week
+    fields stay on the device (visible in an export). The **Send anonymous usage counts** toggle sits on the
+    **Progress page** beside export, import and reset (on by default; off sends nothing), stored in progress
+    `settings`; the About note links to it.
+  - **Known biases, stated whenever the numbers are quoted:** it counts devices, not people (a phone and a laptop
+    count twice); private browsing and cleared storage look like new learners, so return is understated.
+  - **Not covered:** per-attempt data (wrong arrows, misconceptions matched) for research or the corpus. That needs
+    a separate **opt-in** setting, off until the learner turns it on, and ethics approval first; not decided.
 - **Daily mode (decided 2026-11-25, item 7b):** each step is worth **3 points**, −1 per wrong check, −1 per hint, never
   below 0. After the 3rd wrong check the step is **missed** (0 points, 🟥): its arrows are shown dashed and the puzzle
   continues from the textbook step's result. Hints cost a point (the third shows ghost arrows). The name and subtitle

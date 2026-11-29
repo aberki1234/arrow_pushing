@@ -39,6 +39,8 @@ export default tseslint.config(
       "node_modules",
       // Git worktrees of other working sessions: each is linted in its own checkout.
       ".claude",
+      // Local drafting work (gitignored): scripts there are not part of the code base.
+      "content/drafts",
       "dist",
       "build",
       "vendor",

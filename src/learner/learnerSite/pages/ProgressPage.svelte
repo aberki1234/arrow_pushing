@@ -8,6 +8,8 @@
   import {
     type LearnerProgress,
     readProgress,
+    sendsAnonymousUsageCounts,
+    withSendAnonymousUsageCounts,
     writeProgress,
   } from "../../learnerProgress/learnerProgress.js";
   import {
@@ -261,4 +263,18 @@
     <button class="btn" type="button" onclick={reset}>Reset</button>
   </div>
   <p class="small" role="status" aria-live="polite">{transferMessage}</p>
+  <label class="small">
+    <input
+      type="checkbox"
+      checked={sendsAnonymousUsageCounts(progress)}
+      onchange={(event) => {
+        save(withSendAnonymousUsageCounts(progress, event.currentTarget.checked));
+      }}
+    />
+    Send anonymous usage counts
+  </label>
+  <p class="muted small">
+    One message a week, with no identifier, so we can count how many learners come back:
+    <a href={siteRouteHash({ routeName: "about" })}>what is sent</a>.
+  </p>
 </section>
