@@ -4,6 +4,13 @@ import { parseCurvedArrow } from "../../../core/arrowNotation/curvedArrowNotatio
 import { newReactionDraft } from "../../reactionEditing/draft/reactionDraft.js";
 import { exampleReaction } from "../../../testSupport/reactionEdits.js";
 import { draftDrawing, drawnArrowsOn, mappedSmilesOf, patternArrowsOn } from "./editorView.js";
+import { stateGraphFromMappedSmiles } from "../../../core/stateGraphs/mappedSmilesReading.js";
+import { drawState } from "../../../drawing/moleculeDrawing/state/stateDrawing.js";
+import {
+  drawCurvedArrow,
+  turnOf,
+} from "../../../drawing/moleculeDrawing/state/curvedArrowGeometry.js";
+import { stepArrowTurn } from "../../../drawing/moleculeDrawing/state/stepArrowTurn.js";
 
 describe("draftDrawing", () => {
   it("draws any state of the draft at the reaction's scale, with pick targets", () => {
@@ -36,6 +43,24 @@ describe("drawnArrowsOn", () => {
     const drawn = drawnArrowsOn(drawing, arrows);
     expect(drawn).toHaveLength(2);
     expect(drawn[0]?.arrowClass).toBe("");
+  });
+
+  it("turns every arrow the step's way, so arrows that clash alone are kept apart", () => {
+    const drawing = drawState(
+      stateGraphFromMappedSmiles("[OH-:1].[H:3][OH2+:4]"),
+      { mapNumberToCoordinates: { "1": [0, 0], "3": [3.57, 1.04], "4": [2.27, 0.29] } },
+      37.33,
+    );
+    const arrows = ["lp O1 -> σ O1-H3", "σ H3-O4 -> lp O4"].map(parseCurvedArrow);
+    const [attack] = arrows;
+    if (attack === undefined) {
+      throw new Error("expected an arrow");
+    }
+    const turn = stepArrowTurn(drawing, arrows);
+    expect(turnOf(drawCurvedArrow(drawing, attack))).not.toBe(turn);
+    expect(drawnArrowsOn(drawing, arrows).map(({ drawn }) => drawn)).toEqual(
+      arrows.map((curvedArrow) => drawCurvedArrow(drawing, curvedArrow, turn)),
+    );
   });
 });
 

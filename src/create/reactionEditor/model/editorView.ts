@@ -12,6 +12,7 @@ import {
   type DrawnCurvedArrow,
   drawCurvedArrow,
 } from "../../../drawing/moleculeDrawing/state/curvedArrowGeometry.js";
+import { stepArrowTurn } from "../../../drawing/moleculeDrawing/state/stepArrowTurn.js";
 import {
   drawState,
   type StateDrawing,
@@ -44,13 +45,14 @@ export function draftDrawing(
   return { drawing, pixelsPerUnit };
 }
 
-/** The curves of the author's arrows on the drawing. */
+/** The curves of the author's arrows on the drawing, all turning the step's way (issue #34). */
 export function drawnArrowsOn(
   drawing: StateDrawing,
   arrows: readonly CurvedArrow[],
 ): { drawn: DrawnCurvedArrow; arrowClass: string }[] {
+  const turn = stepArrowTurn(drawing, arrows);
   return arrows.map((curvedArrow) => ({
-    drawn: drawCurvedArrow(drawing, curvedArrow),
+    drawn: drawCurvedArrow(drawing, curvedArrow, turn),
     arrowClass: "",
   }));
 }

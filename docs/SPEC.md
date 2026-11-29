@@ -215,6 +215,18 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
   the author may list bystander groups (`abbreviatedGroups`, e.g. the three Ph on P in the Wittig), drawn as their
   label wherever intact and never tapped; lint rules keep steps and misconceptions off them
   (`docs/schema-design.md` §3.5).
+- **Curved arrows (decided 2026-11-30, issue #34; `moleculeDrawing/state/curvedArrowGeometry.ts`,
+  `stepArrowTurn.ts`):** each arrow is a cubic Bézier whose last 28 px or more run straight, so the head lies along
+  the stroke instead of bent off it. An arrow aimed at an atom **points at its centre**: one forming a bond ends on
+  the line from the attacked atom to the arrow's bend, and a bond breaking onto its own atom (σ/π X–Y → lp X)
+  **curls** from the bond into the wider free gap beside it, head pointing at X. Arrow ends stay clear of the
+  atom's H text, charge and wide symbols (Cl, Br). **One turning direction per step** (clockwise or anticlockwise,
+  replacing "bend away from the molecule's centre" for steps whose arrows clash): of the two, the one whose
+  canonical arrows clash least (crossing, running alongside each other, a head on another arrow, crossing bonds);
+  a step without clashes keeps each arrow's own outward bend. It comes from the step's canonical arrows, so an arrow
+  the learner has drawn never moves when they add the next; previews, ghost and revealed arrows turn the same way.
+  Curls keep their shape. Measured over the 251 published reactions: heads nearer other text than their atom 17% →
+  6% of arrows, reactions with clashing arrows 32% → 8%.
 - **Step screen (practice, item 7a):** after a correct check the arrows stay and the step's explanation shows; **Next
   step** moves on with a short cross-fade (none under reduced motion). A change step is an **event card** with
   Continue (no tile, no score). Hints are free; the **third hint shows the canonical arrows as ghost arrows**, which

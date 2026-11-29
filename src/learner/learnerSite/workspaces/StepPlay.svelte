@@ -23,6 +23,7 @@
   import StepActionBar from "../components/StepActionBar.svelte";
   import StepTiles from "../components/StepTiles.svelte";
   import {
+    arrowTurnOf,
     canvasInstruction,
     destinationsOf,
     drawingScaleOf,
@@ -86,16 +87,18 @@
     update(tapQuestionTarget(session, targetId, firstTap));
   }
   const arrowClass = $derived(session.phase === "stepCorrect" ? "good" : "");
+  // Every arrow on the canvas turns the step's way, so arrows never move as more are drawn.
+  const arrowTurn = $derived(arrowTurnOf(session, drawing));
   const drawnArrows = $derived(
     showsProduct
       ? []
       : [
           ...[...ghostArrows(session), ...revealedArrows(session)].map((curvedArrow) => ({
-            drawn: drawCurvedArrow(drawing, curvedArrow),
+            drawn: drawCurvedArrow(drawing, curvedArrow, arrowTurn),
             arrowClass: "ghost",
           })),
           ...(session.phase === "stepMissed" ? [] : session.drawnArrows).map((curvedArrow) => ({
-            drawn: drawCurvedArrow(drawing, curvedArrow),
+            drawn: drawCurvedArrow(drawing, curvedArrow, arrowTurn),
             arrowClass,
           })),
         ],

@@ -12,6 +12,8 @@ import {
   drawState,
 } from "../../../drawing/moleculeDrawing/state/stateDrawing.js";
 import type { TappedPlace } from "../../stepSession/arrowPicking.js";
+import type { ArrowTurn } from "../../../drawing/moleculeDrawing/state/curvedArrowGeometry.js";
+import { stepArrowTurn } from "../../../drawing/moleculeDrawing/state/stepArrowTurn.js";
 import {
   type DestinationTarget,
   destinationTargets,
@@ -25,6 +27,7 @@ import {
   type SessionReaction,
   type SessionState,
   preferredArrowStepsFrom,
+  stepsLeaving,
 } from "../../stepSession/sessionReaction.js";
 import type { StepOutcome, StepSession } from "../../stepSession/stepSession.js";
 
@@ -276,5 +279,19 @@ export function destinationsOf(
     arrowType: session.arrowType,
     drawnArrows: session.drawnArrows,
     formingAtomChoice: session.formingAtomChoice,
+    arrowTurn: arrowTurnOf(session, drawing),
   });
+}
+
+/**
+ * The way every arrow on the canvas turns (issue #34): worked out from the canonical arrows of
+ * the step being drawn (the one just checked or missed, else the preferred step from here), so
+ * it stays put while the learner draws.
+ */
+export function arrowTurnOf(session: StepSession, drawing: StateDrawing): ArrowTurn | undefined {
+  const canonicalArrows =
+    session.currentStep?.canonicalArrows ??
+    stepsLeaving(session.reaction, session.currentStateId)[0]?.canonicalArrows ??
+    [];
+  return stepArrowTurn(drawing, canonicalArrows);
 }

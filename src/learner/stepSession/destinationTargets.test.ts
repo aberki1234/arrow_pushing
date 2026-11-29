@@ -16,6 +16,7 @@ import {
 } from "../../drawing/moleculeDrawing/state/stateDrawing.js";
 import type { StateGraph } from "../../core/stateGraphs/stateGraph.js";
 import { exampleSessionReaction } from "../../testSupport/exampleSessions.js";
+import { turnOf } from "../../drawing/moleculeDrawing/state/curvedArrowGeometry.js";
 import {
   type DestinationTarget,
   destinationTargets,
@@ -336,4 +337,20 @@ describe("a 1,2-shift onto a cation", () => {
     const c3 = drawnAtomOf(drawing, 3).point;
     expect(meaningAt({ x: (cation.x + c3.x) / 2, y: (cation.y + c3.y) / 2 })).toEqual(["π C2-C3"]);
   });
+});
+
+test("a preview turns the way the step's arrows turn when it is given one", () => {
+  const { drawing, graph } = drawingOf("aldol-addition-base", "enolate-and-aldehyde");
+  const source = parseCurvedArrow("π C3-C5 -> lp C3").source;
+  for (const arrowTurn of ["clockwise", "anticlockwise"] as const) {
+    const targets = destinationTargets(drawing, graph, {
+      source,
+      arrowType: "pair",
+      drawnArrows: [],
+      formingAtomChoice: null,
+      arrowTurn,
+    });
+    const toOxygen = targets.find((target) => target.target.pickTargetId === "atom:6");
+    expect(toOxygen?.options.map((option) => turnOf(option.preview))).toEqual([arrowTurn]);
+  }
 });
