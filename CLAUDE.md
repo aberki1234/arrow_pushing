@@ -16,16 +16,19 @@ Do not change agreed decisions without asking; update `docs/SPEC.md` and `docs/s
 
 - `schema/reaction.schema.json` — JSON Schema of one reaction file (shape only); `schema/track.schema.json` — one
   Learn track file (`content/tracks/<trackSlug>.json`); `schema/catalogue.schema.json` — the learner site's
-  `catalogue.json`; `schema/progress.schema.json` — learner progress in `localStorage`.
+  `catalogue.json`; `schema/progress.schema.json` — learner progress in `localStorage`;
+  `schema/mistakeFamilies.schema.json` — `content/mistakeFamilies.json`.
 - `content/` — `published/` (the deploy workflow's backup of every published version), `tracks/` (the live Learn
-  tracks), `LICENSE` (CC BY-SA 4.0). `content/drafts/` is gitignored: drafting work (reaction drafts, plans,
+  tracks), `mistakeFamilies.json` (every misconception tag in a named mistake family, for the Review tab;
+  `docs/schema-design.md` §6.2), `LICENSE` (CC BY-SA 4.0). `content/drafts/` is gitignored: drafting work (reaction drafts, plans,
   reports) stays local and goes to Create as drafts; the repository is public, so no working notes or local paths
   in tracked files.
 - `fixtures/` — shared test cases read by Vitest: `reactions/` (example reactions), `schema_cases/` (invalid edits),
   `notation/` (curved-arrow notation cases), `state_graphs/` (SMILES reading and arrow application cases),
   `assessment/` (symmetry, resonance, misconception-pattern and attempt cases), `lint_cases/` (edits that break lint rules),
   `catalogue/` (daily calendar cases, catalogue reading cases), `tracks/` (the example Learn track and its figure;
-  its lint cases are `lint_cases/track_edits.json`), `performance_reactions/` (the slowest published reactions,
+  its lint cases are `lint_cases/track_edits.json`), `mistake_families/` (an example mistake-families file placing
+  the example reactions' tags), `performance_reactions/` (the slowest published reactions,
   copied as published: the responsiveness budgets in `learner/stepSession/largeReactionResponsiveness.test.ts`,
   issue #1; not linted as examples).
 - `src/` — all code is TypeScript (no Python since build item 8.0). **Read `docs/code-layout.md`** before adding or
@@ -35,7 +38,7 @@ Do not change agreed decisions without asking; update `docs/SPEC.md` and `docs/s
     mapped-SMILES parser, applying arrows), `reactionFiles/` (the typed reaction file and its two readers, Ajv, the
     preferred route), `attemptAssessment/` (the validator's decision), `stereoQuestions/` (the stereo question:
     question centres, assessing a drawn arrangement, its lint problems), `trackFiles/` (the track schema and types),
-    `catalogue/` (reading `catalogue.json`, reaction version refs).
+    `mistakeFamilyFiles/` (the mistake-families schema and types), `catalogue/` (reading `catalogue.json`, reaction version refs).
   - `drawing/`: `moleculeDrawing/` (state → SVG primitives and pick targets, curved-arrow geometry, the scheme).
   - `learner/`: `stepSession/` (taps → arrows, a run through a reaction, scoring, snapshots, feedback text),
     `learnerProgress/` (`localStorage` progress, export / import), `dailyPuzzle/` (today's puzzle, streak, share
@@ -43,8 +46,9 @@ Do not change agreed decisions without asking; update `docs/SPEC.md` and `docs/s
     done and mastered per set item, Next up, Next in set, the concept card's text), `siteData/` (loading the
     catalogue and reaction files), `learnerSite/` (Svelte 5 + Vite app; `make site` → `build/site/`, `make dev`).
   - `tooling/`: `chemistryToolkit/` (RDKit.js: atoms, 2D layout and coordinate seeding, a structure as written),
-    `reactionLinting/` (the linter, reactions and tracks; state atom checks; command line
-    `npx tsx src/tooling/reactionLinting/shell/runFromShell.ts lint|seed-coordinates|lint-tracks`), `catalogueBuilding/`
+    `reactionLinting/` (the linter, reactions, tracks and mistake families; state atom checks; command line
+    `npx tsx src/tooling/reactionLinting/shell/runFromShell.ts lint|seed-coordinates|lint-tracks|lint-mistake-families`),
+    `catalogueBuilding/`
     (the static catalogue and daily calendar: `npx tsx src/tooling/catalogueBuilding/shell/runFromShell.ts build`;
     `make catalogue`), `draftSync/` (item 10c: pushing lint-clean reaction files to Create as drafts with an access
     token and pulling them back: `npx tsx src/tooling/draftSync/runFromShell.ts check|push-draft|pull-draft`,
@@ -83,7 +87,7 @@ Do not change agreed decisions without asking; update `docs/SPEC.md` and `docs/s
   swap), and Vitest runs at most 4 files at once (`vite.config.ts`): a PGlite + RDKit.js worker peaks near 1.1 GB and
   WSL has 8 GB. Run single heavy files the same way: `systemd-run --user --scope -q -p MemoryMax=5G -p
   MemorySwapMax=0 nice -n 19 npx vitest run <file>`. Never run Vitest with its default worker count.
-- **Checks**: `make lint` (`make lint-typescript`, then the reaction linter on the examples and `make lint-tracks`), `make test` (Vitest),
+- **Checks**: `make lint` (`make lint-typescript`, then the reaction linter on the examples, `make lint-tracks` and `make lint-mistake-families`), `make test` (Vitest),
   `make check`. `make lint-typescript`: Prettier check (TS/JS, Svelte, `src/**/*.css`), ESLint with the size and
   complexity limits (Svelte files too), `tsc`, `svelte-check`, dependency-cruiser (the tiers, folders and subfolders of
   `src/`; add each new folder or subfolder there and to `docs/code-layout.md`).

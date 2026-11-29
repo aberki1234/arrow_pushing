@@ -438,6 +438,22 @@ atomSelector        := O1 | O* (any O) | @nucleophile (a role) | *</code></pre>
       <li>Tracks move into Postgres, with an editor screen, only once contributors write problem sets.</li>
     </ul>
 
+    <h3 id="mistake-families">6.2 · Mistake families <span class="tag ok">decided 2026-11-29</span></h3>
+    <p>One hand-written file, <code>content/mistakeFamilies.json</code> (shape: <code>schema/mistakeFamilies.schema.json</code>), kept in git. It groups every misconception tag into a named <b>mistake family</b>, which the Review tab names and retests (issue #24):</p>
+<pre><code>{ "formatVersion": 1,
+  "mistakeFamilies": [
+    { "mistakeFamilySlug": "a-leaving-group-must-be-able-to-leave",
+      "name": "A leaving group must be able to leave",
+      "rule": "Only a weak base leaves (water, a halide, a carboxylate, N₂): …",
+      "misconceptionTags": ["bad-leaving-group", "poor-leaving-group", "…"] },
+    { "mistakeFamilySlug": "possible-but-not-the-main-route", "name": "…", "rule": "…",
+      "retested": false, "misconceptionTags": ["…"] } ] }</code></pre>
+    <ul>
+      <li>The name and the rule are what a learner reads (“This tested: &lt;name&gt;”, then the rule). Families are in the order a learner meets the ideas. <code>"retested": false</code> means falling for one of its wrong answers only brings the reaction back. Whether a wrong answer was marked “wrong” or “plausible” makes no difference.</li>
+      <li>Tags stay as written in the reaction files; this file maps them. You reviewed it on 2026-11-29: 35 families covering all 265 tags.</li>
+      <li><b>Lint</b> <span class="tag ok">built</span> (<code>make lint-mistake-families</code>): the schema; family slugs unique; no tag in two families (errors). A tag used by a published reaction but in no family is a <b>warning</b>, so a contributor's new tag doesn't block the build; until it is placed it isn't retested. A listed tag that no published reaction uses is also a warning.</li>
+    </ul>
+
     <h2 id="progress">7 · Learner progress (<code>localStorage</code>)</h2>
 <pre><code>{ "formatVersion": 1,
   "runs": [{ "reactionVersionRef": "aldol-addition-base@3", "mode": "practice", "startedAt": "2026-12-01T…",

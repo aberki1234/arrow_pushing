@@ -25,7 +25,7 @@ LOW_PRIORITY_CAPPED = $(MEMORY_CAP) nice -n 19
 PRETTIER_FILES = "**/*.ts" "**/*.js" "**/*.cjs" "**/*.svelte" "src/**/*.css"
 
 .PHONY: lint
-lint: lint-typescript lint-reactions lint-tracks
+lint: lint-typescript lint-reactions lint-tracks lint-mistake-families
 
 .PHONY: lint-typescript
 lint-typescript:
@@ -47,6 +47,16 @@ lint-tracks:
 	$(REACTION_LINTING) lint-tracks fixtures/tracks/*.json --published-folder fixtures/reactions
 	$(if $(wildcard content/tracks/*.json),$(REACTION_LINTING) lint-tracks content/tracks/*.json \
 		--published-folder content/published)
+
+# The mistake families (docs/schema-design.md §6.2): the example file against the example reactions,
+# and the real one against every misconception tag in the published backup. An unplaced tag is a
+# warning, so a contributor's new tag does not block the build.
+.PHONY: lint-mistake-families
+lint-mistake-families:
+	$(REACTION_LINTING) lint-mistake-families fixtures/mistake_families/mistakeFamilies.json \
+		--published-folder fixtures/reactions
+	$(REACTION_LINTING) lint-mistake-families content/mistakeFamilies.json \
+		--published-folder content/published
 
 # Build the learner site's catalogue from the example reactions and track into build/site/, a fresh calendar
 # each time; the real build passes --previous-catalogue instead.

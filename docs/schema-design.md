@@ -599,6 +599,34 @@ One hand-written file per track, `content/tracks/<trackSlug>.json` (shape: `sche
   read as none (`catalogueTracks`). A push to `main` changing `content/tracks/` also runs the deploy workflow.
 * Tracks move into Postgres, with an editor screen, only once contributors author problem sets.
 
+### 6.2 Mistake families (decided 2026-11-29, issue #24; SPEC §1 "Review")
+
+One hand-written file, **`content/mistakeFamilies.json`** (shape: `schema/mistakeFamilies.schema.json`), in git. It
+groups every **misconception tag** into a named **mistake family**, which the Review tab names and retests:
+
+```json
+{ "formatVersion": 1,
+  "mistakeFamilies": [
+    { "mistakeFamilySlug": "a-leaving-group-must-be-able-to-leave",
+      "name": "A leaving group must be able to leave",
+      "rule": "Only a weak base leaves (water, a halide, a carboxylate, N₂): …",
+      "misconceptionTags": ["bad-leaving-group", "poor-leaving-group", "…"] },
+    { "mistakeFamilySlug": "possible-but-not-the-main-route", "name": "…", "rule": "…",
+      "retested": false, "misconceptionTags": ["…"] } ] }
+```
+
+* `name` and `rule` are learner-facing ("This tested: <name>", then the rule). Families are listed in the order a
+  learner meets the ideas. `retested: false` (default true) means falling for one of its misconceptions makes only
+  a reaction redo, no mistake retest. A misconception's `severity` plays no part.
+* The tags stay as authored in the reaction files; the file maps them. Owner-reviewed on 2026-11-29: 35 families
+  covering all 265 tags of the published reactions.
+* **Lint** (`lint-mistake-families FILE --published-folder FOLDER`, in `make lint`,
+  `src/tooling/reactionLinting/mistakeFamilies/`): `schema-violation` (error, nothing else checked then),
+  `mistake-family-slug-repeated` (error), `misconception-tag-in-two-families` (error),
+  `misconception-tag-in-no-family` (warning: a tag used by any version of a published reaction that no family lists;
+  a warning so that a contributor's new tag does not block the build, and until it is placed it makes no mistake
+  retest), `misconception-tag-not-published` (warning).
+
 ## 7. Learner progress (`localStorage`, key `arrowpush.progress`)
 
 ```jsonc

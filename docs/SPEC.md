@@ -85,7 +85,11 @@ next state, with origin/verdict tracking.
     - **Mistake families:** the 265 misconception tags (many near-duplicates, 140 used once) are grouped into about
       30–40 named families in a new hand-written file, `content/mistakeFamilies.json`: a learner-facing name and a
       one-line rule each. The reaction linter checks that every tag belongs to a family; tags stay as they are in the
-      reaction files.
+      reaction files. **Reviewed by the owner 2026-11-29:** 35 families, kept even where small (5–6 reactions);
+      "Undoing the last step" (`reverse-step`, 134 reactions) is retested like any other; "Possible, but not the main
+      route" (real side reactions, no rule that carries over) is marked `"retested": false`, so falling for it makes
+      only a reaction redo; a misconception's `severity` plays no part (authors mark retest-worthy mistakes
+      `plausible` as often as `wrong`).
     - **Build order:** the assistant drafts the mistake families and the owner reviews them as an HTML page; then the
       linter check; then the schedule logic (test first); then the page. The tab does not ship before the owner has
       reviewed the families.
