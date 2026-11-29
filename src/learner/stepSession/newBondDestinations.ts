@@ -8,12 +8,13 @@
  *   - Y must be able to take a bond (canTakeBond): electron-poor, positively charged (P⁺ of an
  *     ylide), with a π bond to give up, a radical, an H on O, N, S or a halogen (passed across)
  *     or a hydride on B, Al, Si or Sn (passed across: hydroboration drawn from the π bond),
- *     or bonded to a leaving group (O, S or a halogen). So a methyl carbon or water's oxygen is
- *     never offered.
+ *     or bonded to a leaving group (O, S, a halogen, or N⁺≡N leaving as N₂). So a methyl carbon
+ *     or water's oxygen is never offered.
  *   - Y in another molecule: kept.
  *   - Y two bonds from B: kept only as a 1,2-shift (Y bonded to A, B moving across) onto an
  *     electron-poor Y (C, N or O short of an octet, or losing a σ bond to an arrow already drawn
- *     in this set).
+ *     in this set), or bonded by a single bond to a leaving group: O, S or a halogen, or an N⁺≡N
+ *     that leaves as N₂.
  *   - Y three bonds away (a four-membered ring): left out. Four or more: kept (a ring closure).
  *   - Nothing from a hydrogen a drawn arrow is already bonding to something else (a base taking
  *     it), and no bond a drawn arrow already forms. None of this depends on the order the arrows
@@ -161,8 +162,10 @@ function canTakeBond(
     formalChargeOf(graph, mapNumber) > 0 ||
     hasPiBond(graph, mapNumber) ||
     atom.nonbondingElectronCount % 2 === 1 ||
-    neighboursOf(graph, mapNumber).some((neighbour) =>
-      LEAVING_GROUP_ELEMENTS.has(elementOf(graph, neighbour)),
+    neighboursOf(graph, mapNumber).some(
+      (neighbour) =>
+        LEAVING_GROUP_ELEMENTS.has(elementOf(graph, neighbour)) ||
+        leavesAsDinitrogen(graph, neighbour),
     )
   );
 }
@@ -174,6 +177,34 @@ function sigmaBond(graph: StateGraph, first: number, second: number): BondLocus 
     mapNumber,
   });
   return { locusKind: "sigmaBond", atoms: [label(smaller), label(larger)] };
+}
+
+/**
+ * Whether `nitrogen` is N⁺ triple-bonded to another N, so it leaves as N₂ (a diazonium ion, a diazo
+ * compound, an acyl azide).
+ */
+function leavesAsDinitrogen(graph: StateGraph, nitrogen: number): boolean {
+  return (
+    elementOf(graph, nitrogen) === "N" &&
+    formalChargeOf(graph, nitrogen) > 0 &&
+    bondedNeighbours(graph, nitrogen).some(
+      (neighbour) => neighbour.bondOrder === 3 && elementOf(graph, neighbour.mapNumber) === "N",
+    )
+  );
+}
+
+/**
+ * Whether the bond from `target` to `neighbour` is a single bond to a leaving group: C–Br, C–OH₂⁺,
+ * O–O, or C–N₂⁺ and N–N₂⁺ (Curtius, Tiffeneau–Demjanov, Wolff). A C=O is not: a carbonyl carbon is
+ * no shift target.
+ */
+function isSingleBondToLeavingGroup(graph: StateGraph, target: number, neighbour: number): boolean {
+  if (graph.bondToOrder.get(bondKey(target, neighbour)) !== 1) {
+    return false;
+  }
+  return (
+    LEAVING_GROUP_ELEMENTS.has(elementOf(graph, neighbour)) || leavesAsDinitrogen(graph, neighbour)
+  );
 }
 
 /**
@@ -194,13 +225,8 @@ function isOffered(
     // A 1,2-shift onto an atom that is electron-poor, or will be as a leaving group goes (drawn
     // before or after the shift: the order the arrows are drawn in does not matter).
     const isShiftOfFormer = graph.bondToOrder.has(bondKey(other, target));
-    // A single bond to a leaving group (C–Br, C–OH₂⁺, O–O), not a C=O: a carbonyl carbon is no
-    // shift target.
     const losesLeavingGroup = neighboursOf(graph, target).some(
-      (neighbour) =>
-        neighbour !== other &&
-        LEAVING_GROUP_ELEMENTS.has(elementOf(graph, neighbour)) &&
-        graph.bondToOrder.get(bondKey(target, neighbour)) === 1,
+      (neighbour) => neighbour !== other && isSingleBondToLeavingGroup(graph, target, neighbour),
     );
     return isShiftOfFormer && (isElectronPoor(graph, target, drawnArrows) || losesLeavingGroup);
   }

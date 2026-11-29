@@ -158,11 +158,13 @@ same places out on the drawing and picks the nearest to the pointer). Learner sc
 
 **Which new bonds are offered** (`newBondDestinations.ts`; only for bond sources), from A (or B) to Y:
 * Y must be able to take a bond: electron-poor (C, N, O, B, Al short of an octet, or losing a σ bond to an arrow
-  already drawn), positively charged, with a π bond, a radical, bonded to O/S/halogen, or an H that can pass across
-  (on O, N, S, a halogen, a hydride on B, Al, Si or Sn, or an acidic C–H next to a π bond or a positive atom).
+  already drawn), positively charged, with a π bond, a radical, bonded to O/S/halogen or to an N⁺≡N that leaves as
+  N₂, or an H that can pass across (on O, N, S, a halogen, a hydride on B, Al, Si or Sn, or an acidic C–H next to a
+  π bond or a positive atom).
 * Y in another molecule: offered. Y two bonds away: only as a **1,2-shift** (Y bonded to the other end) onto an
-  electron-poor Y or one with a **single** bond to a leaving group (C–Br, C–OH₂⁺, O–O; not C=O). Three bonds away:
-  never. Four or more: a ring closure.
+  electron-poor Y or one with a **single** bond to a leaving group (C–Br, C–OH₂⁺, O–O, or C–N₂⁺ and N–N₂⁺ as in
+  Curtius, Tiffeneau–Demjanov and Wolff, added 2026-11-29; not C=O). Three bonds away: never. Four or more: a ring
+  closure.
 * Nothing from an H a drawn arrow already bonds elsewhere; no bond a drawn arrow already gave its pair.
 * On the drawing (`destinationTargets.ts`): each atom or bond place carries its options (one, or one per forming
   atom); during a choice the places are the forming atoms with their badges. A place is anchored at its atom or its
@@ -170,7 +172,7 @@ same places out on the drawing and picks the nearest to the pointer). Learner sc
   2026-11-29 new bonds were places of their own, dashed lines with a 2.1-bond-length limit for ring closures.)
 
 **Guards.** The order the arrows are drawn in never matters: a test tries every order of every step of the examples,
-and the drawability check (`check_drawable.ts --all-orders`, used when drafting) does the same for all content.
+and the drawability check (`checkDrawable.ts`, a local drafting tool, used when drafting) does the same for all content.
 Tests pin what common places mean: the cation in a hydride shift means the shift, the carbonyl carbon in enolate
 formation means the C=C π bond.
 
