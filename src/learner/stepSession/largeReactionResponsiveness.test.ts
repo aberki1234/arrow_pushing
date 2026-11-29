@@ -23,6 +23,7 @@
 import { describe, expect, test } from "vitest";
 import {
   type CurvedArrow,
+  type ElectronLocus,
   formatElectronLocus,
 } from "../../core/arrowNotation/curvedArrowNotation.js";
 import {
@@ -118,10 +119,14 @@ function pickEachSource(
         source: curvedArrow.source,
         arrowType,
         drawnArrows: step.canonicalArrows.slice(0, position),
+        formingAtomChoice: null,
       }),
     );
     records.push({
-      offeredLoci: targets.map((target) => formatElectronLocus(target.destination)),
+      // A place may ask which atom forms the bond (issue #23): each of its options is offered.
+      offeredLoci: targets.flatMap((target) =>
+        target.options.map((option) => formatElectronLocus(option.destination)),
+      ),
       wantedLocus: formatElectronLocus(curvedArrow.destination),
       targets,
     });
@@ -144,7 +149,7 @@ function forgetSymmetries(reaction: SessionReaction, stateId: string): void {
 function checkCanonicalAndNeighbours(
   reaction: SessionReaction,
   step: SessionStep,
-  lastTargets: readonly DestinationTarget[],
+  lastDestinations: readonly ElectronLocus[],
   isFirstAtState: boolean,
 ): [AttemptAssessment, TimedAction[]] {
   const drawnBefore = step.canonicalArrows.slice(0, -1);
@@ -182,11 +187,11 @@ function checkCanonicalAndNeighbours(
     const [, again] = check(canonicalName, step.canonicalArrows, 1);
     canonicalAction = again.milliseconds < canonicalAction.milliseconds ? again : canonicalAction;
   }
-  const neighbourActions = lastTargets.map(
-    (target) =>
-      check(`${step.stepKey}: check last arrow to ${target.target.pickTargetId}`, [
+  const neighbourActions = lastDestinations.map(
+    (destination) =>
+      check(`${step.stepKey}: check last arrow to ${formatElectronLocus(destination)}`, [
         ...drawnBefore,
-        { ...lastArrow, destination: target.destination },
+        { ...lastArrow, destination },
       ])[1],
   );
   return [canonicalAssessment, [canonicalAction, ...neighbourActions]];
@@ -222,7 +227,10 @@ describe.each(performanceReactionDocuments())("responsiveness on %s", (unusedNam
       const [canonicalAssessment, [firstAction, ...otherActions]] = checkCanonicalAndNeighbours(
         reaction,
         step,
-        records.at(-1)?.targets ?? [],
+        // A place may ask which atom forms the bond (issue #23): each of its options is checked.
+        (records.at(-1)?.targets ?? []).flatMap((target) =>
+          target.options.map((option) => option.destination),
+        ),
         isFirstAtState,
       );
       expect(canonicalAssessment.assessmentKind, step.stepKey).toBe("correct");

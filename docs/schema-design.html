@@ -148,7 +148,7 @@
     </ul>
 
     <h3>Where the electrons can go <span class="tag ok">coherence pass 2026-11-26</span></h3>
-    <p>The learner picks a source, then a <b>place</b>: an atom, a bond, or a <b>new bond</b> drawn dashed between two atoms. One function, <code>tapToDestinationLocus</code>, says what a place means however it was chosen (tap, keyboard or pointing); the drawing lays out the same places and picks the nearest to the pointer. Learners and Create share it.</p>
+    <p>The learner picks a source, then a <b>place</b>: an atom or a bond. (Since 2026-11-29, issue #23, a new bond is no place of its own: it is chosen by tapping its atom.) One function, <code>tapToDestinationLocus</code>, says what a place means however it was chosen (tap, keyboard or pointing); the drawing lays out the same places and picks the nearest to the pointer. Learners and Create share it.</p>
     <div class="tw"><table><thead><tr><th>Source</th><th>Place</th><th>Destination</th></tr></thead><tbody>
       <tr><td>lone pair / radical on X</td><td>atom X</td><td>refused</td></tr>
       <tr><td>lone pair / radical on X</td><td>atom Y not bonded to X</td><td><code>σ X-Y</code></td></tr>
@@ -156,10 +156,11 @@
       <tr><td>bond A–B</td><td>atom A or B</td><td>a lone pair (or radical) on it</td></tr>
       <tr><td>bond A–B</td><td>bond B–C</td><td><code>π B-C</code></td></tr>
       <tr><td>bond A–B</td><td>atom Y bonded to one end (A)</td><td>the <b>1,2-shift</b> of B onto Y if one is offered; otherwise <code>π A-Y</code></td></tr>
-      <tr><td>bond A–B</td><td>atom Y bonded to neither or both</td><td>refused: point at the new bond instead</td></tr>
-      <tr><td>bond A–B</td><td>a new bond A–Y or B–Y</td><td><code>σ</code>, if offered</td></tr>
+      <tr><td>bond A–B</td><td>atom Y bonded to neither, a new bond offered from one end</td><td>that <code>σ</code> new bond</td></tr>
+      <tr><td>bond A–B</td><td>atom Y bonded to neither, new bonds offered from both ends</td><td>a <b>choice</b>: A and B get badges ① ②, and the next tap on A or B gives <code>σ A-Y</code> or <code>σ B-Y</code>; any other tap starts the destination again</td></tr>
+      <tr><td>bond A–B</td><td>atom Y bonded to both, or with no new bond offered</td><td>refused</td></tr>
     </tbody></table></div>
-    <p><b>New bonds offered</b> go to atoms that can take one (electron-poor, positive, with a π bond, a radical, bonded to O/S/halogen, or a transferable H). To another molecule: always. Two bonds away: only a 1,2-shift onto an electron-poor atom or one with a single bond to a leaving group (not C=O). Three bonds away: never. Four or more: a ring closure, shown when drawn near.</p>
+    <p><b>New bonds offered</b> go to atoms that can take one (electron-poor, positive, with a π bond, a radical, bonded to O/S/halogen, or a transferable H). To another molecule: always. Two bonds away: only a 1,2-shift onto an electron-poor atom or one with a single bond to a leaving group (not C=O). Three bonds away: never. Four or more: a ring closure.</p>
     <p><b>Guards:</b> the order the arrows are drawn in never matters (a test tries every order of every example step; the drawability check does the same for all content), and tests pin what common places mean (the cation in a hydride shift is the shift; the carbonyl carbon in enolate formation is the C=C π bond).</p>
     <p><b>Step kind</b> (<code>stepKind</code>): <code>polar</code>, <code>radical</code> or <code>change</code> (no arrows). The rule <code>wrong-arrow-type</code> fires when the learner's arrow type fits <b>no</b> step leaving the current state.</p>
 
@@ -539,6 +540,7 @@ verifications(id uuid pk, identifier, value, expires_at, …)   -- the OAuth sta
           <li><span class="tag ok">done</span> <b>10e</b> Alternative products: the linter allows them (with a caption warning); Create calls them “Other product”. Nothing changed on the learner site: a run ends at any state no step leaves.</li>
           <li><span class="tag ok">done</span> <b>10f</b> 1,2-shifts can be drawn: after a bond, tapping an electron-poor neighbouring atom offers “forms a π bond” or “shifts across”.</li>
           <li><span class="tag ok">done</span> <b>10g</b> Point and snap (decided from the prototype, variant C): the nearest destination to the pointer is previewed, new bonds included, and a click commits; faint dashed new bonds on touch; the “which atom” and shift menus go.</li>
+          <li><span class="tag ok">done</span> <b>10g revised</b> (2026-11-29, issue #23) Which atom forms the bond: new bonds are no longer places. Tapping an atom either end of the source bond could bond to puts badges ① ② on the two atoms and asks which one; no dashed lines on touch or in the Tab order. Learner site and Create alike.</li>
           <li><span class="tag ok">done</span> <b>10i</b> A push can propose a new version: when every version of a reaction is published and the pushed file builds on the newest, the server starts the next version as a draft and saves the file into it. Publishing stays your click.</li>
           <li><span class="tag ok">done</span> <b>10h</b> Structure editor: Ketcher in Create (chosen from a prototype: only Ketcher kept the map numbers; Apache-2.0; loaded only in Create). Fetched at build time and served at <code>/ketcher/</code>; a state goes to Ketcher as a molfile and comes back as mapped SMILES, coordinates and wedges; the start state can be edited freely, later states only in layout and wedges. Chemweave (GPL-3.0): ideas only.</li>
           <li><b>10d</b> The SEAr pilot (nitronium formation, nitration of benzene, nitration of anisole with resonance steps), pushed and reviewed by you; then the rest of the batch and the track file.</li>

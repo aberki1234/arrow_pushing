@@ -9,8 +9,10 @@ import { stateGraphFromMappedSmiles } from "../../core/stateGraphs/mappedSmilesR
 import {
   type ArrowType,
   type DestinationPick,
+  type FormingAtomChoice,
   type SourcePick,
   type TappedPlace,
+  chosenFormingAtom,
   electronsMovedBy,
   tapToDestinationLocus,
   tapToSourceLocus,
@@ -26,6 +28,8 @@ const RADICAL = stateGraphFromMappedSmiles("[Br:1].[H:2][CH3:3].[Br:4][Br:5]");
 const PROPYL_CATION = stateGraphFromMappedSmiles("[CH3:1][CH:2]([H:5])[CH2+:3]");
 const PROPYL_CHLORIDE = stateGraphFromMappedSmiles("[CH3:1][CH:2]([H:5])[CH2:3][Cl:4]");
 const PROPYL_CATION_AND_WATER = stateGraphFromMappedSmiles("[CH3:1][CH:2]([H:5])[CH2+:3].[OH2:6]");
+/** Propene and HBr (issue #23): the H can bond to either alkene carbon. */
+const PROPENE_AND_HBR = stateGraphFromMappedSmiles("[CH2:1]=[CH:2][CH3:3].[H:4][Br:5]");
 
 const atom = (mapNumber: number): TappedPlace => ({ placeKind: "atom", mapNumber });
 const lonePair = (mapNumber: number): TappedPlace => ({ placeKind: "lonePair", mapNumber });
@@ -34,11 +38,6 @@ const bond = (first: number, second: number): TappedPlace => ({
   mapNumbers: [first, second],
 });
 const unpaired = (mapNumber: number): TappedPlace => ({ placeKind: "unpairedElectron", mapNumber });
-const newBond = (first: number, second: number): TappedPlace => ({
-  placeKind: "newBond",
-  mapNumbers: [first, second],
-});
-
 function sourceText(pick: SourcePick): string {
   return pick.pickOutcome === "source" ? formatElectronLocus(pick.source) : "refused";
 }
@@ -47,7 +46,14 @@ function destinationText(pick: DestinationPick): string {
   if (pick.pickOutcome === "destination") {
     return formatElectronLocus(pick.destination);
   }
-  return "refused";
+  return pick.pickOutcome === "formingAtomChoice" ? "a choice" : "refused";
+}
+
+function choiceOf(pick: DestinationPick): FormingAtomChoice {
+  if (pick.pickOutcome !== "formingAtomChoice") {
+    throw new Error(`expected a forming atom choice, got ${destinationText(pick)}`);
+  }
+  return pick.formingAtomChoice;
 }
 
 function sourceOf(pick: SourcePick): ElectronLocus {
@@ -243,26 +249,87 @@ describe("what an atom or a new bond means", () => {
     );
   });
 
-  test("a new bond is accepted only where it is offered", () => {
+  test("an atom bonded to neither end means a new bond to it, or is refused", () => {
+    // The aldehyde carbon C9 could bond to either end of the enolate's C3=C5: the learner chooses.
     const source = sourceOf(tapToSourceLocus(ENOLATE_AND_ALDEHYDE, bond(3, 5), [], "pair"));
-    expect(
-      destinationText(tapToDestinationLocus(ENOLATE_AND_ALDEHYDE, source, newBond(3, 9), "pair")),
-    ).toBe("σ C3-C9");
+    const choice = choiceOf(tapToDestinationLocus(ENOLATE_AND_ALDEHYDE, source, atom(9), "pair"));
+    expect(choice.options.map((option) => formatElectronLocus(option.destination))).toEqual([
+      "σ C3-C9",
+      "σ C5-C9",
+    ]);
     // C3 and the methyl carbon C8 cannot bond (the methyl has nothing to give up).
+    const refusal = tapToDestinationLocus(ENOLATE_AND_ALDEHYDE, source, atom(8), "pair");
+    expect(destinationText(refusal)).toBe("refused");
+    expect(refusal.pickOutcome === "refused" ? refusal.refusalMessage : "").toContain(
+      "cannot form a bond",
+    );
+  });
+});
+
+describe("which atom forms the bond (issue #23)", () => {
+  /** π C1=C2 of propene picked, the H of HBr tapped. */
+  function propeneChoice(): FormingAtomChoice {
+    const source = sourceOf(tapToSourceLocus(PROPENE_AND_HBR, bond(1, 2), [], "pair"));
+    return choiceOf(tapToDestinationLocus(PROPENE_AND_HBR, source, atom(4), "pair"));
+  }
+
+  test("an atom either end of the source bond could bond to asks which atom forms the bond", () => {
+    const choice = propeneChoice();
+    expect(choice.targetMapNumber).toBe(4);
+    // In the order of the source's atoms, so the badges ① ② follow the map numbers.
     expect(
-      destinationText(tapToDestinationLocus(ENOLATE_AND_ALDEHYDE, source, newBond(3, 8), "pair")),
-    ).toBe("refused");
+      choice.options.map((option) => [
+        option.formingMapNumber,
+        formatElectronLocus(option.destination),
+      ]),
+    ).toEqual([
+      [1, "σ C1-H4"],
+      [2, "σ C2-H4"],
+    ]);
   });
 
-  test("an atom bonded to neither is refused: the new bond is picked itself", () => {
-    const source = sourceOf(tapToSourceLocus(ENOLATE_AND_ALDEHYDE, bond(3, 5), [], "pair"));
-    const refusal = tapToDestinationLocus(ENOLATE_AND_ALDEHYDE, source, atom(9), "pair");
-    expect(refusal.pickOutcome === "refused" ? refusal.refusalMessage : "").toContain(
-      "dashed line",
+  test("tapping a forming atom chooses its new bond; any other place is no choice", () => {
+    const choice = propeneChoice();
+    const chosen = (tapped: TappedPlace): string => {
+      const destination = chosenFormingAtom(choice, tapped);
+      return destination === null ? "no choice" : formatElectronLocus(destination);
+    };
+    expect(chosen(atom(1))).toBe("σ C1-H4");
+    expect(chosen(atom(2))).toBe("σ C2-H4");
+    // A lone pair on a forming atom counts as its atom, as for any destination.
+    expect(chosen(lonePair(2))).toBe("σ C2-H4");
+    expect(chosen(atom(3))).toBe("no choice");
+    expect(chosen(bond(1, 2))).toBe("no choice");
+  });
+
+  test("a fish-hook from a σ bond to a radical asks too: Sn–H to a carbon radical", () => {
+    const tinHydrideAndRadical = stateGraphFromMappedSmiles("[CH3:1][CH2:2].[SnH3:3][H:4]");
+    const source = sourceOf(tapToSourceLocus(tinHydrideAndRadical, bond(3, 4), [], "fishHook"));
+    const choice = choiceOf(
+      tapToDestinationLocus(tinHydrideAndRadical, source, atom(2), "fishHook"),
     );
-    expect(
-      destinationText(tapToDestinationLocus(ENOLATE_AND_ALDEHYDE, source, newBond(3, 9), "pair")),
-    ).toBe("σ C3-C9");
+    expect(choice.options.map((option) => formatElectronLocus(option.destination))).toEqual([
+      "σ C2-Sn3",
+      "σ C2-H4",
+    ]);
+  });
+});
+
+describe("atoms that never ask which atom forms the bond", () => {
+  test("an atom bonded to one end keeps one meaning: the π bond, or the 1,2-shift onto it", () => {
+    const enolate = sourceOf(tapToSourceLocus(ALDOL_START, bond(3, 4), [], "pair"));
+    expect(destinationText(tapToDestinationLocus(ALDOL_START, enolate, atom(5), "pair"))).toBe(
+      "π C3-C5",
+    );
+    const hydride = sourceOf(tapToSourceLocus(PROPYL_CATION, bond(2, 5), [], "pair"));
+    expect(destinationText(tapToDestinationLocus(PROPYL_CATION, hydride, atom(3), "pair"))).toBe(
+      "σ C3-H5",
+    );
+  });
+
+  test("a lone pair source never asks: its atom is the one that bonds", () => {
+    const source = sourceOf(tapToSourceLocus(SN2, lonePair(1), [], "pair"));
+    expect(destinationText(tapToDestinationLocus(SN2, source, atom(2), "pair"))).toBe("σ O1-C2");
   });
 });
 

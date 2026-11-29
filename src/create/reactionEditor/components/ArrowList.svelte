@@ -1,11 +1,15 @@
 <script lang="ts">
-  // The arrows drawn so far, in words, with why a tap was refused, Undo and Clear.
+  // The arrows drawn so far, in words, with why a tap was refused or which atom forms a bond,
+  // Undo and Clear.
   import {
     type ArrowDrawing,
     clearArrows,
     undoArrow,
   } from "../../reactionEditing/mechanism/arrowDrawing.js";
-  import { describeCurvedArrow } from "../../../learner/stepSession/arrowDescriptions.js";
+  import {
+    describeCurvedArrow,
+    formingAtomChoicePrompt,
+  } from "../../../learner/stepSession/arrowDescriptions.js";
 
   const {
     drawing,
@@ -18,6 +22,8 @@
 
 {#if drawing.pickMessage !== null}
   <p class="small" role="status">{drawing.pickMessage}</p>
+{:else if drawing.formingAtomChoice !== null}
+  <p class="small" role="status">{formingAtomChoicePrompt(drawing.formingAtomChoice)}</p>
 {/if}
 {#if drawing.drawnArrows.length === 0}
   <p class="small muted">No arrows yet.</p>

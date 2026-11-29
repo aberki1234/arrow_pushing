@@ -73,6 +73,14 @@ describe("canvas instruction", () => {
     expect(canvasInstruction(tapPlace(aldolSession(), lonePair(1)))).toMatch(/go/);
   });
 
+  test("while asking which atom forms the bond (issue #23)", () => {
+    let session = continueToNextState(continueToNextState(aldolFirstStepChecked()));
+    session = [bond(3, 5), atom(9)].reduce(tapPlace, session);
+    expect(canvasInstruction(session)).toBe(
+      "Which atom forms the new bond to C? Tap ① or ②. Esc cancels.",
+    );
+  });
+
   test("after a correct check, and during a change event", () => {
     const checked = aldolFirstStepChecked();
     expect(canvasInstruction(checked)).toMatch(/Next step/);

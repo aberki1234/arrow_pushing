@@ -109,6 +109,20 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
   lines once a source is picked; tapping a line forms that bond; atoms and bonds are tapped as before. Keyboard: Tab
   also reaches each possible new bond ("new bond C1–C6"). In the prototype this took Diels–Alder from 8 taps and 2
   menus to 6 taps, and every other scene to 4 taps with no menus.
+  - **Which atom forms the bond (decided 2026-11-29, issue #23; replaces the dashed new-bond places and the touch
+    lines above):** a learner report: in propene + HBr even the model answer was marked wrong, because the H is drawn
+    above the central carbon and pointing at it picked C2–H. Over every published reaction, 239 arrows in 128
+    reactions had the same trap (92 gave the wrong end at the far atom), and no pointer rule fixed it (prototype on
+    claude.ai, "Which Atom Forms the Bond", flow 1 chosen). Now new bonds are **not places**: after a bond source,
+    the learner taps the **atom** the electrons go to. If only one end of the source bond can bond to it (or it is
+    bonded to one end: the π bond, or the 1,2-shift onto it as before), the arrow is drawn. If **both ends** could
+    bond to it, the two source atoms get badges **① ②** and the learner taps one (or its badge; Tab reaches the
+    badges, read as "① (C1) forms the bond"); the canvas asks "Which atom forms the new bond to H? Tap ① or ②.
+    Esc cancels." and draws both candidate bonds dashed, the one pointed at darker. Any other tap is a fresh
+    destination tap. About 16% of arrows from a bond (244 of 1525 published) take this third tap. **No dashed lines
+    otherwise**: not on touch, not in the Tab order; a mouse preview of an atom shows its arrow and the dashed new
+    bond it would form. The drawn-near limit for ring closures goes too (only the chemistry rules below decide).
+    Create draws the same way.
   - **Possible new bonds shown:** between molecules, **however far apart they are drawn** (corrected 2026-11-26:
     molecules are laid out apart, and a 2.1-bond-length limit hid every SEAr attack); within one molecule, two
     bonds apart only when the receiving atom is electron-poor (the 10f rule: a 1,2-shift), never three bonds apart,

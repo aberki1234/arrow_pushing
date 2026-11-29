@@ -21,6 +21,7 @@ import {
   destinationTargets,
   nearestDestinationTarget,
 } from "./destinationTargets.js";
+import { type DestinationPick, type TappedPlace, tapToDestinationLocus } from "./arrowPicking.js";
 import { newBondDestinations } from "./newBondDestinations.js";
 import { stateGraphFromMappedSmiles } from "../../core/stateGraphs/mappedSmilesReading.js";
 
@@ -52,7 +53,12 @@ function enolateTargets(): { drawing: StateDrawing; targets: DestinationTarget[]
   const source = parseCurvedArrow("π C3-C5 -> lp C3").source;
   return {
     drawing,
-    targets: destinationTargets(drawing, graph, { source, arrowType: "pair", drawnArrows: [] }),
+    targets: destinationTargets(drawing, graph, {
+      source,
+      arrowType: "pair",
+      drawnArrows: [],
+      formingAtomChoice: null,
+    }),
   };
 }
 
@@ -60,67 +66,169 @@ const ids = (targets: readonly DestinationTarget[]): string[] =>
   targets.map((target) => target.target.pickTargetId);
 
 describe("places", () => {
-  test("atoms and bonds the picking rules accept, and the near new bonds as dashed lines", () => {
-    const { drawing, targets } = enolateTargets();
-    expect(ids(targets)).toContain("newBond:3-9");
+  test("atoms and bonds the picking rules accept, and no new bonds of their own", () => {
+    const { targets } = enolateTargets();
     expect(ids(targets)).toContain("atom:6");
-    // C9 is bonded to neither C3 nor C5: it is reached through a new bond, not tapped.
-    expect(ids(targets)).not.toContain("atom:9");
-    const newBond = targets.find((target) => target.target.pickTargetId === "newBond:3-9");
-    expect(newBond?.target.accessibleName).toBe("new bond C3–C9");
+    // Every place is a drawn atom or bond: a new bond is only ever a preview's dashed line.
+    expect(targets.every((target) => ["atom", "bond"].includes(target.target.targetKind))).toBe(
+      true,
+    );
+    // O6 is bonded to C5: one meaning, the π bond C5=O6, with no new bond line.
+    const oxygen = targets.find((target) => target.target.pickTargetId === "atom:6");
+    expect(oxygen?.options.map((option) => formatElectronLocus(option.destination))).toEqual([
+      "π C5-O6",
+    ]);
+    expect(oxygen?.options[0]?.newBondLine).toBeNull();
+    expect(oxygen?.options[0]?.preview.pathData).toMatch(/^M /);
+  });
+
+  test("an atom either end could bond to is one place with both new bonds as options", () => {
+    const { drawing, targets } = enolateTargets();
+    const carbon = targets.find((target) => target.target.pickTargetId === "atom:9");
+    expect(carbon?.options.map((option) => formatElectronLocus(option.destination))).toEqual([
+      "σ C3-C9",
+      "σ C5-C9",
+    ]);
+    // Each option's dashed line runs between its two atoms, trimmed clear of their labels.
+    const line = carbon?.options[0]?.newBondLine;
     const c3 = drawnAtomOf(drawing, 3).point;
     const c9 = drawnAtomOf(drawing, 9).point;
-    expect(newBond?.target.center).toEqual({ x: (c3.x + c9.x) / 2, y: (c3.y + c9.y) / 2 });
-    expect(newBond?.newBondLine).not.toBeNull();
-    expect(newBond?.preview.pathData).toMatch(/^M /);
+    expect(line).not.toBeNull();
+    expect(line?.start.x).toBeCloseTo(c3.x + 0.22 * (c9.x - c3.x));
+    expect(line?.end.x).toBeCloseTo(c3.x + 0.78 * (c9.x - c3.x));
+    expect(carbon?.choiceBadge).toBeNull();
   });
 
-  test("a new bond to another molecule is offered however far apart they are drawn", () => {
-    const { drawing, graph } = drawingOf("aldol-addition-base", "enolate-and-aldehyde");
-    const source = parseCurvedArrow("π C3-C5 -> lp C3").source;
-    const shown = new Set(
-      ids(destinationTargets(drawing, graph, { source, arrowType: "pair", drawnArrows: [] })),
-    );
-    for (const destination of newBondDestinations(graph, source, [])) {
-      const [first, second] = destination.atoms.map((atom) => atom.mapNumber);
-      expect(shown.has(`newBond:${String(first)}-${String(second)}`)).toBe(true);
-    }
-  });
-
-  test("a lone pair source has no new bonds: its atom taps say which bond", () => {
+  test("a lone pair source has no choices: its atom is the one that bonds", () => {
     const { drawing, graph } = drawingOf("aldol-addition-base", "enolate-and-aldehyde");
     const source = parseCurvedArrow("lp O6 -> π C5-O6").source;
     const targets = destinationTargets(drawing, graph, {
       source,
       arrowType: "pair",
       drawnArrows: [],
+      formingAtomChoice: null,
     });
-    expect(targets.some((target) => target.target.targetKind === "newBond")).toBe(false);
+    expect(targets.every((target) => target.options.length === 1)).toBe(true);
     expect(ids(targets)).toContain("atom:9");
   });
 });
 
-describe("the nearest place", () => {
-  test("is measured to centres: an atom's point, a new bond's midpoint", () => {
-    const { drawing, targets } = enolateTargets();
-    const newBond = targets.find((target) => target.target.pickTargetId === "newBond:3-9");
-    if (newBond === undefined) {
-      throw new Error("no new bond C3–C9");
+describe("asked which atom forms the bond", () => {
+  function choicePlaces(): { drawing: StateDrawing; places: DestinationTarget[] } {
+    const { drawing, graph } = drawingOf("aldol-addition-base", "enolate-and-aldehyde");
+    const source = parseCurvedArrow("π C3-C5 -> lp C3").source;
+    const pick = tapToDestinationLocus(graph, source, { placeKind: "atom", mapNumber: 9 }, "pair");
+    if (pick.pickOutcome !== "formingAtomChoice") {
+      throw new Error("expected C9 to ask which atom forms the bond");
     }
-    const nearMiddle = { x: newBond.target.center.x + 3, y: newBond.target.center.y - 2 };
-    expect(nearestDestinationTarget(targets, nearMiddle)?.target.pickTargetId).toBe("newBond:3-9");
-    const c6 = drawnAtomOf(drawing, 6).point;
-    expect(nearestDestinationTarget(targets, c6)?.target.pickTargetId).toBe("atom:6");
-    expect(nearestDestinationTarget(targets, { x: 10_000, y: 10_000 })).toBeNull();
+    const places = destinationTargets(drawing, graph, {
+      source,
+      arrowType: "pair",
+      drawnArrows: [],
+      formingAtomChoice: pick.formingAtomChoice,
+    });
+    return { drawing, places };
+  }
+
+  test("the places are the forming atoms, each with its one new bond and a badge", () => {
+    const { places } = choicePlaces();
+    expect(ids(places)).toEqual(["atom:3", "atom:5"]);
+    expect(
+      places.map((place) => [
+        place.choiceBadge?.badgeText,
+        place.choiceBadge?.accessibleName,
+        place.options.map((option) => formatElectronLocus(option.destination)).join(),
+      ]),
+    ).toEqual([
+      ["①", "① (C3) forms the bond", "σ C3-C9"],
+      ["②", "② (C5) forms the bond", "σ C5-C9"],
+    ]);
   });
 
-  test("pointing at a new bond's far atom picks it; an atom that is a place wins", () => {
-    const { drawing, targets } = enolateTargets();
-    // C9 is not a place (bonded to neither C3 nor C5), so pointing at it means the new bond to it.
-    const c9 = drawnAtomOf(drawing, 9).point;
-    expect(nearestDestinationTarget(targets, c9)?.target.pickTargetId).toBe("newBond:3-9");
+  test("each badge sits beside its atom, on the side away from the other forming atom", () => {
+    const { drawing, places } = choicePlaces();
+    const c3 = drawnAtomOf(drawing, 3).point;
     const c5 = drawnAtomOf(drawing, 5).point;
-    expect(nearestDestinationTarget(targets, c5)?.target.pickTargetId).toBe("atom:5");
+    const badge = places[0]?.choiceBadge?.point ?? c3;
+    // Clear of the atom's label (radius 16), and further from C5 than C3 is.
+    expect(Math.hypot(badge.x - c3.x, badge.y - c3.y)).toBeGreaterThan(16);
+    expect(Math.hypot(badge.x - c5.x, badge.y - c5.y)).toBeGreaterThan(
+      Math.hypot(c3.x - c5.x, c3.y - c5.y),
+    );
+  });
+});
+
+describe("choice badges in a straight line (Br·, H–CH₃)", () => {
+  test("the badge on H leaves the line, and the one on C clears its H₃ text", () => {
+    const graph = stateGraphFromMappedSmiles("[Br:1].[H:2][CH3:3]");
+    const mapNumberToCoordinates = { "1": [0, 0], "2": [1.6, 0], "3": [2.6, 0] } as const;
+    const displayFields = { mapNumberToCoordinates } as unknown as StateDisplayFields;
+    const drawing = drawState(graph, displayFields, reactionScale(graph, mapNumberToCoordinates));
+    const source = parseCurvedArrow("σ H2-C3 ~> σ Br1-H2").source;
+    const tapBromine: TappedPlace = { placeKind: "atom", mapNumber: 1 };
+    const pick = tapToDestinationLocus(graph, source, tapBromine, "fishHook");
+    if (pick.pickOutcome !== "formingAtomChoice") {
+      throw new Error("expected Br1 to ask which atom forms the bond");
+    }
+    const places = destinationTargets(drawing, graph, {
+      source,
+      arrowType: "fishHook",
+      drawnArrows: [],
+      formingAtomChoice: pick.formingAtomChoice,
+    });
+    const hydrogen = drawnAtomOf(drawing, 2).point;
+    const badge = places[0]?.choiceBadge?.point ?? hydrogen;
+    // The atoms lie on y = 0: the badge must leave the line by more than its own radius (10).
+    expect(Math.abs(badge.y - hydrogen.y)).toBeGreaterThan(10);
+    // The badge on C3 goes to the right, where its label's H₃ is drawn, starting at the hydrogen
+    // text point: about 16 px of text (two characters), then the badge's radius of 10 px.
+    const methyl = drawnAtomOf(drawing, 3);
+    const methylBadge = places[1]?.choiceBadge?.point ?? methyl.point;
+    const hydrogenText = methyl.hydrogenTextPoint ?? methyl.point;
+    expect(methyl.hydrogenTextAnchor).toBe("start");
+    expect(methylBadge.x - hydrogenText.x).toBeGreaterThan(26);
+  });
+});
+
+describe("the nearest place", () => {
+  test("is measured to centres: an atom's point, a bond's midpoint", () => {
+    const { drawing, targets } = enolateTargets();
+    const c6 = drawnAtomOf(drawing, 6).point;
+    expect(nearestDestinationTarget(targets, c6)?.target.pickTargetId).toBe("atom:6");
+    const c9 = drawnAtomOf(drawing, 9).point;
+    const nearC9 = { x: c9.x + 4, y: c9.y - 3 };
+    expect(nearestDestinationTarget(targets, nearC9)?.target.pickTargetId).toBe("atom:9");
+    expect(nearestDestinationTarget(targets, { x: 10_000, y: 10_000 })).toBeNull();
+  });
+});
+
+describe("propene and HBr on its published layout (issue #23)", () => {
+  /** The published reactants: the H of HBr drawn straight above the central carbon C2. */
+  function propeneDrawing(): { drawing: StateDrawing; graph: StateGraph } {
+    const graph = stateGraphFromMappedSmiles("[CH2:1]=[CH:2][CH3:3].[H:4][Br:5]");
+    const mapNumberToCoordinates = {
+      "1": [0, 0], "2": [1.3, 0.75], "3": [2.6, 0], "4": [1.06, 3.2], "5": [-0.24, 2.45],
+    } as const; // prettier-ignore
+    const displayFields = { mapNumberToCoordinates } as unknown as StateDisplayFields;
+    const scale = reactionScale(graph, displayFields.mapNumberToCoordinates);
+    return { drawing: drawState(graph, displayFields, scale), graph };
+  }
+
+  test("pointing at the H offers the bond from either carbon, the CH₂ end included", () => {
+    const { drawing, graph } = propeneDrawing();
+    const source = parseCurvedArrow("π C1-C2 -> σ C1-H4").source;
+    const places = destinationTargets(drawing, graph, {
+      source,
+      arrowType: "pair",
+      drawnArrows: [],
+      formingAtomChoice: null,
+    });
+    const hydrogen = nearestDestinationTarget(places, drawnAtomOf(drawing, 4).point);
+    expect(hydrogen?.target.pickTargetId).toBe("atom:4");
+    expect(hydrogen?.options.map((option) => formatElectronLocus(option.destination))).toEqual([
+      "σ C1-H4",
+      "σ C2-H4",
+    ]);
   });
 });
 
@@ -134,6 +242,40 @@ function orderings<T>(items: readonly T[]): T[][] {
   );
 }
 
+/**
+ * The loci a learner can reach for one source: each place's single option, and for a place that
+ * asks which atom forms the bond, each choice it leads to.
+ */
+function reachableDestinations(
+  drawing: StateDrawing,
+  graph: StateGraph,
+  curvedArrow: CurvedArrow,
+  drawnArrows: readonly CurvedArrow[],
+): string[] {
+  const arrowType = curvedArrow.electronsMoved === 2 ? "pair" : "fishHook";
+  const picked = { source: curvedArrow.source, arrowType, drawnArrows } as const;
+  const places = destinationTargets(drawing, graph, { ...picked, formingAtomChoice: null });
+  return places.flatMap((place) => {
+    if (place.options.length === 1) {
+      return place.options.map((option) => formatElectronLocus(option.destination));
+    }
+    const pick: DestinationPick = tapToDestinationLocus(
+      graph,
+      curvedArrow.source,
+      { placeKind: "atom", mapNumber: place.target.mapNumbers[0] ?? 0 },
+      arrowType,
+      drawnArrows,
+    );
+    if (pick.pickOutcome !== "formingAtomChoice") {
+      throw new Error(`${place.target.pickTargetId} has options but asks nothing`);
+    }
+    return destinationTargets(drawing, graph, {
+      ...picked,
+      formingAtomChoice: pick.formingAtomChoice,
+    }).flatMap((choice) => choice.options.map((option) => formatElectronLocus(option.destination)));
+  });
+}
+
 describe("every authored arrow can be picked, in any order", () => {
   test.each(EXAMPLE_SLUGS)("%s", (slug) => {
     const reaction = exampleSessionReaction(slug);
@@ -142,13 +284,8 @@ describe("every authored arrow can be picked, in any order", () => {
       for (const order of orderings(step.canonicalArrows)) {
         const drawnArrows: CurvedArrow[] = [];
         for (const curvedArrow of order) {
-          const places = destinationTargets(drawing, graph, {
-            source: curvedArrow.source,
-            arrowType: curvedArrow.electronsMoved === 2 ? "pair" : "fishHook",
-            drawnArrows,
-          });
           expect(
-            places.map((place) => formatElectronLocus(place.destination)),
+            reachableDestinations(drawing, graph, curvedArrow, drawnArrows),
             `${step.stepKey}: ${order.map(formatCurvedArrow).join("; ")}`,
           ).toContain(formatElectronLocus(curvedArrow.destination));
           drawnArrows.push(curvedArrow);
@@ -162,7 +299,9 @@ describe("a metal cation as an electrophile", () => {
   test("an alkene's π bond can take a new bond to Hg²⁺ (oxymercuration)", () => {
     const graph = stateGraphFromMappedSmiles("[CH2:1]=[CH2:2].[Hg+2:3]");
     const source = parseCurvedArrow("π C1-C2 -> σ C1-Hg3").source;
-    expect(newBondDestinations(graph, source, []).map(formatElectronLocus)).toContain("σ C1-Hg3");
+    expect(
+      newBondDestinations(graph, source, []).map((locus) => formatElectronLocus(locus)),
+    ).toContain("σ C1-Hg3");
   });
 });
 
@@ -186,13 +325,15 @@ describe("a 1,2-shift onto a cation", () => {
       source,
       arrowType: "pair",
       drawnArrows: [],
+      formingAtomChoice: null,
     });
+    const meaningAt = (point: { x: number; y: number }): string[] =>
+      (nearestDestinationTarget(places, point)?.options ?? []).map((option) =>
+        formatElectronLocus(option.destination),
+      );
     const cation = drawnAtomOf(drawing, 2).point;
-    expect(nearestDestinationTarget(places, cation)?.target.pickTargetId).toBe("newBond:2-9");
+    expect(meaningAt(cation)).toEqual(["σ C2-H9"]);
     const c3 = drawnAtomOf(drawing, 3).point;
-    const bondMiddle = { x: (cation.x + c3.x) / 2, y: (cation.y + c3.y) / 2 };
-    expect(
-      formatElectronLocus(nearestDestinationTarget(places, bondMiddle)?.destination ?? source),
-    ).toBe("π C2-C3");
+    expect(meaningAt({ x: (cation.x + c3.x) / 2, y: (cation.y + c3.y) / 2 })).toEqual(["π C2-C3"]);
   });
 });

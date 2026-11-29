@@ -1,6 +1,7 @@
 <script lang="ts">
   // The selected state's drawing, where the author works: arrows are picked in drawArrows mode
-  // (point and snap, as for learners: new bonds are pointed at as dashed lines), atoms dragged or
+  // (point and snap, as for learners: an atom either end of the source bond could bond to asks
+  // which atom forms the bond), atoms dragged or
   // given an H, bonds' wedges cycled. Every decision is in editorSession.ts; this passes the taps
   // on.
   import MoleculeCanvas from "../../../learner/learnerSite/components/MoleculeCanvas.svelte";
@@ -34,6 +35,7 @@
       source: drawing.pendingSource,
       arrowType: drawing.arrowType,
       drawnArrows: drawing.drawnArrows,
+      formingAtomChoice: drawing.formingAtomChoice,
     });
   });
 

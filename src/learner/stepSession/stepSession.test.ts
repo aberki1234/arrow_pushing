@@ -34,11 +34,6 @@ const bond = (first: number, second: number): TappedPlace => ({
   mapNumbers: [first, second],
 });
 const unpaired = (mapNumber: number): TappedPlace => ({ placeKind: "unpairedElectron", mapNumber });
-const newBond = (first: number, second: number): TappedPlace => ({
-  placeKind: "newBond",
-  mapNumbers: [first, second],
-});
-
 /** Tap each pair of places as source then destination. */
 function draw(session: StepSession, ...taps: TappedPlace[]): StepSession {
   return taps.reduce(tapPlace, session);
@@ -104,20 +99,48 @@ describe("drawing", () => {
   });
 });
 
-describe("drawing: choices and editing", () => {
-  test("a new bond is picked as itself; an atom bonded to neither is refused", () => {
-    let session = startStepSession(exampleSessionReaction("aldol-addition-base"));
-    session = continueToNextState(
-      checkArrows(draw(session, lonePair(1), atom(4), bond(3, 4), atom(5), bond(5, 6), atom(6))),
-    );
-    session = continueToNextState(session); // the second aldehyde arrives
-    const refused = draw(session, bond(3, 5), atom(9));
-    expect(refused.pickMessage).toContain("dashed line");
-    expect(refused.pendingSource).not.toBeNull();
-    expect(drawnTexts(draw(refused, newBond(3, 9)))).toEqual(["π C3-C5 -> σ C3-C9"]);
-    expect(cancelPick(refused).pendingSource).toBeNull();
+/** The aldol at the enolate, with the second aldehyde arrived. */
+function enolateAndAldehyde(): StepSession {
+  let session = startStepSession(exampleSessionReaction("aldol-addition-base"));
+  session = continueToNextState(
+    checkArrows(draw(session, lonePair(1), atom(4), bond(3, 4), atom(5), bond(5, 6), atom(6))),
+  );
+  return continueToNextState(session); // the second aldehyde arrives
+}
+
+describe("drawing: which atom forms the bond", () => {
+  test("an atom either end could bond to asks which atom forms the bond, then draws it", () => {
+    const asking = draw(enolateAndAldehyde(), bond(3, 5), atom(9));
+    expect(asking.formingAtomChoice?.targetMapNumber).toBe(9);
+    expect(asking.drawnArrows).toEqual([]);
+    expect(asking.pickMessage).toBeNull();
+    const chosen = tapPlace(asking, atom(3));
+    expect(drawnTexts(chosen)).toEqual(["π C3-C5 -> σ C3-C9"]);
+    expect(chosen.formingAtomChoice).toBeNull();
+    expect(chosen.pendingSource).toBeNull();
+    expect(drawnTexts(tapPlace(asking, atom(5)))).toEqual(["π C3-C5 -> σ C5-C9"]);
   });
 
+  test("while choosing, another place is a new destination tap; Esc drops the choice", () => {
+    const asking = draw(enolateAndAldehyde(), bond(3, 5), atom(9));
+    // O6 is bonded to C5: the π bond C5=O6, drawn straight away.
+    const elsewhere = tapPlace(asking, atom(6));
+    expect(drawnTexts(elsewhere)).toEqual(["π C3-C5 -> π C5-O6"]);
+    expect(elsewhere.formingAtomChoice).toBeNull();
+    const cancelled = cancelPick(asking);
+    expect(cancelled.formingAtomChoice).toBeNull();
+    expect(cancelled.pendingSource).toBeNull();
+  });
+
+  test("a refused atom keeps the source picked", () => {
+    const refused = draw(enolateAndAldehyde(), bond(3, 5), atom(8));
+    expect(refused.pickMessage).toContain("cannot form a bond");
+    expect(refused.pendingSource).not.toBeNull();
+    expect(refused.formingAtomChoice).toBeNull();
+  });
+});
+
+describe("drawing: editing", () => {
   test("undo, remove and clear", () => {
     const drawn = drawSn2(sn2Session());
     expect(drawnTexts(undoArrow(drawn))).toEqual(["lp O1 -> σ O1-C2"]);
@@ -230,8 +253,18 @@ describe("routes", () => {
 
   test("radical steps are drawn with fish-hooks", () => {
     let session = startStepSession(exampleSessionReaction("radical-bromination-methane"));
-    // The H2–C3 electron that goes to Br1 forms the new bond Br1–H2, picked as itself.
-    session = draw(session, unpaired(1), atom(2), bond(2, 3), newBond(1, 2), bond(2, 3), atom(3));
+    // The H2–C3 electron that goes to Br1 forms the new bond Br1–H2: Br1 could also bond to C3,
+    // so the learner taps Br1, then H2 as the atom that forms the bond.
+    session = draw(
+      session,
+      unpaired(1),
+      atom(2),
+      bond(2, 3),
+      atom(1),
+      atom(2),
+      bond(2, 3),
+      atom(3),
+    );
     expect(drawnTexts(session)).toEqual([
       "rad Br1 ~> σ Br1-H2",
       "σ H2-C3 ~> σ Br1-H2",

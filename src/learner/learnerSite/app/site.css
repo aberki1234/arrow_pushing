@@ -724,6 +724,29 @@ svg.mol {
   stroke-dasharray: 4 5;
   opacity: 0.38;
 }
+/* which atom forms the bond: the badges ① ② beside the forming atoms (issue #23) */
+.choice-badge {
+  cursor: pointer;
+}
+.choice-badge circle {
+  fill: var(--accent);
+}
+.choice-badge text {
+  fill: var(--surface);
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+}
+.choice-badge:hover circle,
+.choice-badge:focus circle,
+.choice-badge.lit circle {
+  stroke: var(--accent);
+  stroke-width: 6;
+  stroke-opacity: 0.3;
+}
+.choice-badge:focus {
+  outline: none;
+}
 .hit.pending-dot {
   fill: var(--accent-soft);
 }

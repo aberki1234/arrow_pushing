@@ -23,7 +23,7 @@
  * and generic rule shown at a state is recorded with the step taken from it, as
  * "misconception:<reaction slug>/<misconception id>" or "rule:<generic rule id>".
  */
-import type { CurvedArrow, ElectronLocus } from "../../core/arrowNotation/curvedArrowNotation.js";
+import type { CurvedArrow } from "../../core/arrowNotation/curvedArrowNotation.js";
 import {
   type AttemptAssessment,
   assessAttempt,
@@ -41,10 +41,10 @@ import {
 } from "../../core/stereoQuestions/stereoQuestions.js";
 import {
   type ArrowType,
+  NOTHING_PICKED,
+  type PickingProgress,
   type TappedPlace,
-  electronsMovedBy,
-  tapToDestinationLocus,
-  tapToSourceLocus,
+  tapWhilePicking,
 } from "./arrowPicking.js";
 import { type SessionReaction, type SessionStep, stepsLeaving } from "./sessionReaction.js";
 
@@ -70,17 +70,13 @@ export interface StepResult {
   readonly feedbackIdsShown: readonly string[];
 }
 
-export interface StepSession {
+export interface StepSession extends PickingProgress {
   readonly reaction: SessionReaction;
   readonly mode: SessionMode;
   readonly phase: SessionPhase;
   readonly currentStateId: string;
   readonly arrowType: ArrowType;
   readonly drawnArrows: readonly CurvedArrow[];
-  /** The source picked, waiting for a destination tap. */
-  readonly pendingSource: ElectronLocus | null;
-  /** Why the last tap was refused, or why the check did not run. */
-  readonly pickMessage: string | null;
   /** Wrong checks at the current state. */
   readonly wrongCheckCount: number;
   readonly hintsShown: number;
@@ -125,8 +121,7 @@ function enterState(session: StepSession, stateId: string): StepSession {
     phase,
     currentStateId: stateId,
     drawnArrows: [],
-    pendingSource: null,
-    pickMessage: null,
+    ...NOTHING_PICKED,
     wrongCheckCount: 0,
     hintsShown: 0,
     lastAssessment: null,
@@ -150,8 +145,7 @@ export function startStepSession(
         ? "fishHook"
         : "pair",
     drawnArrows: [],
-    pendingSource: null,
-    pickMessage: null,
+    ...NOTHING_PICKED,
     wrongCheckCount: 0,
     hintsShown: 0,
     lastAssessment: null,
@@ -163,51 +157,25 @@ export function startStepSession(
   return enterState(blank, reaction.startStateId);
 }
 
-function withArrow(
-  session: StepSession,
-  source: ElectronLocus,
-  destination: ElectronLocus,
-): StepSession {
-  const curvedArrow: CurvedArrow = {
-    source,
-    destination,
-    electronsMoved: electronsMovedBy(session.arrowType),
-  };
-  return {
-    ...session,
-    drawnArrows: [...session.drawnArrows, curvedArrow],
-    pendingSource: null,
-    pickMessage: null,
-  };
-}
-
 export function tapPlace(session: StepSession, tapped: TappedPlace): StepSession {
   if (session.phase !== "drawing") {
     return session;
   }
-  const graph = currentGraph(session);
-  if (session.pendingSource === null) {
-    const sourcePick = tapToSourceLocus(graph, tapped, session.drawnArrows, session.arrowType);
-    return sourcePick.pickOutcome === "source"
-      ? { ...session, pendingSource: sourcePick.source, pickMessage: null }
-      : { ...session, pickMessage: sourcePick.refusalMessage };
-  }
-  const destinationPick = tapToDestinationLocus(
-    graph,
-    session.pendingSource,
+  const tap = tapWhilePicking(
+    currentGraph(session),
+    session,
     tapped,
     session.arrowType,
     session.drawnArrows,
   );
-  if (destinationPick.pickOutcome === "refused") {
-    return { ...session, pickMessage: destinationPick.refusalMessage };
-  }
-  return withArrow(session, session.pendingSource, destinationPick.destination);
+  return tap.tapOutcome === "arrow"
+    ? { ...session, ...NOTHING_PICKED, drawnArrows: [...session.drawnArrows, tap.curvedArrow] }
+    : { ...session, ...tap.progress };
 }
 
 /** Esc: drop the picked source. */
 export function cancelPick(session: StepSession): StepSession {
-  return { ...session, pendingSource: null, pickMessage: null };
+  return { ...session, ...NOTHING_PICKED };
 }
 
 function withArrows(session: StepSession, drawnArrows: readonly CurvedArrow[]): StepSession {

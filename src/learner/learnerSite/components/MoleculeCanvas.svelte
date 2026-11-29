@@ -2,9 +2,10 @@
   // Renders one state drawing (moleculeDrawing/state/stateDrawing.ts) as SVG: bonds, atom labels,
   // electron dots, annotations, curved arrows, and the pick targets the learner taps or reaches
   // with Tab and Enter. With a source picked (`destinations`, point and snap: docs/SPEC.md §3,
-  // item 10g) the place nearest the pointer is previewed as a ghost arrow, a new bond as a dashed
-  // line, and a click picks it; on touch every possible new bond is drawn as a faint dashed line
-  // and a tap picks the nearest place. Possible new bonds are keyboard targets too.
+  // item 10g) the place nearest the pointer is previewed as a ghost arrow, with the new bond it
+  // forms dashed, and a click or a touch tap picks the nearest place. Asked which atom forms a
+  // bond (issue #23), each forming atom has a badge ① ② (a keyboard target too) and each
+  // candidate new bond is drawn dashed, the one pointed at darker.
   // The editor may pass an `overlay` (its drag and show-H handles), drawn on top.
   import type { Snippet } from "svelte";
   import type { DrawnCurvedArrow } from "../../../drawing/moleculeDrawing/state/curvedArrowGeometry.js";
@@ -65,9 +66,8 @@
       ? hovered.place
       : null,
   );
-  const newBondPlaces = $derived(
-    (destinations ?? []).filter((place) => place.newBondLine !== null),
-  );
+  /** While asking which atom forms a bond: the forming atoms, each with its badge. */
+  const choicePlaces = $derived((destinations ?? []).filter((place) => place.choiceBadge !== null));
 
   /** The pointer in the drawing's own units; null where there is no layout (tests). */
   function drawingPoint(event: MouseEvent): Point | null {
@@ -90,8 +90,7 @@
     const element =
       event.target instanceof Element ? event.target.closest("[data-target-id]") : null;
     const targetId = element?.getAttribute("data-target-id") ?? null;
-    const all = [...drawing.pickTargets, ...newBondPlaces.map((place) => place.target)];
-    return all.find((target) => target.pickTargetId === targetId) ?? null;
+    return drawing.pickTargets.find((target) => target.pickTargetId === targetId) ?? null;
   }
 
   function onPointerDown(event: PointerEvent): void {
@@ -304,58 +303,77 @@
           }}
         />
       {/each}
-      {#each newBondPlaces as place (place.target.pickTargetId)}
-        <circle
-          class="hit new-bond-hit"
-          cx={place.target.center.x}
-          cy={place.target.center.y}
-          r={place.target.radius}
-          role="button"
-          tabindex="0"
-          aria-label={place.target.accessibleName}
-          data-target-id={place.target.pickTargetId}
-          onkeydown={(event) => {
-            activate(event, () => {
-              onPick(place.target);
-            });
-          }}
-        />
+      {#each choicePlaces as place (place.target.pickTargetId)}
+        {#if place.choiceBadge !== null}
+          <g
+            class="choice-badge"
+            class:lit={preview === place}
+            role="button"
+            tabindex="0"
+            aria-label={place.choiceBadge.accessibleName}
+            data-target-id={place.target.pickTargetId}
+            onkeydown={(event) => {
+              activate(event, () => {
+                onPick(place.target);
+              });
+            }}
+          >
+            <circle cx={place.choiceBadge.point.x} cy={place.choiceBadge.point.y} r="10" />
+            <text
+              x={place.choiceBadge.point.x}
+              y={place.choiceBadge.point.y}
+              text-anchor="middle"
+              dominant-baseline="central"
+            >
+              {place.choiceBadge.badgeText}
+            </text>
+          </g>
+        {/if}
       {/each}
     </g>
   {/if}
 
   {#if destinations !== null}
     <g aria-hidden="true">
-      {#if touchMode}
-        {#each newBondPlaces as place (place.target.pickTargetId)}
-          {#if place.newBondLine !== null}
+      {#each choicePlaces as place (place.target.pickTargetId)}
+        {#each place.options as option, position (position)}
+          {#if option.newBondLine !== null}
             <line
-              class="new-bond-line faint"
-              x1={place.newBondLine.start.x}
-              y1={place.newBondLine.start.y}
-              x2={place.newBondLine.end.x}
-              y2={place.newBondLine.end.y}
+              class="new-bond-line"
+              class:faint={preview !== place}
+              x1={option.newBondLine.start.x}
+              y1={option.newBondLine.start.y}
+              x2={option.newBondLine.end.x}
+              y2={option.newBondLine.end.y}
+            />
+          {/if}
+        {/each}
+      {/each}
+      {#if preview !== null && preview.choiceBadge === null}
+        {#each preview.options as option, position (position)}
+          {#if option.newBondLine !== null}
+            <line
+              class="new-bond-line"
+              x1={option.newBondLine.start.x}
+              y1={option.newBondLine.start.y}
+              x2={option.newBondLine.end.x}
+              y2={option.newBondLine.end.y}
             />
           {/if}
         {/each}
       {/if}
       {#if preview !== null}
-        {#if preview.newBondLine !== null}
-          <line
-            class="new-bond-line"
-            x1={preview.newBondLine.start.x}
-            y1={preview.newBondLine.start.y}
-            x2={preview.newBondLine.end.x}
-            y2={preview.newBondLine.end.y}
+        {@const [firstOption] = preview.options}
+        {#if firstOption !== undefined}
+          <!-- A place's options share the source and the atom tapped: one arrow. -->
+          <path
+            class="arrow preview"
+            d={firstOption.preview.pathData}
+            marker-end={firstOption.preview.electronsMoved === 2
+              ? "url(#arrowhead-pair)"
+              : "url(#arrowhead-fish-hook)"}
           />
         {/if}
-        <path
-          class="arrow preview"
-          d={preview.preview.pathData}
-          marker-end={preview.preview.electronsMoved === 2
-            ? "url(#arrowhead-pair)"
-            : "url(#arrowhead-fish-hook)"}
-        />
       {/if}
     </g>
   {/if}
