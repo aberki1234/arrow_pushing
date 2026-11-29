@@ -39,6 +39,8 @@ export interface RunRecord {
   readonly stepResults: readonly StepResult[];
   /** A checkpoint run's problem set, "<trackSlug>/<problemSetSlug>" (item 9c). */
   readonly problemSetRef?: string;
+  /** A Review play for a mistake retest: the mistake family it retested (SPEC §1 "Review"). */
+  readonly retestedMistakeFamily?: string;
 }
 
 export interface DailyResult {

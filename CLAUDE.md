@@ -42,7 +42,8 @@ Do not change agreed decisions without asking; update `docs/SPEC.md` and `docs/s
   - `drawing/`: `moleculeDrawing/` (state → SVG primitives and pick targets, curved-arrow geometry, the scheme).
   - `learner/`: `stepSession/` (taps → arrows, a run through a reaction, scoring, snapshots, feedback text),
     `learnerProgress/` (`localStorage` progress, export / import), `dailyPuzzle/` (today's puzzle, streak, share
-    text), `learnerStatistics/` (mastery, history, recurring feedback, the practice list), `learnTracks/` (Learn:
+    text), `learnerStatistics/` (mastery, history, recurring feedback, the practice list), `spacedReview/` (the
+    Review tab's schedule from the runs, review sittings and repeats), `learnTracks/` (Learn:
     done and mastered per set item, Next up, Next in set, the concept card's text), `siteData/` (loading the
     catalogue and reaction files), `learnerSite/` (Svelte 5 + Vite app; `make site` → `build/site/`, `make dev`).
   - `tooling/`: `chemistryToolkit/` (RDKit.js: atoms, 2D layout and coordinate seeding, a structure as written),

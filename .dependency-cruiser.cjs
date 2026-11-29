@@ -27,6 +27,7 @@ const tiersLowestFirst = [
       "learnerProgress",
       "dailyPuzzle",
       "learnerStatistics",
+      "spacedReview",
       "learnTracks",
       "siteData",
       "learnerSite",
