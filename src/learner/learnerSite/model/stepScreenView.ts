@@ -225,6 +225,36 @@ export function feedbackPanelText(session: StepSession): FeedbackText {
   };
 }
 
+/**
+ * The result line of the step action bar (issue #30): the feedback panel's heading and first
+ * paragraph, so on a phone, where the bar is pinned to the bottom of the screen, the learner sees
+ * what a check (or a refused tap) said without scrolling down to the panel.
+ */
+export interface StepActionBarResultLine {
+  readonly feedbackTone: FeedbackText["feedbackTone"];
+  readonly heading: string;
+  /** The panel's first paragraph; "" when it has none. */
+  readonly firstParagraph: string;
+}
+
+/**
+ * The step action bar's result line, or null while nothing has happened yet in the step (the
+ * panel's "Ready", which only repeats the instruction under the canvas).
+ */
+export function stepActionBarResultLineOf(session: StepSession): StepActionBarResultLine | null {
+  const nothingHappenedYet =
+    session.phase === "drawing" && session.pickMessage === null && session.lastAssessment === null;
+  if (nothingHappenedYet) {
+    return null;
+  }
+  const feedback = feedbackPanelText(session);
+  return {
+    feedbackTone: feedback.feedbackTone,
+    heading: feedback.heading,
+    firstParagraph: feedback.paragraphs[0] ?? "",
+  };
+}
+
 /** What a tap on a pick target means to the step session. */
 export function tappedPlaceOf(target: PickTarget): TappedPlace {
   const [first = 0, second = 0] = target.mapNumbers;

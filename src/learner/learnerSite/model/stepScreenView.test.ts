@@ -23,6 +23,7 @@ import {
   currentStateDrawing,
   drawingScaleOf,
   feedbackPanelText,
+  stepActionBarResultLineOf,
   stepCounterText,
   stepTiles,
 } from "./stepScreenView.js";
@@ -112,6 +113,48 @@ describe("feedback panel", () => {
     const complete = feedbackPanelText(sn2Done);
     expect(complete.heading).toBe("Mechanism complete");
     expect(complete.paragraphs[0]).toBe(sn2.reaction.mechanismSummary);
+  });
+});
+
+describe("step action bar result line (issue #30)", () => {
+  // The independent reference is the feedback panel: the line repeats its heading and first
+  // paragraph, and stays empty only while the panel says "Ready".
+  test("is empty before anything has happened in the step", () => {
+    expect(stepActionBarResultLineOf(aldolSession())).toBeNull();
+  });
+
+  test("a correct check gives the panel's heading and first paragraph", () => {
+    const checked = aldolFirstStepChecked();
+    const panel = feedbackPanelText(checked);
+    expect(stepActionBarResultLineOf(checked)).toEqual({
+      feedbackTone: "good",
+      heading: "Correct",
+      firstParagraph: panel.paragraphs[0],
+    });
+  });
+
+  test("a wrong check says what was wrong", () => {
+    // O1's lone pair onto Br3 is not the step: the panel says so and the bar repeats it.
+    const sn2 = startStepSession(exampleSessionReaction("sn2-hydroxide-bromomethane"));
+    const wrong = checkArrows([lonePair(1), atom(3)].reduce(tapPlace, sn2));
+    const result = stepActionBarResultLineOf(wrong);
+    expect(result?.feedbackTone).toBe("wrong");
+    expect(result?.heading).toBe(feedbackPanelText(wrong).heading);
+    expect(result?.firstParagraph).toBe(feedbackPanelText(wrong).paragraphs[0]);
+  });
+
+  test("a refused tap is shown, so the learner sees it next to the drawing", () => {
+    const refused = tapPlace(aldolSession(), atom(3));
+    expect(stepActionBarResultLineOf(refused)?.heading).toBe("Hold on");
+    expect(stepActionBarResultLineOf(refused)?.firstParagraph).toMatch(/lone pair/);
+  });
+
+  test("the end of the mechanism is shown", () => {
+    const sn2 = startStepSession(exampleSessionReaction("sn2-hydroxide-bromomethane"));
+    const sn2Done = continueToNextState(
+      checkArrows([lonePair(1), atom(2), bond(2, 3), atom(3)].reduce(tapPlace, sn2)),
+    );
+    expect(stepActionBarResultLineOf(sn2Done)?.heading).toBe("Mechanism complete");
   });
 });
 

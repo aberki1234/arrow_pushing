@@ -563,6 +563,65 @@ svg.mol {
     grid-template-columns: 1fr;
   }
 }
+/* The step action bar (issue #30): in the side column on a wide screen. On a phone the columns
+   stack, so it is pinned to the bottom of the screen with the result of the last check, and the
+   page gets room at its end for the bar at its tallest (two lines of result and the buttons). */
+.step-action-buttons {
+  flex-wrap: nowrap;
+}
+.step-action-result {
+  display: none;
+}
+@media (max-width: 860px) {
+  .step-action-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--line);
+  }
+  body:has(.step-action-bar) {
+    padding-bottom: 8rem;
+  }
+  .step-action-buttons {
+    max-width: 1120px;
+    margin: 0 auto;
+    gap: 6px;
+  }
+  /* Four buttons fit on one line at 360 px when their labels do not wrap. */
+  .step-action-buttons .btn {
+    white-space: nowrap;
+    padding-inline: 12px;
+  }
+  .step-action-result {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    max-width: 1120px;
+    margin: 0 auto 6px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .step-action-result b {
+    color: var(--ink);
+  }
+  .step-action-result.good b {
+    color: var(--good);
+  }
+  .step-action-result.wrong b {
+    color: var(--bad);
+  }
+  .step-action-result.plausible b,
+  .step-action-result.partial b {
+    color: var(--warn);
+  }
+}
 .canvas {
   padding: 8px 8px 4px;
 }

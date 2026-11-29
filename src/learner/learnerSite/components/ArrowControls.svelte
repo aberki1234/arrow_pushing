@@ -1,20 +1,15 @@
 <script lang="ts">
-  // The step's prompt, the arrow type, the arrows drawn, the hints and the step buttons.
+  // The step's prompt, the arrow type, the arrows drawn and the hints. The step buttons are in
+  // StepActionBar.svelte (issue #30).
   import { describeCurvedArrow } from "../../stepSession/arrowDescriptions.js";
   import type { ArrowType } from "../../stepSession/arrowPicking.js";
   import {
     DAILY_ATTEMPTS_PER_STEP,
-    HINT_TIER_COUNT,
     type StepSession,
-    checkArrows,
-    clearArrows,
-    continueToNextState,
     removeArrow,
     revealedArrows,
     setArrowType,
-    showNextHint,
     shownHintTexts,
-    undoArrow,
     hasLimitedAttempts,
   } from "../../stepSession/stepSession.js";
   import { stepCounterText } from "../model/stepScreenView.js";
@@ -137,70 +132,6 @@
       </ol>
     {/if}
   {/if}
-  <div class="row mt">
-    {#if drawing}
-      <button
-        class="btn sm"
-        type="button"
-        onclick={() => {
-          change(undoArrow(session));
-        }}
-      >
-        ↶ Undo
-      </button>
-      <button
-        class="btn sm"
-        type="button"
-        onclick={() => {
-          change(clearArrows(session));
-        }}
-      >
-        Clear
-      </button>
-      <button
-        class="btn sm"
-        type="button"
-        disabled={session.hintsShown >= HINT_TIER_COUNT}
-        onclick={() => {
-          update(showNextHint(session));
-        }}
-      >
-        💡 Hint {Math.min(session.hintsShown + 1, HINT_TIER_COUNT)}/{HINT_TIER_COUNT}
-      </button>
-      <span class="spacer"></span>
-      <button
-        class="btn primary"
-        type="button"
-        onclick={() => {
-          change(checkArrows(session));
-        }}
-      >
-        Check
-      </button>
-    {:else if session.phase === "stepCorrect" || session.phase === "stepMissed"}
-      <span class="spacer"></span>
-      <button
-        class={session.phase === "stepCorrect" ? "btn good" : "btn primary"}
-        type="button"
-        onclick={() => {
-          change(continueToNextState(session));
-        }}
-      >
-        Next step →
-      </button>
-    {:else if session.phase === "changeEvent"}
-      <span class="spacer"></span>
-      <button
-        class="btn primary"
-        type="button"
-        onclick={() => {
-          change(continueToNextState(session));
-        }}
-      >
-        Continue →
-      </button>
-    {/if}
-  </div>
   <div class="small muted" style="margin-top:6px">
     {hasLimitedAttempts(session.mode)
       ? `${session.mode === "daily" ? "Daily" : "Checkpoint"}: each wrong check and each hint ` +
