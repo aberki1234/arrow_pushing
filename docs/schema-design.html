@@ -452,6 +452,7 @@ atomSelector        := O1 | O* (any O) | @nucleophile (a role) | *</code></pre>
       <li>The name and the rule are what a learner reads (“This tested: &lt;name&gt;”, then the rule). Families are in the order a learner meets the ideas. <code>"retested": false</code> means falling for one of its wrong answers only brings the reaction back. Whether a wrong answer was marked “wrong” or “plausible” makes no difference.</li>
       <li>Tags stay as written in the reaction files; this file maps them. You reviewed it on 2026-11-29: 35 families covering all 265 tags.</li>
       <li><b>Lint</b> <span class="tag ok">built</span> (<code>make lint-mistake-families</code>): the schema; family slugs unique; no tag in two families (errors). A tag used by a published reaction but in no family is a <b>warning</b>, so a contributor's new tag doesn't block the build; until it is placed it isn't retested. A listed tag that no published reaction uses is also a warning.</li>
+      <li><b>In the catalogue</b> <span class="tag ok">built</span>: the site build reads the file (a lint error stops the build). The catalogue then lists the families (name, rule, whether retested; no tags), and each reaction says which of its wrong answers belong to which family. Older catalogues without them still work.</li>
     </ul>
 
     <h2 id="progress">7 · Learner progress (<code>localStorage</code>)</h2>

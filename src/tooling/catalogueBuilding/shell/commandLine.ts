@@ -4,7 +4,8 @@
  *
  * Command
  *   build FILE... --out FOLDER (--previous-catalogue FILE | --start-new-calendar)
- *         [--tracks-folder FOLDER] [--build-date YYYY-MM-DD] [--built-at YYYY-MM-DDTHH:MM:SSZ]
+ *         [--tracks-folder FOLDER] [--mistake-families FILE] [--build-date YYYY-MM-DD]
+ *         [--built-at YYYY-MM-DDTHH:MM:SSZ]
  *     Read and lint the published reaction files, check them against the previous catalogue,
  *     extend the daily calendar and write catalogue.json plus r/<slug>/<version>.<hash>.json into
  *     FOLDER (new or empty). Lint warnings are printed. Exit status 1 with
@@ -12,6 +13,9 @@
  *     --tracks-folder: the Learn track files (*.json, figures beside them), linted and compiled
  *     into the catalogue's tracks; figures are copied to t/<track slug>/. Without it, or if the
  *     folder does not exist, the catalogue has no tracks.
+ *     --mistake-families: content/mistakeFamilies.json (docs/schema-design.md §6.2), linted against
+ *     the tags of the given reactions (an error refuses the build); the catalogue then lists the
+ *     families and maps each entry's misconception ids to them. Without it, it has neither.
  *     --build-date and --built-at default to the current UTC date and time.
  * A malformed command prints the usage and exits with 2.
  */
@@ -28,6 +32,7 @@ import {
 } from "../assembly/publishedVersions.js";
 import { checkOutputFolderUsable, writeSite } from "../output/siteWriting.js";
 import { compileTracks, readTrackFolder } from "../assembly/trackCompiling.js";
+import { readMistakeFamiliesFile } from "../assembly/mistakeFamilyCompiling.js";
 
 const EXIT_SUCCESS = 0;
 const EXIT_FAILURE = 1; // the build refused
@@ -35,7 +40,8 @@ const EXIT_MALFORMED_COMMAND = 2;
 const USAGE =
   "usage: catalogue-building build FILE... --out FOLDER " +
   "(--previous-catalogue FILE | --start-new-calendar)\n" +
-  "       [--tracks-folder FOLDER] [--build-date YYYY-MM-DD] [--built-at YYYY-MM-DDTHH:MM:SSZ]";
+  "       [--tracks-folder FOLDER] [--mistake-families FILE] [--build-date YYYY-MM-DD]\n" +
+  "       [--built-at YYYY-MM-DDTHH:MM:SSZ]";
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const MOMENT_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
 
@@ -48,8 +54,23 @@ interface BuildCommand {
   readonly previousCataloguePath: string | undefined;
   /** undefined: no tracks. */
   readonly tracksFolder: string | undefined;
+  /** undefined: no mistake families. */
+  readonly mistakeFamiliesPath: string | undefined;
   readonly buildDate: string | undefined;
   readonly builtAt: string | undefined;
+}
+
+/** Every misconception tag of every given version (a run of an older version still names them). */
+function misconceptionTagsOf(publishedVersions: readonly PublishedVersion[]): Set<string> {
+  return new Set(
+    publishedVersions.flatMap((version) =>
+      Object.values(version.reactionDocument.stateIdToState).flatMap((state) =>
+        (state.misconceptions ?? []).flatMap((misconception) =>
+          misconception.misconceptionTag === undefined ? [] : [misconception.misconceptionTag],
+        ),
+      ),
+    ),
+  );
 }
 
 /** The moment as "YYYY-MM-DDTHH:MM:SSZ" in UTC, or "" for text that is no moment. */
@@ -80,6 +101,7 @@ function parsedBuildCommand(argumentTexts: readonly string[]): BuildCommand | un
         "previous-catalogue": { type: "string" },
         "start-new-calendar": { type: "boolean" },
         "tracks-folder": { type: "string" },
+        "mistake-families": { type: "string" },
         "build-date": { type: "string" },
         "built-at": { type: "string" },
       },
@@ -105,6 +127,7 @@ function parsedBuildCommand(argumentTexts: readonly string[]): BuildCommand | un
     outputFolder: values.out,
     previousCataloguePath: values["previous-catalogue"],
     tracksFolder: values["tracks-folder"],
+    mistakeFamiliesPath: values["mistake-families"],
     buildDate: values["build-date"],
     builtAt: values["built-at"],
   };
@@ -162,12 +185,21 @@ async function runBuild(command: BuildCommand, printLine: PrintLine): Promise<vo
       ? { trackDocuments: [], conceptFigureCopies: [] }
       : readTrackFolder(command.tracksFolder, publishedReactionSlugs, printLine);
   const tracks = compileTracks(trackDocuments, publishedReactionSlugs);
+  const mistakeFamilies =
+    command.mistakeFamiliesPath === undefined
+      ? undefined
+      : readMistakeFamiliesFile(
+          command.mistakeFamiliesPath,
+          misconceptionTagsOf(publishedVersions),
+          printLine,
+        );
   const catalogue = assembleCatalogue(
     publishedVersions,
     previousCatalogue,
     buildDate,
     builtAt,
     tracks,
+    mistakeFamilies,
   );
   writeSite(command.outputFolder, catalogue, publishedVersions, conceptFigureCopies);
 }

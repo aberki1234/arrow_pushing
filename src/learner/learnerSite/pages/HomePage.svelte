@@ -43,6 +43,7 @@
   import { loadSessionReaction } from "../io/reactionLoading.js";
   import ResultTiles from "../components/ResultTiles.svelte";
   import { siteRouteHash } from "../model/siteRoutes.js";
+  import { reviewDueLine, scheduleInputsOf } from "../model/reviewView.js";
   import {
     reactionVersionRef,
     splitReactionVersionRef,
@@ -67,6 +68,8 @@
   const firstTrack = $derived(catalogueTracks(catalogue)[0]);
   const rates = firstTryRates(progress, new Date());
   const lastPractice = runsNewestFirst(progress).find((run) => run.mode === "practice");
+  // SPEC §1 "Review": "N past mistakes to review" when something is due.
+  const reviewLine = $derived(reviewDueLine(scheduleInputsOf(catalogue, progress.runs), today));
   let puzzleStepCount: number | null = $state(null);
   let slugToInfo: ReadonlyMap<string, ReadonlyMap<string, MisconceptionInfo>> = $state.raw(
     new Map(),
@@ -202,6 +205,14 @@
         Start
       </a>
       <a class="small" href={learnHash()}>All tracks →</a>
+    </section>
+  {/if}
+
+  {#if reviewLine !== null}
+    <section class="card" aria-labelledby="review-heading">
+      <h2 id="review-heading">Review</h2>
+      <p>{reviewLine}</p>
+      <a class="btn primary" href="#/review">Review past mistakes →</a>
     </section>
   {/if}
 

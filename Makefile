@@ -64,7 +64,7 @@ lint-mistake-families:
 catalogue:
 	rm -rf build/site
 	$(CATALOGUE_BUILDING) build fixtures/reactions/*.json --out build/site --start-new-calendar \
-		--tracks-folder fixtures/tracks
+		--tracks-folder fixtures/tracks --mistake-families fixtures/mistake_families/mistakeFamilies.json
 
 # The learner site (src/learner/learnerSite, Vite): the app built into build/app/, then merged with a
 # fresh catalogue in build/site/ (open it with a static server, e.g. npx vite preview).

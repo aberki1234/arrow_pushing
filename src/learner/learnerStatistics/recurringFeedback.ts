@@ -9,6 +9,7 @@ import { type LearnerProgress, runsNewestFirst } from "../learnerProgress/learne
 import { GENERIC_RULE_ID_TO_HEADING } from "../stepSession/feedbackText.js";
 import type { SessionReaction } from "../stepSession/sessionReaction.js";
 import { splitReactionVersionRef } from "../../core/catalogue/reactionVersionRefs.js";
+import type { CatalogueMistakeFamily } from "../../core/catalogue/catalogueReading.js";
 
 export const RECURRING_ROW_LIMIT = 5;
 
@@ -74,6 +75,36 @@ interface GroupHead {
   readonly message: string;
 }
 
+/**
+ * The mistake family of a reaction's misconception, or null (SPEC §1 "Review": the Progress page
+ * groups recurring mistakes by family). Passed in by the page from the catalogue.
+ */
+export type MistakeFamilyNamer = (
+  reactionSlug: string,
+  misconceptionId: string,
+) => Pick<CatalogueMistakeFamily, "mistakeFamilySlug" | "name" | "rule"> | null;
+
+/** A misconception's row head by its mistake family, or null to fall back to its tag. */
+function familyHeadOf(
+  feedbackId: string,
+  mistakeFamilyOf: MistakeFamilyNamer | null,
+): GroupHead | null {
+  if (mistakeFamilyOf === null || !feedbackId.startsWith(MISCONCEPTION_PREFIX)) {
+    return null;
+  }
+  const [slug = "", misconceptionId = ""] = feedbackId
+    .slice(MISCONCEPTION_PREFIX.length)
+    .split("/");
+  const family = mistakeFamilyOf(slug, misconceptionId);
+  return family === null
+    ? null
+    : {
+        groupKey: `family:${family.mistakeFamilySlug}`,
+        heading: family.name,
+        message: family.rule,
+      };
+}
+
 function groupHeadOf(
   feedbackId: string,
   slugToMisconceptionInfo: ReadonlyMap<string, ReadonlyMap<string, MisconceptionInfo>>,
@@ -114,6 +145,7 @@ export function recurringFeedback(
   progress: LearnerProgress,
   slugToMisconceptionInfo: ReadonlyMap<string, ReadonlyMap<string, MisconceptionInfo>>,
   onlySlug: string | null = null,
+  mistakeFamilyOf: MistakeFamilyNamer | null = null,
 ): RecurringFeedbackRow[] {
   const keyToRow = new Map<string, MutableRow>();
   for (const run of runsNewestFirst(progress)) {
@@ -122,7 +154,9 @@ export function recurringFeedback(
       continue;
     }
     for (const feedbackId of run.stepResults.flatMap((stepResult) => stepResult.feedbackIdsShown)) {
-      const head = groupHeadOf(feedbackId, slugToMisconceptionInfo);
+      const head =
+        familyHeadOf(feedbackId, mistakeFamilyOf) ??
+        groupHeadOf(feedbackId, slugToMisconceptionInfo);
       const row = keyToRow.get(head.groupKey) ?? {
         head,
         count: 0,

@@ -4,6 +4,7 @@
  *   #/daily                             today's daily puzzle
  *   #/practice[?type=…&difficulty=…&status=…&search=…]   the practice list and its filters
  *   #/progress                          the learner's progress
+ *   #/review                            Review: past mistakes on a spaced schedule (SPEC §1)
  *   #/about                             the source code, the licences and the credits
  *   #/play/<slug>@<version>             play a reaction version in practice mode
  *   #/learn[/<track>[/<problem set>[/<reaction slug>]]]   the Learn tracks, a track, a problem
@@ -14,6 +15,7 @@ export type SiteRoute =
   | { readonly routeName: "home" }
   | { readonly routeName: "daily" }
   | { readonly routeName: "progress" }
+  | { readonly routeName: "review" }
   | { readonly routeName: "about" }
   | { readonly routeName: "practice"; readonly practiceQuery: string }
   | { readonly routeName: "play"; readonly reactionVersionRef: string }
@@ -29,6 +31,7 @@ export type SiteRoute =
 
 const DAILY_HASH = "#/daily";
 const PROGRESS_HASH = "#/progress";
+const REVIEW_HASH = "#/review";
 const ABOUT_HASH = "#/about";
 const PRACTICE_HASH = "#/practice";
 const PLAY_HASH_PATTERN = /^#\/play\/([a-z0-9]+(?:-[a-z0-9]+)*@[1-9][0-9]*)$/;
@@ -55,6 +58,9 @@ export function parseSiteRoute(locationHash: string): SiteRoute {
   if (locationHash === PROGRESS_HASH) {
     return { routeName: "progress" };
   }
+  if (locationHash === REVIEW_HASH) {
+    return { routeName: "review" };
+  }
   if (locationHash === ABOUT_HASH) {
     return { routeName: "about" };
   }
@@ -79,6 +85,8 @@ export function siteRouteHash(route: SiteRoute): string {
       return DAILY_HASH;
     case "progress":
       return PROGRESS_HASH;
+    case "review":
+      return REVIEW_HASH;
     case "about":
       return ABOUT_HASH;
     case "practice":

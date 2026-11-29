@@ -9,6 +9,7 @@
   import ProblemSetPage from "../pages/ProblemSetPage.svelte";
   import PracticePage from "../pages/PracticePage.svelte";
   import ProgressPage from "../pages/ProgressPage.svelte";
+  import ReviewPage from "../pages/ReviewPage.svelte";
   import SiteHeader from "./SiteHeader.svelte";
   import StepScreen from "../workspaces/StepScreen.svelte";
   import TrackPage from "../pages/TrackPage.svelte";
@@ -86,6 +87,8 @@
         <PracticePage {catalogue} practiceQuery={route.practiceQuery} />
       {:else if route.routeName === "progress"}
         <ProgressPage {catalogue} />
+      {:else if route.routeName === "review"}
+        <ReviewPage {catalogue} />
       {:else}
         <HomePage {catalogue} />
       {/if}

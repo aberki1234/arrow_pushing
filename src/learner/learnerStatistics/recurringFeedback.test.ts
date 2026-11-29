@@ -62,6 +62,24 @@ test("rows: counted, grouped by tag, headed plainly, most frequent first", () =>
   expect(oxygen?.heading).toBe("Oxygen attack");
 });
 
+test("with mistake families, misconceptions are grouped and named by family", () => {
+  // Both misconceptions belong to one family here: 2 falls in SN2 + 1 in the aldol = 3.
+  const family = {
+    mistakeFamilySlug: "bond-to-the-electron-poor-atom",
+    name: "Bond to the electron-poor atom",
+    rule: "A nucleophile bonds to an electron-poor atom.",
+    retested: true,
+  };
+  const rows = recurringFeedback(exampleProgress(), new Map(), null, () => family);
+  expect(rows[0]).toMatchObject({
+    groupKey: "family:bond-to-the-electron-poor-atom",
+    heading: "Bond to the electron-poor atom",
+    message: "A nucleophile bonds to an electron-poor atom.",
+    count: 3,
+    reactionSlugs: [SN2, "aldol-addition-base"],
+  });
+});
+
 test("rows for one reaction only, for the finished view", () => {
   const rows = recurringFeedback(exampleProgress(), new Map(), "aldol-addition-base");
   expect(rows.map((row) => row.groupKey)).toEqual([

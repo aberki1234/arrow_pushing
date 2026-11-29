@@ -3,7 +3,11 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { beforeEach, describe, expect, it } from "vitest";
-import { exampleReactionPath, exampleReactionPaths } from "../../../testSupport/fixtureFiles.js";
+import {
+  exampleReactionPath,
+  exampleReactionPaths,
+  fixturesFolderPath,
+} from "../../../testSupport/fixtureFiles.js";
 import {
   copyExampleReaction,
   leaveOneHintTier,
@@ -280,4 +284,44 @@ describe("tracks", () => {
     ]);
     expect(lastLine).toMatch(/^error track-file-has-lint-errors: .*broken\.json/);
   });
+});
+
+// mistake families (docs/schema-design.md §6.2)
+const EXAMPLE_MISTAKE_FAMILIES_PATH = join(
+  fixturesFolderPath(),
+  "mistake_families",
+  "mistakeFamilies.json",
+);
+
+it("--mistake-families puts the families and each entry's map in the catalogue", async () => {
+  const outputFolder = join(folder, "site");
+  const exitStatus = await build(
+    exampleReactionPaths(),
+    outputFolder,
+    "--start-new-calendar",
+    "--mistake-families",
+    EXAMPLE_MISTAKE_FAMILIES_PATH,
+    ...FIXED_TIMES,
+  );
+  expect(exitStatus).toBe(0);
+  expect(printedLines).toEqual([]);
+  const catalogue = readJsonFile(join(outputFolder, "catalogue.json"));
+  expect(catalogueSchemaViolationPaths(catalogue)).toEqual([]);
+  expect(catalogue.mistakeFamilies).toHaveLength(8);
+});
+
+it("a mistake-families file with a lint error refuses the build", async () => {
+  const brokenPath = join(folder, "mistakeFamilies.json");
+  writeFileSync(brokenPath, JSON.stringify({ formatVersion: 1, mistakeFamilies: [] }));
+  const outputFolder = join(folder, "site");
+  const lastLine = await refusedBuild(outputFolder, [
+    "build",
+    ...exampleReactionPaths(),
+    "--out",
+    outputFolder,
+    "--start-new-calendar",
+    "--mistake-families",
+    brokenPath,
+  ]);
+  expect(lastLine).toMatch(/^error mistake-families-not-valid: /);
 });

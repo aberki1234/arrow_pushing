@@ -626,6 +626,11 @@ groups every **misconception tag** into a named **mistake family**, which the Re
   `misconception-tag-in-no-family` (warning: a tag used by any version of a published reaction that no family lists;
   a warning so that a contributor's new tag does not block the build, and until it is placed it makes no mistake
   retest), `misconception-tag-not-published` (warning).
+* **In the catalogue** (built 2026-11-29, `--mistake-families FILE`, also in the deploy workflow and `make catalogue`;
+  a lint error refuses the build as `mistake-families-not-valid`): a top-level `mistakeFamilies` list (slug, name,
+  rule, `retested` written out, no tags) and, on each entry, `misconceptionIdToMistakeFamilySlug` for its latest
+  version's misconceptions whose tag is in a family. Both are optional, so older catalogues still read; the learner
+  site turns them into the schedule's lookup (`learner/spacedReview/catalogueMistakeFamilies.ts`).
 
 ## 7. Learner progress (`localStorage`, key `arrowpush.progress`)
 

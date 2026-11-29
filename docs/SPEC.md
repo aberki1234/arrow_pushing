@@ -37,7 +37,7 @@ next state, with origin/verdict tracking.
     finished) and a **mechanism puzzle week** (one to three surprising literature transformations). Weeks come from
     the frozen calendar like the daily; earlier weeks stay playable in an archive. Content and open details:
     `docs/curriculum.md` "Challenges".
-  - **Review (decided 2026-11-29, issue #24, not yet built; terms in `docs/schema-design.md` §0):** a tab that
+  - **Review (decided 2026-11-29, issue #24; built 2026-11-29: `learner/spacedReview/`, `pages/ReviewPage.svelte`; terms in `docs/schema-design.md` §0):** a tab that
     brings the learner's **past mistakes** back on a spaced schedule (**spaced review**). Agreed with the owner after
     the prototypes and a grilling session, 2026-11-29.
     - **Two kinds of spaced-review item, one mixed queue** (no choice between them, to avoid choice paralysis). A

@@ -14,6 +14,7 @@ import {
   type DailyResult,
   type LearnerProgress,
   type ProgressStorage,
+  type RunRecord,
   clearDailyInProgress,
   readDailyInProgress,
   readProgress,
@@ -51,6 +52,13 @@ export type RunSetting =
       readonly runMode: "daily";
       /** Today's puzzle, fixed when the run is loaded: it counts for the day it started. */
       readonly puzzle: DailyPuzzle;
+    }
+  | {
+      /** A Review play (SPEC §1 "Review"): practice rules, no related reactions. */
+      readonly runMode: "spacedReview";
+      readonly reactionVersionRef: string;
+      /** The mistake family a mistake-retest play is for, recorded on the run; null for a redo. */
+      readonly retestedMistakeFamily: string | null;
     };
 
 export interface RunDependencies {
@@ -215,7 +223,10 @@ export function runAfterStep(
     saveUnfinishedDaily(playing, dependencies);
     return playing;
   }
-  const record = runRecordOf(next, run.startedAt, problemSetRefOf(run.setting));
+  const record = withRetestedMistakeFamily(
+    runRecordOf(next, run.startedAt, problemSetRefOf(run.setting)),
+    run.setting,
+  );
   const dailyResult =
     run.setting.runMode === "daily" ? dailyResultOf(run.setting.puzzle, record) : null;
   const before = readProgress(dependencies.storage);
@@ -242,6 +253,13 @@ export function runAfterStep(
 
 function problemSetRefOf(setting: RunSetting): string | null {
   return setting.runMode === "checkpoint" ? setting.problemSetRef : null;
+}
+
+/** A mistake-retest play's run records the family it retested (spacingSchedule.ts reads it). */
+function withRetestedMistakeFamily(record: RunRecord, setting: RunSetting): RunRecord {
+  return setting.runMode === "spacedReview" && setting.retestedMistakeFamily !== null
+    ? { ...record, retestedMistakeFamily: setting.retestedMistakeFamily }
+    : record;
 }
 
 /** Related reactions are offered only for a practice run played outside a problem set. */
