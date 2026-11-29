@@ -6,7 +6,8 @@
  *
  * Rules, for a source bond A–B and a new bond from B to an atom Y (and likewise from A):
  *   - Y must be able to take a bond (canTakeBond): electron-poor, positively charged (P⁺ of an
- *     ylide), with a π bond to give up, a radical, an H on O, N, S or a halogen (passed across),
+ *     ylide), with a π bond to give up, a radical, an H on O, N, S or a halogen (passed across)
+ *     or a hydride on B, Al, Si or Sn (passed across: hydroboration drawn from the π bond),
  *     or bonded to a leaving group (O, S or a halogen). So a methyl carbon or water's oxygen is
  *     never offered.
  *   - Y in another molecule: kept.
@@ -41,6 +42,8 @@ const VALENCE_ELECTRONS: ReadonlyMap<string, number> = new Map([
 ]); // prettier-ignore
 /** An H bonded to one of these can be passed across to a new bond. */
 const PROTON_DONOR_ELEMENTS = new Set(["N", "O", "S", "F", "Cl", "Br", "I"]);
+/** An H bonded to one of these is a hydride that can be passed across (borane, an alane). */
+const HYDRIDE_DONOR_ELEMENTS = new Set(["B", "Al", "Si", "Sn"]);
 /** A bond from an atom to one of these can break as the atom takes a new bond. */
 const LEAVING_GROUP_ELEMENTS = new Set(["O", "S", "F", "Cl", "Br", "I"]);
 const SMALLEST_RING_CLOSURE_DISTANCE = 4;
@@ -121,13 +124,14 @@ function elementOf(graph: StateGraph, mapNumber: number): string {
 }
 
 /**
- * Whether an H can be passed to a new bond: on O, N, S or a halogen, or an acidic C–H (its carbon
- * next to a π bond or a positive atom: an α-H, the CH of a phosphonium salt).
+ * Whether an H can be passed to a new bond: on O, N, S or a halogen, a hydride on B, Al, Si or Sn,
+ * or an acidic C–H (its carbon next to a π bond or a positive atom: an α-H, the CH of a
+ * phosphonium salt).
  */
 function isTransferableHydrogen(graph: StateGraph, hydrogen: number): boolean {
   return neighboursOf(graph, hydrogen).some((carrier) => {
     const element = elementOf(graph, carrier);
-    if (PROTON_DONOR_ELEMENTS.has(element)) {
+    if (PROTON_DONOR_ELEMENTS.has(element) || HYDRIDE_DONOR_ELEMENTS.has(element)) {
       return true;
     }
     return (

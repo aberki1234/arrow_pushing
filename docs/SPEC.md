@@ -135,7 +135,7 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
     π bond or a positive atom) can take a bond; a proton passed across within one molecule is offered however it
     is drawn.
   - **Fixes from the SEAr review (2026-11-26):** a new bond is offered only to an atom that can take one
-    (electron-poor, with a π bond to give up, a radical, an H on O/N/S/halogen, or bonded to O, S or a halogen),
+    (electron-poor, with a π bond to give up, a radical, an H on O/N/S/halogen or a hydride on B/Al/Si/Sn, or bonded to O, S or a halogen),
     so no ghosts to a methyl carbon; pointing at the **far atom** of a new bond (the acylium carbon) picks that bond,
     from the nearer end of the source bond, while an atom that is a destination itself keeps its meaning. **A drawn H
     no longer breaks symmetry:** results are also compared with drawn hydrogens folded into hydrogen counts, so
