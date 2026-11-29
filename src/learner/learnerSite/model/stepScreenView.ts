@@ -3,6 +3,7 @@
  * canvas, the feedback panel and the drawing of the current state. Pure, so the Svelte
  * components only render it.
  */
+import { formingAtomChoicePrompt } from "../../stepSession/arrowDescriptions.js";
 import { graphOf } from "../../../core/attemptAssessment/preparedReaction.js";
 import { reactionScale } from "../../../drawing/moleculeDrawing/shared/drawingLayout.js";
 import {
@@ -143,10 +144,12 @@ export function canvasInstruction(session: StepSession): string {
     case "stereoQuestion":
       return "Tap each highlighted centre to switch between a wedge and a dash, then check.";
     case "drawing":
+      if (session.formingAtomChoice !== null) {
+        return formingAtomChoicePrompt(session.formingAtomChoice);
+      }
       return session.pendingSource === null
         ? "Choose a source of electrons: a lone pair, a bond or an unpaired electron."
-        : "Now point at where the electrons go: an atom, a bond, or the dashed line of a new " +
-            "bond. Esc cancels.";
+        : "Now tap where the electrons go: an atom or a bond. Esc cancels.";
   }
 }
 
@@ -225,7 +228,7 @@ export function feedbackPanelText(session: StepSession): FeedbackText {
 /** What a tap on a pick target means to the step session. */
 export function tappedPlaceOf(target: PickTarget): TappedPlace {
   const [first = 0, second = 0] = target.mapNumbers;
-  return target.targetKind === "bond" || target.targetKind === "newBond"
+  return target.targetKind === "bond"
     ? { placeKind: target.targetKind, mapNumbers: [first, second] }
     : { placeKind: target.targetKind, mapNumber: first };
 }
@@ -242,5 +245,6 @@ export function destinationsOf(
     source: session.pendingSource,
     arrowType: session.arrowType,
     drawnArrows: session.drawnArrows,
+    formingAtomChoice: session.formingAtomChoice,
   });
 }

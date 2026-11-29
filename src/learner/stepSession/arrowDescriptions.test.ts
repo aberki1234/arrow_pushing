@@ -1,7 +1,11 @@
 /** Tests for arrowDescriptions.ts. */
 import { expect, test } from "vitest";
-import { parseCurvedArrow } from "../../core/arrowNotation/curvedArrowNotation.js";
-import { describeCurvedArrow } from "./arrowDescriptions.js";
+import {
+  parseCurvedArrow,
+  parseElectronLocus,
+} from "../../core/arrowNotation/curvedArrowNotation.js";
+import type { FormingAtomChoice } from "./arrowPicking.js";
+import { describeCurvedArrow, formingAtomChoicePrompt } from "./arrowDescriptions.js";
 
 test.each([
   ["lp O1 -> σ O1-C2", "lone pair on O1 → new bond O1–C2"],
@@ -12,4 +16,18 @@ test.each([
   ["σ H2-C3 ~> rad C3", "bond H2–C3 ⇀ unpaired electron on C3"],
 ])("%s", (notation, expected) => {
   expect(describeCurvedArrow(parseCurvedArrow(notation))).toBe(expected);
+});
+
+test("the forming atom question names the atom bonded to by element, as learners see it", () => {
+  const choice: FormingAtomChoice = {
+    targetMapNumber: 4,
+    options: [
+      { formingMapNumber: 1, destination: parseElectronLocus("σ C1-H4") },
+      { formingMapNumber: 2, destination: parseElectronLocus("σ C2-H4") },
+    ],
+  };
+  // Learners see no map numbers: the badges ① ② say which atom is which.
+  expect(formingAtomChoicePrompt(choice)).toBe(
+    "Which atom forms the new bond to H? Tap ① or ②. Esc cancels.",
+  );
 });

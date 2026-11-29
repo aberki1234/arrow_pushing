@@ -130,7 +130,8 @@ Examples: SN2 is `lp O1 -> σ O1-C2`, `σ C2-Br3 -> lp Br3`. H-abstraction is `r
 * Misconception *patterns* (wildcards, roles, §5.2) are a separate grammar, parsed in build item 4.
 
 **Where the electrons can go** (the arrow layer's one model; rewritten 2026-11-26 in the coherence pass). The learner
-picks a source locus, then a **place**: an atom, a bond, or a **new bond** (drawn dashed between two atoms). One pure
+picks a source locus, then a **place**: an atom or a bond (a new bond is no place of its own since 2026-11-29, issue
+#23: it is chosen by its atom, below). One pure
 function, `tapToDestinationLocus(state, source, place, arrowType, drawnArrows)` in `src/learner/stepSession/arrowPicking.ts`,
 says what a place means, **however it was chosen** (tap, keyboard, or pointing: `destinationTargets.ts` lays the
 same places out on the drawing and picks the nearest to the pointer). Learner screen and Create share it.
@@ -143,8 +144,9 @@ same places out on the drawing and picks the nearest to the pointer). Learner sc
 | bond A–B | atom A or B | `lp A` / `lp B` (`rad` for a fish-hook) |
 | bond A–B | bond B–C | `π B-C` |
 | bond A–B | atom Y bonded to exactly one end (A) | **the 1,2-shift `σ B-Y`** if one is offered onto Y; otherwise `π A-Y` |
-| bond A–B | atom Y bonded to neither or both | refused: point at the new bond (or the bond) instead |
-| bond A–B | new bond A–Y or B–Y | `σ`, if offered (below); otherwise refused |
+| bond A–B | atom Y bonded to neither, a new bond offered from one end | that `σ` new bond |
+| bond A–B | atom Y bonded to neither, new bonds offered from both ends | a **forming atom choice**: A and B get badges ① ②, and the next tap on A or B (`chosenFormingAtom`) gives `σ A-Y` or `σ B-Y`; any other tap is a fresh destination tap |
+| bond A–B | atom Y bonded to both, or with no new bond offered | refused |
 
 **Which new bonds are offered** (`newBondDestinations.ts`; only for bond sources), from A (or B) to Y:
 * Y must be able to take a bond: electron-poor (C, N, O, B, Al short of an octet, or losing a σ bond to an arrow
@@ -154,9 +156,10 @@ same places out on the drawing and picks the nearest to the pointer). Learner sc
   electron-poor Y or one with a **single** bond to a leaving group (C–Br, C–OH₂⁺, O–O; not C=O). Three bonds away:
   never. Four or more: a ring closure.
 * Nothing from an H a drawn arrow already bonds elsewhere; no bond a drawn arrow already gave its pair.
-* On the drawing (`destinationTargets.ts`): new bonds to another molecule, to an H, and 1,2-shifts are always shown;
-  ring closures only within 2.1 bond lengths. A place is anchored at its atom, its bond's midpoint, or a new bond's
-  midpoint and far atom; the nearest within 0.8 bond lengths wins, atoms and bonds before new bonds.
+* On the drawing (`destinationTargets.ts`): each atom or bond place carries its options (one, or one per forming
+  atom); during a choice the places are the forming atoms with their badges. A place is anchored at its atom or its
+  bond's midpoint; the nearest within 0.8 bond lengths wins. A new bond is drawn dashed only in a preview. (Until
+  2026-11-29 new bonds were places of their own, dashed lines with a 2.1-bond-length limit for ring closures.)
 
 **Guards.** The order the arrows are drawn in never matters: a test tries every order of every step of the examples,
 and the drawability check (`check_drawable.ts --all-orders`, used when drafting) does the same for all content.
@@ -951,6 +954,14 @@ RDKit (RDKit.js) on every valid SMILES case and every example state (`src/toolin
      state (`pendingDestinationOptions`, `chooseDestination`) is gone from the session and Create's arrow drawing.
      Checked in headless Chromium on the aldol: hover preview with the dashed C3–C9, a touch tap on its middle
      drawing "π C3=C5 → new bond C3–C9", faint lines after a touch.
+   * **10g revised 2026-11-29 (issue #23).** Which atom forms the bond: `arrowPicking` gives a tap on an atom either
+     end of a source bond could bond to the outcome `formingAtomChoice` (options in the source's atom order), and
+     `chosenFormingAtom` / `tapToDestinationDuringChoice` finish it; the learner session and Create's arrow drawing
+     keep `formingAtomChoice`; `destinationTargets` places carry `options` and, during a choice, `choiceBadge`;
+     `arrowDescriptions.formingAtomChoicePrompt` is the question; `MoleculeCanvas.svelte` draws the badges (Tab
+     targets) and the candidate bonds. The `newBond` pick target and tapped place, `NEW_BOND_REACH` and the touch
+     lines are gone. Tests: propene + HBr on its published layout, every authored arrow of the examples in any order
+     through choices.
    * **10h Done 2026-11-26.** Structure editor: Ketcher in Create (decided 2026-11-26 from the prototype comparing Ketcher 3.21,
      Apache-2.0, with Kekule.js 1.0.4, MIT: only Ketcher kept the map numbers through a round trip; it kept wedges,
      coordinates and our mapped SMILES too; about 29 MB, loaded only in Create). Chemweave (GPL-3.0) for ideas only.

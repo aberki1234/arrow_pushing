@@ -49,16 +49,21 @@ describe("arrow drawing", () => {
     expect(drawing.pickMessage).toContain("Start from electrons");
   });
 
-  it("forms a new bond picked as itself, and refuses an atom bonded to neither", () => {
-    // The enolate's C=C π electrons can bond C9 to either C3 or C5: the author points at one.
+  it("asks which atom forms a new bond either end could form, as the learner is asked", () => {
+    // The enolate's C=C π electrons can bond C9 to either C3 or C5: the author taps C9, then C3.
     const aldol = exampleReaction("aldol-addition-base.json");
     let drawing = startArrowDrawing(aldol, "enolate-and-aldehyde");
     drawing = tapPlace(drawing, { placeKind: "bond", mapNumbers: [3, 5] });
-    const refused = tapPlace(drawing, { placeKind: "atom", mapNumber: 9 });
-    expect(refused.pickMessage).toContain("dashed line");
-    const drawn = tapPlace(refused, { placeKind: "newBond", mapNumbers: [3, 9] });
-    expect(drawn.drawnArrows).toHaveLength(1);
+    const asking = tapPlace(drawing, { placeKind: "atom", mapNumber: 9 });
+    expect(asking.formingAtomChoice?.options.map((option) => option.formingMapNumber)).toEqual([
+      3, 5,
+    ]);
+    expect(asking.drawnArrows).toEqual([]);
+    const drawn = tapPlace(asking, { placeKind: "atom", mapNumber: 3 });
+    expect(printed(drawn)).toEqual(["π C3-C5 -> σ C3-C9"]);
     expect(drawn.pendingSource).toBeNull();
+    expect(drawn.formingAtomChoice).toBeNull();
+    expect(cancelPick(asking).formingAtomChoice).toBeNull();
   });
 });
 

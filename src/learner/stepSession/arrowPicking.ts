@@ -12,16 +12,18 @@
  *   lp/rad on X   atom X: refused; atom Y not bonded to X: σ X-Y; atom Y bonded to X, or the
  *                 bond X–Y: π X-Y; any other bond: refused
  *   bond A–B      atom A or B: lp (rad for a fish-hook) on it; a bond B–C: π B-C; the bond A–B
- *                 itself or a bond touching neither: refused; atom Y: π if exactly one of A and B
- *                 is bonded to Y, otherwise refused: a new bond from A or B is picked as itself,
- *                 the dashed line between its two atoms (point and snap, decided 2026-11-26,
- *                 item 10g; newBondDestinations.ts lists them). This replaces the "which atom
- *                 forms the bond?" menu (2026-11-25) and the 10f shift menu.
- *   new bond X–Y  σ X-Y, if newBondDestinations.ts offers it (else refused)
- * An atom a 1,2-shift from the source bond lands on means that shift (the π bond to it is chosen
- * as the bond itself); every way of choosing a place (tap, keyboard, pointer) goes through
- * destinationDecision, so a place means the same thing however it is chosen.
- * Tapping a lone pair or an unpaired electron as a destination means tapping its atom.
+ *                 itself or a bond touching neither: refused; atom Y bonded to exactly one end
+ *                 (A): the 1,2-shift σ B-Y if one is offered onto Y, otherwise π A-Y; atom Y
+ *                 bonded to neither: the new bond to Y that newBondDestinations.ts offers.
+ * Which atom forms the bond (issue #23, decided 2026-11-29, replacing the dashed new-bond places
+ * of item 10g): when new bonds to Y are offered from both A and B, the tap on Y is a forming atom
+ * choice. The learner then taps A or B (shown with badges ① ②): chosenFormingAtom() says which
+ * new bond that tap means. Before, a new bond was pointed at as its own dashed line, and pointing
+ * at Y picked the shorter one: in propene + HBr the H is drawn above the central carbon, so the
+ * CH₂ end could hardly be chosen.
+ * Every way of choosing a place (tap, keyboard, pointer) goes through destinationDecision, so a
+ * place means the same thing however it is chosen. Tapping a lone pair or an unpaired electron as
+ * a destination means tapping its atom.
  */
 import type {
   AtomLabel,
@@ -39,19 +41,46 @@ export type TappedPlace =
   | { readonly placeKind: "atom"; readonly mapNumber: number }
   | { readonly placeKind: "lonePair"; readonly mapNumber: number }
   | { readonly placeKind: "unpairedElectron"; readonly mapNumber: number }
-  | { readonly placeKind: "bond"; readonly mapNumbers: readonly [number, number] }
-  | { readonly placeKind: "newBond"; readonly mapNumbers: readonly [number, number] };
-
-/** A tapped atom, lone pair, unpaired electron or bond: what is drawn. */
-type DrawnPlace = Exclude<TappedPlace, { readonly placeKind: "newBond" }>;
+  | { readonly placeKind: "bond"; readonly mapNumbers: readonly [number, number] };
 
 export type SourcePick =
   | { readonly pickOutcome: "source"; readonly source: ElectronLocus }
   | { readonly pickOutcome: "refused"; readonly refusalMessage: string };
 
+/** One way a tapped atom can be bonded to: from this source atom, giving this destination. */
+export interface FormingAtomOption {
+  readonly formingMapNumber: number;
+  readonly destination: ElectronLocus;
+}
+
+/** A tapped atom either end of the source bond could bond to: the learner taps one of them. */
+export interface FormingAtomChoice {
+  readonly targetMapNumber: number;
+  readonly options: readonly FormingAtomOption[];
+}
+
 export type DestinationPick =
   | { readonly pickOutcome: "destination"; readonly destination: ElectronLocus }
+  | { readonly pickOutcome: "formingAtomChoice"; readonly formingAtomChoice: FormingAtomChoice }
   | { readonly pickOutcome: "refused"; readonly refusalMessage: string };
+
+/**
+ * The new bond a tap chooses while the learner is asked which atom forms it: the option whose
+ * forming atom was tapped (or a lone pair or unpaired electron on it), or null for any other
+ * place, which the caller treats as a fresh destination tap.
+ */
+export function chosenFormingAtom(
+  formingAtomChoice: FormingAtomChoice,
+  tapped: TappedPlace,
+): ElectronLocus | null {
+  if (tapped.placeKind === "bond") {
+    return null;
+  }
+  const chosen = formingAtomChoice.options.find(
+    (option) => option.formingMapNumber === tapped.mapNumber,
+  );
+  return chosen?.destination ?? null;
+}
 
 export function electronsMovedBy(arrowType: ArrowType): 1 | 2 {
   return arrowType === "pair" ? 2 : 1;
@@ -63,8 +92,7 @@ const UNPAIRED_NEEDS_FISH_HOOK =
   "An unpaired electron moves on its own: switch to the fish-hook arrow (⇀).";
 const BOND_EMPTY = "This bond has no electrons left to move in this step.";
 const NOT_TO_ITSELF = "An arrow cannot end where it starts. Tap another atom or a bond.";
-const PICK_THE_NEW_BOND =
-  "For a new bond, point at the dashed line between the two atoms that bond.";
+const NO_BOND_TO_ATOM = "These electrons cannot form a bond to that atom in this step.";
 const NOT_NEXT_TO_SOURCE =
   "Electrons move to a neighbouring place: an atom, or a bond that touches where they start.";
 
@@ -122,7 +150,7 @@ export function tapToSourceLocus(
     pickOutcome: "refused",
     refusalMessage,
   });
-  if (tapped.placeKind === "atom" || tapped.placeKind === "newBond") {
+  if (tapped.placeKind === "atom") {
     return refused(START_FROM_ELECTRONS);
   }
   if (tapped.placeKind === "lonePair") {
@@ -149,7 +177,7 @@ export function tapToSourceLocus(
 function fromAtomSource(
   graph: StateGraph,
   sourceAtom: number,
-  tapped: DrawnPlace,
+  tapped: TappedPlace,
 ): DestinationPick {
   const refused = (refusalMessage: string): DestinationPick => ({
     pickOutcome: "refused",
@@ -172,12 +200,13 @@ function fromAtomSource(
   };
 }
 
+/** What a bond or one of the source's own atoms means; any other atom is null (atomMeanings). */
 function fromBondSource(
   graph: StateGraph,
   [first, second]: readonly [number, number],
-  tapped: DrawnPlace,
+  tapped: TappedPlace,
   arrowType: ArrowType,
-): DestinationPick {
+): DestinationPick | null {
   const refused = (refusalMessage: string): DestinationPick => ({
     pickOutcome: "refused",
     refusalMessage,
@@ -201,16 +230,8 @@ function fromBondSource(
     const locusKind = arrowType === "pair" ? "lonePair" : "unpairedElectron";
     return { pickOutcome: "destination", destination: atomLocus(graph, locusKind, target) };
   }
-  const firstBonded = bonded(graph, first, target);
-  const secondBonded = bonded(graph, second, target);
-  if (firstBonded !== secondBonded) {
-    const partner = firstBonded ? first : second;
-    return { pickOutcome: "destination", destination: bondLocus(graph, "piBond", partner, target) };
-  }
-  return refused(PICK_THE_NEW_BOND);
+  return null;
 }
-
-const NO_SUCH_NEW_BOND = "Those two atoms cannot form a bond in this step.";
 
 /** The new bond from the source bond that a 1,2-shift onto `target` would form, if offered. */
 function shiftOnto(
@@ -235,6 +256,41 @@ export interface DestinationDecision {
   readonly destinationOf: (tapped: TappedPlace) => DestinationPick;
 }
 
+/**
+ * What tapping atom Y (not in the source bond A–B) means: the 1,2-shift onto Y or the π bond to
+ * the end Y is bonded to, or the new bonds offered to Y. One meaning is the destination; one from
+ * each end is a forming atom choice, in the order of the source's atoms.
+ */
+function atomMeanings(
+  graph: StateGraph,
+  sourceAtoms: readonly [number, number],
+  target: number,
+  offered: readonly BondLocus[],
+): DestinationPick {
+  const [first, second] = sourceAtoms;
+  const nextToOneEnd = bonded(graph, first, target) !== bonded(graph, second, target);
+  // An atom a 1,2-shift lands on means the shift (its π bond is the bond itself, tapped as a bond).
+  const shift = nextToOneEnd ? shiftOnto(offered, sourceAtoms, target) : undefined;
+  if (nextToOneEnd && shift === undefined) {
+    const partner = bonded(graph, first, target) ? first : second;
+    return { pickOutcome: "destination", destination: bondLocus(graph, "piBond", partner, target) };
+  }
+  const options = sourceAtoms.flatMap((formingMapNumber) => {
+    const key = bondKey(formingMapNumber, target);
+    const newBond = offered.find(
+      (candidate) => bondKey(candidate.atoms[0].mapNumber, candidate.atoms[1].mapNumber) === key,
+    );
+    return newBond === undefined ? [] : [{ formingMapNumber, destination: newBond }];
+  });
+  const [only, ...others] = options;
+  if (only === undefined) {
+    return { pickOutcome: "refused", refusalMessage: NO_BOND_TO_ATOM };
+  }
+  return others.length === 0
+    ? { pickOutcome: "destination", destination: only.destination }
+    : { pickOutcome: "formingAtomChoice", formingAtomChoice: { targetMapNumber: target, options } };
+}
+
 function destinationAmong(
   graph: StateGraph,
   source: ElectronLocus,
@@ -242,29 +298,15 @@ function destinationAmong(
   arrowType: ArrowType,
   offered: readonly BondLocus[],
 ): DestinationPick {
-  if (tapped.placeKind === "newBond") {
-    const wanted = bondKey(...tapped.mapNumbers);
-    const newBond = offered.find(
-      (candidate) => bondKey(candidate.atoms[0].mapNumber, candidate.atoms[1].mapNumber) === wanted,
-    );
-    return newBond === undefined
-      ? { pickOutcome: "refused", refusalMessage: NO_SUCH_NEW_BOND }
-      : { pickOutcome: "destination", destination: newBond };
-  }
   const [first, second] = source.atoms.map((atom) => atom.mapNumber);
   if (second === undefined || first === undefined) {
     return fromAtomSource(graph, first ?? 0, tapped);
   }
-  // An atom a 1,2-shift lands on means the shift (its π bond is the bond itself, tapped as a bond).
-  if (tapped.placeKind === "atom") {
-    const target = tapped.mapNumber;
-    const shift = shiftOnto(offered, [first, second], target);
-    const nextToOneEnd = bonded(graph, first, target) !== bonded(graph, second, target);
-    if (shift !== undefined && nextToOneEnd) {
-      return { pickOutcome: "destination", destination: shift };
-    }
+  const fromBond = fromBondSource(graph, [first, second], tapped, arrowType);
+  if (fromBond !== null || tapped.placeKind === "bond") {
+    return fromBond ?? { pickOutcome: "refused", refusalMessage: NOT_NEXT_TO_SOURCE };
   }
-  return fromBondSource(graph, [first, second], tapped, arrowType);
+  return atomMeanings(graph, [first, second], tapped.mapNumber, offered);
 }
 
 /**
@@ -295,4 +337,85 @@ export function tapToDestinationLocus(
   drawnArrows: readonly CurvedArrow[] = [],
 ): DestinationPick {
   return destinationDecision(graph, source, arrowType, drawnArrows).destinationOf(tapped);
+}
+
+/** What a session keeps between taps while an arrow is being picked. */
+export interface PickingProgress {
+  /** The source picked, waiting for a destination tap. */
+  readonly pendingSource: ElectronLocus | null;
+  /** A tapped atom either end of the source bond could bond to: which atom forms it (issue #23). */
+  readonly formingAtomChoice: FormingAtomChoice | null;
+  /** Why the last tap was refused (in a step session, also why a check did not run). */
+  readonly pickMessage: string | null;
+}
+
+export const NOTHING_PICKED: PickingProgress = {
+  pendingSource: null,
+  formingAtomChoice: null,
+  pickMessage: null,
+};
+
+/** A tap's result: the picking goes on (a source, a choice, a refusal), or an arrow is drawn. */
+export type TapResult =
+  | { readonly tapOutcome: "picking"; readonly progress: PickingProgress }
+  | { readonly tapOutcome: "arrow"; readonly curvedArrow: CurvedArrow };
+
+function destinationTapResult(
+  progress: PickingProgress & { readonly pendingSource: ElectronLocus },
+  pick: DestinationPick,
+  arrowType: ArrowType,
+): TapResult {
+  switch (pick.pickOutcome) {
+    case "refused":
+      return {
+        tapOutcome: "picking",
+        progress: { ...progress, formingAtomChoice: null, pickMessage: pick.refusalMessage },
+      };
+    case "formingAtomChoice":
+      return {
+        tapOutcome: "picking",
+        progress: { ...progress, formingAtomChoice: pick.formingAtomChoice, pickMessage: null },
+      };
+    case "destination":
+      return {
+        tapOutcome: "arrow",
+        curvedArrow: {
+          source: progress.pendingSource,
+          destination: pick.destination,
+          electronsMoved: electronsMovedBy(arrowType),
+        },
+      };
+  }
+}
+
+/**
+ * One tap of the learner (or of the author in Create): it picks the source, then the
+ * destination. While the learner is asked which atom forms a bond, a tap on one of the forming
+ * atoms chooses it; any other tap is a fresh destination tap.
+ */
+export function tapWhilePicking(
+  graph: StateGraph,
+  progress: PickingProgress,
+  tapped: TappedPlace,
+  arrowType: ArrowType,
+  drawnArrows: readonly CurvedArrow[],
+): TapResult {
+  const source = progress.pendingSource;
+  if (source === null) {
+    const sourcePick = tapToSourceLocus(graph, tapped, drawnArrows, arrowType);
+    const picked: PickingProgress =
+      sourcePick.pickOutcome === "source"
+        ? { ...NOTHING_PICKED, pendingSource: sourcePick.source }
+        : { ...NOTHING_PICKED, pickMessage: sourcePick.refusalMessage };
+    return { tapOutcome: "picking", progress: picked };
+  }
+  const chosen =
+    progress.formingAtomChoice === null
+      ? null
+      : chosenFormingAtom(progress.formingAtomChoice, tapped);
+  const pick: DestinationPick =
+    chosen === null
+      ? tapToDestinationLocus(graph, source, tapped, arrowType, drawnArrows)
+      : { pickOutcome: "destination", destination: chosen };
+  return destinationTapResult({ ...progress, pendingSource: source }, pick, arrowType);
 }
