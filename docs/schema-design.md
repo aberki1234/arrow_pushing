@@ -82,6 +82,10 @@ Each term below means exactly one thing in the docs, the JSON and the code.
 | **drawn arrangement** | The arrangement the learner has drawn: the to-state with the learner's marks at the question centres. |
 | **stereo answer assessment** | The verdict on one drawn arrangement or on the racemic-mixture answer (`core/stereoQuestions`). Not an attempt assessment, which judges arrows. |
 | **compared entry / change key / version change** | What the review screen compares between two versions: one reaction field, a state's structure or one of its learner texts, a step's arrows or texts (`reactionEditing/review/versionChanges.ts`). Its **change key** names it in both versions (`state:reactants hintTiers:1`) and is what a pinned note points at; a **version change** is one added, removed or changed. |
+| **active week** | A UTC ISO week in which a device made at least one check (an assessed arrow or stereo check, right or wrong) in any run, finished or not (SPEC §5 "Weekly return ping"; `learner/weeklyReturnPing/checkDetection.ts`). |
+| **weekly return ping** | The one anonymous message a device sends per UTC ISO week, on its first check that week: `{isoWeek, playedInPreviousWeek, firstPlayedWeek}`, no identifier (`core/weeklyReturn/weeklyReturnPing.ts`). The server keeps only counters of pings and of refused pings (`server/weeklyReturnCounters/`). |
+| **attempted weeks** | The four optional progress fields the ping is worked out from: `firstAttemptedUtcWeek` (the cohort), `lastAttemptedUtcWeek`, `attemptedUtcWeekBeforeLast` (so a retried ping knows the week before), `lastPingedUtcWeek` (`learner/weeklyReturnPing/attemptedWeeks.ts`). |
+| **cohort / return rate** | A cohort is the devices whose first played week is the same week; the return rate of week W is the devices active in W that were also active in W−1, over the devices active in W−1 (`core/weeklyReturn/weeklyReturnTables.ts`). |
 
 Abbreviations: `lp` = lone pair; `rad` = radical (unpaired electron); SMILES = simplified molecular-input line-entry
 system; e⁻ = electron.
@@ -646,8 +650,15 @@ groups every **misconception tag** into a named **mistake family**, which the Re
                                                     "rule:octet-exceeded"] }] }],
   "dateToDailyResult": { "2026-12-01": { "reactionVersionRef": "…@2", "puzzleNumber": 142,
                                          "runStartedAt": "2026-12-01T…", "shareGrid": "🟩🟨🟩", "score": 4 } },
-  "settings": { "theme": "auto" } }
+  "settings": { "theme": "auto", "sendAnonymousUsageCounts": true },   // absent = on
+  // The weekly return ping's attempted weeks (SPEC §5), all optional:
+  "firstAttemptedUtcWeek": "2026-W48", "lastAttemptedUtcWeek": "2026-W50",
+  "attemptedUtcWeekBeforeLast": "2026-W49", "lastPingedUtcWeek": "2026-W50" }
 ```
+
+The attempted weeks are updated on every check (not only when a run completes), worked out from the runs and daily
+results for progress saved before they existed, and merged on import as one learner's (the earlier first week, the
+more recent side's last weeks, the later pinged week).
 
 Built in item 7b (2026-11-25): `src/learner/learnerProgress/`, checked against `schema/progress.schema.json` when read.
 A daily result also stores its `puzzleNumber` and `runStartedAt` (with the ref, that identifies its run). If the saved
@@ -1117,6 +1128,14 @@ RDKit (RDKit.js) on every valid SMILES case and every example state (`src/toolin
       wedge, then a dash (a new C=C is drawn in line until set), with a racemic-mixture tick box; Create's Teaching
       item "Stereo question" (optional, on steps that set a stereocentre) with arrangements tapped like the learner
       taps; the question is a compared entry in version changes. The SN2 example asks one.
+
+13. **Weekly return ping** (decided 2026-11-29, SPEC §5 "Weekly return ping"; built on branch
+    `weekly-return-ping`). One folder per tier: `core/weeklyReturn/` (UTC ISO weeks, the ping and the server's
+    check, the owner page's tables with Wilson intervals), `learner/weeklyReturnPing/` (attempted weeks, spotting
+    a check, sending), `server/weeklyReturnCounters/` (counters, the per-address rate limit, receiving); migration
+    `0005_weekly_return_counters.sql`; routes `POST /api/weekly-return-ping`, `GET /api/weekly-return`; the
+    Progress page toggle, the About page's privacy note, Create's Weekly return page. Needs `LEARNER_SITE_ADDRESS`
+    on Render before pings are accepted.
 
 ## 12. Corrections to the mockup content
 

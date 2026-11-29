@@ -1,10 +1,11 @@
 /**
  * The built editor's calls for contributors and review (backendServer/routes/contributorRoutes.ts,
  * and the sign-in providers): Submit for review, the reviewer's notes, the review queue and a
- * review, and the owner's Users page. Same address as the editor, so the browser sends the session
- * cookie.
+ * review, and the owner's Users and Weekly return pages. Same address as the editor, so the
+ * browser sends the session cookie.
  */
 import type { ReactionDocument } from "../../reactionEditing/draft/reactionDraft.js";
+import type { WeeklyReturnCountsAnswer } from "../../../core/weeklyReturn/weeklyReturnTables.js";
 import type {
   ContributorClient,
   QueuedSubmission,
@@ -115,6 +116,15 @@ export function contributorClient(fetchFunction: typeof fetch = fetch): Contribu
       materialOf(bodyOf(await request(reactionPath(reactionSlug, "review"))), reactionSlug),
     review: async (reactionSlug, decision) =>
       outcomeOf(await request(reactionPath(reactionSlug, "review"), jsonRequest("POST", decision))),
+    ...ownerRequests(request),
+  };
+}
+
+/** The owner's calls: the Users page and the Weekly return page. */
+function ownerRequests(
+  request: (path: string, init?: RequestInit) => Promise<Answer>,
+): Pick<ContributorClient, "users" | "setRole" | "weeklyReturnCounts"> {
+  return {
     users: async () => bodyOf(await request("/api/users")) as SiteUser[],
     setRole: async (userId, siteRole) =>
       outcomeOf(
@@ -123,5 +133,7 @@ export function contributorClient(fetchFunction: typeof fetch = fetch): Contribu
           jsonRequest("PUT", { siteRole }),
         ),
       ),
+    weeklyReturnCounts: async () =>
+      bodyOf(await request("/api/weekly-return")) as WeeklyReturnCountsAnswer,
   };
 }

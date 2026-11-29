@@ -20,12 +20,12 @@ the same subfolder, or in a folder without subfolders, may import each other fre
 
 | Tier | Folders, lowest first | What it holds |
 | --- | --- | --- |
-| **core** | jsonValues, arrowNotation, stateGraphs, reactionFiles, attemptAssessment, stereoQuestions, trackFiles, mistakeFamilyFiles, catalogue | The domain model and the reaction, track and mistake-families file formats. Pure, shared by everything. |
+| **core** | jsonValues, arrowNotation, stateGraphs, reactionFiles, attemptAssessment, stereoQuestions, trackFiles, mistakeFamilyFiles, catalogue, weeklyReturn | The domain model and the reaction, track and mistake-families file formats. Pure, shared by everything. |
 | **drawing** | moleculeDrawing | Turning states into SVG drawings. Pure. |
-| **learner** | stepSession, learnerProgress, dailyPuzzle, learnerStatistics, spacedReview, learnTracks, siteData, learnerSite | Everything the learner site needs, from a step session to the Svelte app. Never reaches RDKit.js or Node. |
+| **learner** | stepSession, weeklyReturnPing, learnerProgress, dailyPuzzle, learnerStatistics, spacedReview, learnTracks, siteData, learnerSite | Everything the learner site needs, from a step session to the Svelte app. Never reaches RDKit.js or Node. |
 | **tooling** | chemistryToolkit, reactionLinting, catalogueBuilding, draftSync, buildTools | RDKit.js and the Node tools that check, build and push content. |
 | **create** | reactionEditing, reactionEditor, editorFileServer | The authoring decisions and the Create app. |
-| **server** | reactionDatabase, backendServer | Postgres and the HTTP server. |
+| **server** | reactionDatabase, weeklyReturnCounters, backendServer | Postgres and the HTTP server. |
 
 Tooling sits above learner on purpose: the tier order alone keeps RDKit.js, the linter, Create and the server out of
 the learner site (the `learner-site-never-loads-node-tools` rule says the same, as a second check).
@@ -97,6 +97,15 @@ What each subfolder holds:
   lines.
 
 ## Placement notes
+
+- **The weekly return ping** (docs/SPEC.md §5) has one folder per tier, each holding nothing else:
+  `core/weeklyReturn/` (UTC ISO weeks, the ping and the server's check on it, the owner page's tables),
+  `learner/weeklyReturnPing/` (the device's attempted weeks, spotting a check, sending the ping; below
+  `learnerProgress/`, which stores the weeks and merges them on import), `server/weeklyReturnCounters/`
+  (the counters, the per-address rate limit, receiving a ping). The thin connecting pieces stay where their
+  kind lives: migration `0005_weekly_return_counters.sql` and its table types in `reactionDatabase/`,
+  `backendServer/routes/weeklyReturnRoutes.ts`, the hook in `learnerSite/model/learnerRun.ts`, the toggle on
+  `ProgressPage.svelte`, the privacy note on `AboutPage.svelte`, and `reactionEditor/pages/WeeklyReturnPage.svelte`.
 
 - `coordinateSeeding.ts` (laying out a state's 2D coordinates with RDKit.js) lives in `tooling/chemistryToolkit/`:
   both the linter's `seed-coordinates` command and `reactionEditing` use it, so it must sit below both.

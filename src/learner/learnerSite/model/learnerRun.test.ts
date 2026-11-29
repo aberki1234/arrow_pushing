@@ -8,8 +8,11 @@ import {
   type ProgressStorage,
   readDailyInProgress,
   readProgress,
+  withSendAnonymousUsageCounts,
   writeDailyInProgress,
+  writeProgress,
 } from "../../learnerProgress/learnerProgress.js";
+import type { WeeklyReturnPing } from "../../../core/weeklyReturn/weeklyReturnPing.js";
 import { sessionSnapshot } from "../../stepSession/sessionSnapshot.js";
 import type { TappedPlace } from "../../stepSession/arrowPicking.js";
 import {
@@ -90,6 +93,7 @@ function dependencies(times: string[] = ["2026-12-01T09:00:00.000Z"]): RunDepend
     loadReaction: (reactionVersionRef) =>
       Promise.resolve(exampleSessionReaction(reactionVersionRef.split("@")[0] ?? "")),
     now: () => new Date(times[Math.min(clockReads++, times.length - 1)] ?? ""),
+    pingWeeklyReturn: null,
   };
 }
 
@@ -355,5 +359,103 @@ describe("a daily run finished earlier", () => {
     );
     expect(startRun(finished, deps)).toBe(finished);
     expect(readDailyInProgress(deps.storage)).toBeNull();
+  });
+});
+
+// ---- The weekly return ping (docs/SPEC.md §5) ----
+
+const PRACTICE_SN2: RunSetting = {
+  runMode: "practice",
+  reactionVersionRef: SN2_REF,
+  inProblemSet: false,
+};
+
+/** Dependencies whose pinger records each ping and answers `delivered`. */
+function pingingDependencies(delivered: boolean): {
+  deps: RunDependencies;
+  sentPings: WeeklyReturnPing[];
+} {
+  const sentPings: WeeklyReturnPing[] = [];
+  return {
+    sentPings,
+    deps: {
+      ...dependencies(["2026-12-01T09:00:00.000Z"]),
+      pingWeeklyReturn: (ping): Promise<boolean> => {
+        sentPings.push(ping);
+        return Promise.resolve(delivered);
+      },
+    },
+  };
+}
+
+/** The run after one wrong check (an arrow from the O1 lone pair to Br3 is not the SN2 step). */
+function afterWrongCheck(run: LearnerRun, deps: RunDependencies): LearnerRun {
+  const drawn = runAfterStep(run, [lonePair(1), atom(3)].reduce(tapPlace, sessionOf(run)), deps);
+  return runAfterStep(drawn, checkArrows(sessionOf(drawn)), deps);
+}
+
+/** Let the pinger's promise and what follows it run. */
+async function settled(): Promise<void> {
+  await new Promise((resolve) => setTimeout(resolve, 0));
+}
+
+describe("the weekly return ping (docs/SPEC.md §5)", () => {
+  test("a check records its UTC week in progress, though the run is unfinished", async () => {
+    const { deps } = pingingDependencies(true);
+    afterWrongCheck(await loadRun(PRACTICE_SN2, deps), deps);
+    expect(readProgress(deps.storage)).toMatchObject({
+      firstAttemptedUtcWeek: "2026-W49",
+      lastAttemptedUtcWeek: "2026-W49",
+    });
+    expect(readProgress(deps.storage).runs).toEqual([]);
+  });
+
+  test("the first check of the week sends one ping, recorded once delivered", async () => {
+    const { deps, sentPings } = pingingDependencies(true);
+    const run = afterWrongCheck(await loadRun(PRACTICE_SN2, deps), deps);
+    await settled();
+    expect(sentPings).toEqual([
+      { isoWeek: "2026-W49", playedInPreviousWeek: false, firstPlayedWeek: "2026-W49" },
+    ]);
+    expect(readProgress(deps.storage).lastPingedUtcWeek).toBe("2026-W49");
+    runAfterStep(run, checkArrows(sessionOf(run)), deps);
+    await settled();
+    expect(sentPings).toHaveLength(1);
+  });
+
+  test("a ping not delivered is not recorded, and the next check tries again", async () => {
+    const { deps, sentPings } = pingingDependencies(false);
+    const run = afterWrongCheck(await loadRun(PRACTICE_SN2, deps), deps);
+    await settled();
+    expect(readProgress(deps.storage).lastPingedUtcWeek).toBeUndefined();
+    runAfterStep(run, checkArrows(sessionOf(run)), deps);
+    await settled();
+    expect(sentPings).toHaveLength(2);
+  });
+});
+
+describe("the weekly return ping when nothing may be sent (docs/SPEC.md §5)", () => {
+  test("with the toggle off the week is still recorded, but nothing is sent", async () => {
+    const { deps, sentPings } = pingingDependencies(true);
+    writeProgress(deps.storage, withSendAnonymousUsageCounts(readProgress(deps.storage), false));
+    afterWrongCheck(await loadRun(PRACTICE_SN2, deps), deps);
+    await settled();
+    expect(sentPings).toEqual([]);
+    expect(readProgress(deps.storage).lastAttemptedUtcWeek).toBe("2026-W49");
+  });
+
+  test("without a server to send to the week is still recorded", async () => {
+    const deps = dependencies();
+    afterWrongCheck(await loadRun(PRACTICE_SN2, deps), deps);
+    expect(readProgress(deps.storage).lastAttemptedUtcWeek).toBe("2026-W49");
+  });
+
+  test("drawing without checking records nothing", async () => {
+    const { deps, sentPings } = pingingDependencies(true);
+    const run = await loadRun(PRACTICE_SN2, deps);
+    runAfterStep(run, [lonePair(1), atom(3)].reduce(tapPlace, sessionOf(run)), deps);
+    await settled();
+    expect(readProgress(deps.storage).lastAttemptedUtcWeek).toBeUndefined();
+    expect(sentPings).toEqual([]);
   });
 });

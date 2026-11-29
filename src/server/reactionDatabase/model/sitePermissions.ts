@@ -4,8 +4,9 @@
  *
  * Site roles (the users table's site_role)
  *   owner        everything: the only one who publishes their own versions directly (without a
- *                review), who manages users (the Users page) and who may keep any number of open
- *                drafts (keepUnlimitedDrafts; everyone else has MAXIMUM_OPEN_DRAFTS).
+ *                review), who manages users (the Users page), who sees the Weekly return page
+ *                (seeWeeklyReturn) and who may keep any number of open drafts
+ *                (keepUnlimitedDrafts; everyone else has MAXIMUM_OPEN_DRAFTS).
  *   reviewer     sees every reaction and reviews others' submissions, publishing them or
  *                requesting changes (never their own: submissions.ts); their own versions go
  *                through review like anyone's.
@@ -23,6 +24,7 @@ export type SiteAction =
   | "publish"
   | "review"
   | "manageUsers"
+  | "seeWeeklyReturn"
   | "keepUnlimitedDrafts";
 
 export const SITE_ACTIONS: readonly SiteAction[] = [
@@ -32,6 +34,7 @@ export const SITE_ACTIONS: readonly SiteAction[] = [
   "publish",
   "review",
   "manageUsers",
+  "seeWeeklyReturn",
   "keepUnlimitedDrafts",
 ];
 

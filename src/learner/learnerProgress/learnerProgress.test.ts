@@ -10,8 +10,13 @@ import {
   type ProgressStorage,
   type RunRecord,
   UNREADABLE_PROGRESS_STORAGE_KEY,
+  attemptedWeeksOf,
   clearDailyInProgress,
   emptyProgress,
+  progressFromText,
+  sendsAnonymousUsageCounts,
+  withAttemptedWeeks,
+  withSendAnonymousUsageCounts,
   readDailyInProgress,
   readProgress,
   runRecordOf,
@@ -229,4 +234,62 @@ test("runs newest first: by start time, latest first, whatever order they were s
     "2026-12-01T09:00:00Z",
   ]);
   expect(progress.runs[0]?.startedAt).toBe("2026-12-02T09:00:00Z");
+});
+
+describe("the weekly return ping's setting (docs/SPEC.md §5)", () => {
+  test("sending anonymous usage counts is on unless turned off, and saved when changed", () => {
+    expect(sendsAnonymousUsageCounts(emptyProgress())).toBe(true);
+    const turnedOff = withSendAnonymousUsageCounts(emptyProgress(), false);
+    expect(sendsAnonymousUsageCounts(turnedOff)).toBe(false);
+    expect(turnedOff.settings.theme).toBe("auto");
+    const storage = memoryStorage();
+    writeProgress(storage, turnedOff);
+    expect(sendsAnonymousUsageCounts(readProgress(storage))).toBe(false);
+  });
+});
+
+describe("the weekly return ping's attempted weeks (docs/SPEC.md §5)", () => {
+  test("stored attempted weeks are saved, read back and used as they are", () => {
+    const weeks = {
+      firstAttemptedUtcWeek: "2026-W48",
+      lastAttemptedUtcWeek: "2026-W50",
+      attemptedUtcWeekBeforeLast: "2026-W49",
+      lastPingedUtcWeek: "2026-W50",
+    };
+    const storage = memoryStorage();
+    writeProgress(storage, withAttemptedWeeks(emptyProgress(), weeks));
+    expect(attemptedWeeksOf(readProgress(storage))).toEqual(weeks);
+  });
+
+  test("progress saved before the attempted weeks existed works them out from its runs", () => {
+    const progress = withRun(emptyProgress(), {
+      reactionVersionRef: "sn2-hydroxide-bromomethane@1",
+      mode: "practice",
+      startedAt: "2026-11-26T09:00:00.000Z",
+      stepResults: [],
+    });
+    expect(attemptedWeeksOf(progress)).toEqual({
+      firstAttemptedUtcWeek: "2026-W48",
+      lastAttemptedUtcWeek: "2026-W48",
+    });
+    expect(attemptedWeeksOf(emptyProgress())).toEqual({});
+  });
+
+  test("replacing the attempted weeks removes fields the new record lacks", () => {
+    const pinged = withAttemptedWeeks(emptyProgress(), { lastPingedUtcWeek: "2026-W49" });
+    const replaced = withAttemptedWeeks(pinged, { firstAttemptedUtcWeek: "2026-W50" });
+    expect(replaced).not.toHaveProperty("lastPingedUtcWeek");
+    expect(replaced.firstAttemptedUtcWeek).toBe("2026-W50");
+  });
+
+  test("a malformed week or setting is unreadable; old progress without weeks still reads", () => {
+    const malformed = { ...emptyProgress(), lastAttemptedUtcWeek: "2026-W54" };
+    expect(progressFromText(JSON.stringify(malformed))).toBeNull();
+    const notBoolean = {
+      ...emptyProgress(),
+      settings: { theme: "auto", sendAnonymousUsageCounts: 1 },
+    };
+    expect(progressFromText(JSON.stringify(notBoolean))).toBeNull();
+    expect(progressFromText(JSON.stringify(emptyProgress()))).toEqual(emptyProgress());
+  });
 });

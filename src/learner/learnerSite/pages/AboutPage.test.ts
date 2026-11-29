@@ -44,3 +44,23 @@ test("leaves the Create link out when its address is unknown", () => {
   render(AboutPage, { props: { createAddress: null } });
   expect(screen.queryByRole("link", { name: /write a reaction in Create/i })).toBeNull();
 });
+
+test("the privacy note says exactly what the weekly ping sends and links to the toggle", () => {
+  render(AboutPage, { props: { createAddress: null } });
+  const privacy = screen.getByRole("heading", { name: "Privacy" }).closest("section");
+  const privacyText = (privacy?.textContent ?? "").replace(/\s+/g, " ");
+  for (const statement of [
+    "no cookies",
+    "once a week",
+    "the week (in UTC)",
+    "whether you also played the week before",
+    "the week you first played",
+    "no identifier",
+    "stay in this browser",
+  ]) {
+    expect(privacyText).toContain(statement);
+  }
+  expect(screen.getByRole("link", { name: /Progress page/ }).getAttribute("href")).toBe(
+    "#/progress",
+  );
+});

@@ -4,7 +4,8 @@
  *
  * Keys
  *   arrowpush.progress             runs (both modes, saved when a run completes), daily results by
- *                                  local date, settings (theme)
+ *                                  local date, settings (theme, sending anonymous usage counts),
+ *                                  the attempted weeks of the weekly return ping (docs/SPEC.md §5)
  *   arrowpush.progress.unreadable  the old text, kept when the saved progress cannot be read, so
  *                                  starting afresh destroys nothing
  *   arrowpush.dailyInProgress      the unfinished daily puzzle, saved after every check and step
@@ -17,6 +18,10 @@ import progressSchemaJson from "../../../schema/progress.schema.json";
 import type { SessionSnapshot } from "../stepSession/sessionSnapshot.js";
 import type { SessionMode, StepResult, StepSession } from "../stepSession/stepSession.js";
 import { reactionVersionRef } from "../../core/catalogue/reactionVersionRefs.js";
+import {
+  type AttemptedWeeks,
+  attemptedWeeksFromHistory,
+} from "../weeklyReturnPing/attemptedWeeks.js";
 
 export const PROGRESS_STORAGE_KEY = "arrowpush.progress";
 export const UNREADABLE_PROGRESS_STORAGE_KEY = "arrowpush.progress.unreadable";
@@ -52,11 +57,18 @@ export interface DailyResult {
   readonly score: number;
 }
 
-export interface LearnerProgress {
+export interface ProgressSettings {
+  readonly theme: ThemeSetting;
+  /** The Progress page's "Send anonymous usage counts" toggle; absent means on. */
+  readonly sendAnonymousUsageCounts?: boolean;
+}
+
+/** The progress, with the weekly return ping's attempted weeks (all optional). */
+export interface LearnerProgress extends AttemptedWeeks {
   readonly formatVersion: 1;
   readonly runs: readonly RunRecord[];
   readonly dateToDailyResult: Readonly<Record<string, DailyResult>>;
-  readonly settings: { readonly theme: ThemeSetting };
+  readonly settings: ProgressSettings;
   /** The last problem set touched, "<trackSlug>/<problemSetSlug>", for Home (item 9b). */
   readonly lastProblemSetRef?: string;
 }
@@ -70,6 +82,14 @@ export interface DailyInProgress {
   readonly startedAt: string;
   readonly snapshot: SessionSnapshot;
 }
+
+/** The four progress fields of the weekly return ping (attemptedWeeks.ts). */
+const ATTEMPTED_WEEK_FIELD_NAMES = [
+  "firstAttemptedUtcWeek",
+  "lastAttemptedUtcWeek",
+  "attemptedUtcWeekBeforeLast",
+  "lastPingedUtcWeek",
+] as const satisfies readonly (keyof AttemptedWeeks)[];
 
 const PROGRESS_SCHEMA_ID = "urn:mech-training:schema:progress:1";
 const ajv = new Ajv2020({ allErrors: true });
@@ -138,6 +158,55 @@ export function withDailyResult(
 
 export function withTheme(progress: LearnerProgress, theme: ThemeSetting): LearnerProgress {
   return { ...progress, settings: { ...progress.settings, theme } };
+}
+
+/** Whether the learner allows the weekly return ping (on unless turned off). */
+export function sendsAnonymousUsageCounts(progress: LearnerProgress): boolean {
+  return progress.settings.sendAnonymousUsageCounts ?? true;
+}
+
+export function withSendAnonymousUsageCounts(
+  progress: LearnerProgress,
+  sendAnonymousUsageCounts: boolean,
+): LearnerProgress {
+  return { ...progress, settings: { ...progress.settings, sendAnonymousUsageCounts } };
+}
+
+/**
+ * The attempted weeks: those stored, or, for progress saved before they existed, worked out from
+ * its runs and daily results (attemptedWeeksFromHistory).
+ */
+export function attemptedWeeksOf(progress: LearnerProgress): AttemptedWeeks {
+  const storedWeeks = Object.fromEntries(
+    ATTEMPTED_WEEK_FIELD_NAMES.flatMap((fieldName) => {
+      const week = progress[fieldName];
+      return week === undefined ? [] : [[fieldName, week]];
+    }),
+  ) as AttemptedWeeks;
+  if (storedWeeks.firstAttemptedUtcWeek !== undefined) {
+    return storedWeeks;
+  }
+  const { lastPingedUtcWeek } = storedWeeks;
+  return {
+    ...attemptedWeeksFromHistory(
+      progress.runs.map((run) => run.startedAt),
+      Object.keys(progress.dateToDailyResult),
+    ),
+    ...(lastPingedUtcWeek === undefined ? {} : { lastPingedUtcWeek }),
+  };
+}
+
+/** The progress with its attempted weeks replaced by `attemptedWeeks`. */
+export function withAttemptedWeeks(
+  progress: LearnerProgress,
+  attemptedWeeks: AttemptedWeeks,
+): LearnerProgress {
+  const progressWithoutWeeks = Object.fromEntries(
+    Object.entries(progress).filter(
+      ([fieldName]) => !(ATTEMPTED_WEEK_FIELD_NAMES as readonly string[]).includes(fieldName),
+    ),
+  ) as unknown as LearnerProgress;
+  return { ...progressWithoutWeeks, ...attemptedWeeks };
 }
 
 /** The progress with `lastProblemSetRef` ("<trackSlug>/<problemSetSlug>") recorded. */

@@ -84,6 +84,7 @@ describe("signing in", () => {
         "publish",
         "review",
         "manageUsers",
+        "seeWeeklyReturn",
         "keepUnlimitedDrafts",
       ],
     });

@@ -16,6 +16,9 @@ import type { ServerSettings } from "../server/backendServer/settings/serverSett
 
 export const TEST_BASE_URL = "http://localhost:3000";
 
+/** The learner site's address in test settings: the origin allowed to send the weekly ping. */
+export const TEST_LEARNER_SITE_ADDRESS = "https://learner.example.org";
+
 /** The allowed GitHub user id in test settings. */
 export const OWNER_GITHUB_USER_ID = "1001";
 
@@ -31,6 +34,7 @@ export function testServerSettings(overrides: Partial<ServerSettings> = {}): Ser
       google: { clientId: "test-google-client-id", clientSecret: "test-google-client-secret" },
     },
     deploy: { repository: "owner/learner-site", dispatchToken: "test-dispatch-token" },
+    learnerSiteAddress: TEST_LEARNER_SITE_ADDRESS,
     editorFilesFolder: "build/editor-not-built-in-tests",
     port: 3000,
     ...overrides,

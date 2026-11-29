@@ -13,12 +13,7 @@ import { loadChemistryToolkit } from "../../../tooling/chemistryToolkit/chemistr
 import EditorApp from "./EditorApp.svelte";
 import { lintRequestAnswerer } from "../io/lintRequests.js";
 import { exampleReaction } from "../../../testSupport/reactionEdits.js";
-import type {
-  ContributorClient,
-  RequestOutcome,
-  ReviewDecision,
-  SignInProvider,
-} from "../model/contributorClientInterface.js";
+import { memoryContributorClient } from "../../../testSupport/memoryContributorClient.js";
 import type { ListedReactionFile, ReactionFileStore } from "../model/reactionFileStoreInterface.js";
 import type { PublishOutcome, ServerReactionStore } from "../io/serverReactionStore.js";
 import type { DraftLinter } from "../io/workerLinter.js";
@@ -307,56 +302,6 @@ function memoryServerStore(
       saved.set(`${reactionSlug}.json`, { ...exampleReaction("aldol-addition-base.json") });
       return Promise.resolve(2);
     },
-  };
-}
-
-/** The contributor and review API, in memory: one SN2 submission waiting. `calls` records each. */
-function memoryContributorClient(calls: string[]): ContributorClient {
-  const sn2 = exampleReaction("sn2-hydroxide-bromomethane.json");
-  return {
-    signInProviders: (): Promise<SignInProvider[]> => Promise.resolve(["github", "google"]),
-    signInAddress: (provider) => Promise.resolve(`https://${provider}.example/authorize?state=x`),
-    submit: (reactionSlug, licenceAgreed, submissionNote): Promise<RequestOutcome> => {
-      calls.push(`submit ${reactionSlug} ${String(licenceAgreed)} ${submissionNote}`);
-      return Promise.resolve({ outcome: "done" });
-    },
-    reviewNotes: () => Promise.resolve(null),
-    reviewQueue: () =>
-      Promise.resolve([
-        {
-          reactionSlug: "sn2-hydroxide-bromomethane",
-          reactionVersion: 1,
-          title: "SN2 substitution",
-          authorName: "Sam Lee",
-          ownerName: "Sam Lee",
-          submittedAt: new Date().toISOString(),
-          submissionNote: "First one",
-          queueKind: "newReaction",
-        },
-      ]),
-    reviewMaterial: (reactionSlug) =>
-      Promise.resolve({
-        reactionSlug,
-        reactionVersion: 1,
-        submitted: sn2,
-        previousPublished: null,
-        previousVersion: null,
-        authorName: "Sam Lee",
-        submissionNote: "First one",
-      }),
-    review: (
-      reactionSlug,
-      decision: { reviewDecision: ReviewDecision; comment: string },
-    ): Promise<RequestOutcome> => {
-      calls.push(`review ${reactionSlug} ${decision.reviewDecision} ${decision.comment}`);
-      return Promise.resolve({ outcome: "done" });
-    },
-    signOut: (): Promise<void> => {
-      calls.push("sign-out");
-      return Promise.resolve();
-    },
-    users: () => Promise.resolve([]),
-    setRole: () => Promise.resolve({ outcome: "done" }),
   };
 }
 

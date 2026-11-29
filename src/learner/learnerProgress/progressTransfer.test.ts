@@ -7,6 +7,7 @@ import {
   PROGRESS_STORAGE_KEY,
   type ProgressStorage,
   emptyProgress,
+  withAttemptedWeeks,
   withDailyResult,
   withRun,
   withTheme,
@@ -87,4 +88,25 @@ test("reset forgets progress and the unfinished daily puzzle", () => {
   };
   resetProgress(storage);
   expect([...keyToText.keys()]).toEqual(["other.key"]);
+});
+
+test("import merges the attempted weeks as the same learner (docs/SPEC.md §5)", () => {
+  const thisDevice = withAttemptedWeeks(inBrowser(), {
+    firstAttemptedUtcWeek: "2026-W50",
+    lastAttemptedUtcWeek: "2026-W50",
+  });
+  const oldDevice = withAttemptedWeeks(emptyProgress(), {
+    firstAttemptedUtcWeek: "2026-W48",
+    lastAttemptedUtcWeek: "2026-W49",
+    lastPingedUtcWeek: "2026-W49",
+  });
+  const outcome = importProgress(thisDevice, exportText(oldDevice));
+  expect(outcome.importOutcome).toBe("merged");
+  if (outcome.importOutcome === "merged") {
+    expect(outcome.mergedProgress).toMatchObject({
+      firstAttemptedUtcWeek: "2026-W48",
+      lastAttemptedUtcWeek: "2026-W50",
+      lastPingedUtcWeek: "2026-W49",
+    });
+  }
 });

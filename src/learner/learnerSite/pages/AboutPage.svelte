@@ -1,8 +1,10 @@
 <script lang="ts">
   // The About page (#/about, 2026-11-27): the source code, which the AGPL asks that every user of
   // the running site be offered; the two licences (code AGPL-3.0-or-later, reaction content
-  // CC BY-SA 4.0); the credits; and how to contribute.
+  // CC BY-SA 4.0); the credits; how to contribute; and privacy: exactly what the weekly return
+  // ping sends (docs/SPEC.md §5), with a link to its toggle on the Progress page.
   import { SOURCE_CODE_ADDRESS } from "../model/siteNavigation.js";
+  import { siteRouteHash } from "../model/siteRoutes.js";
 
   const {
     createAddress,
@@ -80,5 +82,25 @@
         <a href={`${SOURCE_CODE_ADDRESS}/blob/main/CONTRIBUTING.md`}>how to contribute</a>.
       </li>
     </ul>
+  </section>
+
+  <section class="card flat" aria-labelledby="privacy-heading">
+    <h2 id="privacy-heading">Privacy</h2>
+    <p>
+      ArrowPush uses no cookies for learners and has no learner accounts. Your progress stays in
+      this browser.
+    </p>
+    <p>
+      To count how many learners come back week to week, the site sends one anonymous message once a
+      week, on your first check that week. It holds only three things: the week (in UTC), whether
+      you also played the week before, and the week you first played. There is no identifier, and
+      the server keeps only totals.
+    </p>
+    <p>
+      The weeks it works this out from stay in this browser (you can see them in an export). You can
+      turn the message off on the <a href={siteRouteHash({ routeName: "progress" })}>
+        Progress page
+      </a>.
+    </p>
   </section>
 </div>
