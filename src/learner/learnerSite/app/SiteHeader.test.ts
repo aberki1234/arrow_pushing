@@ -3,8 +3,8 @@
  * Component tests for SiteHeader.svelte: the About link sits just left of the theme switch, on
  * the learner site and on Create, and is marked when its page is open.
  */
-import { render, screen } from "@testing-library/svelte";
-import { expect, test } from "vitest";
+import { fireEvent, render, screen, within } from "@testing-library/svelte";
+import { describe, expect, test } from "vitest";
 import { brandMarkGeometry } from "../model/brandMark.js";
 import { aboutLink, navigationTabs } from "../model/siteNavigation.js";
 import SiteHeader from "./SiteHeader.svelte";
@@ -53,4 +53,49 @@ test("draws the brand mark as the curved arrow on an accent tile", () => {
   expect(mark?.querySelector("rect")?.getAttribute("fill")).toBe("var(--accent)");
   expect(mark?.querySelector("path")?.getAttribute("d")).toBe(geometry.arrowShaftPath);
   expect(mark?.querySelector("polygon")?.getAttribute("points")).toBe(geometry.arrowheadPoints);
+});
+
+describe("the ☰ menu that holds the links on a phone", () => {
+  // site.css shows the button and hides the links at 760 px or less; jsdom applies no CSS, so
+  // these check the button's state and what it controls, and the layout is checked by eye.
+  function renderLearnerHeader(): HTMLElement {
+    render(SiteHeader, {
+      props: { tabs: learnerTabs, about: aboutLink(""), currentTab: null, brandHref: "#/" },
+    });
+    return screen.getByRole("button", { name: "Menu" });
+  }
+
+  test("starts closed and holds every link but the brand", () => {
+    const menuButton = renderLearnerHeader();
+    expect(menuButton.getAttribute("aria-expanded")).toBe("false");
+    const siteMenu = document.getElementById(menuButton.getAttribute("aria-controls") ?? "");
+    expect(siteMenu).not.toBeNull();
+    const menuLinks = within(siteMenu ?? document.body);
+    for (const linkName of ["Home", "Practice", "About"]) {
+      expect(menuLinks.getByRole("link", { name: linkName })).toBeTruthy();
+    }
+    expect(menuLinks.queryByRole("link", { name: "ArrowPush" })).toBeNull();
+  });
+
+  test("opens and closes with the button", async () => {
+    const menuButton = renderLearnerHeader();
+    await fireEvent.click(menuButton);
+    expect(menuButton.getAttribute("aria-expanded")).toBe("true");
+    await fireEvent.click(menuButton);
+    expect(menuButton.getAttribute("aria-expanded")).toBe("false");
+  });
+
+  test("closes when a link is chosen", async () => {
+    const menuButton = renderLearnerHeader();
+    await fireEvent.click(menuButton);
+    await fireEvent.click(screen.getByRole("link", { name: "Practice" }));
+    expect(menuButton.getAttribute("aria-expanded")).toBe("false");
+  });
+
+  test("closes on Escape", async () => {
+    const menuButton = renderLearnerHeader();
+    await fireEvent.click(menuButton);
+    await fireEvent.keyDown(window, { key: "Escape" });
+    expect(menuButton.getAttribute("aria-expanded")).toBe("false");
+  });
 });

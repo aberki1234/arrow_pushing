@@ -29,6 +29,19 @@
   } = $props();
 
   const mark = brandMarkGeometry();
+  // On a phone (site.css, 760 px or less) the links fold into a ☰ menu under the bar, so the bar
+  // is one row; on a wider screen the menu button is hidden and the links sit in the bar.
+  let menuOpen = $state(false);
+
+  function closeMenu(): void {
+    menuOpen = false;
+  }
+
+  function onWindowKey(event: KeyboardEvent): void {
+    if (event.key === "Escape") {
+      closeMenu();
+    }
+  }
 
   function toggleTheme(): void {
     const root = document.documentElement;
@@ -42,12 +55,15 @@
   }
 
   function followTab(event: MouseEvent, tab: NavigationTab): void {
+    closeMenu();
     if (tab.tabName === currentTab && onCurrentTab !== undefined) {
       event.preventDefault();
       onCurrentTab();
     }
   }
 </script>
+
+<svelte:window onkeydown={onWindowKey} />
 
 <nav class="nav" aria-label="Site">
   <div class="nav-in">
@@ -76,36 +92,54 @@
       </svg>
       ArrowPush
     </a>
-    {#each tabs as tab (tab.tabName)}
+    <button
+      class="iconbtn menu-button"
+      type="button"
+      aria-label="Menu"
+      aria-expanded={menuOpen}
+      aria-controls="site-menu"
+      onclick={() => {
+        menuOpen = !menuOpen;
+      }}
+    >
+      {menuOpen ? "✕" : "☰"}
+    </button>
+    <div class="nav-links" class:open={menuOpen} id="site-menu">
+      {#each tabs as tab (tab.tabName)}
+        <a
+          class="tab"
+          href={tab.href}
+          aria-current={currentTab === tab.tabName ? "page" : undefined}
+          onclick={(event: MouseEvent) => {
+            followTab(event, tab);
+          }}
+        >
+          {tab.label}
+        </a>
+      {/each}
+      <span class="spacer"></span>
+      {#if onSignOut !== undefined}
+        <button class="iconbtn" type="button" onclick={onSignOut}>Sign out</button>
+      {/if}
       <a
         class="tab"
-        href={tab.href}
-        aria-current={currentTab === tab.tabName ? "page" : undefined}
-        onclick={(event: MouseEvent) => {
-          followTab(event, tab);
-        }}
+        href={about.href}
+        aria-current={currentTab === about.tabName ? "page" : undefined}
+        onclick={closeMenu}
       >
-        {tab.label}
+        {about.label}
       </a>
-    {/each}
-    <span class="spacer"></span>
-    {#if onSignOut !== undefined}
-      <button class="iconbtn" type="button" onclick={onSignOut}>Sign out</button>
-    {/if}
-    <a
-      class="tab"
-      href={about.href}
-      aria-current={currentTab === about.tabName ? "page" : undefined}
-    >
-      {about.label}
-    </a>
-    <button
-      class="iconbtn"
-      type="button"
-      onclick={toggleTheme}
-      aria-label="Switch between light and dark theme"
-    >
-      ◐ Theme
-    </button>
+      <button
+        class="iconbtn"
+        type="button"
+        onclick={() => {
+          toggleTheme();
+          closeMenu();
+        }}
+        aria-label="Switch between light and dark theme"
+      >
+        ◐ Theme
+      </button>
+    </div>
   </div>
 </nav>

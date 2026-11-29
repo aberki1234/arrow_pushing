@@ -226,6 +226,9 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
   and first paragraph, empty until something happens in the step), so the learner draws, checks and reads the result
   without scrolling. The full feedback panel stays below the controls; the result line is hidden from screen readers,
   which already hear the panel. All modes (practice, daily, checkpoint, review, Learn) share it.
+  **Top bar on a phone (same issue):** at 760 px wide or less the shared top bar (`SiteHeader.svelte`, learner site
+  and Create) shows only the brand and a **☰ menu button**; the links, About, Sign out and Theme open in a list under
+  it, which closes when a link is chosen, on Escape, or after switching the theme. Wider screens are unchanged.
 - **Conditions shown prominently (decided 2026-11-29, not yet built):** the conditions decide the mechanism (acid or
   base, which proton, kinetic or thermodynamic), so the step screen shows `conditionsLabel` beside the reaction at
   reading size, in every mode, instead of the small muted "Conditions: …" text beside the step tiles. Needed before
