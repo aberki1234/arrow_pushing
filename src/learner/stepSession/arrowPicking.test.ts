@@ -241,6 +241,38 @@ describe("possible new bonds, whatever the order", () => {
   });
 });
 
+describe("possible new bonds: shifts onto an atom losing N₂", () => {
+  const newBonds = (
+    graph: ReturnType<typeof stateGraphFromMappedSmiles>,
+    sourceBond: [number, number],
+    drawnArrowTexts: string[] = [],
+  ): string[] => {
+    const drawnArrows = drawnArrowTexts.map(parseCurvedArrow);
+    const source = sourceOf(tapToSourceLocus(graph, bond(...sourceBond), drawnArrows, "pair"));
+    return newBondDestinations(graph, source, drawnArrows).map(formatElectronLocus);
+  };
+
+  test("a 1,2-shift onto an atom losing N₂ is offered before or after N₂ is drawn leaving", () => {
+    // The published Curtius, Tiffeneau–Demjanov and Wolff steps: the migrating bond is drawn
+    // first, while the target is still bonded to N⁺≡N (docs/SPEC.md: arrow order never matters).
+    const acylAzide = stateGraphFromMappedSmiles("[O:2]=[C:1]([N-:3][N+:4]#[N:5])[CH3:6]");
+    expect(newBonds(acylAzide, [1, 6])).toContain("σ N3-C6");
+    expect(newBonds(acylAzide, [1, 6], ["σ N3-N4 -> lp N4"])).toContain("σ N3-C6");
+    const diazonium = stateGraphFromMappedSmiles(
+      "[OH:1][C:2]1([CH2:8][N+:9]#[N:10])[CH2:3][CH2:4][CH2:5]1",
+    );
+    expect(newBonds(diazonium, [2, 3])).toContain("σ C3-C8");
+    const diazoketone = stateGraphFromMappedSmiles("[O:1]=[C:2]([CH-:3][N+:4]#[N:5])[CH3:21]");
+    expect(newBonds(diazoketone, [2, 21])).toContain("σ C3-C21");
+  });
+
+  test("a single N–N bond with no N≡N to leave as is no shift target", () => {
+    // A hydrazine nitrogen keeps its partner: nothing leaves, so no shift is offered onto it.
+    const hydrazide = stateGraphFromMappedSmiles("[O:2]=[C:1]([NH:3][NH2:4])[CH3:6]");
+    expect(newBonds(hydrazide, [1, 6])).not.toContain("σ N3-C6");
+  });
+});
+
 describe("destinations from a bond, continued", () => {
   test("an atom a 1,2-shift lands on means the shift, by tap, keyboard or pointer alike", () => {
     // The cation: σ C2–H5 then C3 is the hydride shift (the π bond is the C2–C3 bond itself).
