@@ -1,0 +1,317 @@
+{
+  "steps": [
+    {
+      "stepKey": "phosphorus-attacks-carbon",
+      "stepKind": "polar",
+      "toStateId": "phosphonium",
+      "fromStateId": "reactants",
+      "canonicalArrows": [
+        "lp P1 -> σ P1-C9",
+        "σ C9-Br8 -> lp Br8"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "SN2 at carbon gives a phosphonium ion: phosphorus now has four bonds and a positive charge."
+    },
+    {
+      "stepKey": "bromide-removes-methyl",
+      "stepKind": "polar",
+      "toStateId": "products",
+      "fromStateId": "phosphonium",
+      "canonicalArrows": [
+        "lp Br8 -> σ Br8-C3",
+        "σ C3-O2 -> lp O2"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "A second SN2. The strong P=O bond that forms drives the reaction; bromomethane boils off. The phosphonate is drawn as P⁺–O⁻; (MeO)₂P(=O)CH₂CO₂Me is the same molecule."
+    }
+  ],
+  "title": "Michaelis–Arbuzov reaction",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Trimethyl phosphite and methyl bromoacetate give the phosphonate for a HWE reaction",
+  "references": [
+    "Kürti and Czakó, Strategic Applications of Named Reactions in Organic Synthesis (Elsevier, 2005)",
+    "Bhattacharya and Thyagarajan, Chem. Rev. 1981, 81, 415 (the Michaelis–Arbuzov rearrangement)"
+  ],
+  "reactionSlug": "michaelis-arbuzov-reaction",
+  "startStateId": "reactants",
+  "formatVersion": 1,
+  "difficultyTier": 2,
+  "stateIdToState": {
+    "products": {
+      "caption": "trimethyl phosphonoacetate + bromomethane",
+      "mappedSmiles": "[O-:2][P+:1]([O:4][CH3:5])([O:6][CH3:7])[CH2:9][C:10](=[O:11])[O:12][CH3:13].[CH3:3][Br:8]",
+      "mapNumberToCoordinates": {
+        "1": [
+          2.6,
+          0
+        ],
+        "2": [
+          3.35,
+          1.3
+        ],
+        "3": [
+          -0.14,
+          4.02
+        ],
+        "4": [
+          1.3,
+          0.75
+        ],
+        "5": [
+          1.3,
+          2.25
+        ],
+        "6": [
+          3.9,
+          -0.75
+        ],
+        "7": [
+          3.9,
+          -2.25
+        ],
+        "8": [
+          1.15,
+          4.77
+        ],
+        "9": [
+          1.85,
+          -1.3
+        ],
+        "10": [
+          0.35,
+          -1.3
+        ],
+        "11": [
+          -0.4,
+          0
+        ],
+        "12": [
+          -0.4,
+          -2.6
+        ],
+        "13": [
+          -1.9,
+          -2.6
+        ]
+      }
+    },
+    "reactants": {
+      "caption": "trimethyl phosphite + methyl bromoacetate",
+      "hintTiers": [
+        "Phosphorus(III) has a lone pair and is a soft, reactive nucleophile. Which carbon carries a good leaving group?",
+        "SN2: phosphorus attacks the CH₂ next to bromine as the C–Br bond breaks. Two arrows.",
+        "Arrow 1: the lone pair on phosphorus forms a bond to the CH₂ carbon. Arrow 2: the C–Br bond breaks, and its pair goes onto bromine."
+      ],
+      "mappedSmiles": "[P:1]([O:2][CH3:3])([O:4][CH3:5])[O:6][CH3:7].[Br:8][CH2:9][C:10](=[O:11])[O:12][CH3:13]",
+      "learnerPrompt": "The phosphite is the nucleophile. Draw the first step.",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp O* -> C9",
+          "feedbackMessage": "The oxygens' lone pairs are held tightly and are shared with phosphorus. The phosphorus lone pair is higher in energy, so phosphorus attacks.",
+          "misconceptionId": "oxygen-is-the-nucleophile",
+          "misconceptionTag": "wrong-nucleophile"
+        },
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp P1 -> C10",
+          "feedbackMessage": "An ester carbonyl is a poor electrophile for phosphorus. The CH₂ carrying bromine is the soft electrophile here. (With an α-halo ketone, attack at C=O does compete: the Perkow reaction.)",
+          "misconceptionId": "attack-at-ester-carbonyl",
+          "misconceptionTag": "attack-wrong-atom"
+        },
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp P1 -> Br8",
+          "feedbackMessage": "Phosphorus can attack halogens (as in the Appel reaction), but here the carbon next to the ester is a good SN2 electrophile. Attack that carbon.",
+          "misconceptionId": "attack-on-bromine",
+          "misconceptionTag": "attack-wrong-atom"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          2.6,
+          0
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          0,
+          0
+        ],
+        "4": [
+          3.9,
+          0.75
+        ],
+        "5": [
+          5.2,
+          0
+        ],
+        "6": [
+          2.6,
+          -1.5
+        ],
+        "7": [
+          3.9,
+          -2.25
+        ],
+        "8": [
+          5.15,
+          4.12
+        ],
+        "9": [
+          3.85,
+          4.87
+        ],
+        "10": [
+          2.55,
+          4.12
+        ],
+        "11": [
+          2.55,
+          2.62
+        ],
+        "12": [
+          1.25,
+          4.87
+        ],
+        "13": [
+          -0.05,
+          4.12
+        ]
+      },
+      "partialProgressMessages": [
+        {
+          "learnerArrows": [
+            "lp P1 -> σ P1-C9"
+          ],
+          "feedbackMessage": "Right: phosphorus attacks the CH₂. Carbon can't have five bonds: which bond breaks?"
+        }
+      ]
+    },
+    "phosphonium": {
+      "caption": "alkoxyphosphonium ion + bromide",
+      "hintTiers": [
+        "The phosphonium ion has three O–CH₃ groups. The positive phosphorus makes each oxygen a good leaving group.",
+        "Bromide attacks one methyl carbon in an SN2 step; the C–O bond breaks. Two arrows.",
+        "Arrow 1: a lone pair on bromide forms a bond to a methyl carbon. Arrow 2: that CH₃–O bond breaks, and its pair goes onto oxygen."
+      ],
+      "mappedSmiles": "[P+:1]([O:2][CH3:3])([O:4][CH3:5])([O:6][CH3:7])[CH2:9][C:10](=[O:11])[O:12][CH3:13].[Br-:8]",
+      "learnerPrompt": "Bromide is now free. Draw the step that removes a methyl group.",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp Br8 -> P1",
+          "feedbackMessage": "Phosphorus already has four bonds and no leaving group of its own here. Bromide attacks a small, unhindered methyl carbon instead.",
+          "misconceptionId": "bromide-attacks-phosphorus",
+          "misconceptionTag": "attack-wrong-atom"
+        },
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp Br8 -> C9",
+          "feedbackMessage": "That undoes the first step. The C–P bond is strong; bromide finds an easier SN2 at a methyl group on oxygen.",
+          "misconceptionId": "bromide-reverses-first-step",
+          "misconceptionTag": "reverse-step"
+        },
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp Br8 -> C13",
+          "feedbackMessage": "The ester's methyl group is not activated. The methyls on the oxygens bonded to P⁺ have far better leaving groups.",
+          "misconceptionId": "bromide-attacks-ester-methyl",
+          "misconceptionTag": "attack-wrong-atom"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          2.6,
+          0
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          0,
+          0
+        ],
+        "4": [
+          1.85,
+          -1.3
+        ],
+        "5": [
+          2.6,
+          -2.6
+        ],
+        "6": [
+          3.35,
+          1.3
+        ],
+        "7": [
+          2.6,
+          2.6
+        ],
+        "8": [
+          0,
+          3.6
+        ],
+        "9": [
+          3.9,
+          -0.75
+        ],
+        "10": [
+          5.2,
+          0
+        ],
+        "11": [
+          5.2,
+          1.5
+        ],
+        "12": [
+          6.5,
+          -0.75
+        ],
+        "13": [
+          7.79,
+          0
+        ]
+      },
+      "partialProgressMessages": [
+        {
+          "learnerArrows": [
+            "lp Br8 -> σ Br8-C3"
+          ],
+          "feedbackMessage": "Right: bromide attacks a methyl carbon. Which bond breaks so carbon keeps four bonds?"
+        }
+      ]
+    }
+  },
+  "conditionsLabel": "neat · 120 °C",
+  "reactionClasses": [
+    "substitution"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Two SN2 steps. The phosphite's phosphorus attacks the alkyl bromide to give an alkoxyphosphonium ion; the bromide released then removes one O-methyl group, leaving a phosphonate with a strong P=O bond. Phosphonates like this one are the reagents of the Horner–Wadsworth–Emmons reaction.",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "phosphorus": [
+      1
+    ],
+    "alkylCarbon": [
+      9
+    ],
+    "methylCarbon": [
+      3,
+      5,
+      7
+    ]
+  },
+  "previousReactionVersion": null
+}

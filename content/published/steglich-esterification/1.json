@@ -1,0 +1,1295 @@
+{
+  "steps": [
+    {
+      "stepKey": "dmap-adds",
+      "stepKind": "polar",
+      "toStateId": "tetrahedral-1",
+      "fromStateId": "reactants",
+      "canonicalArrows": [
+        "lp N30 -> σ N30-C2",
+        "π C2-O3 -> lp O3"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "DMAP is a far better nucleophile than the alcohol: its NMe₂ group pushes electrons onto the ring nitrogen."
+    },
+    {
+      "stepKey": "urea-leaves",
+      "stepKind": "polar",
+      "toStateId": "acylpyridinium",
+      "fromStateId": "tetrahedral-1",
+      "canonicalArrows": [
+        "lp O3 -> π O3-C2",
+        "σ C2-O4 -> π O4-C11",
+        "π C11-N12 -> lp N12"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The acylpyridinium ion cannot rearrange like the O-acylisourea, and the NMe₂ group stabilises its positive charge."
+    },
+    {
+      "stepKey": "alcohol-adds",
+      "stepKind": "polar",
+      "toStateId": "tetrahedral-2",
+      "fromStateId": "acylpyridinium",
+      "canonicalArrows": [
+        "lp O45 -> σ O45-C2",
+        "π C2-O3 -> lp O3"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Even a tertiary alcohol adds to this reactive acylating agent."
+    },
+    {
+      "stepKey": "proton-transfer",
+      "stepKind": "polar",
+      "toStateId": "tetrahedral-3",
+      "fromStateId": "tetrahedral-2",
+      "canonicalArrows": [
+        "lp N12 -> σ N12-H46",
+        "σ O45-H46 -> lp O45"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The urea anion becomes dicyclohexylurea, which is insoluble and is filtered off."
+    },
+    {
+      "stepKey": "dmap-leaves",
+      "stepKind": "polar",
+      "toStateId": "products",
+      "fromStateId": "tetrahedral-3",
+      "canonicalArrows": [
+        "lp O3 -> π O3-C2",
+        "σ C2-N30 -> lp N30"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "DMAP is released to start again: it is a catalyst."
+    },
+    {
+      "stepKey": "dmap-leaves-first",
+      "stepKind": "polar",
+      "toStateId": "protonated-ester",
+      "fromStateId": "tetrahedral-2",
+      "canonicalArrows": [
+        "lp O3 -> π O3-C2",
+        "σ C2-N30 -> lp N30"
+      ],
+      "routePreference": "accepted",
+      "explanationAfterStep": "Also correct: DMAP can leave before the proton is lost. Both orders give the same ester."
+    },
+    {
+      "stepKey": "late-proton-transfer",
+      "stepKind": "polar",
+      "toStateId": "products",
+      "fromStateId": "protonated-ester",
+      "canonicalArrows": [
+        "lp N12 -> σ N12-H46",
+        "σ O45-H46 -> lp O45"
+      ],
+      "routePreference": "accepted",
+      "explanationAfterStep": "The same products as the other order."
+    }
+  ],
+  "title": "Steglich esterification",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "DMAP turns an O-acylisourea into an acylpyridinium ion that even tert-butanol can attack",
+  "references": [
+    "Kürti and Czakó, Strategic Applications of Named Reactions in Organic Synthesis (Elsevier, 2005)",
+    "Neises and Steglich, Angew. Chem. Int. Ed. Engl. 1978, 17, 522"
+  ],
+  "reactionSlug": "steglich-esterification",
+  "startStateId": "reactants",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "products": {
+      "caption": "tert-butyl acetate + DMAP + dicyclohexylurea",
+      "mappedSmiles": "[CH3:1][C:2](=[O:3])[O:45][C:42]([CH3:41])([CH3:43])[CH3:44].[N:30]1=[CH:31][CH:32]=[C:33]([N:36]([CH3:37])[CH3:38])[CH:34]=[CH:35]1.[O:4]=[C:11]([N:12]([H:46])[CH:19]1[CH2:20][CH2:21][CH2:22][CH2:23][CH2:24]1)[NH:10][CH:13]1[CH2:14][CH2:15][CH2:16][CH2:17][CH2:18]1",
+      "mapNumberToCoordinates": {
+        "1": [
+          2.5,
+          0
+        ],
+        "2": [
+          3.8,
+          0.75
+        ],
+        "3": [
+          5.1,
+          0
+        ],
+        "4": [
+          1.81,
+          9.62
+        ],
+        "10": [
+          4.06,
+          8.32
+        ],
+        "11": [
+          2.56,
+          8.32
+        ],
+        "12": [
+          1.81,
+          7.02
+        ],
+        "13": [
+          4.81,
+          9.62
+        ],
+        "14": [
+          6.31,
+          9.62
+        ],
+        "15": [
+          7.06,
+          10.92
+        ],
+        "16": [
+          6.31,
+          12.22
+        ],
+        "17": [
+          4.81,
+          12.22
+        ],
+        "18": [
+          4.06,
+          10.92
+        ],
+        "19": [
+          0.31,
+          7.02
+        ],
+        "20": [
+          -0.44,
+          8.32
+        ],
+        "21": [
+          -1.94,
+          8.32
+        ],
+        "22": [
+          -2.69,
+          7.02
+        ],
+        "23": [
+          -1.94,
+          5.72
+        ],
+        "24": [
+          -0.44,
+          5.72
+        ],
+        "30": [
+          0.27,
+          -0.42
+        ],
+        "31": [
+          -0.48,
+          0.88
+        ],
+        "32": [
+          -1.98,
+          0.88
+        ],
+        "33": [
+          -2.73,
+          -0.42
+        ],
+        "34": [
+          -1.98,
+          -1.72
+        ],
+        "35": [
+          -0.48,
+          -1.72
+        ],
+        "36": [
+          -4.23,
+          -0.42
+        ],
+        "37": [
+          -4.98,
+          0.88
+        ],
+        "38": [
+          -4.98,
+          -1.72
+        ],
+        "41": [
+          4.35,
+          4.3
+        ],
+        "42": [
+          5.1,
+          3
+        ],
+        "43": [
+          5.85,
+          1.7
+        ],
+        "44": [
+          6.4,
+          3.75
+        ],
+        "45": [
+          3.8,
+          2.25
+        ],
+        "46": [
+          2.56,
+          5.72
+        ]
+      }
+    },
+    "reactants": {
+      "caption": "O-acylisourea (from acetic acid + DCC) + DMAP + tert-butanol",
+      "hintTiers": [
+        "DMAP's ring nitrogen is a strong nucleophile: the NMe₂ group pushes electron density into the ring.",
+        "The ring nitrogen of DMAP adds to the acyl carbonyl carbon; the C=O π bond breaks. Two arrows.",
+        "Arrow 1: the lone pair on DMAP's ring nitrogen forms a bond to the acyl carbon. Arrow 2: the C=O π bond breaks onto oxygen."
+      ],
+      "mappedSmiles": "[CH3:1][C:2](=[O:3])[O:4][C:11](=[N:12][CH:19]1[CH2:20][CH2:21][CH2:22][CH2:23][CH2:24]1)[NH:10][CH:13]1[CH2:14][CH2:15][CH2:16][CH2:17][CH2:18]1.[N:30]1=[CH:31][CH:32]=[C:33]([N:36]([CH3:37])[CH3:38])[CH:34]=[CH:35]1.[CH3:41][C:42]([CH3:43])([CH3:44])[O:45][H:46]",
+      "learnerPrompt": "tert-Butanol reacts only slowly with the O-acylisourea. Draw what DMAP does.",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O45 -> C2",
+          "feedbackMessage": "tert-Butanol is a hindered, weak nucleophile and adds only slowly. Meanwhile the O-acylisourea rearranges to a useless N-acylurea. DMAP intercepts it first.",
+          "misconceptionId": "tert-butanol-adds-directly",
+          "misconceptionTag": "slower-route"
+        },
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp N10 -> C2",
+          "feedbackMessage": "That is the O→N acyl shift, which gives the unreactive N-acylurea: the side reaction DMAP is there to prevent.",
+          "misconceptionId": "acyl-shift-to-nitrogen",
+          "misconceptionTag": "side-reaction"
+        },
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp N30 -> C11",
+          "feedbackMessage": "The isourea carbon is not the acyl group. DMAP attacks the acetyl carbonyl carbon, so the acyl group moves to DMAP.",
+          "misconceptionId": "dmap-attacks-isourea-carbon",
+          "misconceptionTag": "attack-wrong-atom"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          3,
+          -5.2
+        ],
+        "2": [
+          3.75,
+          -3.9
+        ],
+        "3": [
+          5.25,
+          -3.9
+        ],
+        "4": [
+          3,
+          -2.6
+        ],
+        "10": [
+          5.25,
+          -1.3
+        ],
+        "11": [
+          3.75,
+          -1.3
+        ],
+        "12": [
+          3,
+          0
+        ],
+        "13": [
+          6,
+          0
+        ],
+        "14": [
+          5.25,
+          1.3
+        ],
+        "15": [
+          6,
+          2.6
+        ],
+        "16": [
+          7.5,
+          2.6
+        ],
+        "17": [
+          8.25,
+          1.3
+        ],
+        "18": [
+          7.5,
+          0
+        ],
+        "19": [
+          1.5,
+          0
+        ],
+        "20": [
+          0.75,
+          1.3
+        ],
+        "21": [
+          -0.75,
+          1.3
+        ],
+        "22": [
+          -1.5,
+          0
+        ],
+        "23": [
+          -0.75,
+          -1.3
+        ],
+        "24": [
+          0.75,
+          -1.3
+        ],
+        "30": [
+          1.5,
+          4.9
+        ],
+        "31": [
+          0.75,
+          6.2
+        ],
+        "32": [
+          -0.75,
+          6.2
+        ],
+        "33": [
+          -1.5,
+          4.9
+        ],
+        "34": [
+          -0.75,
+          3.6
+        ],
+        "35": [
+          0.75,
+          3.6
+        ],
+        "36": [
+          -3,
+          4.9
+        ],
+        "37": [
+          -3.75,
+          6.2
+        ],
+        "38": [
+          -3.75,
+          3.6
+        ],
+        "41": [
+          10.27,
+          0.25
+        ],
+        "42": [
+          11.57,
+          1
+        ],
+        "43": [
+          12.87,
+          1.75
+        ],
+        "44": [
+          12.32,
+          -0.3
+        ],
+        "45": [
+          10.82,
+          2.3
+        ],
+        "46": [
+          11.57,
+          3.6
+        ]
+      },
+      "partialProgressMessages": [
+        {
+          "learnerArrows": [
+            "lp N30 -> σ N30-C2"
+          ],
+          "feedbackMessage": "Right: DMAP attacks the acyl carbon. What happens to the C=O π bond?"
+        }
+      ]
+    },
+    "tetrahedral-1": {
+      "caption": "first tetrahedral intermediate",
+      "hintTiers": [
+        "The isourea is a good leaving group: as it leaves, its C=N becomes the strong C=O of a urea.",
+        "C=O re-forms; the C–O bond to the isourea breaks into a new C=O; the C=N π pair goes onto nitrogen. Three arrows.",
+        "Arrow 1: O⁻ forms the C=O π bond. Arrow 2: the bond from the acyl carbon to the isourea oxygen forms a π bond from that oxygen to its other carbon. Arrow 3: the C=N π bond breaks onto nitrogen."
+      ],
+      "mappedSmiles": "[CH3:1][C:2]([O-:3])([N+:30]1=[CH:31][CH:32]=[C:33]([N:36]([CH3:37])[CH3:38])[CH:34]=[CH:35]1)[O:4][C:11](=[N:12][CH:19]1[CH2:20][CH2:21][CH2:22][CH2:23][CH2:24]1)[NH:10][CH:13]1[CH2:14][CH2:15][CH2:16][CH2:17][CH2:18]1.[CH3:41][C:42]([CH3:43])([CH3:44])[O:45][H:46]",
+      "learnerPrompt": "The tetrahedral intermediate collapses. Which group leaves?",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "σ C2-N30 -> lp N30",
+          "feedbackMessage": "That just reverses DMAP's addition. The isourea leaves: it becomes dicyclohexylurea.",
+          "misconceptionId": "dmap-leaves-again",
+          "misconceptionTag": "reverse-step"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          4.5,
+          0
+        ],
+        "2": [
+          3,
+          0
+        ],
+        "3": [
+          3,
+          1.5
+        ],
+        "4": [
+          3,
+          -1.5
+        ],
+        "10": [
+          4.3,
+          -3.75
+        ],
+        "11": [
+          4.3,
+          -2.25
+        ],
+        "12": [
+          5.6,
+          -1.5
+        ],
+        "13": [
+          3,
+          -4.5
+        ],
+        "14": [
+          3,
+          -6
+        ],
+        "15": [
+          1.7,
+          -6.75
+        ],
+        "16": [
+          0.4,
+          -6
+        ],
+        "17": [
+          0.4,
+          -4.5
+        ],
+        "18": [
+          1.7,
+          -3.75
+        ],
+        "19": [
+          6.9,
+          -2.25
+        ],
+        "20": [
+          6.9,
+          -3.75
+        ],
+        "21": [
+          8.2,
+          -4.5
+        ],
+        "22": [
+          9.5,
+          -3.75
+        ],
+        "23": [
+          9.5,
+          -2.25
+        ],
+        "24": [
+          8.2,
+          -1.5
+        ],
+        "30": [
+          1.5,
+          0
+        ],
+        "31": [
+          0.75,
+          1.3
+        ],
+        "32": [
+          -0.75,
+          1.3
+        ],
+        "33": [
+          -1.5,
+          0
+        ],
+        "34": [
+          -0.75,
+          -1.3
+        ],
+        "35": [
+          0.75,
+          -1.3
+        ],
+        "36": [
+          -3,
+          0
+        ],
+        "37": [
+          -3.75,
+          1.3
+        ],
+        "38": [
+          -3.75,
+          -1.3
+        ],
+        "41": [
+          -0.22,
+          4.02
+        ],
+        "42": [
+          1.08,
+          4.77
+        ],
+        "43": [
+          2.38,
+          5.52
+        ],
+        "44": [
+          1.83,
+          3.47
+        ],
+        "45": [
+          0.33,
+          6.07
+        ],
+        "46": [
+          1.08,
+          7.37
+        ]
+      },
+      "partialProgressMessages": [
+        {
+          "learnerArrows": [
+            "lp O3 -> π O3-C2",
+            "σ C2-O4 -> lp O4"
+          ],
+          "feedbackMessage": "That works too in principle, but the isourea oxygen can do better: let its pair form C=O and push the C=N π pair onto nitrogen."
+        }
+      ]
+    },
+    "tetrahedral-2": {
+      "caption": "second tetrahedral intermediate + urea anion",
+      "hintTiers": [
+        "The urea anion is a good base, and the O–H proton on positive oxygen is acidic.",
+        "The urea nitrogen takes the O–H proton. Two arrows.",
+        "Arrow 1: the lone pair on the urea N⁻ forms a bond to the O–H hydrogen. Arrow 2: the O–H bond breaks onto oxygen."
+      ],
+      "mappedSmiles": "[CH3:1][C:2]([O-:3])([N+:30]1=[CH:31][CH:32]=[C:33]([N:36]([CH3:37])[CH3:38])[CH:34]=[CH:35]1)[O+:45]([H:46])[C:42]([CH3:41])([CH3:43])[CH3:44].[O:4]=[C:11]([N-:12][CH:19]1[CH2:20][CH2:21][CH2:22][CH2:23][CH2:24]1)[NH:10][CH:13]1[CH2:14][CH2:15][CH2:16][CH2:17][CH2:18]1",
+      "learnerPrompt": "Lose the proton from the oxonium ion.",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "σ C2-O45 -> lp O45",
+          "feedbackMessage": "That reverses the alcohol's addition. Lose the proton, then DMAP leaves.",
+          "misconceptionId": "alcohol-leaves-again",
+          "misconceptionTag": "reverse-step"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          4.5,
+          0
+        ],
+        "2": [
+          3,
+          0
+        ],
+        "3": [
+          3,
+          1.5
+        ],
+        "4": [
+          3,
+          5.1
+        ],
+        "10": [
+          5.25,
+          6.4
+        ],
+        "11": [
+          3.75,
+          6.4
+        ],
+        "12": [
+          3,
+          7.7
+        ],
+        "13": [
+          6,
+          5.1
+        ],
+        "14": [
+          5.25,
+          3.8
+        ],
+        "15": [
+          6,
+          2.5
+        ],
+        "16": [
+          7.5,
+          2.5
+        ],
+        "17": [
+          8.25,
+          3.8
+        ],
+        "18": [
+          7.5,
+          5.1
+        ],
+        "19": [
+          1.5,
+          7.7
+        ],
+        "20": [
+          0.75,
+          9
+        ],
+        "21": [
+          -0.75,
+          9
+        ],
+        "22": [
+          -1.5,
+          7.7
+        ],
+        "23": [
+          -0.75,
+          6.4
+        ],
+        "24": [
+          0.75,
+          6.4
+        ],
+        "30": [
+          1.5,
+          0
+        ],
+        "31": [
+          0.75,
+          1.3
+        ],
+        "32": [
+          -0.75,
+          1.3
+        ],
+        "33": [
+          -1.5,
+          0
+        ],
+        "34": [
+          -0.75,
+          -1.3
+        ],
+        "35": [
+          0.75,
+          -1.3
+        ],
+        "36": [
+          -3,
+          0
+        ],
+        "37": [
+          -3.75,
+          1.3
+        ],
+        "38": [
+          -3.75,
+          -1.3
+        ],
+        "41": [
+          3.55,
+          -3.55
+        ],
+        "42": [
+          4.3,
+          -2.25
+        ],
+        "43": [
+          5.05,
+          -0.95
+        ],
+        "44": [
+          5.6,
+          -3
+        ],
+        "45": [
+          3,
+          -1.5
+        ],
+        "46": [
+          1.7,
+          -2.25
+        ]
+      }
+    },
+    "tetrahedral-3": {
+      "caption": "neutral tetrahedral intermediate + dicyclohexylurea",
+      "hintTiers": [
+        "Which group on the tetrahedral carbon is the best leaving group: tert-butoxide or neutral DMAP?",
+        "C=O re-forms and DMAP leaves. Two arrows.",
+        "Arrow 1: O⁻ forms the C=O π bond. Arrow 2: the C–N bond to DMAP breaks onto nitrogen."
+      ],
+      "mappedSmiles": "[CH3:1][C:2]([O-:3])([N+:30]1=[CH:31][CH:32]=[C:33]([N:36]([CH3:37])[CH3:38])[CH:34]=[CH:35]1)[O:45][C:42]([CH3:41])([CH3:43])[CH3:44].[O:4]=[C:11]([N:12]([H:46])[CH:19]1[CH2:20][CH2:21][CH2:22][CH2:23][CH2:24]1)[NH:10][CH:13]1[CH2:14][CH2:15][CH2:16][CH2:17][CH2:18]1",
+      "learnerPrompt": "Collapse the tetrahedral intermediate to the ester.",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "σ C2-O45 -> lp O45",
+          "feedbackMessage": "tert-Butoxide is a strong base and a poor leaving group. Neutral DMAP leaves far more easily.",
+          "misconceptionId": "tert-butoxide-leaves",
+          "misconceptionTag": "worse-leaving-group"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          4.5,
+          0
+        ],
+        "2": [
+          3,
+          0
+        ],
+        "3": [
+          3,
+          1.5
+        ],
+        "4": [
+          3.38,
+          7.43
+        ],
+        "10": [
+          5.63,
+          6.13
+        ],
+        "11": [
+          4.13,
+          6.13
+        ],
+        "12": [
+          3.38,
+          4.83
+        ],
+        "13": [
+          6.38,
+          7.43
+        ],
+        "14": [
+          7.88,
+          7.43
+        ],
+        "15": [
+          8.63,
+          8.73
+        ],
+        "16": [
+          7.88,
+          10.03
+        ],
+        "17": [
+          6.38,
+          10.03
+        ],
+        "18": [
+          5.63,
+          8.73
+        ],
+        "19": [
+          1.88,
+          4.83
+        ],
+        "20": [
+          1.13,
+          6.13
+        ],
+        "21": [
+          -0.37,
+          6.13
+        ],
+        "22": [
+          -1.12,
+          4.83
+        ],
+        "23": [
+          -0.37,
+          3.53
+        ],
+        "24": [
+          1.13,
+          3.53
+        ],
+        "30": [
+          1.5,
+          0
+        ],
+        "31": [
+          0.75,
+          1.3
+        ],
+        "32": [
+          -0.75,
+          1.3
+        ],
+        "33": [
+          -1.5,
+          0
+        ],
+        "34": [
+          -0.75,
+          -1.3
+        ],
+        "35": [
+          0.75,
+          -1.3
+        ],
+        "36": [
+          -3,
+          0
+        ],
+        "37": [
+          -3.75,
+          1.3
+        ],
+        "38": [
+          -3.75,
+          -1.3
+        ],
+        "41": [
+          3.55,
+          -3.55
+        ],
+        "42": [
+          4.3,
+          -2.25
+        ],
+        "43": [
+          5.05,
+          -0.95
+        ],
+        "44": [
+          5.6,
+          -3
+        ],
+        "45": [
+          3,
+          -1.5
+        ],
+        "46": [
+          4.13,
+          3.53
+        ]
+      }
+    },
+    "acylpyridinium": {
+      "caption": "N-acetylpyridinium ion + dicyclohexylurea anion + tert-butanol",
+      "hintTiers": [
+        "The positive pyridinium makes the acyl carbon very electrophilic, and pyridine is a good leaving group.",
+        "tert-Butanol's oxygen adds to the acyl carbon; the C=O π bond breaks. Two arrows.",
+        "Arrow 1: a lone pair on the tert-butanol oxygen forms a bond to the acyl carbon. Arrow 2: the C=O π bond breaks onto oxygen."
+      ],
+      "mappedSmiles": "[CH3:1][C:2](=[O:3])[N+:30]1=[CH:31][CH:32]=[C:33]([N:36]([CH3:37])[CH3:38])[CH:34]=[CH:35]1.[O:4]=[C:11]([N-:12][CH:19]1[CH2:20][CH2:21][CH2:22][CH2:23][CH2:24]1)[NH:10][CH:13]1[CH2:14][CH2:15][CH2:16][CH2:17][CH2:18]1.[CH3:41][C:42]([CH3:43])([CH3:44])[O:45][H:46]",
+      "learnerPrompt": "The acylpyridinium ion is a very reactive acylating agent. Draw the alcohol's attack.",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp N12 -> C2",
+          "feedbackMessage": "The urea anion could re-attack, but that leads back. tert-Butanol is the nucleophile you want.",
+          "misconceptionId": "urea-anion-attacks-acyl",
+          "misconceptionTag": "reverse-step"
+        },
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp O45 -> C31",
+          "feedbackMessage": "The ring carbons are not the electrophile here. Attack the acyl carbonyl carbon.",
+          "misconceptionId": "alcohol-attacks-ring",
+          "misconceptionTag": "attack-wrong-atom"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          3.75,
+          -1.3
+        ],
+        "2": [
+          3,
+          0
+        ],
+        "3": [
+          3.75,
+          1.3
+        ],
+        "4": [
+          3,
+          4.9
+        ],
+        "10": [
+          5.25,
+          6.2
+        ],
+        "11": [
+          3.75,
+          6.2
+        ],
+        "12": [
+          3,
+          7.5
+        ],
+        "13": [
+          6,
+          4.9
+        ],
+        "14": [
+          5.25,
+          3.6
+        ],
+        "15": [
+          6,
+          2.3
+        ],
+        "16": [
+          7.5,
+          2.3
+        ],
+        "17": [
+          8.25,
+          3.6
+        ],
+        "18": [
+          7.5,
+          4.9
+        ],
+        "19": [
+          1.5,
+          7.5
+        ],
+        "20": [
+          0.75,
+          8.79
+        ],
+        "21": [
+          -0.75,
+          8.79
+        ],
+        "22": [
+          -1.5,
+          7.5
+        ],
+        "23": [
+          -0.75,
+          6.2
+        ],
+        "24": [
+          0.75,
+          6.2
+        ],
+        "30": [
+          1.5,
+          0
+        ],
+        "31": [
+          0.75,
+          1.3
+        ],
+        "32": [
+          -0.75,
+          1.3
+        ],
+        "33": [
+          -1.5,
+          0
+        ],
+        "34": [
+          -0.75,
+          -1.3
+        ],
+        "35": [
+          0.75,
+          -1.3
+        ],
+        "36": [
+          -3,
+          0
+        ],
+        "37": [
+          -3.75,
+          1.3
+        ],
+        "38": [
+          -3.75,
+          -1.3
+        ],
+        "41": [
+          7.6,
+          -2.87
+        ],
+        "42": [
+          8.9,
+          -2.12
+        ],
+        "43": [
+          10.2,
+          -1.37
+        ],
+        "44": [
+          9.65,
+          -3.42
+        ],
+        "45": [
+          8.15,
+          -0.82
+        ],
+        "46": [
+          8.9,
+          0.47
+        ]
+      },
+      "partialProgressMessages": [
+        {
+          "learnerArrows": [
+            "lp O45 -> σ O45-C2"
+          ],
+          "feedbackMessage": "Right: tert-butanol attacks the acyl carbon. What happens to the C=O π bond?"
+        }
+      ]
+    },
+    "protonated-ester": {
+      "caption": "protonated ester + DMAP + urea anion",
+      "hintTiers": [
+        "The urea anion is the base.",
+        "The urea nitrogen takes the proton from the positive oxygen. Two arrows.",
+        "Arrow 1: the lone pair on the urea N⁻ forms a bond to the O–H hydrogen. Arrow 2: the O–H bond breaks onto oxygen."
+      ],
+      "mappedSmiles": "[CH3:1][C:2](=[O:3])[O+:45]([H:46])[C:42]([CH3:41])([CH3:43])[CH3:44].[N:30]1=[CH:31][CH:32]=[C:33]([N:36]([CH3:37])[CH3:38])[CH:34]=[CH:35]1.[O:4]=[C:11]([N-:12][CH:19]1[CH2:20][CH2:21][CH2:22][CH2:23][CH2:24]1)[NH:10][CH:13]1[CH2:14][CH2:15][CH2:16][CH2:17][CH2:18]1",
+      "learnerPrompt": "Finish: remove the proton.",
+      "mapNumberToCoordinates": {
+        "1": [
+          3.8,
+          0
+        ],
+        "2": [
+          5.1,
+          0.75
+        ],
+        "3": [
+          6.4,
+          0
+        ],
+        "4": [
+          1.76,
+          9.17
+        ],
+        "10": [
+          4.01,
+          10.47
+        ],
+        "11": [
+          2.51,
+          10.47
+        ],
+        "12": [
+          1.76,
+          11.77
+        ],
+        "13": [
+          4.76,
+          9.17
+        ],
+        "14": [
+          4.01,
+          7.87
+        ],
+        "15": [
+          4.76,
+          6.57
+        ],
+        "16": [
+          6.26,
+          6.57
+        ],
+        "17": [
+          7.01,
+          7.87
+        ],
+        "18": [
+          6.26,
+          9.17
+        ],
+        "19": [
+          0.26,
+          11.77
+        ],
+        "20": [
+          -0.49,
+          13.07
+        ],
+        "21": [
+          -1.99,
+          13.07
+        ],
+        "22": [
+          -2.74,
+          11.77
+        ],
+        "23": [
+          -1.99,
+          10.47
+        ],
+        "24": [
+          -0.49,
+          10.47
+        ],
+        "30": [
+          1.5,
+          0
+        ],
+        "31": [
+          0.75,
+          1.3
+        ],
+        "32": [
+          -0.75,
+          1.3
+        ],
+        "33": [
+          -1.5,
+          0
+        ],
+        "34": [
+          -0.75,
+          -1.3
+        ],
+        "35": [
+          0.75,
+          -1.3
+        ],
+        "36": [
+          -3,
+          0
+        ],
+        "37": [
+          -3.75,
+          1.3
+        ],
+        "38": [
+          -3.75,
+          -1.3
+        ],
+        "41": [
+          4.55,
+          4.3
+        ],
+        "42": [
+          3.8,
+          3
+        ],
+        "43": [
+          3.05,
+          1.7
+        ],
+        "44": [
+          2.5,
+          3.75
+        ],
+        "45": [
+          5.1,
+          2.25
+        ],
+        "46": [
+          6.4,
+          3
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "DCC, DMAP (cat.) · t-BuOH · CH₂Cl₂ · 25 °C",
+  "reactionClasses": [
+    "carbonyl",
+    "substitution"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "DCC turns a carboxylic acid into an O-acylisourea. On its own a hindered alcohol attacks this too slowly, and the O-acylisourea rearranges to an N-acylurea. DMAP adds first, and the urea leaves to give an acylpyridinium ion, a reactive acylating agent that cannot rearrange. The alcohol adds, loses its proton, and DMAP leaves to start again. The Steglich method makes tert-butyl esters under neutral conditions.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "Cy",
+      "mapNumbers": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "attachmentMapNumber": 19
+    },
+    {
+      "groupLabel": "Cy",
+      "mapNumbers": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "attachmentMapNumber": 13
+    },
+    {
+      "groupLabel": "NMe₂",
+      "mapNumbers": [
+        36,
+        37,
+        38
+      ],
+      "attachmentMapNumber": 36
+    },
+    {
+      "groupLabel": "tBu",
+      "mapNumbers": [
+        41,
+        42,
+        43,
+        44
+      ],
+      "attachmentMapNumber": 42
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "acylCarbon": [
+      2
+    ],
+    "alcoholOxygen": [
+      45
+    ],
+    "pyridineNitrogen": [
+      30
+    ]
+  },
+  "previousReactionVersion": null
+}

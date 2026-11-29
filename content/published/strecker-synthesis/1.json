@@ -1,0 +1,246 @@
+{
+  "steps": [
+    {
+      "stepKey": "loss-of-water",
+      "stepKind": "polar",
+      "toStateId": "iminium",
+      "fromStateId": "reactants",
+      "canonicalArrows": [
+        "lp N4 -> π C2-N4",
+        "σ C2-O3 -> lp O3"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The iminium ion forms just as in imine formation. Its C=N⁺ carbon is more electrophilic than the aldehyde carbon was."
+    },
+    {
+      "stepKey": "cyanide-addition",
+      "stepKind": "polar",
+      "toStateId": "products",
+      "fromStateId": "iminium",
+      "canonicalArrows": [
+        "lp C5 -> σ C5-C2",
+        "π C2-N4 -> lp N4"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The α-aminonitrile. Heating it in aqueous acid hydrolyses the nitrile to a carboxylic acid: racemic alanine."
+    }
+  ],
+  "title": "Strecker synthesis",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Cyanide adds to the iminium ion from acetaldehyde and ammonia: the route to alanine",
+  "references": [
+    "Kürti and Czakó, Strategic Applications of Named Reactions in Organic Synthesis (Elsevier, 2005)",
+    "Strecker, Liebigs Ann. Chem. 1850, 75, 27"
+  ],
+  "reactionSlug": "strecker-synthesis",
+  "startStateId": "reactants",
+  "formatVersion": 1,
+  "difficultyTier": 1,
+  "stateIdToState": {
+    "iminium": {
+      "caption": "iminium ion + water + cyanide",
+      "hintTiers": [
+        "The iminium ion is like a protonated carbonyl: its carbon is strongly electrophilic.",
+        "Cyanide's carbon attacks the C=N carbon; the π bond breaks onto nitrogen. Two arrows.",
+        "Arrow 1: the lone pair on cyanide's carbon forms a bond to the iminium carbon. Arrow 2: the C=N π bond breaks, and its pair goes onto nitrogen."
+      ],
+      "mappedSmiles": "[CH3:1][CH:2]=[NH2+:4].[O:3]([H:7])[H:8].[C-:5]#[N:6]",
+      "learnerPrompt": "Cyanide is the nucleophile. Draw its attack.",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp N6 -> C2",
+          "feedbackMessage": "Cyanide attacks through carbon: carbon carries the higher-energy lone pair, and the C–C bond formed is much stronger.",
+          "misconceptionId": "cyanide-attacks-through-nitrogen",
+          "misconceptionTag": "ambident-wrong-end"
+        },
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp C5 -> N4",
+          "feedbackMessage": "The positive charge is shared onto carbon (C⁺–NH₂ is a resonance form). Attack the carbon of C=N.",
+          "misconceptionId": "cyanide-attacks-nitrogen",
+          "misconceptionTag": "attack-wrong-atom"
+        },
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O3 -> C2",
+          "feedbackMessage": "Water adding back just reverses the last step. Cyanide is the better nucleophile, and its addition is not reversed.",
+          "misconceptionId": "water-adds-back",
+          "misconceptionTag": "reverse-step"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          6.04,
+          0.08
+        ],
+        "4": [
+          2.6,
+          0
+        ],
+        "5": [
+          -0.33,
+          3.82
+        ],
+        "6": [
+          -0.33,
+          2.32
+        ],
+        "7": [
+          7.34,
+          0.83
+        ],
+        "8": [
+          4.74,
+          0.83
+        ]
+      },
+      "partialProgressMessages": [
+        {
+          "learnerArrows": [
+            "lp C5 -> σ C5-C2"
+          ],
+          "feedbackMessage": "Right: cyanide's carbon attacks. Carbon can't have five bonds: which bond breaks?"
+        }
+      ]
+    },
+    "products": {
+      "caption": "2-aminopropanenitrile + water",
+      "mappedSmiles": "[CH3:1][CH:2]([NH2:4])[C:5]#[N:6].[O:3]([H:7])[H:8]",
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          -0.32,
+          3.83
+        ],
+        "4": [
+          1.3,
+          2.25
+        ],
+        "5": [
+          2.6,
+          0
+        ],
+        "6": [
+          3.9,
+          -0.75
+        ],
+        "7": [
+          0.98,
+          4.58
+        ],
+        "8": [
+          -1.62,
+          4.58
+        ]
+      }
+    },
+    "reactants": {
+      "caption": "protonated hemiaminal (from acetaldehyde + NH₃) + cyanide",
+      "hintTiers": [
+        "Water is now a good leaving group. Which neighbouring atom has a lone pair that can push it out?",
+        "The nitrogen lone pair forms C=N as the C–O bond breaks: an iminium ion forms. Two arrows.",
+        "Arrow 1: the nitrogen lone pair forms a π bond to carbon. Arrow 2: the C–O bond breaks, and its pair goes onto oxygen."
+      ],
+      "mappedSmiles": "[CH3:1][CH:2]([O+:3]([H:7])[H:8])[NH2:4].[C-:5]#[N:6]",
+      "learnerPrompt": "The hydroxyl group has been protonated. Draw the next step.",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp C5 -> C2",
+          "feedbackMessage": "Water leaves first, pushed out by the nitrogen lone pair; the iminium ion is the electrophile. This is how imine formation works too.",
+          "misconceptionId": "cyanide-displaces-water",
+          "misconceptionTag": "sn2-not-sn1"
+        },
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp C5 -> H7",
+          "feedbackMessage": "That only undoes the protonation. Let the nitrogen push out water.",
+          "misconceptionId": "cyanide-takes-proton",
+          "misconceptionTag": "reverse-step"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          1.3,
+          2.25
+        ],
+        "4": [
+          2.6,
+          0
+        ],
+        "5": [
+          4.65,
+          -1.03
+        ],
+        "6": [
+          4.65,
+          -2.53
+        ],
+        "7": [
+          2.6,
+          3
+        ],
+        "8": [
+          0,
+          3
+        ]
+      },
+      "partialProgressMessages": [
+        {
+          "learnerArrows": [
+            "σ C2-O3 -> lp O3"
+          ],
+          "feedbackMessage": "Right: water leaves. On its own that would leave a primary carbocation: which lone pair stabilises it?"
+        }
+      ]
+    }
+  },
+  "conditionsLabel": "NH₄Cl, KCN · H₂O",
+  "reactionClasses": [
+    "carbonyl",
+    "addition"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Ammonia and acetaldehyde give a hemiaminal, whose protonated OH leaves as water, pushed out by the nitrogen lone pair. Cyanide adds to the iminium carbon to give an α-aminonitrile, and nitrile hydrolysis then gives the amino acid. Strecker made alanine this way in 1850, the first laboratory synthesis of an amino acid.",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "cyanideCarbon": [
+      5
+    ],
+    "iminiumCarbon": [
+      2
+    ]
+  },
+  "previousReactionVersion": null
+}

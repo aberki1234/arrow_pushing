@@ -1,0 +1,719 @@
+{
+  "steps": [
+    {
+      "stepKey": "loss-of-water",
+      "stepKind": "polar",
+      "toStateId": "cation",
+      "fromStateId": "reactants",
+      "canonicalArrows": [
+        "σ C2-O5 -> lp O5"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "SN1 ionisation: the tertiary carbocation is stabilised by its three methyl groups."
+    },
+    {
+      "stepKey": "nitrile-traps-cation",
+      "stepKind": "polar",
+      "toStateId": "nitrilium",
+      "fromStateId": "cation",
+      "canonicalArrows": [
+        "lp N7 -> σ N7-C2"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The C–N bond of the amide forms here. The nitrilium ion is linear: R–N⁺≡C–CH₃."
+    },
+    {
+      "stepKey": "water-adds",
+      "stepKind": "polar",
+      "toStateId": "protonated-imidic-acid",
+      "fromStateId": "nitrilium",
+      "canonicalArrows": [
+        "lp O5 -> σ O5-C8",
+        "π C8-N7 -> lp N7"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Water adds just as it does to a protonated nitrile in nitrile hydrolysis."
+    },
+    {
+      "stepKey": "deprotonation",
+      "stepKind": "polar",
+      "toStateId": "imidic-acid",
+      "fromStateId": "protonated-imidic-acid",
+      "canonicalArrows": [
+        "lp O10 -> σ O10-H11",
+        "σ O5-H11 -> lp O5"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The imidic acid is the enol-like tautomer of the amide."
+    },
+    {
+      "stepKey": "nitrogen-protonation",
+      "stepKind": "polar",
+      "toStateId": "protonated-amide",
+      "fromStateId": "imidic-acid",
+      "canonicalArrows": [
+        "lp N7 -> σ N7-H11",
+        "σ O10-H11 -> lp O10"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "This cation is also the O-protonated amide: amides protonate on oxygen."
+    },
+    {
+      "stepKey": "oxygen-deprotonation",
+      "stepKind": "polar",
+      "toStateId": "products",
+      "fromStateId": "protonated-amide",
+      "canonicalArrows": [
+        "lp O10 -> σ O10-H12",
+        "σ O5-H12 -> π O5-C8",
+        "π C8-N7 -> lp N7"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The amide forms, and sulfuric acid is regenerated."
+    }
+  ],
+  "title": "Ritter reaction",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "A tert-butyl cation is trapped by acetonitrile to give an amide",
+  "references": [
+    "Kürti and Czakó, Strategic Applications of Named Reactions in Organic Synthesis (Elsevier, 2005)",
+    "Ritter and Minieri, J. Am. Chem. Soc. 1948, 70, 4045"
+  ],
+  "reactionSlug": "ritter-reaction",
+  "startStateId": "reactants",
+  "formatVersion": 1,
+  "difficultyTier": 2,
+  "stateIdToState": {
+    "cation": {
+      "caption": "tert-butyl cation + water + acetonitrile",
+      "hintTiers": [
+        "A nitrile's nitrogen has a lone pair, pointing away from the C≡N bond.",
+        "The nitrogen lone pair forms a bond to the cation. One arrow.",
+        "Arrow: the lone pair on the nitrile nitrogen forms a bond to the positive carbon."
+      ],
+      "mappedSmiles": "[CH3:1][C+:2]([CH3:3])[CH3:4].[O:5]([H:11])[H:12].[O-:10][S:13](=[O:14])(=[O:15])[OH:16].[CH3:9][C:8]#[N:7]",
+      "learnerPrompt": "Acetonitrile is the solvent, so it is everywhere. Draw how it traps the cation.",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O5 -> C2",
+          "feedbackMessage": "Water adding back just reverses the last step. Acetonitrile, present in large excess, traps the cation.",
+          "misconceptionId": "water-returns",
+          "misconceptionTag": "reverse-step"
+        },
+        {
+          "severity": "wrong",
+          "arrowPattern": "π C8-N7 -> C2",
+          "feedbackMessage": "The C≡N π electrons are held tightly. The nitrogen lone pair is the nucleophile.",
+          "misconceptionId": "nitrile-pi-attacks",
+          "misconceptionTag": "wrong-nucleophile"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          2.6,
+          0
+        ],
+        "4": [
+          1.3,
+          2.25
+        ],
+        "5": [
+          0,
+          5.75
+        ],
+        "7": [
+          4.72,
+          5.89
+        ],
+        "8": [
+          3.42,
+          5.14
+        ],
+        "9": [
+          2.12,
+          4.39
+        ],
+        "10": [
+          4.9,
+          0
+        ],
+        "11": [
+          1.3,
+          6.5
+        ],
+        "12": [
+          -1.3,
+          6.5
+        ],
+        "13": [
+          6.2,
+          0.75
+        ],
+        "14": [
+          7.5,
+          1.5
+        ],
+        "15": [
+          6.95,
+          -0.55
+        ],
+        "16": [
+          5.45,
+          2.05
+        ]
+      }
+    },
+    "products": {
+      "caption": "N-tert-butylacetamide + sulfuric acid",
+      "mappedSmiles": "[CH3:1][C:2]([CH3:3])([CH3:4])[N:7]([H:11])[C:8]([CH3:9])=[O:5].[O:10]([H:12])[S:13](=[O:14])(=[O:15])[OH:16]",
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          2.6,
+          1.5
+        ],
+        "4": [
+          2.05,
+          -0.55
+        ],
+        "5": [
+          -1.7,
+          0.75
+        ],
+        "7": [
+          0.55,
+          2.05
+        ],
+        "8": [
+          -0.95,
+          2.05
+        ],
+        "9": [
+          -1.7,
+          3.35
+        ],
+        "10": [
+          2.85,
+          7.42
+        ],
+        "11": [
+          1.3,
+          3.35
+        ],
+        "12": [
+          2.85,
+          8.92
+        ],
+        "13": [
+          1.55,
+          6.67
+        ],
+        "14": [
+          0.25,
+          5.92
+        ],
+        "15": [
+          0.8,
+          7.97
+        ],
+        "16": [
+          2.3,
+          5.37
+        ]
+      }
+    },
+    "nitrilium": {
+      "caption": "nitrilium ion + water",
+      "hintTiers": [
+        "Which carbon of C≡N⁺ is electron-poor? Positive nitrogen pulls the π electrons towards itself.",
+        "Water attacks the nitrile carbon; one C≡N π bond breaks onto nitrogen. Two arrows.",
+        "Arrow 1: a lone pair on water forms a bond to the C≡N carbon. Arrow 2: one C≡N π bond breaks, and its pair goes onto nitrogen."
+      ],
+      "mappedSmiles": "[CH3:1][C:2]([CH3:3])([CH3:4])[N+:7]#[C:8][CH3:9].[O:5]([H:11])[H:12].[O-:10][S:13](=[O:14])(=[O:15])[OH:16]",
+      "learnerPrompt": "The nitrilium ion is a strong electrophile. Draw the attack of water.",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp O5 -> C2",
+          "feedbackMessage": "The tert-butyl carbon is now bonded to nitrogen and has no leaving group. Water attacks the nitrilium carbon.",
+          "misconceptionId": "water-attacks-tert-butyl",
+          "misconceptionTag": "attack-wrong-atom"
+        },
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp O5 -> N7",
+          "feedbackMessage": "Nitrogen carries the formal charge, but the electron-poor atom is the carbon of C≡N⁺.",
+          "misconceptionId": "water-attacks-nitrogen",
+          "misconceptionTag": "attack-wrong-atom"
+        },
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O10 -> C8",
+          "feedbackMessage": "Hydrogen sulfate is a very weak nucleophile. The water released in the first step adds.",
+          "misconceptionId": "hydrogen-sulfate-adds",
+          "misconceptionTag": "wrong-nucleophile"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          2.6,
+          1.5
+        ],
+        "4": [
+          2.05,
+          -0.55
+        ],
+        "5": [
+          -0.19,
+          6.78
+        ],
+        "7": [
+          0.55,
+          2.05
+        ],
+        "8": [
+          -0.2,
+          3.35
+        ],
+        "9": [
+          -0.95,
+          4.65
+        ],
+        "10": [
+          4.31,
+          -0.16
+        ],
+        "11": [
+          1.1,
+          7.53
+        ],
+        "12": [
+          -1.49,
+          7.53
+        ],
+        "13": [
+          5.61,
+          0.59
+        ],
+        "14": [
+          6.91,
+          1.34
+        ],
+        "15": [
+          6.36,
+          -0.71
+        ],
+        "16": [
+          4.86,
+          1.89
+        ]
+      },
+      "partialProgressMessages": [
+        {
+          "learnerArrows": [
+            "lp O5 -> σ O5-C8"
+          ],
+          "feedbackMessage": "Right: water attacks the nitrile carbon. Carbon can't have five bonds: which bond breaks?"
+        }
+      ]
+    },
+    "reactants": {
+      "caption": "protonated tert-butanol + hydrogen sulfate + acetonitrile",
+      "hintTiers": [
+        "Water is a good leaving group, and the carbon it leaves is tertiary.",
+        "The C–O bond breaks and water leaves: SN1, giving the tert-butyl cation. One arrow.",
+        "Arrow: the C–O bond breaks, and its pair goes onto oxygen."
+      ],
+      "mappedSmiles": "[CH3:1][C:2]([CH3:3])([CH3:4])[O+:5]([H:11])[H:12].[O-:10][S:13](=[O:14])(=[O:15])[OH:16].[CH3:9][C:8]#[N:7]",
+      "learnerPrompt": "Sulfuric acid has protonated tert-butanol. Draw the next step.",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp N7 -> C2",
+          "feedbackMessage": "A tertiary carbon is too hindered for SN2. Water leaves first to give the tert-butyl cation.",
+          "misconceptionId": "nitrile-does-sn2",
+          "misconceptionTag": "sn2-at-tertiary"
+        },
+        {
+          "severity": "wrong",
+          "arrowPattern": "σ C2-O5 -> lp C2",
+          "feedbackMessage": "Oxygen is the more electronegative atom and carries the positive charge: the C–O pair goes onto oxygen.",
+          "misconceptionId": "bond-pair-to-carbon",
+          "misconceptionTag": "electron-flow-reversed"
+        },
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O10 -> H*",
+          "feedbackMessage": "That only undoes the protonation. Let water leave.",
+          "misconceptionId": "hydrogen-sulfate-takes-proton-back",
+          "misconceptionTag": "reverse-step"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          2.6,
+          1.5
+        ],
+        "4": [
+          2.05,
+          -0.55
+        ],
+        "5": [
+          0.55,
+          2.05
+        ],
+        "7": [
+          6.9,
+          1.4
+        ],
+        "8": [
+          5.6,
+          0.65
+        ],
+        "9": [
+          4.3,
+          -0.1
+        ],
+        "10": [
+          0.08,
+          6.04
+        ],
+        "11": [
+          1.3,
+          3.35
+        ],
+        "12": [
+          -0.95,
+          2.05
+        ],
+        "13": [
+          1.38,
+          6.79
+        ],
+        "14": [
+          2.68,
+          7.54
+        ],
+        "15": [
+          2.13,
+          5.49
+        ],
+        "16": [
+          0.63,
+          8.09
+        ]
+      }
+    },
+    "imidic-acid": {
+      "caption": "imidic acid + sulfuric acid",
+      "hintTiers": [
+        "Imidic acid → amide is like enol → ketone: the proton moves from oxygen to nitrogen, through the acid.",
+        "Sulfuric acid gives a proton to the C=N nitrogen. Two arrows.",
+        "Arrow 1: the nitrogen lone pair forms a bond to sulfuric acid's O–H hydrogen. Arrow 2: that O–H bond breaks onto oxygen."
+      ],
+      "mappedSmiles": "[CH3:1][C:2]([CH3:3])([CH3:4])[N:7]=[C:8]([CH3:9])[O:5][H:12].[O:10]([H:11])[S:13](=[O:14])(=[O:15])[OH:16]",
+      "learnerPrompt": "The imidic acid is a tautomer of an amide. Start the tautomerisation: protonate it.",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O5 -> H11",
+          "feedbackMessage": "Protonating the OH oxygen leads nowhere. The sp² nitrogen is more basic, and its protonation is the route to the amide.",
+          "misconceptionId": "protonate-oxygen",
+          "misconceptionTag": "less-basic-site"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          2.6,
+          1.5
+        ],
+        "4": [
+          2.05,
+          -0.55
+        ],
+        "5": [
+          2.8,
+          3.35
+        ],
+        "7": [
+          0.55,
+          2.05
+        ],
+        "8": [
+          1.3,
+          3.35
+        ],
+        "9": [
+          0.55,
+          4.65
+        ],
+        "10": [
+          7.15,
+          1.5
+        ],
+        "11": [
+          7.15,
+          3
+        ],
+        "12": [
+          3.55,
+          4.65
+        ],
+        "13": [
+          5.85,
+          0.75
+        ],
+        "14": [
+          4.55,
+          0
+        ],
+        "15": [
+          5.1,
+          2.05
+        ],
+        "16": [
+          6.6,
+          -0.55
+        ]
+      }
+    },
+    "protonated-amide": {
+      "caption": "protonated amide (O–H form) + hydrogen sulfate",
+      "hintTiers": [
+        "As the O–H bond breaks, its pair can form C=O, and the C=N⁺ π bond moves onto nitrogen.",
+        "Hydrogen sulfate takes the O–H proton; C=O forms; the C=N π pair goes onto nitrogen. Three arrows.",
+        "Arrow 1: a lone pair on O⁻ of hydrogen sulfate forms a bond to the O–H hydrogen. Arrow 2: the O–H bond forms the C=O π bond. Arrow 3: the C=N π bond breaks onto nitrogen."
+      ],
+      "mappedSmiles": "[CH3:1][C:2]([CH3:3])([CH3:4])[N+:7]([H:11])=[C:8]([CH3:9])[O:5][H:12].[O-:10][S:13](=[O:14])(=[O:15])[OH:16]",
+      "learnerPrompt": "Remove the O–H proton to finish the amide.",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O10 -> H11",
+          "feedbackMessage": "That takes back the proton just added to nitrogen. Remove the O–H proton.",
+          "misconceptionId": "remove-nitrogen-proton",
+          "misconceptionTag": "reverse-step"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          2.6,
+          1.5
+        ],
+        "4": [
+          2.05,
+          -0.55
+        ],
+        "5": [
+          -1.7,
+          0.75
+        ],
+        "7": [
+          0.55,
+          2.05
+        ],
+        "8": [
+          -0.95,
+          2.05
+        ],
+        "9": [
+          -1.7,
+          3.35
+        ],
+        "10": [
+          0.3,
+          5.9
+        ],
+        "11": [
+          1.3,
+          3.35
+        ],
+        "12": [
+          -3.2,
+          0.75
+        ],
+        "13": [
+          1.6,
+          6.65
+        ],
+        "14": [
+          2.9,
+          7.4
+        ],
+        "15": [
+          2.35,
+          5.35
+        ],
+        "16": [
+          0.85,
+          7.95
+        ]
+      },
+      "partialProgressMessages": [
+        {
+          "learnerArrows": [
+            "lp O10 -> σ O10-H12",
+            "σ O5-H12 -> lp O5"
+          ],
+          "feedbackMessage": "That removes the proton, but leaves an iminium alkoxide. Let the O–H pair form C=O and push the C=N π pair onto nitrogen."
+        }
+      ]
+    },
+    "protonated-imidic-acid": {
+      "caption": "protonated imidic acid + hydrogen sulfate",
+      "hintTiers": [
+        "Hydrogen sulfate is the base in concentrated sulfuric acid.",
+        "Hydrogen sulfate takes a proton from the positive oxygen. Two arrows.",
+        "Arrow 1: a lone pair on hydrogen sulfate's O⁻ forms a bond to one O–H hydrogen. Arrow 2: that O–H bond breaks onto oxygen."
+      ],
+      "mappedSmiles": "[CH3:1][C:2]([CH3:3])([CH3:4])[N:7]=[C:8]([CH3:9])[O+:5]([H:11])[H:12].[O-:10][S:13](=[O:14])(=[O:15])[OH:16]",
+      "learnerPrompt": "Lose a proton from the oxonium ion.",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "σ C8-O5 -> lp O5",
+          "feedbackMessage": "That reverses the addition. Lose a proton instead.",
+          "misconceptionId": "water-leaves-again",
+          "misconceptionTag": "reverse-step"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          2.6,
+          1.5
+        ],
+        "4": [
+          2.05,
+          -0.55
+        ],
+        "5": [
+          2.8,
+          3.35
+        ],
+        "7": [
+          0.55,
+          2.05
+        ],
+        "8": [
+          1.3,
+          3.35
+        ],
+        "9": [
+          0.55,
+          4.65
+        ],
+        "10": [
+          5.26,
+          -0.25
+        ],
+        "11": [
+          3.55,
+          4.65
+        ],
+        "12": [
+          3.55,
+          2.05
+        ],
+        "13": [
+          6.56,
+          0.5
+        ],
+        "14": [
+          7.85,
+          1.25
+        ],
+        "15": [
+          7.31,
+          -0.8
+        ],
+        "16": [
+          5.81,
+          1.8
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "t-BuOH, MeCN · conc. H₂SO₄",
+  "reactionClasses": [
+    "addition",
+    "carbonyl"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "In strong acid a tertiary alcohol loses water to give a carbocation, which the nitrile's nitrogen lone pair traps as a nitrilium ion. Water adds to the nitrilium carbon, and two proton transfers (a tautomerisation, imidic acid to amide) give an N-alkyl amide. Merck's process route to the cis-aminoindanol for indinavir (Crixivan) is a Ritter reaction in which the neighbouring OH traps the nitrilium ion as an oxazoline.",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "cationCarbon": [
+      2
+    ],
+    "nitrileCarbon": [
+      8
+    ],
+    "nitrileNitrogen": [
+      7
+    ]
+  },
+  "previousReactionVersion": null
+}

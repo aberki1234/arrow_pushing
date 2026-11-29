@@ -1,0 +1,1510 @@
+{
+  "steps": [
+    {
+      "stepKey": "phosphine-attacks-dead",
+      "stepKind": "polar",
+      "toStateId": "betaine",
+      "fromStateId": "reactants",
+      "canonicalArrows": [
+        "lp P20 -> σ P20-N40",
+        "π N40-N41 -> lp N41"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The betaine's negative charge is stabilised by the ester next to it."
+    },
+    {
+      "stepKey": "acid-protonates-betaine",
+      "stepKind": "polar",
+      "toStateId": "phosphonium-and-benzoate",
+      "fromStateId": "betaine",
+      "canonicalArrows": [
+        "lp N41 -> σ N41-H13",
+        "σ O12-H13 -> lp O12"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "This makes the nucleophile, benzoate, and a phosphonium ion with a leaving group."
+    },
+    {
+      "stepKey": "alcohol-bonds-to-phosphorus",
+      "stepKind": "polar",
+      "toStateId": "protonated-alkoxyphosphonium",
+      "fromStateId": "phosphonium-and-benzoate",
+      "canonicalArrows": [
+        "lp O3 -> σ O3-P20",
+        "σ P20-N40 -> lp N40"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The C–O bond of the alcohol is untouched so far, so the stereocentre keeps its configuration."
+    },
+    {
+      "stepKey": "deprotonation",
+      "stepKind": "polar",
+      "toStateId": "alkoxyphosphonium",
+      "fromStateId": "protonated-alkoxyphosphonium",
+      "canonicalArrows": [
+        "lp N40 -> σ N40-H4",
+        "σ O3-H4 -> lp O3"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "DEAD has now been reduced to diethyl hydrazinedicarboxylate."
+    },
+    {
+      "stepKey": "substitution",
+      "stepKind": "polar",
+      "toStateId": "products",
+      "fromStateId": "alkoxyphosphonium",
+      "stereoQuestion": {
+        "racemicMixture": {
+          "isRight": false,
+          "feedbackMessage": "No carbocation forms: benzoate attacks in one step from the back, so a single enantiomer forms."
+        },
+        "acceptEnantiomer": false,
+        "otherArrangements": [
+          {
+            "severity": "wrong",
+            "mappedSmiles": "[CH3:1][C@@H:2]([O:12][C:10](=[O:11])[C:14]1=[CH:15][CH:16]=[CH:17][CH:18]=[CH:19]1)[CH2:5][CH3:6].[O-:3][P+:20]([C:21]1=[CH:22][CH:23]=[CH:24][CH:25]=[CH:26]1)([C:27]1=[CH:28][CH:29]=[CH:30][CH:31]=[CH:32]1)[C:33]1=[CH:34][CH:35]=[CH:36][CH:37]=[CH:38]1.[CH3:46][CH2:45][O:44][C:42](=[O:43])[N:40]([H:4])[N:41]([H:13])[C:47](=[O:48])[O:49][CH2:50][CH3:51]",
+            "feedbackMessage": "That keeps the configuration. Benzoate attacks opposite the leaving O–PPh₃ group, so the centre inverts: that is why chemists use the Mitsunobu reaction."
+          }
+        ]
+      },
+      "canonicalArrows": [
+        "lp O12 -> σ O12-C2",
+        "σ C2-O3 -> lp O3"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "SN2 with inversion: (R)-butan-2-ol gives the (S)-ester. Triphenylphosphine oxide is drawn as Ph₃P⁺–O⁻."
+    }
+  ],
+  "title": "Mitsunobu reaction",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "An alcohol becomes an ester with inversion: PPh₃ and DEAD turn its OH into a leaving group",
+  "references": [
+    "Kürti and Czakó, Strategic Applications of Named Reactions in Organic Synthesis (Elsevier, 2005)",
+    "Mitsunobu, Synthesis 1981, 1",
+    "Swamy, Kumar, Balaraman and Kumar, Chem. Rev. 2009, 109, 2551"
+  ],
+  "reactionSlug": "mitsunobu-reaction",
+  "startStateId": "reactants",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "betaine": {
+      "caption": "betaine (Morrison–Brunn–Huisgen adduct) + benzoic acid + alcohol",
+      "hintTiers": [
+        "Compare the acids present: benzoic acid has pKa 4; the alcohol has pKa about 17.",
+        "The N⁻ takes the O–H proton of benzoic acid. Two arrows.",
+        "Arrow 1: a lone pair on N⁻ forms a bond to the acid's O–H hydrogen. Arrow 2: that O–H bond breaks onto oxygen."
+      ],
+      "mappedSmiles": "[CH3:46][CH2:45][O:44][C:42](=[O:43])[N:40]([P+:20]([C:21]1=[CH:22][CH:23]=[CH:24][CH:25]=[CH:26]1)([C:27]1=[CH:28][CH:29]=[CH:30][CH:31]=[CH:32]1)[C:33]1=[CH:34][CH:35]=[CH:36][CH:37]=[CH:38]1)[N-:41][C:47](=[O:48])[O:49][CH2:50][CH3:51].[O:11]=[C:10]([C:14]1=[CH:15][CH:16]=[CH:17][CH:18]=[CH:19]1)[O:12][H:13].[CH3:1][C@@H:2]([O:3][H:4])[CH2:5][CH3:6]",
+      "learnerPrompt": "The betaine's N⁻ is a strong base. Which proton does it take first?",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp N41 -> H4",
+          "feedbackMessage": "The carboxylic acid (pKa 4) is far more acidic than the alcohol (pKa 17), so its proton goes first.",
+          "misconceptionId": "alcohol-proton-first",
+          "misconceptionTag": "less-acidic-proton"
+        },
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O3 -> P20",
+          "feedbackMessage": "The alcohol does bond to phosphorus, but only after the acid has protonated the betaine: then the phosphonium has a leaving group.",
+          "misconceptionId": "alcohol-adds-to-betaine",
+          "misconceptionTag": "order-of-events"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "2-1": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.08,
+          8.25
+        ],
+        "2": [
+          1.22,
+          9
+        ],
+        "3": [
+          1.22,
+          10.5
+        ],
+        "4": [
+          2.52,
+          11.25
+        ],
+        "5": [
+          2.52,
+          8.25
+        ],
+        "6": [
+          3.82,
+          9
+        ],
+        "10": [
+          14.18,
+          -0.12
+        ],
+        "11": [
+          14.93,
+          -1.41
+        ],
+        "12": [
+          14.93,
+          1.18
+        ],
+        "13": [
+          16.43,
+          1.18
+        ],
+        "14": [
+          12.68,
+          -0.12
+        ],
+        "15": [
+          11.93,
+          1.18
+        ],
+        "16": [
+          10.43,
+          1.18
+        ],
+        "17": [
+          9.68,
+          -0.12
+        ],
+        "18": [
+          10.43,
+          -1.41
+        ],
+        "19": [
+          11.93,
+          -1.41
+        ],
+        "20": [
+          3,
+          0
+        ],
+        "21": [
+          1.5,
+          0
+        ],
+        "22": [
+          0.75,
+          1.3
+        ],
+        "23": [
+          -0.75,
+          1.3
+        ],
+        "24": [
+          -1.5,
+          0
+        ],
+        "25": [
+          -0.75,
+          -1.3
+        ],
+        "26": [
+          0.75,
+          -1.3
+        ],
+        "27": [
+          4.49,
+          -0.13
+        ],
+        "28": [
+          5.46,
+          1.02
+        ],
+        "29": [
+          6.94,
+          0.76
+        ],
+        "30": [
+          7.45,
+          -0.65
+        ],
+        "31": [
+          6.48,
+          -1.8
+        ],
+        "32": [
+          5.01,
+          -1.54
+        ],
+        "33": [
+          3,
+          -1.5
+        ],
+        "34": [
+          1.7,
+          -2.25
+        ],
+        "35": [
+          1.7,
+          -3.75
+        ],
+        "36": [
+          3,
+          -4.5
+        ],
+        "37": [
+          4.3,
+          -3.75
+        ],
+        "38": [
+          4.3,
+          -2.25
+        ],
+        "40": [
+          3,
+          1.5
+        ],
+        "41": [
+          1.7,
+          2.25
+        ],
+        "42": [
+          4.23,
+          2.36
+        ],
+        "43": [
+          5.02,
+          2.28
+        ],
+        "44": [
+          4.1,
+          3.85
+        ],
+        "45": [
+          5.33,
+          4.72
+        ],
+        "46": [
+          5.2,
+          6.21
+        ],
+        "47": [
+          1.7,
+          3.75
+        ],
+        "48": [
+          0.4,
+          4.5
+        ],
+        "49": [
+          3,
+          4.5
+        ],
+        "50": [
+          3,
+          6
+        ],
+        "51": [
+          4.3,
+          6.75
+        ]
+      },
+      "partialProgressMessages": [
+        {
+          "learnerArrows": [
+            "lp N41 -> σ N41-H13"
+          ],
+          "feedbackMessage": "Right: the N⁻ takes the acid's proton. Where does the O–H pair go?"
+        }
+      ]
+    },
+    "products": {
+      "caption": "(S)-sec-butyl benzoate + triphenylphosphine oxide + diethyl hydrazinedicarboxylate",
+      "mappedSmiles": "[CH3:1][C@H:2]([O:12][C:10](=[O:11])[C:14]1=[CH:15][CH:16]=[CH:17][CH:18]=[CH:19]1)[CH2:5][CH3:6].[O-:3][P+:20]([C:21]1=[CH:22][CH:23]=[CH:24][CH:25]=[CH:26]1)([C:27]1=[CH:28][CH:29]=[CH:30][CH:31]=[CH:32]1)[C:33]1=[CH:34][CH:35]=[CH:36][CH:37]=[CH:38]1.[CH3:46][CH2:45][O:44][C:42](=[O:43])[N:40]([H:4])[N:41]([H:13])[C:47](=[O:48])[O:49][CH2:50][CH3:51]",
+      "bondToWedgeStyle": {
+        "2-1": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          6,
+          2.6
+        ],
+        "2": [
+          5.25,
+          1.3
+        ],
+        "3": [
+          3,
+          9.6
+        ],
+        "4": [
+          16.29,
+          0.6
+        ],
+        "5": [
+          6,
+          0
+        ],
+        "6": [
+          7.5,
+          0
+        ],
+        "10": [
+          3,
+          0
+        ],
+        "11": [
+          3.75,
+          -1.3
+        ],
+        "12": [
+          3.75,
+          1.3
+        ],
+        "13": [
+          16.29,
+          -2.4
+        ],
+        "14": [
+          1.5,
+          0
+        ],
+        "15": [
+          0.75,
+          1.3
+        ],
+        "16": [
+          -0.75,
+          1.3
+        ],
+        "17": [
+          -1.5,
+          0
+        ],
+        "18": [
+          -0.75,
+          -1.3
+        ],
+        "19": [
+          0.75,
+          -1.3
+        ],
+        "20": [
+          3,
+          8.1
+        ],
+        "21": [
+          1.5,
+          8.1
+        ],
+        "22": [
+          0.75,
+          9.4
+        ],
+        "23": [
+          -0.75,
+          9.4
+        ],
+        "24": [
+          -1.5,
+          8.1
+        ],
+        "25": [
+          -0.75,
+          6.8
+        ],
+        "26": [
+          0.75,
+          6.8
+        ],
+        "27": [
+          4.5,
+          8.1
+        ],
+        "28": [
+          5.25,
+          6.8
+        ],
+        "29": [
+          6.75,
+          6.8
+        ],
+        "30": [
+          7.5,
+          8.1
+        ],
+        "31": [
+          6.75,
+          9.4
+        ],
+        "32": [
+          5.25,
+          9.4
+        ],
+        "33": [
+          3,
+          6.6
+        ],
+        "34": [
+          1.7,
+          5.85
+        ],
+        "35": [
+          1.7,
+          4.35
+        ],
+        "36": [
+          3,
+          3.6
+        ],
+        "37": [
+          4.3,
+          4.35
+        ],
+        "38": [
+          4.3,
+          5.85
+        ],
+        "40": [
+          14.99,
+          -0.15
+        ],
+        "41": [
+          14.99,
+          -1.65
+        ],
+        "42": [
+          13.69,
+          0.6
+        ],
+        "43": [
+          13.69,
+          2.1
+        ],
+        "44": [
+          12.39,
+          -0.15
+        ],
+        "45": [
+          11.09,
+          0.6
+        ],
+        "46": [
+          9.79,
+          -0.15
+        ],
+        "47": [
+          13.69,
+          -2.4
+        ],
+        "48": [
+          13.69,
+          -3.9
+        ],
+        "49": [
+          12.39,
+          -1.65
+        ],
+        "50": [
+          11.09,
+          -2.4
+        ],
+        "51": [
+          9.79,
+          -1.65
+        ]
+      }
+    },
+    "reactants": {
+      "caption": "triphenylphosphine + DEAD + benzoic acid + (R)-butan-2-ol",
+      "hintTiers": [
+        "Two ester groups make the N=N bond of DEAD a good electrophile, like a Michael acceptor.",
+        "Phosphorus attacks one nitrogen of N=N; the N=N π bond breaks onto the other nitrogen. Two arrows.",
+        "Arrow 1: the lone pair on phosphorus forms a bond to one N=N nitrogen. Arrow 2: the N=N π bond breaks onto the other nitrogen."
+      ],
+      "mappedSmiles": "[P:20]([C:21]1=[CH:22][CH:23]=[CH:24][CH:25]=[CH:26]1)([C:27]1=[CH:28][CH:29]=[CH:30][CH:31]=[CH:32]1)[C:33]1=[CH:34][CH:35]=[CH:36][CH:37]=[CH:38]1.[N:40]([C:42](=[O:43])[O:44][CH2:45][CH3:46])=[N:41][C:47](=[O:48])[O:49][CH2:50][CH3:51].[O:11]=[C:10]([C:14]1=[CH:15][CH:16]=[CH:17][CH:18]=[CH:19]1)[O:12][H:13].[CH3:1][C@@H:2]([O:3][H:4])[CH2:5][CH3:6]",
+      "learnerPrompt": "Phosphorus(III) is the nucleophile, and DEAD's N=N is very electron-poor. Draw the first step.",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp O3 -> P20",
+          "feedbackMessage": "Triphenylphosphine has a lone pair and no leaving group: it is a nucleophile, not an electrophile. It attacks DEAD first.",
+          "misconceptionId": "alcohol-attacks-phosphine",
+          "misconceptionTag": "attack-non-electrophile"
+        },
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp O* -> C2",
+          "feedbackMessage": "Hydroxide is a very poor leaving group, so nothing can displace the OH yet. The OH must first be bonded to phosphorus.",
+          "misconceptionId": "carboxylic-acid-does-sn2",
+          "misconceptionTag": "poor-leaving-group"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "2-1": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.41,
+          12.42
+        ],
+        "2": [
+          0.89,
+          13.17
+        ],
+        "3": [
+          0.89,
+          14.67
+        ],
+        "4": [
+          2.19,
+          15.42
+        ],
+        "5": [
+          2.19,
+          12.42
+        ],
+        "6": [
+          3.49,
+          13.17
+        ],
+        "10": [
+          11.62,
+          0
+        ],
+        "11": [
+          12.37,
+          -1.3
+        ],
+        "12": [
+          12.37,
+          1.3
+        ],
+        "13": [
+          13.87,
+          1.3
+        ],
+        "14": [
+          10.12,
+          0
+        ],
+        "15": [
+          9.37,
+          1.3
+        ],
+        "16": [
+          7.87,
+          1.3
+        ],
+        "17": [
+          7.12,
+          0
+        ],
+        "18": [
+          7.87,
+          -1.3
+        ],
+        "19": [
+          9.37,
+          -1.3
+        ],
+        "20": [
+          3,
+          0
+        ],
+        "21": [
+          1.5,
+          0
+        ],
+        "22": [
+          0.75,
+          1.3
+        ],
+        "23": [
+          -0.75,
+          1.3
+        ],
+        "24": [
+          -1.5,
+          0
+        ],
+        "25": [
+          -0.75,
+          -1.3
+        ],
+        "26": [
+          0.75,
+          -1.3
+        ],
+        "27": [
+          3.75,
+          -1.3
+        ],
+        "28": [
+          3,
+          -2.6
+        ],
+        "29": [
+          3.75,
+          -3.9
+        ],
+        "30": [
+          5.25,
+          -3.9
+        ],
+        "31": [
+          6,
+          -2.6
+        ],
+        "32": [
+          5.25,
+          -1.3
+        ],
+        "33": [
+          3.75,
+          1.3
+        ],
+        "34": [
+          5.25,
+          1.3
+        ],
+        "35": [
+          6,
+          2.6
+        ],
+        "36": [
+          5.25,
+          3.9
+        ],
+        "37": [
+          3.75,
+          3.9
+        ],
+        "38": [
+          3,
+          2.6
+        ],
+        "40": [
+          5.2,
+          8.65
+        ],
+        "41": [
+          6.5,
+          9.4
+        ],
+        "42": [
+          3.9,
+          9.4
+        ],
+        "43": [
+          3.9,
+          10.9
+        ],
+        "44": [
+          2.6,
+          8.65
+        ],
+        "45": [
+          1.3,
+          9.4
+        ],
+        "46": [
+          0,
+          8.65
+        ],
+        "47": [
+          7.79,
+          8.65
+        ],
+        "48": [
+          9.09,
+          9.4
+        ],
+        "49": [
+          7.79,
+          7.15
+        ],
+        "50": [
+          9.09,
+          6.4
+        ],
+        "51": [
+          9.09,
+          4.9
+        ]
+      },
+      "partialProgressMessages": [
+        {
+          "learnerArrows": [
+            "lp P20 -> σ P20-N40"
+          ],
+          "feedbackMessage": "Right: phosphorus attacks nitrogen. Where does the N=N π pair go?"
+        }
+      ]
+    },
+    "alkoxyphosphonium": {
+      "caption": "alkoxyphosphonium ion + diethyl hydrazinedicarboxylate + benzoate",
+      "hintTiers": [
+        "Triphenylphosphine oxide, with its very strong P=O bond, is the leaving group. Benzoate is the nucleophile.",
+        "SN2: benzoate's oxygen attacks the carbon bearing the O–P group from the back; the C–O bond breaks onto oxygen. Two arrows.",
+        "Arrow 1: a lone pair on benzoate's O⁻ forms a bond to the stereocentre carbon. Arrow 2: the C–O bond breaks onto oxygen."
+      ],
+      "mappedSmiles": "[CH3:1][C@@H:2]([O:3][P+:20]([C:21]1=[CH:22][CH:23]=[CH:24][CH:25]=[CH:26]1)([C:27]1=[CH:28][CH:29]=[CH:30][CH:31]=[CH:32]1)[C:33]1=[CH:34][CH:35]=[CH:36][CH:37]=[CH:38]1)[CH2:5][CH3:6].[CH3:46][CH2:45][O:44][C:42](=[O:43])[N:40]([H:4])[N:41]([H:13])[C:47](=[O:48])[O:49][CH2:50][CH3:51].[O:11]=[C:10]([C:14]1=[CH:15][CH:16]=[CH:17][CH:18]=[CH:19]1)[O-:12]",
+      "learnerPrompt": "The oxygen is now an excellent leaving group. Draw the substitution.",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp O12 -> P20",
+          "feedbackMessage": "Attack on phosphorus would break the wrong bond. Benzoate attacks carbon, and Ph₃P=O leaves.",
+          "misconceptionId": "benzoate-attacks-phosphorus-late",
+          "misconceptionTag": "attack-wrong-atom"
+        },
+        {
+          "severity": "wrong",
+          "arrowPattern": "σ O3-P20 -> lp O3",
+          "feedbackMessage": "The C–O bond breaks, not O–P: that is how the strong P=O bond forms, and why the carbon is inverted.",
+          "misconceptionId": "phosphorus-oxygen-bond-breaks",
+          "misconceptionTag": "wrong-bond-breaks"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "2-1": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0.26,
+          1.84
+        ],
+        "2": [
+          1.7,
+          2.25
+        ],
+        "3": [
+          3,
+          1.5
+        ],
+        "4": [
+          6.5,
+          10
+        ],
+        "5": [
+          1.7,
+          3.75
+        ],
+        "6": [
+          0.4,
+          4.5
+        ],
+        "10": [
+          14.3,
+          0.03
+        ],
+        "11": [
+          15.05,
+          -1.27
+        ],
+        "12": [
+          15.05,
+          1.33
+        ],
+        "13": [
+          6.5,
+          7
+        ],
+        "14": [
+          12.8,
+          0.03
+        ],
+        "15": [
+          12.05,
+          1.33
+        ],
+        "16": [
+          10.55,
+          1.33
+        ],
+        "17": [
+          9.8,
+          0.03
+        ],
+        "18": [
+          10.55,
+          -1.27
+        ],
+        "19": [
+          12.05,
+          -1.27
+        ],
+        "20": [
+          3,
+          0
+        ],
+        "21": [
+          1.5,
+          0
+        ],
+        "22": [
+          0.75,
+          1.3
+        ],
+        "23": [
+          -0.75,
+          1.3
+        ],
+        "24": [
+          -1.5,
+          0
+        ],
+        "25": [
+          -0.75,
+          -1.3
+        ],
+        "26": [
+          0.75,
+          -1.3
+        ],
+        "27": [
+          4.5,
+          0
+        ],
+        "28": [
+          5.25,
+          1.3
+        ],
+        "29": [
+          6.75,
+          1.3
+        ],
+        "30": [
+          7.5,
+          0
+        ],
+        "31": [
+          6.75,
+          -1.3
+        ],
+        "32": [
+          5.25,
+          -1.3
+        ],
+        "33": [
+          3,
+          -1.5
+        ],
+        "34": [
+          1.7,
+          -2.25
+        ],
+        "35": [
+          1.7,
+          -3.75
+        ],
+        "36": [
+          3,
+          -4.5
+        ],
+        "37": [
+          4.3,
+          -3.75
+        ],
+        "38": [
+          4.3,
+          -2.25
+        ],
+        "40": [
+          5.2,
+          9.25
+        ],
+        "41": [
+          5.2,
+          7.75
+        ],
+        "42": [
+          3.9,
+          10
+        ],
+        "43": [
+          3.9,
+          11.5
+        ],
+        "44": [
+          2.6,
+          9.25
+        ],
+        "45": [
+          1.3,
+          10
+        ],
+        "46": [
+          0,
+          9.25
+        ],
+        "47": [
+          3.9,
+          7
+        ],
+        "48": [
+          3.9,
+          5.5
+        ],
+        "49": [
+          2.6,
+          7.75
+        ],
+        "50": [
+          1.3,
+          7
+        ],
+        "51": [
+          0,
+          7.75
+        ]
+      },
+      "partialProgressMessages": [
+        {
+          "learnerArrows": [
+            "lp O12 -> σ O12-C2"
+          ],
+          "feedbackMessage": "Right: benzoate attacks the carbon. Which bond to that carbon breaks?"
+        }
+      ]
+    },
+    "phosphonium-and-benzoate": {
+      "caption": "aminophosphonium ion + benzoate + alcohol",
+      "hintTiers": [
+        "Phosphorus is positive and bonded to a nitrogen that can leave as a stabilised anion.",
+        "The alcohol oxygen attacks phosphorus as the P–N bond breaks onto nitrogen. Two arrows.",
+        "Arrow 1: a lone pair on the alcohol oxygen forms a bond to phosphorus. Arrow 2: the P–N bond breaks onto nitrogen."
+      ],
+      "mappedSmiles": "[CH3:46][CH2:45][O:44][C:42](=[O:43])[N:40]([P+:20]([C:21]1=[CH:22][CH:23]=[CH:24][CH:25]=[CH:26]1)([C:27]1=[CH:28][CH:29]=[CH:30][CH:31]=[CH:32]1)[C:33]1=[CH:34][CH:35]=[CH:36][CH:37]=[CH:38]1)[N:41]([H:13])[C:47](=[O:48])[O:49][CH2:50][CH3:51].[O:11]=[C:10]([C:14]1=[CH:15][CH:16]=[CH:17][CH:18]=[CH:19]1)[O-:12].[CH3:1][C@@H:2]([O:3][H:4])[CH2:5][CH3:6]",
+      "learnerPrompt": "The alcohol now bonds to phosphorus. Draw the step.",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp O12 -> C2",
+          "feedbackMessage": "The OH is still a poor leaving group. First the alcohol oxygen bonds to phosphorus.",
+          "misconceptionId": "benzoate-displaces-oh",
+          "misconceptionTag": "poor-leaving-group"
+        },
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O12 -> P20",
+          "feedbackMessage": "Benzoate can add to phosphorus too (an acyloxyphosphonium ion), but the productive route has the alcohol oxygen on phosphorus, so that the C–O bond can break.",
+          "misconceptionId": "benzoate-attacks-phosphorus",
+          "misconceptionTag": "side-reaction"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "2-1": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.19,
+          8.28
+        ],
+        "2": [
+          1.11,
+          9.03
+        ],
+        "3": [
+          1.11,
+          10.53
+        ],
+        "4": [
+          2.41,
+          11.28
+        ],
+        "5": [
+          2.41,
+          8.28
+        ],
+        "6": [
+          3.71,
+          9.03
+        ],
+        "10": [
+          15.69,
+          -0.05
+        ],
+        "11": [
+          16.44,
+          -1.35
+        ],
+        "12": [
+          16.44,
+          1.25
+        ],
+        "13": [
+          3.67,
+          4.01
+        ],
+        "14": [
+          14.19,
+          -0.05
+        ],
+        "15": [
+          13.44,
+          1.25
+        ],
+        "16": [
+          11.94,
+          1.25
+        ],
+        "17": [
+          11.19,
+          -0.05
+        ],
+        "18": [
+          11.94,
+          -1.35
+        ],
+        "19": [
+          13.44,
+          -1.35
+        ],
+        "20": [
+          3,
+          0
+        ],
+        "21": [
+          1.51,
+          -0.13
+        ],
+        "22": [
+          0.54,
+          1.02
+        ],
+        "23": [
+          -0.94,
+          0.76
+        ],
+        "24": [
+          -1.45,
+          -0.65
+        ],
+        "25": [
+          -0.48,
+          -1.8
+        ],
+        "26": [
+          0.99,
+          -1.54
+        ],
+        "27": [
+          4.48,
+          -0.26
+        ],
+        "28": [
+          5.63,
+          0.7
+        ],
+        "29": [
+          7.04,
+          0.19
+        ],
+        "30": [
+          7.3,
+          -1.29
+        ],
+        "31": [
+          6.15,
+          -2.25
+        ],
+        "32": [
+          4.74,
+          -1.74
+        ],
+        "33": [
+          3,
+          -1.5
+        ],
+        "34": [
+          1.64,
+          -2.13
+        ],
+        "35": [
+          1.51,
+          -3.63
+        ],
+        "36": [
+          2.74,
+          -4.49
+        ],
+        "37": [
+          4.1,
+          -3.85
+        ],
+        "38": [
+          4.23,
+          -2.36
+        ],
+        "40": [
+          3,
+          1.5
+        ],
+        "41": [
+          4.06,
+          2.56
+        ],
+        "42": [
+          1.77,
+          2.36
+        ],
+        "43": [
+          0.98,
+          2.28
+        ],
+        "44": [
+          1.9,
+          3.85
+        ],
+        "45": [
+          0.67,
+          4.72
+        ],
+        "46": [
+          0.8,
+          6.21
+        ],
+        "47": [
+          5.56,
+          2.56
+        ],
+        "48": [
+          6.31,
+          3.86
+        ],
+        "49": [
+          6.53,
+          1.41
+        ],
+        "50": [
+          8,
+          1.67
+        ],
+        "51": [
+          8.97,
+          0.52
+        ]
+      },
+      "partialProgressMessages": [
+        {
+          "learnerArrows": [
+            "lp O3 -> σ O3-P20"
+          ],
+          "feedbackMessage": "Right: the alcohol oxygen bonds to phosphorus. Which bond to phosphorus breaks?"
+        }
+      ]
+    },
+    "protonated-alkoxyphosphonium": {
+      "caption": "protonated alkoxyphosphonium ion + hydrazide anion + benzoate",
+      "hintTiers": [
+        "The hydrazide anion is a base, and the O–H on positive oxygen is acidic.",
+        "The hydrazide N⁻ takes the O–H proton. Two arrows.",
+        "Arrow 1: a lone pair on the hydrazide N⁻ forms a bond to the O–H hydrogen. Arrow 2: the O–H bond breaks onto oxygen."
+      ],
+      "mappedSmiles": "[CH3:1][C@@H:2]([O+:3]([H:4])[P+:20]([C:21]1=[CH:22][CH:23]=[CH:24][CH:25]=[CH:26]1)([C:27]1=[CH:28][CH:29]=[CH:30][CH:31]=[CH:32]1)[C:33]1=[CH:34][CH:35]=[CH:36][CH:37]=[CH:38]1)[CH2:5][CH3:6].[CH3:46][CH2:45][O:44][C:42](=[O:43])[N-:40][N:41]([H:13])[C:47](=[O:48])[O:49][CH2:50][CH3:51].[O:11]=[C:10]([C:14]1=[CH:15][CH:16]=[CH:17][CH:18]=[CH:19]1)[O-:12]",
+      "learnerPrompt": "Lose the proton from the positive oxygen.",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O12 -> C2",
+          "feedbackMessage": "The SN2 does come next, but first the proton on oxygen is lost, so the leaving group is neutral Ph₃P=O.",
+          "misconceptionId": "sn2-on-protonated-oxygen",
+          "misconceptionTag": "order-of-events"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "2-1": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0.26,
+          1.84
+        ],
+        "2": [
+          1.7,
+          2.25
+        ],
+        "3": [
+          3,
+          1.5
+        ],
+        "4": [
+          4.3,
+          2.25
+        ],
+        "5": [
+          1.7,
+          3.75
+        ],
+        "6": [
+          0.4,
+          4.5
+        ],
+        "10": [
+          14.3,
+          0.01
+        ],
+        "11": [
+          15.05,
+          -1.29
+        ],
+        "12": [
+          15.05,
+          1.31
+        ],
+        "13": [
+          8.12,
+          6.79
+        ],
+        "14": [
+          12.8,
+          0.01
+        ],
+        "15": [
+          12.05,
+          1.31
+        ],
+        "16": [
+          10.55,
+          1.31
+        ],
+        "17": [
+          9.8,
+          0.01
+        ],
+        "18": [
+          10.55,
+          -1.29
+        ],
+        "19": [
+          12.05,
+          -1.29
+        ],
+        "20": [
+          3,
+          0
+        ],
+        "21": [
+          1.5,
+          0
+        ],
+        "22": [
+          0.75,
+          1.3
+        ],
+        "23": [
+          -0.75,
+          1.3
+        ],
+        "24": [
+          -1.5,
+          0
+        ],
+        "25": [
+          -0.75,
+          -1.3
+        ],
+        "26": [
+          0.75,
+          -1.3
+        ],
+        "27": [
+          4.5,
+          0
+        ],
+        "28": [
+          5.25,
+          -1.3
+        ],
+        "29": [
+          6.75,
+          -1.3
+        ],
+        "30": [
+          7.5,
+          0
+        ],
+        "31": [
+          6.75,
+          1.3
+        ],
+        "32": [
+          5.25,
+          1.3
+        ],
+        "33": [
+          3,
+          -1.5
+        ],
+        "34": [
+          1.7,
+          -2.25
+        ],
+        "35": [
+          1.7,
+          -3.75
+        ],
+        "36": [
+          3,
+          -4.5
+        ],
+        "37": [
+          4.3,
+          -3.75
+        ],
+        "38": [
+          4.3,
+          -2.25
+        ],
+        "40": [
+          5.53,
+          6.79
+        ],
+        "41": [
+          6.83,
+          7.54
+        ],
+        "42": [
+          4.23,
+          7.54
+        ],
+        "43": [
+          4.23,
+          9.04
+        ],
+        "44": [
+          2.93,
+          6.79
+        ],
+        "45": [
+          1.63,
+          7.54
+        ],
+        "46": [
+          0.33,
+          6.79
+        ],
+        "47": [
+          6.83,
+          9.04
+        ],
+        "48": [
+          8.12,
+          9.79
+        ],
+        "49": [
+          5.53,
+          9.79
+        ],
+        "50": [
+          5.53,
+          11.29
+        ],
+        "51": [
+          4.23,
+          12.04
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "PPh₃, DEAD, PhCO₂H · THF · 0 °C",
+  "reactionClasses": [
+    "substitution"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Triphenylphosphine adds to DEAD to give a betaine, which takes the acid's proton. The alcohol oxygen then bonds to phosphorus, turning a poor leaving group (OH) into an excellent one (O–P⁺Ph₃), and the carboxylate displaces it by SN2 with inversion. The P=O bond formed and the N–H bonds of the reduced DEAD pay for the reaction. The Mitsunobu reaction is the standard way to invert a secondary alcohol, and it works with other acidic nucleophiles (pKa below about 13): phthalimide, azide sources, sulfonamides.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "Ph",
+      "mapNumbers": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "attachmentMapNumber": 14
+    },
+    {
+      "groupLabel": "Ph",
+      "mapNumbers": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "attachmentMapNumber": 21
+    },
+    {
+      "groupLabel": "Ph",
+      "mapNumbers": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "attachmentMapNumber": 27
+    },
+    {
+      "groupLabel": "Ph",
+      "mapNumbers": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "attachmentMapNumber": 33
+    },
+    {
+      "groupLabel": "CO₂Et",
+      "mapNumbers": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "attachmentMapNumber": 42
+    },
+    {
+      "groupLabel": "CO₂Et",
+      "mapNumbers": [
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "attachmentMapNumber": 47
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "phosphorus": [
+      20
+    ],
+    "stereocentre": [
+      2
+    ],
+    "alcoholOxygen": [
+      3
+    ],
+    "carboxylateOxygen": [
+      12
+    ]
+  },
+  "previousReactionVersion": null
+}
