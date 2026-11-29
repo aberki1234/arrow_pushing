@@ -221,6 +221,20 @@ describe("possible new bonds, whatever the order", () => {
     expect(newBonds(propane, [4, 5])).not.toContain("σ H3-C5");
   });
 
+  test("a hydride on boron or aluminium can take a bond from a π bond", () => {
+    // Hydroboration drawn from the π bond: after B–H → C2–B, the C1=C2 π bond goes to the H
+    // that leaves boron (the learner's order on the live site, before this was offered).
+    const alkeneAndBorane = stateGraphFromMappedSmiles("[CH3:3][CH:1]=[CH2:2].[H:9][BH2:8]");
+    expect(newBonds(alkeneAndBorane, [1, 2], ["σ B8-H9 -> σ C2-B8"])).toContain("σ C1-H9");
+    const alkeneAndAlane = stateGraphFromMappedSmiles("[CH2:1]=[CH2:2].[H:4][AlH2:3]");
+    expect(newBonds(alkeneAndAlane, [1, 2])).toEqual([
+      "σ C1-Al3",
+      "σ C1-H4",
+      "σ C2-Al3",
+      "σ C2-H4",
+    ]);
+  });
+
   test("a lone pair has none: tapping the atom is enough", () => {
     const source = sourceOf(tapToSourceLocus(SN2, lonePair(1), [], "pair"));
     expect(newBondDestinations(SN2, source, [])).toEqual([]);

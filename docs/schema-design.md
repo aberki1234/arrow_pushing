@@ -151,7 +151,7 @@ same places out on the drawing and picks the nearest to the pointer). Learner sc
 **Which new bonds are offered** (`newBondDestinations.ts`; only for bond sources), from A (or B) to Y:
 * Y must be able to take a bond: electron-poor (C, N, O, B, Al short of an octet, or losing a σ bond to an arrow
   already drawn), positively charged, with a π bond, a radical, bonded to O/S/halogen, or an H that can pass across
-  (on O, N, S, a halogen, or an acidic C–H next to a π bond or a positive atom).
+  (on O, N, S, a halogen, a hydride on B, Al, Si or Sn, or an acidic C–H next to a π bond or a positive atom).
 * Y in another molecule: offered. Y two bonds away: only as a **1,2-shift** (Y bonded to the other end) onto an
   electron-poor Y or one with a **single** bond to a leaving group (C–Br, C–OH₂⁺, O–O; not C=O). Three bonds away:
   never. Four or more: a ring closure.
