@@ -126,6 +126,12 @@ section { display: grid; gap: 16px; }
 .group-head .metric { font-size: 0.84rem; color: var(--muted); }
 .item .head input { width: 17px; height: 17px; margin: 0; accent-color: var(--good); align-self: center; }
 .item.done { opacity: 0.6; }
+.table-scroll { overflow-x: auto; }
+table.targets { border-collapse: collapse; width: 100%; font-size: 0.88rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+table.targets th, table.targets td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.targets th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+table.targets tbody tr:last-child td { border-bottom: 0; }
+table.targets td.target { color: var(--accent); font-weight: 600; }
 .item.done h3 { text-decoration: line-through; }
 code { font-family: var(--mono); font-size: 0.88em; background: var(--accent-soft); border-radius: 4px; padding: 1px 5px; }
 </style>
@@ -203,10 +209,33 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--accent-sof
 
   <section>
     <div>
-      <div class="eyebrow">Reference</div>
-      <h2>Healthy retention</h2>
+      <div class="eyebrow">Targets</div>
+      <h2>Healthy retention and growth per learner</h2>
     </div>
-    <p class="note">From the Weekly return page: cohort week 1 healthy at 25–35% (strong 40%+); week 4 at 15–20%; weeks 8–12 should <strong>flatten</strong> at 10% or more rather than keep falling; weekly return rate healthy at 50–60% (strong 70%+); quick ratio ((new + returning after a gap) ÷ lost) above 1. Compare cohorts from the same point in the university year.</p>
+    <p class="note">Read from the Weekly return page. Proposed, not agreed: judgement calls from typical consumer and education apps, to revise once a full university term of cohorts exists. A target counts as met only when 20 or more devices are behind the rate and the low end of its interval clears the target. Compare cohorts from the same point in the university year.</p>
+    <h3>Healthy cohort retention</h3>
+    <p class="note">The share of a cohort (devices whose first played week is the same) still active N weeks later.</p>
+    <div class="table-scroll"><table class="targets">
+      <thead><tr><th>Measure</th><th>Healthy</th><th>Strong</th><th>Target</th><th>Where to read it</th></tr></thead>
+      <tbody>
+        <tr><td>Cohort week 1</td><td>25–35%</td><td>40%+</td><td class="target">30%+</td><td>Cohort retention, column 1</td></tr>
+        <tr><td>Cohort week 4</td><td>15–20%</td><td>25%+</td><td class="target">18%+</td><td>Cohort retention, column 4</td></tr>
+        <tr><td>Cohort weeks 8–12</td><td>flat at 10%+</td><td>flat at 15%+</td><td class="target">flat at 10%+, no fall from week 8 to 12</td><td>Cohort retention, columns 8–12</td></tr>
+        <tr><td>Weekly return rate</td><td>50–60%</td><td>70%+</td><td class="target">55%+</td><td>Weekly return, return rate</td></tr>
+        <tr><td>Quick ratio</td><td>above 1</td><td>2+</td><td class="target">above 1</td><td>(new + returning after a gap) ÷ lost, by hand from the weekly return table</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">The plateau matters most: a cohort curve that keeps falling after week 8 means no lasting habit, whatever week 1 says.</p>
+    <h3>Increase per user</h3>
+    <p class="note">New learners each active learner brings in: new devices whose first ping says they arrived through a shared reaction or deck link in a week, divided by the devices active that week. Measurable only once #4, the shared-link counter, is built; until then it is not measured.</p>
+    <div class="table-scroll"><table class="targets">
+      <thead><tr><th>Measure</th><th>Healthy</th><th>Strong</th><th>Target</th></tr></thead>
+      <tbody>
+        <tr><td>New learners per active learner, per week</td><td>0.05–0.1</td><td>0.2+</td><td class="target">0.1+</td></tr>
+        <tr><td>Share of a week's new cohort arriving through a shared link</td><td>20–30%</td><td>50%+</td><td class="target">30%+</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">At 0.1 a week, ten active learners bring in one new learner each week; with week-1 retention at 30%, sharing adds steadily to the base without being viral (that would need each learner to bring in more than one over their whole time on the site). It understates sharing: a link opened by someone who already uses the site, or opened without an attempt, does not count.</p>
   </section>
 </div>
 
@@ -301,9 +330,9 @@ const ITEMS = [
 ];
 
 const PHASES = {
-  1: { name: "Phase 1 — Make it shareable and less daunting", metric: "Watch: cohort week 1, and the size of new cohorts." },
-  2: { name: "Phase 2 — Give people a reason to come back weekly", metric: "Watch: weekly return rate; the plateau at weeks 8–12." },
-  3: { name: "Phase 3 — Widen the chemistry", metric: "Watch: new cohorts from graduate students; keeping the challenge supplied in year two." },
+  1: { name: "Phase 1 — Make it shareable and less daunting", metric: "Watch: cohort week 1, and the size of new cohorts. Target: week 1 at 30%+; new learners per active learner at 0.1+ a week, once counted." },
+  2: { name: "Phase 2 — Give people a reason to come back weekly", metric: "Watch: weekly return rate; the plateau at weeks 8–12. Target: weekly return 55%+; weeks 8–12 flat at 10%+." },
+  3: { name: "Phase 3 — Widen the chemistry", metric: "Watch: new cohorts from graduate students; keeping the challenge supplied in year two. Target: hold the phase 1 and 2 targets while cohorts grow." },
   4: { name: "Later — not scheduled", metric: "" }
 };
 ITEMS.forEach((i, k) => { i.n = k + 1; });
