@@ -40,6 +40,10 @@ function memoryFileStore(): ReactionFileStore & { saved: Map<string, unknown> } 
       saved.set(fileName, document);
       return Promise.resolve();
     },
+    deleteDraft: (fileName): Promise<void> => {
+      saved.delete(fileName);
+      return Promise.resolve();
+    },
   };
 }
 
@@ -263,19 +267,27 @@ const ALDOL_LISTING: ListedReactionFile = {
 
 /**
  * The built editor's store, in memory: a server where the user may or may not be signed in, with
- * the site actions of their role. `calls` records the order of saves and publishes.
+ * the site actions of their role, listing `listings`. `calls` records the order of saves,
+ * publishes and deletions.
  */
 function memoryServerStore(
   signedIn: boolean,
   siteActions: readonly string[] = ["createReactions", "publish"],
+  listings: readonly ListedReactionFile[] = [ALDOL_LISTING],
 ): ServerReactionStore & { saved: Map<string, unknown>; calls: string[] } {
   const saved = new Map<string, unknown>();
   const calls: string[] = [];
+  let listed = [...listings];
   return {
     saved,
     calls,
     storagePlace: "the server",
-    list: () => Promise.resolve([ALDOL_LISTING]),
+    list: () => Promise.resolve(listed),
+    deleteDraft: (fileName): Promise<void> => {
+      calls.push(`delete-draft ${fileName}`);
+      listed = listed.filter((listing) => listing.fileName !== fileName);
+      return Promise.resolve();
+    },
     read: (fileName) => Promise.resolve(saved.get(fileName) as Record<string, unknown>),
     save: (fileName, document): Promise<void> => {
       calls.push(`save ${fileName}`);
@@ -345,6 +357,20 @@ test("on the server: the list shows status and progress; Edit opens the next ver
     name: String(exampleReaction("aldol-addition-base.json").title),
   });
   expect(serverStore.calls).toEqual(["next-version aldol"]);
+});
+
+test("on the server: Delete on a draft, once confirmed, deletes it and lists again", async () => {
+  const draftListing = { ...ALDOL_LISTING, newestSubmissionStatus: "draft" };
+  const serverStore = memoryServerStore(true, undefined, [draftListing]);
+  renderOnServer(serverStore);
+  const list = await screen.findByRole("region", { name: "Your mechanisms" });
+  await fireEvent.click(within(list).getByRole("button", { name: "Delete Aldol addition" }));
+  await fireEvent.click(within(list).getByRole("button", { name: "Delete now" }));
+  expect(await screen.findByText("Deleted Aldol addition.")).toBeTruthy();
+  expect(serverStore.calls).toEqual(["delete-draft aldol.json"]);
+  await waitFor(() => {
+    expect(list.textContent).toContain("None yet");
+  });
 });
 
 test("on the server: a draft names its author; Publish saves first, sends the tick", async () => {

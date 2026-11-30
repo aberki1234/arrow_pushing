@@ -102,6 +102,7 @@ describe("signing in is required", () => {
       ["GET", `/api/reactions/${SN2_SLUG}`],
       ["GET", `/api/reactions/${SN2_SLUG}/versions/1`],
       ["PUT", `/api/reactions/${SN2_SLUG}/draft`],
+      ["DELETE", `/api/reactions/${SN2_SLUG}/draft`],
       ["POST", `/api/reactions/${SN2_SLUG}/next-version`],
       ["POST", `/api/reactions/${SN2_SLUG}/publish`],
     ] as const) {
@@ -234,6 +235,27 @@ describe("refusals because of the reaction's versions", () => {
       body: { refusalCode: "licence-not-agreed" },
     });
     expect(deployRequestCount).toBe(0);
+  });
+});
+
+describe("deleting a draft", () => {
+  it("deletes one's unpublished version, after which the reaction is not found", async () => {
+    await saveSn2();
+    expect(await apiRequest("DELETE", `/api/reactions/${SN2_SLUG}/draft`)).toEqual({
+      status: 200,
+      body: { reactionSlug: SN2_SLUG, deletedReactionVersion: 1, isReactionDeleted: true },
+    });
+    expect((await apiRequest("GET", `/api/reactions/${SN2_SLUG}`)).status).toBe(404);
+  });
+
+  it("answers 409 when every version is published, and 404 for an unknown slug", async () => {
+    await saveSn2();
+    await publishSn2();
+    expect(await apiRequest("DELETE", `/api/reactions/${SN2_SLUG}/draft`)).toMatchObject({
+      status: 409,
+      body: { refusalCode: "no-unpublished-version" },
+    });
+    expect((await apiRequest("DELETE", "/api/reactions/no-such-reaction/draft")).status).toBe(404);
   });
 });
 

@@ -738,6 +738,14 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
       assistant's batch fits at once). **The owner has no limit** (2026-11-27, the owner's request: site action
       `keepUnlimitedDrafts`, `src/server/reactionDatabase/model/sitePermissions.ts`); Create shows them only the count.
     - **Submitted drafts stay editable**; saving one takes it out of review (back to draft).
+    - **Deleting a draft** (2026-11-30, the owner's request): each of one's own unpublished versions (draft, in
+      review, changes requested) on Your mechanisms has **Delete**, which asks first ("Delete version 3 of SN2?
+      Version 2 stays published. This cannot be undone."). Only that version goes, with its review notes (a
+      submitted one leaves the queue); deleting version 1 deletes the reaction, so its slug is free again;
+      published versions are never deleted. Only the version's author deletes it (not the owner for someone
+      else's); a blocked user and an access token cannot. `make editor` deletes the file in `content/reactions/`.
+      (`DELETE /api/reactions/:slug/draft`, `reactionDatabase/reactions/draftDeletion.ts`,
+      `reactionEditor/io/draftDeleting.ts`.)
     - **Review notes** clear when the contributor submits again.
     - **A reviewer cannot review their own submission**; the owner may still publish their own directly.
   - **Defaults chosen while building 8e (2026-11-26; open to change):**

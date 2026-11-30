@@ -203,4 +203,14 @@ describe("a reaction from draft to published, from the editor", () => {
       /published/,
     );
   });
+
+  it("deletes a draft, and refuses deleting a published version as an error", async () => {
+    const store = await signedInStore();
+    await store.save(SN2_FILE_NAME, exampleReaction(SN2_FILE_NAME));
+    await store.deleteDraft(SN2_FILE_NAME);
+    expect(await store.list()).toEqual([]);
+    await store.save(SN2_FILE_NAME, exampleReaction(SN2_FILE_NAME));
+    await store.publish(SN2_SLUG, true);
+    await expect(store.deleteDraft(SN2_FILE_NAME)).rejects.toThrow(/not deleted/);
+  });
 });

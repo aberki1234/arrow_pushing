@@ -14,6 +14,7 @@
   import SiteHeader from "../../../learner/learnerSite/app/SiteHeader.svelte";
   import { topBarLinks } from "../../../learner/learnerSite/model/siteNavigation.js";
   import { publishAndDescribe } from "../io/batchPublishing.js";
+  import { deleteAndDescribe } from "../io/draftDeleting.js";
   import { downloadDraft } from "../io/draftDownload.js";
   import AccountPage from "../pages/AccountPage.svelte";
   import CreateHome from "../pages/CreateHome.svelte";
@@ -119,12 +120,8 @@
 
   function listFiles(): void {
     fileStore.list().then(
-      (listed) => {
-        files = listed;
-      },
-      () => {
-        files = null;
-      },
+      (listed) => (files = listed),
+      () => (files = null),
     );
   }
 
@@ -432,6 +429,7 @@
       onOpenLocal={openLocal}
       onSignIn={signIn}
       onEdit={publishing === undefined ? undefined : editNextVersion}
+      onDelete={(fileName: string) => deleteAndDescribe(fileName, files, fileStore, listFiles)}
       onPublishSelected={publishing !== undefined && mayPublish
         ? (slugs: readonly string[]) => publishAndDescribe(slugs, publishing, listFiles)
         : undefined}

@@ -38,5 +38,10 @@ export function httpReactionFileStore(fetchFunction: typeof fetch = fetch): Reac
         }),
       );
     },
+    deleteDraft: async (fileName): Promise<void> => {
+      await answerOf(
+        await fetchFunction(`${REACTION_FILES_PATH}/${fileName}`, { method: "DELETE" }),
+      );
+    },
   };
 }

@@ -168,6 +168,10 @@ export function serverReactionStore(fetchFunction: typeof fetch = fetch): Server
       const draftPath = `${REACTIONS_PATH}/${slugOfFileName(fileName)}/draft`;
       successfulBody(await request(draftPath, jsonRequest("PUT", document)));
     },
+    deleteDraft: async (fileName): Promise<void> => {
+      const draftPath = `${REACTIONS_PATH}/${slugOfFileName(fileName)}/draft`;
+      successfulBody(await request(draftPath, { method: "DELETE" }));
+    },
     signedInUser: async (): Promise<SignedInUser | null> =>
       signedInUserOf(await request("/api/me")),
     publish: async (reactionSlug, licenceAgreed): Promise<PublishOutcome> =>

@@ -28,4 +28,6 @@ export interface ReactionFileStore {
   list(): Promise<ListedReactionFile[]>;
   read(fileName: string): Promise<Record<string, unknown>>;
   save(fileName: string, document: Readonly<Record<string, unknown>>): Promise<void>;
+  /** Delete the draft: the file, or on the server the reaction's unpublished version. */
+  deleteDraft(fileName: string): Promise<void>;
 }

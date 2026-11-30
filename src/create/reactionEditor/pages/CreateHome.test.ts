@@ -89,3 +89,27 @@ test("Select all ticks every publishable row; without the right to publish, no t
   render(CreateHome, { props: { ...BASE_PROPS, files: [listed("one", "draft")] } });
   expect(screen.queryByRole("checkbox")).toBeNull();
 });
+
+test("Delete on a draft asks first, then deletes it; a published row has no Delete", async () => {
+  const deleted: string[] = [];
+  render(CreateHome, {
+    props: {
+      ...BASE_PROPS,
+      files: [listed("one", "draft"), listed("live", "published")],
+      onDelete: (fileName: string) => {
+        deleted.push(fileName);
+        return Promise.resolve({ tone: "good" as const, text: "Deleted one." });
+      },
+    },
+  });
+  expect(screen.queryByRole("button", { name: "Delete live" })).toBeNull();
+  await fireEvent.click(screen.getByRole("button", { name: "Delete one" }));
+  expect(screen.getByRole("alert").textContent).toContain("Delete one? This cannot be undone.");
+  await fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+  expect(screen.queryByRole("alert")).toBeNull();
+  expect(deleted).toEqual([]);
+  await fireEvent.click(screen.getByRole("button", { name: "Delete one" }));
+  await fireEvent.click(screen.getByRole("button", { name: "Delete now" }));
+  expect(deleted).toEqual(["one.json"]);
+  expect(await screen.findByText("Deleted one.")).toBeTruthy();
+});

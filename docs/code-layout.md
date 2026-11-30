@@ -79,8 +79,8 @@ What each subfolder holds:
 - **reactionEditor** — `model/` editorSession, editorView, createView, fieldText, draftCreation, reviewView,
   ketcherApi and the store interfaces; `components/` include KetcherFrame (Ketcher in a frame, used by
   StructureEditorDialog) and MoleculeSearchBox; `io/` the file-store and server adapters, contributorClient,
-  batchPublishing, the lint worker, fieldFocus, moleculeNameLookup (PubChem); `workspaces/` the four stages,
-  StartingMaterialsList, TeachingItemPane, CreateWorkspace, ReviewerNotes, SignInCard; `pages/`
+  batchPublishing, draftDeleting, the lint worker, fieldFocus, moleculeNameLookup (PubChem); `workspaces/` the four
+  stages, StartingMaterialsList, TeachingItemPane, CreateWorkspace, ReviewerNotes, SignInCard; `pages/`
   CreateHome, ReviewQueue, ReviewScreen, UsersPage, AccountPage (Your account); `app/` EditorApp and the entry.
 - **learnerSite** — `model/` view models and routes; `components/` the tiles, cards, scheme, MoleculeCanvas,
   ArrowControls, StepActionBar, RunSummary; `io/` storage, loading, theme cookie; `workspaces/` StepPlay, StepScreen,

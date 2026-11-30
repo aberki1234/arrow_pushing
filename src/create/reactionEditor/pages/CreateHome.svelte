@@ -1,8 +1,8 @@
 <script lang="ts">
   // Create's home, "Your mechanisms" (docs/SPEC.md §5, "Create", and §6, "Contributors"): a new
   // mechanism, improving any published one (its next version), and the user's own reactions with
-  // their status and progress; a banner while a reviewer has asked for changes. On the server,
-  // before signing in, the sign-in card instead.
+  // their status and progress, each draft with Delete (after a confirmation); a banner while a
+  // reviewer has asked for changes. On the server, before signing in, the sign-in card instead.
   import { creationProgressLine } from "../../reactionEditing/publishing/creationProgress.js";
   import { publishableRows } from "../io/batchPublishing.js";
   import { slugOfFileName } from "../io/serverReactionStore.js";
@@ -10,6 +10,8 @@
   import type { ListedReactionFile } from "../model/reactionFileStoreInterface.js";
   import {
     changesRequestedBanner,
+    deleteDraftQuestion,
+    isDeletableDraft,
     openDraftsLine,
     publishedToImprove,
     type YourMechanismsFilter,
@@ -34,6 +36,7 @@
     onSignIn,
     onEdit,
     onPublishSelected,
+    onDelete,
   }: {
     files: readonly ListedReactionFile[] | null;
     storagePlace: string;
@@ -55,6 +58,8 @@
     onPublishSelected?:
       | ((reactionSlugs: readonly string[]) => Promise<{ tone: "good" | "bad"; text: string }>)
       | undefined;
+    /** Delete a draft (isDeletableDraft rows), answering the message to show. */
+    onDelete?: ((fileName: string) => Promise<{ tone: "good" | "bad"; text: string }>) | undefined;
   } = $props();
 
   const STATUS_TO_PILL: Readonly<Record<string, { text: string; pillClass: string }>> = {
@@ -108,6 +113,21 @@
     batchMessage = await onPublishSelected(ticked);
     selectedSlugs = [];
     publishingNow = false;
+  }
+
+  /** The row whose Delete is waiting for its confirmation, else null. */
+  let deleteAsked: string | null = $state(null);
+  let deletingNow = $state(false);
+
+  async function deleteAskedRow(): Promise<void> {
+    if (onDelete === undefined || deleteAsked === null) {
+      return;
+    }
+    const fileName = deleteAsked;
+    deleteAsked = null;
+    deletingNow = true;
+    batchMessage = await onDelete(fileName);
+    deletingNow = false;
   }
 
   let chosenToImprove = $state("");
@@ -322,7 +342,35 @@
             Continue
           </button>
         {/if}
+        {#if onDelete !== undefined && isDeletableDraft(file, userId)}
+          <button
+            class="btn sm"
+            aria-label={`Delete ${file.title ?? file.fileName}`}
+            disabled={deletingNow}
+            onclick={() => {
+              deleteAsked = file.fileName;
+            }}
+          >
+            Delete
+          </button>
+        {/if}
       </div>
+      {#if deleteAsked === file.fileName}
+        <div class="note warn" role="alert">
+          {deleteDraftQuestion(file)}
+          <div class="row mt">
+            <button class="btn sm primary" onclick={() => void deleteAskedRow()}>Delete now</button>
+            <button
+              class="btn sm"
+              onclick={() => {
+                deleteAsked = null;
+              }}
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      {/if}
     {/each}
   </section>
   <label class="small muted mt block" for="local-file">

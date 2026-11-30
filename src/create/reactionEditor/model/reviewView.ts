@@ -124,6 +124,23 @@ export function publishedToImprove(
     }));
 }
 
+/**
+ * Whether a row of Your mechanisms offers Delete: one's own unpublished version on the server
+ * (reactionDatabase/reactions/draftDeletion.ts), every file of content/reactions/ (no user).
+ */
+export function isDeletableDraft(file: ListedReactionFile, userId: string | null): boolean {
+  return isOpen(file) && (userId === null || isOwnVersion(file, userId));
+}
+
+/** The confirmation Delete asks: what goes, and what stays. */
+export function deleteDraftQuestion(file: ListedReactionFile): string {
+  const version = file.newestReactionVersion ?? 1;
+  const what = version > 1 ? `version ${String(version)} of ${titleOf(file)}` : titleOf(file);
+  const stays = version > 1 ? ` Version ${String(version - 1)} stays published.` : "";
+  const review = file.newestSubmissionStatus === "submitted" ? " It leaves the review queue." : "";
+  return `Delete ${what}?${stays}${review} This cannot be undone.`;
+}
+
 /** The small note on a row of Your mechanisms, or "". */
 export function yourRowNote(file: ListedReactionFile, userId: string): string {
   if (file.ownerUserId !== undefined && file.ownerUserId !== userId && isOpen(file)) {
