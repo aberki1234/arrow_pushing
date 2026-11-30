@@ -10,6 +10,12 @@
  *   return rate      of the devices active in week W−1, the share also active in week W:
  *                    pings in W with playedInPreviousWeek ÷ pings in W−1.
  *   cohort           the devices whose first played week is the same week.
+ *   new device       a device active in its first played week.
+ *   arrival          shared_link, other, or not_reported (a site built before the field).
+ *   share of new through a shared link   new devices through a shared link ÷ new devices that
+ *                    reported their arrival.
+ *   new through a shared link per active device   new devices through a shared link ÷ active
+ *                    devices (the pipeline's "increase per user").
  *   Wilson interval  the 95% score interval for a proportion (Wilson 1927), which stays inside
  *                    0 to 1 and behaves at small counts, unlike the plain ± 1.96 standard errors.
  *
@@ -25,6 +31,7 @@
  */
 
 import { nextIsoWeek, previousIsoWeek, weeksBetween } from "./utcIsoWeeks.js";
+import type { DeviceArrival } from "./weeklyReturnPing.js";
 
 /** Below this many devices in its denominator a rate is greyed as "too few to quote". */
 export const MINIMUM_DEVICES_TO_QUOTE = 20;
@@ -58,6 +65,8 @@ export interface WeeklyReturnPingCounter {
   readonly playedInPreviousWeek: boolean;
   readonly firstPlayedWeek: string;
   readonly pingCount: number;
+  /** How the counted devices came to the site (migration 0007). */
+  readonly arrival: DeviceArrival;
 }
 
 /** A proportion's 95% Wilson interval, both ends as fractions from 0 to 1. */
@@ -84,6 +93,14 @@ export interface WeeklyReturnRow {
   readonly returningDevices: number;
   /** null in the launch week (the week before was not measured) or when no device was active. */
   readonly returnRate: DeviceShare | null;
+  /** Active devices in their first played week. */
+  readonly newDevices: number;
+  /** New devices that arrived through a shared link. */
+  readonly newThroughSharedLink: number;
+  /** Of the new devices that reported their arrival, the share through a shared link. */
+  readonly sharedLinkShareOfNew: DeviceShare | null;
+  /** Of the active devices, the share new through a shared link; null when none was active. */
+  readonly newThroughSharedLinkPerActive: DeviceShare | null;
 }
 
 export type CohortCell =
@@ -153,6 +170,8 @@ interface PingCountIndex {
   returningIn(isoWeek: string): number;
   /** Devices of the `firstPlayedWeek` cohort active in `isoWeek`. */
   cohortActiveIn(firstPlayedWeek: string, isoWeek: string): number;
+  /** Devices new in `isoWeek` (active in their first played week) that came by `arrival`. */
+  newIn(isoWeek: string, arrival: DeviceArrival): number;
 }
 
 function indexedPingCounts(pingCounters: readonly WeeklyReturnPingCounter[]): PingCountIndex {
@@ -166,12 +185,16 @@ function indexedPingCounts(pingCounters: readonly WeeklyReturnPingCounter[]): Pi
     if (counter.playedInPreviousWeek) {
       addCount(`returning ${counter.isoWeek}`, counter.pingCount);
     }
+    if (counter.firstPlayedWeek === counter.isoWeek) {
+      addCount(`new ${counter.isoWeek} ${counter.arrival}`, counter.pingCount);
+    }
   }
   return {
     activeIn: (isoWeek) => keyToCount.get(`active ${isoWeek}`) ?? 0,
     returningIn: (isoWeek) => keyToCount.get(`returning ${isoWeek}`) ?? 0,
     cohortActiveIn: (firstPlayedWeek, isoWeek) =>
       keyToCount.get(`cohort ${firstPlayedWeek} ${isoWeek}`) ?? 0,
+    newIn: (isoWeek, arrival) => keyToCount.get(`new ${isoWeek} ${arrival}`) ?? 0,
   };
 }
 
@@ -214,8 +237,27 @@ export function weeklyReturnRows(
               pingCounts.returningIn(isoWeek),
               pingCounts.activeIn(previousIsoWeek(isoWeek)),
             ),
+      ...newDeviceColumns(pingCounts, isoWeek),
     }))
     .reverse();
+}
+
+/** The weekly return row's new-device columns for `isoWeek`. */
+function newDeviceColumns(
+  pingCounts: PingCountIndex,
+  isoWeek: string,
+): Pick<
+  WeeklyReturnRow,
+  "newDevices" | "newThroughSharedLink" | "sharedLinkShareOfNew" | "newThroughSharedLinkPerActive"
+> {
+  const throughSharedLink = pingCounts.newIn(isoWeek, "shared_link");
+  const reportedNew = throughSharedLink + pingCounts.newIn(isoWeek, "other");
+  return {
+    newDevices: reportedNew + pingCounts.newIn(isoWeek, "not_reported"),
+    newThroughSharedLink: throughSharedLink,
+    sharedLinkShareOfNew: shareOrNull(throughSharedLink, reportedNew),
+    newThroughSharedLinkPerActive: shareOrNull(throughSharedLink, pingCounts.activeIn(isoWeek)),
+  };
 }
 
 /** One cohort cell: `isoWeek` of the cohort whose size is `cohortDevices`. */
@@ -291,6 +333,14 @@ export function deviceShareText(share: DeviceShare): string {
   return (
     `${wholePercent(share.shareFraction)}% ` +
     `(${wholePercent(lowerBound)}–${wholePercent(upperBound)}%)`
+  );
+}
+
+/** "0.10 (0.04–0.24)": a share read as devices per device, two decimals, with its interval. */
+export function perDeviceText(share: DeviceShare): string {
+  const { lowerBound, upperBound } = share.interval;
+  return (
+    `${share.shareFraction.toFixed(2)} ` + `(${lowerBound.toFixed(2)}–${upperBound.toFixed(2)})`
   );
 }
 

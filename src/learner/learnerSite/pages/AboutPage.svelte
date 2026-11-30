@@ -93,9 +93,10 @@
     </p>
     <p>
       To count how many learners come back week to week, the site sends one anonymous message once a
-      week, on your first check that week. It holds only three things: the week (in UTC), whether
-      you also played the week before, and the week you first played. There is no identifier, and
-      the server keeps only totals.
+      week, on your first check that week. It holds only four things: the week (in UTC), whether you
+      also played the week before, the week you first played, and whether you first came through a
+      link someone shared (a Share button link carries <code>?via=share</code>, taken off the
+      address once the page opens). There is no identifier, and the server keeps only totals.
     </p>
     <p>
       The weeks it works this out from stay in this browser (you can see them in an export). You can

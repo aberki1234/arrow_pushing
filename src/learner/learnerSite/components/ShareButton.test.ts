@@ -22,7 +22,9 @@ test("Share copies the full link and says it was copied", async () => {
   giveClipboard(writeText);
   render(ShareButton, { props: { shareHash: "#/play/aldol-addition-base@3" } });
   await fireEvent.click(screen.getByRole("button", { name: "Share" }));
-  expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/#/play/aldol-addition-base@3`);
+  expect(writeText).toHaveBeenCalledWith(
+    `${window.location.origin}/?via=share#/play/aldol-addition-base@3`,
+  );
   // Announced politely, but not as a second role="status": the feedback panel is the step
   // screen's status.
   expect((await screen.findByText("Link copied")).getAttribute("aria-live")).toBe("polite");
@@ -34,7 +36,7 @@ test("where the clipboard is refused, the link is shown to copy by hand", async 
   render(ShareButton, { props: { shareHash: "#/daily" } });
   await fireEvent.click(screen.getByRole("button", { name: "Share" }));
   const linkBox = await screen.findByRole<HTMLInputElement>("textbox", { name: "Link to share" });
-  expect(linkBox.value).toBe(`${window.location.origin}/#/daily`);
+  expect(linkBox.value).toBe(`${window.location.origin}/?via=share#/daily`);
   expect(linkBox.readOnly).toBe(true);
   expect(screen.queryByText("Link copied")).toBeNull();
 });

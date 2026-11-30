@@ -293,3 +293,13 @@ describe("the weekly return ping's attempted weeks (docs/SPEC.md §5)", () => {
     expect(progressFromText(JSON.stringify(emptyProgress()))).toEqual(emptyProgress());
   });
 });
+
+describe("the shared-link mark (docs/SPEC.md §5, shared-link counter)", () => {
+  test("the shared-link mark is saved and read back, before any check too", () => {
+    const storage = memoryStorage();
+    writeProgress(storage, withAttemptedWeeks(emptyProgress(), { arrivedThroughSharedLink: true }));
+    expect(attemptedWeeksOf(readProgress(storage))).toEqual({ arrivedThroughSharedLink: true });
+    const notBoolean = { ...emptyProgress(), arrivedThroughSharedLink: "yes" };
+    expect(progressFromText(JSON.stringify(notBoolean))).toBeNull();
+  });
+});
