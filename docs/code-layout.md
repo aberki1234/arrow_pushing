@@ -81,7 +81,7 @@ What each subfolder holds:
   StructureEditorDialog) and MoleculeSearchBox; `io/` the file-store and server adapters, contributorClient,
   batchPublishing, the lint worker, fieldFocus, moleculeNameLookup (PubChem); `workspaces/` the four stages,
   StartingMaterialsList, TeachingItemPane, CreateWorkspace, ReviewerNotes, SignInCard; `pages/`
-  CreateHome, ReviewQueue, ReviewScreen, UsersPage; `app/` EditorApp and the entry.
+  CreateHome, ReviewQueue, ReviewScreen, UsersPage, AccountPage (Your account); `app/` EditorApp and the entry.
 - **learnerSite** — `model/` view models and routes; `components/` the tiles, cards, scheme, MoleculeCanvas,
   ArrowControls, StepActionBar, RunSummary; `io/` storage, loading, theme cookie; `workspaces/` StepPlay, StepScreen,
   CheckpointRun; `pages/` the routed pages; `app/` App, SiteHeader, the entry and `icons/` (favicon, apple-touch icon; Create keeps a copy in its own `app/icons/`).

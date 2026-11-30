@@ -1,6 +1,7 @@
 /**
  * The interface of Create's calls for contributors and review, and the shapes they carry: Submit
- * for review, the reviewer's notes, the review queue and a review, and the owner's Users page.
+ * for review, the reviewer's notes, the review queue and a review, the owner's Users page, and
+ * deleting one's own account.
  * The adapter over HTTP is io/contributorClient.ts.
  */
 import type { ReactionDocument } from "../../reactionEditing/draft/reactionDraft.js";
@@ -75,6 +76,8 @@ export interface ContributorClient {
   signInAddress(provider: SignInProvider): Promise<string>;
   /** End the session (Better Auth's sign-out). */
   signOut(): Promise<void>;
+  /** Delete the signed-in user's own account; `confirmation` is what they typed ("DELETE"). */
+  deleteAccount(confirmation: string): Promise<RequestOutcome>;
   submit(
     reactionSlug: string,
     licenceAgreed: boolean,

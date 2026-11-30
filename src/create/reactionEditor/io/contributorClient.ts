@@ -1,7 +1,8 @@
 /**
  * The built editor's calls for contributors and review (backendServer/routes/contributorRoutes.ts,
  * and the sign-in providers): Submit for review, the reviewer's notes, the review queue and a
- * review, and the owner's Users and Weekly return pages. Same address as the editor, so the
+ * review, the owner's Users and Weekly return pages, and deleting one's own account
+ * (accountRoutes.ts). Same address as the editor, so the
  * browser sends the session cookie.
  */
 import type { ReactionDocument } from "../../reactionEditing/draft/reactionDraft.js";
@@ -102,6 +103,8 @@ export function contributorClient(fetchFunction: typeof fetch = fetch): Contribu
     signOut: async (): Promise<void> => {
       bodyOf(await request("/api/auth/sign-out", jsonRequest("POST", {})));
     },
+    deleteAccount: async (confirmation) =>
+      outcomeOf(await request("/api/me", jsonRequest("DELETE", { confirmation }))),
     submit: async (reactionSlug, licenceAgreed, submissionNote) =>
       outcomeOf(
         await request(

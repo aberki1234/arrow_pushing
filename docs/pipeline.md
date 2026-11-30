@@ -1,0 +1,156 @@
+# ArrowPush — planned pipeline
+
+> Candidate work, scored and ordered, as a to-do list. **Not agreed decisions**: an item moves into `docs/SPEC.md`
+> (and `docs/spec.html`) only once the owner agrees it, and is ticked here when built. The human-readable copy is
+> `docs/pipeline.html`; keep both in sync (each item's `done` flag in the HTML matches its box here).
+> Drafted 2026-11-30 from a discussion of retention and sharing.
+
+**Value** (1–5): expected effect on week-1 return, the long-run cohort plateau, and how often learners send the site
+to someone else. **Complexity** (1–5): engineering plus ongoing authoring, including new chemistry models. Both are
+judgement calls. **Status**: *agreed* = in the spec, not built; *new* = not in the spec; *deferred* = deferred in the
+spec.
+
+This order differs from the agreed "Next work" in `docs/curriculum.md` (stereo questions, conditions and Concepts,
+Challenge, then single-electron transfer and transition metals): it puts organisation and sharing first.
+
+## Phase 1 — Make it shareable and less daunting
+
+Watch: cohort week 1, and the size of new cohorts.
+
+- [ ] **1. Guided first session** — new · value 4 · complexity 1
+  - A "Start here" path for a first visit: three or four short reactions picked by level, ending on a visible result
+    and a suggested deck or track to continue with.
+  - Value: week-1 return depends on whether the first visit ends with a sense of progress; today a new visitor faces
+    251 reactions, 29 tracks and the daily at once.
+  - Complexity: a page and a choice of reactions; the engine and modes already exist.
+  - Depends on: none. Pairs well with decks.
+- [ ] **2. Custom decks with share links** — new · value 5 · complexity 2
+  - Pick reactions into a named deck (from Practice, a track or a search); practise only that deck, with "7 of 12
+    mastered" progress. The deck is encoded in the link, so sending it needs no server or account.
+  - Value: turns a daunting library into a goal with an end, and gives learners something to send ("the CHEM2001
+    week 5 mechanisms"). A lecturer or TA posting one deck can bring a whole class.
+  - Complexity: selection UI, deck storage in progress, a link format, a deck page. Mastery, filters and practice runs
+    are reused.
+  - Depends on: none. Review stacks could later narrow to a deck.
+- [ ] **3. Share button on every reaction** — new · value 4 · complexity 1
+  - A Share button on the step screen, there during a run and on the finished view, that copies the reaction's link
+    to the clipboard and says "Link copied".
+  - Value: the simplest way to make sharing a habit: one tap at the moment a learner finds a reaction interesting or
+    hard. Decks, link previews and the daily result build on it.
+  - Complexity: one button using the clipboard, with a fallback that selects the link text. On the daily, the link
+    goes to today's daily, not to the reaction, so the hidden name isn't given away.
+  - Depends on: none. Link previews make the copied link look better when pasted.
+- [ ] **4. Shared-link counter in the weekly ping** — new · value 3 · complexity 1
+  - One more aggregate field on a device's first ping: whether it first arrived through a shared deck or reaction
+    link.
+  - Value: without it there is no telling whether sharing works, or which initiative caused growth. Keeps the ping's
+    no-identifier design.
+  - Complexity: a flag in progress, one field in the ping, one column on the Weekly return page, a line in the privacy
+    note.
+  - Depends on: changes an agreed design (SPEC §5, weekly return ping): needs the owner's decision.
+- [ ] **5. Course and textbook decks** — new · value 4 · complexity 2
+  - Ready-made decks matched to common course structures and textbook chapters (for example, by Clayden chapter),
+    listed on a Decks page.
+  - Value: students look for help with their course, not with "named reactions"; course-shaped decks are what
+    lecturers link from a unit page.
+  - Complexity: mostly content (mapping existing reactions to chapters); little code once decks exist.
+  - Depends on: custom decks.
+- [ ] **6. Conditions shown prominently** — agreed · value 3 · complexity 1
+  - The step screen shows the conditions beside the reaction at reading size (SPEC §3).
+  - Value: every track gains, and the challenge format (conditions given, outcome hidden) relies on the conditions
+    being read first.
+  - Complexity: a layout change on the step screen.
+  - Depends on: none. Before the challenge.
+
+## Phase 2 — Give people a reason to come back weekly
+
+Watch: weekly return rate; the plateau at weeks 8–12.
+
+- [ ] **7. Weekly synthesis challenge** — agreed · value 5 · complexity 4
+  - The agreed Challenge tab (SPEC §1, `docs/curriculum.md` "Challenges"): one graduate problem a week, as a synthesis
+    route map or a mechanism puzzle week, with daily scoring, a debrief and an archive.
+  - Value: a weekly cadence matches the "active week" in the return metric exactly, and a synthesis "problem of the
+    week" is already a tradition in research groups, so it gets passed around.
+  - Complexity: route map, debrief, weekly calendar and archive; a problem authored every week, with accepted
+    alternative routes (with only the conditions shown, graduate learners draw more reasonable alternatives). Bank
+    8–12 weeks before launch.
+  - Depends on: conditions shown prominently. Transition metals by year two.
+- [ ] **8. Link previews for shared reactions and decks** — new · value 4 · complexity 3
+  - A shared reaction or deck link shows the starting structure and the title when pasted into a chat: a static page
+    per reaction with preview tags and a pre-rendered image.
+  - Value: shared links get tapped far more often when they show something.
+  - Complexity: build-time pages and images for every published reaction; deck links need a generic image, because a
+    deck in the link isn't known at build time.
+  - Depends on: share button; decks (for deck links).
+- [ ] **9. A shareable daily result** — new · value 3 · complexity 1
+  - The Share button on the finished daily copies a plain line with the score ("ArrowPush daily, 30 Nov: 7 / 9") as
+    well as the link; no emoji grid.
+  - Value: the daily is the most game-like mode; a low-key share brings friends in to try the same puzzle.
+  - Complexity: a line of text on the share button.
+  - Depends on: share button. Reverses the 2026-11-26 removal of the share line: needs the owner's decision.
+
+## Phase 3 — Widen the chemistry
+
+Watch: new cohorts from graduate students; keeping the challenge supplied in year two.
+
+- [ ] **10. Stereo questions on published reactions** — agreed · value 2 · complexity 2
+  - Add stereo questions reaction by reaction, then the X1 track (curriculum "Next work", item 1).
+  - Value: depth and correctness for existing learners; little effect on return or sharing.
+  - Complexity: the validator is done (2026-11-28); the cost is authoring across 14 tracks.
+  - Depends on: none.
+- [ ] **11. Concepts strand (X1–X4)** — agreed · value 3 · complexity 3
+  - Cross-cutting tracks: stereochemistry, conditions, disconnections and similar.
+  - Value: fills the gap between knowing reactions and reasoning about them, which is what exams test.
+  - Complexity: four new tracks of content.
+  - Depends on: stereo questions (X1), conditions shown prominently (X2).
+- [ ] **12. Single-electron transfer** — agreed · value 2 · complexity 3
+  - An electron as a reagent (Na/NH₃, Li, SmI₂, DDQ): radical anions and SET steps drawn with fish-hooks.
+  - Value: completes Birch, SmI₂ and PMB removal in C5 and A7; won't change retention by itself.
+  - Complexity: extends the state model and arrow application with electrons as reagents.
+  - Depends on: none.
+- [ ] **13. Transition metal catalysis** — agreed · value 4 · complexity 5
+  - Pd, Cu, Ru, Rh, Ni and more, with an electron-counting model so oxidative addition, migratory insertion and
+    reductive elimination can be drawn and checked.
+  - Value: reaches graduate students and organometallics courses, opens C3–C5, A4, A7 and A9, and keeps the challenge
+    supplied after its main-group year. Interactive arrow-pushing for catalytic cycles is rare.
+  - Complexity: a new chemistry model (oxidation state, d-electron count, 16/18 electrons, hapticity, ligand
+    exchange). Textbooks draw these steps inconsistently with curved arrows, so what counts as correct is itself
+    design work. Start while the challenge's main-group year runs.
+  - Depends on: single-electron transfer first, per the curriculum.
+
+## Later — not scheduled
+
+- [ ] **14. Installable app** — new · value 2 · complexity 2
+  - A web app manifest and an offline cache so the site can be added to a phone's home screen.
+  - Value: a home-screen icon helps daily-puzzle habits a little; most return value comes from content.
+  - Complexity: a manifest and a service worker for the static site.
+- [ ] **15. Excited states** — agreed · value 2 · complexity 3
+  - hν as a step: an excited state or triplet diradical drawn as a state (A8).
+  - Value: photochemistry is a small part of most courses.
+  - Complexity: new state kinds in the model and drawing.
+- [ ] **16. Whole-mechanism mode** — deferred · value 3 · complexity 4
+  - Draw the arrows for several steps at once before checking, or join reactions into one run.
+  - Value: closer to exam conditions for advanced learners; the step-by-step mode serves most needs.
+  - Complexity: validation across several steps without intermediate feedback; new feedback design.
+- [ ] **17. Learner accounts and sync** — deferred · value 2 · complexity 5
+  - Sign-in so progress follows a learner across devices; leaderboards would build on it.
+  - Value: fixes the phone-plus-laptop double count, but works against the no-cookie, no-banner design, and sign-up
+    friction lowers first-visit conversion. Export and import already cover moving devices.
+  - Complexity: server-side progress, sign-in for learners, privacy and deletion, consent.
+
+## Things to settle
+
+- **Hidden outcome in the challenge** is already how the engine works (the product is never shown before a run in any
+  mode). The real cost is authoring accepted alternative routes.
+- **Decks versus Learn versus Review stacks**: three ways to organise content can confuse. Keep decks as "your own
+  list or your course's list", and let Review's "Only review" chips narrow to a deck.
+- **The shared-link counter** adds a field to the agreed weekly return ping: needs a decision and a privacy note update.
+- **The daily share** reverses the 2026-11-26 removal of the emoji share line; the suggestion is a plain line and a
+  link, not the emoji grid.
+- **Small numbers**: any rate with fewer than 20 devices behind it is noise (about ±20 points).
+
+## Healthy retention, for reference
+
+From the Weekly return page (SPEC §5): cohort week 1 healthy at 25–35% (strong 40%+); week 4 at 15–20%; weeks 8–12
+should **flatten** at 10% or more rather than keep falling; weekly return rate healthy at 50–60% (strong 70%+); quick
+ratio ((new + returning after a gap) ÷ lost) above 1. Compare cohorts from the same point in the university year.

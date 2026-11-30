@@ -14,6 +14,7 @@ import { exampleReaction } from "../../../testSupport/reactionEdits.js";
 import {
   OWNER_PROFILE,
   signInWithFakeGithub,
+  signInWithFakeGoogle,
   TEST_BASE_URL,
   testServerSettings,
 } from "../../../testSupport/serverTesting.js";
@@ -109,6 +110,31 @@ describe("signing in", () => {
     expect(await client.signInAddress("google")).toMatch(
       /^https:\/\/accounts\.google\.com\/o\/oauth2\/v2\/auth\?/,
     );
+  });
+});
+
+describe("deleting an account", () => {
+  it("deletes a contributor's account, ending the session; the owner's is refused", async () => {
+    const ownerStore = await signedInStore();
+    const { sessionCookieHeader } = await signInWithFakeGoogle(application, {
+      sub: "google-5",
+      name: "Sam Lee",
+      email: "sam@example.com",
+      emailVerified: true,
+    });
+    vi.unstubAllGlobals();
+    const contributing = contributorClient(browserFetch(sessionCookieHeader));
+    expect(await contributing.deleteAccount("DELETE")).toEqual({ outcome: "done" });
+    expect(await serverReactionStore(browserFetch(sessionCookieHeader)).signedInUser()).toBeNull();
+    expect(await ownerStore.signedInUser()).not.toBeNull();
+    const ownerCookie = (await signInWithFakeGithub(application, OWNER_PROFILE))
+      .sessionCookieHeader;
+    vi.unstubAllGlobals();
+    expect(await contributorClient(browserFetch(ownerCookie)).deleteAccount("DELETE")).toEqual({
+      outcome: "refused",
+      reason: expect.stringContaining("owner's account cannot be deleted") as unknown,
+      lintFindingCount: 0,
+    });
   });
 });
 

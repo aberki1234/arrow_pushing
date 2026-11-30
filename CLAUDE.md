@@ -7,7 +7,9 @@ Do not change agreed decisions without asking; update `docs/SPEC.md` and `docs/s
 - `docs/` — `SPEC.md` (for the assistant) and `spec.html` (for the user); `schema-design.md` / `schema-design.html` =
   reaction file format, Postgres schema, arrow notation and how answers are assessed (mostly agreed); `curriculum.md` /
   `curriculum.html` = the Learn tracks roadmap, first year to graduate; `code-layout.md` / `code-layout.html` = how
-  `src/` is arranged (tiers, subfolder order, subfolder roles). Keep each pair in sync.
+  `src/` is arranged (tiers, subfolder order, subfolder roles); `pipeline.md` / `pipeline.html` = the planned pipeline,
+  candidate work scored by value and complexity as a to-do list by phase (not agreed decisions: an item enters the spec
+  once the owner agrees it, and is ticked in the pipeline when built). Keep each pair in sync.
 - Documents meant for the user to read are written as **HTML** (a `.md` copy for the assistant may sit beside them).
 - Real build follows the user's global strict-TDD protocol and global "Code conventions" (naming, lint, complexity).
   Build order and progress: `docs/schema-design.md` §10.

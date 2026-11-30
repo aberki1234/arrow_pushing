@@ -2,10 +2,12 @@
  * The HTTP answer to each refusal of the reaction database (reactionDatabaseErrors.ts).
  *
  *   400  document-has-no-slug, role-not-assignable
- *   403  not-allowed-to-publish, not-version-author, not-allowed, own-submission
+ *   403  not-allowed-to-publish, not-version-author, not-allowed, own-submission,
+ *        owner-account-kept
  *   404  reaction-not-found, version-not-found, user-not-found, access-token-not-found
  *   409  no-unpublished-version, unpublished-version-exists, too-many-open-drafts,
- *        not-submittable, not-submitted, draft-changed (the reaction's state conflicts)
+ *        not-submittable, not-submitted, draft-changed (the reaction's state conflicts),
+ *        no-site-owner
  *   422  draft-has-lint-errors, licence-not-agreed (the draft cannot be published as it is)
  */
 import type { LintFinding } from "../../../tooling/reactionLinting/findings/lintFindings.js";
@@ -42,6 +44,8 @@ const REFUSAL_CODE_TO_HTTP_STATUS: Record<RefusalCode, RefusalHttpStatus> = {
   "role-not-assignable": 400,
   "access-token-not-found": 404,
   "draft-changed": 409,
+  "owner-account-kept": 403,
+  "no-site-owner": 409,
 };
 
 export function refusalHttpStatus(refusalCode: RefusalCode): RefusalHttpStatus {

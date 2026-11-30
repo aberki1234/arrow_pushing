@@ -403,6 +403,11 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
   attribution; daily adds points, streak and the time to the next puzzle. **No share text or Copy button**
   (removed 2026-11-26 at the owner's request, item 11: the emoji line `ArrowPush #142 🟩🟨🟥 5/9` looked jarring);
   a result is always shown as the ✓ ~ ✕ tiles with "5 / 9 points" in ordinary text.
+  **Share button (owner, 2026-11-30):** the step screen (at the bottom right of the step's card, "Step 2 of 3", during any run, in the
+  accent colour) and the finished view have a **Share** button that copies a link and nothing else, saying "Link copied"; where the clipboard is
+  refused it shows the link in a selected box to copy by hand. The link is the reaction version being played
+  (`#/play/<slug>@<version>`); in a daily, during or after, it is `#/daily`, so the hidden name is not given away
+  (`learnerSite/model/shareLink.ts`, `components/ShareButton.svelte`).
 - **Home, practice, progress (decided 2026-11-25, item 7c):** **mastery** of a reaction = points of its most recent
   finished run (either mode, same scoring) ÷ that run's maximum, grouped by slug so a new version does not reset it;
   **mastered** = 100%; class mastery averages every catalogue reaction of the class (untried = 0%). **First-try rate**:
@@ -750,6 +755,29 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
       each hint, each wrong answer (by its id), each partial answer, each step's arrows, partial arrow sets,
       caption, explanation and details. A changed or removed text shows deletions and insertions word by word;
       a new wrong answer is drawn with its arrows when they are exact.
+
+- **Account deletion (2026-11-30; defaults chosen while building it, open to change):**
+  - **Where:** a signed-in user opens **Your account** in the top bar (just before Sign out) on Create: who is
+    signed in, what deleting removes and keeps, and **Delete my account**, enabled only once they type `DELETE`.
+    Afterwards they are signed out (Better Auth's sign-out cookies) and Create starts again at its sign-in page
+    (`reactionEditor/pages/AccountPage.svelte`).
+  - **Deleted, in one transaction:** the `users` row, their sessions, sign-in accounts (GitHub / Google links),
+    the verifications naming them, their access tokens, and every **unpublished** version they authored (draft,
+    submitted, changes requested) with the reviews of those versions; a reaction whose only version was one of
+    those goes too.
+  - **Kept:** their **published** versions, unchanged (CC BY-SA 4.0 cannot be withdrawn; the credits inside the
+    published document stay as published, and so does the licence agreement date on each version). Every row
+    still naming them is given to the **site owner's account** (the oldest owner): the published versions'
+    `author_user_id`, the reactions they own (`owner_user_id`) and the reviews they wrote (`reviewer_user_id`).
+    Migration 0006 lets a published version's `author_user_id` alone change; everything else stays immutable.
+  - **The owner's account cannot be deleted** (site action `deleteOwnAccount`, every role but the owner's;
+    refused 403 `owner-account-kept`, and Your account says why). Refused 409 `no-site-owner` while there is no
+    owner's account to keep the published work.
+  - **Server:** `DELETE /api/me` with `{confirmation: "DELETE"}`: a session only (an access token is refused),
+    the server's own Origin, and always the session's own user (`backendServer/routes/accountRoutes.ts`,
+    `reactionDatabase/users/accountDeletion.ts`). Better Auth's own `deleteUser` stays off: it would delete
+    outside this transaction, and the foreign keys would refuse it.
+  - The About page's privacy note says a Create account can be deleted and what stays.
 
 - **Drafting with an assistant (decided 2026-11-26).** To speed up content, an assistant drafts reactions and the
   owner only reviews them (and corrects conditions) in Create before publishing.

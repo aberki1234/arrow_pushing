@@ -1,6 +1,7 @@
 /**
  * The whole server (docs/SPEC.md §5, backend): Hono's cross-site request check, Better Auth's
- * routes (/api/auth/*), the reaction API, then the built editor's files at every other address.
+ * routes (/api/auth/*), the signed-in user (/api/me, and deleting their account: accountRoutes.ts),
+ * the reaction API, then the built editor's files at every other address.
  *
  * Cross-site requests: the session cookie is SameSite=Lax, so other sites' POSTs carry no session;
  * Hono's csrf() also refuses (403) a form-type POST whose Origin is not the server's own, except
@@ -23,6 +24,7 @@ import {
   requireSignIn,
   signInProviders,
 } from "./authentication.js";
+import { accountRoutes } from "./accountRoutes.js";
 import { contributorRoutes } from "./contributorRoutes.js";
 import { reactionRoutes } from "./reactionRoutes.js";
 import { crossSiteRequestAllowed, weeklyReturnRoutes } from "./weeklyReturnRoutes.js";
@@ -66,6 +68,7 @@ export function createServerApplication(dependencies: ServerDependencies): Hono<
     const { userId, displayName, siteRole } = context.get("signedInUser");
     return context.json({ userId, displayName, siteRole, siteActions: siteActionsOf(siteRole) });
   });
+  application.route("/api", accountRoutes(dependencies, authentication));
   application.route("/api", reactionRoutes(dependencies, authentication));
   application.route("/api", contributorRoutes(dependencies, authentication));
   application.route("/api", weeklyReturnRoutes(dependencies, authentication));

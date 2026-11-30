@@ -104,7 +104,8 @@
           <tr><td><b>creation stage</b></td><td>One of Create's four stages: start, mechanism, teaching, publish.</td></tr>
       <tr><td><b>teaching item</b></td><td>One entry of the Teaching to-do list (a state's question, hints or wrong answers, a step's explanation or caption, the summary), marked needed / recommended / optional and missing / started / done. Built from what the draft contains, not from the checks.</td></tr>
       <tr><td><b>check task</b></td><td>A lint finding as Create's Publish stage shows it: in plain words, with the stage that fixes it.</td></tr>
-      <tr><td><b>site role / site action</b></td><td>A user's role (owner, reviewer, contributor, blocked) and what it allows (create reactions, see every reaction, submit for review, publish directly (you only), review, manage users), decided in one place on the server.</td></tr>
+      <tr><td><b>site role / site action</b></td><td>A user's role (owner, reviewer, contributor, blocked) and what it allows (create reactions, see every reaction, submit for review, publish directly (you only), review, manage users, delete their own account (everyone but you)), decided in one place on the server.</td></tr>
+      <tr><td><b>account deletion / keeping owner</b></td><td>A signed-in user deleting their own account: their sign-in, access tokens and unpublished versions go, their published versions stay; the <b>keeping owner</b> (your account, the oldest owner) is given everything still pointing at them (spec §6, “Account deletion”).</td></tr>
       <tr><td><b>version author</b></td><td>Who wrote a version of a reaction; only they save it. Not the reaction's owner, who made version 1.</td></tr>
       <tr><td><b>review decision</b></td><td>A reviewer's “publish” or “request changes” on a submitted version, with an overall note and notes pinned to changes.</td></tr>
       <tr><td><b>stereo question</b></td><td>A step's optional request, after correct arrows, to draw the product's stereochemistry (see <a href="stereo-question.html">the stereo question</a>). A wrong answer counts as a wrong attempt.</td></tr>
@@ -497,6 +498,7 @@ reaction_versions(reaction_id → reactions, reaction_version int, pk(reaction_i
       created_at, updated_at, submitted_at, published_at)
   -- at most one unpublished version per reaction
   -- a trigger refuses UPDATE/DELETE of a published row
+  --   (migration 0006, 2026-11-30: except changing author_user_id alone, for account deletion)
 
 reviews(id pk, reaction_id, reaction_version → reaction_versions, reviewer_user_id → users,
         review_decision in ('publish','changes_requested'), comment, created_at)

@@ -51,6 +51,7 @@ describe("applying the migrations", () => {
       "0003_contributors.sql",
       "0004_access_tokens.sql",
       "0005_weekly_return_counters.sql",
+      "0006_reassigning_published_authors.sql",
     ]);
     expect(await applyMigrations(connection)).toEqual([]);
   });
@@ -119,5 +120,25 @@ describe("rules the database enforces", () => {
       sql`UPDATE arrowpush.reaction_versions SET submission_status = 'published'
           WHERE reaction_id = ${reactionId} AND reaction_version = 2`.execute(connection.database),
     ).resolves.toBeDefined();
+  });
+});
+
+describe("the one change allowed to a published version (account deletion)", () => {
+  it("lets its author change alone, with every other column as it was", async () => {
+    const reactionId = await reactionWithVersions(["published"]);
+    const keptUserId = await insertUser(connection, "kept owner");
+    await expect(
+      sql`UPDATE arrowpush.reaction_versions SET author_user_id = ${keptUserId}
+          WHERE reaction_id = ${reactionId}`.execute(connection.database),
+    ).resolves.toBeDefined();
+    await expect(
+      sql`UPDATE arrowpush.reaction_versions
+          SET author_user_id = author_user_id, reaction_document = '{"changed": true}'
+          WHERE reaction_id = ${reactionId}`.execute(connection.database),
+    ).rejects.toThrow(/is published and cannot change/);
+    await expect(
+      sql`UPDATE arrowpush.reaction_versions SET updated_at = now() + interval '1 day'
+          WHERE reaction_id = ${reactionId}`.execute(connection.database),
+    ).rejects.toThrow(/is published and cannot change/);
   });
 });

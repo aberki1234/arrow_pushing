@@ -20,6 +20,7 @@
   import ArrowControls from "../components/ArrowControls.svelte";
   import FeedbackPanel from "../components/FeedbackPanel.svelte";
   import MoleculeCanvas from "../components/MoleculeCanvas.svelte";
+  import ShareButton from "../components/ShareButton.svelte";
   import StepActionBar from "../components/StepActionBar.svelte";
   import StepTiles from "../components/StepTiles.svelte";
   import {
@@ -31,6 +32,7 @@
     stateDrawingOf,
     tappedPlaceOf,
   } from "../model/stepScreenView.js";
+  import { shareHashOf } from "../model/shareLink.js";
 
   const {
     session,
@@ -52,6 +54,13 @@
     : FADE_MILLISECONDS;
 
   const reaction = $derived(session.reaction);
+  const shareHash = $derived(
+    shareHashOf({
+      isDaily: session.mode === "daily",
+      reactionSlug: reaction.reactionSlug,
+      reactionVersion: reaction.reactionVersion,
+    }),
+  );
   const scale = $derived(drawingScaleOf(reaction));
   // Derived from the reaction and the state id only: a tap makes a new session but keeps both, so
   // the drawing (and the canvas) is not rebuilt while arrows are drawn (issue #1).
@@ -240,6 +249,9 @@
             Both enantiomers form, 50 : 50 (a racemic mixture)
           </label>
         {/if}
+        <div class="card-share">
+          <ShareButton {shareHash} />
+        </div>
       </div>
     {:else}
       <ArrowControls
@@ -247,6 +259,7 @@
         {update}
         {radical}
         onArrowsChanged={() => (pendingTargetId = null)}
+        {shareHash}
       />
     {/if}
     <StepActionBar
@@ -277,6 +290,11 @@
   }
   .question-target:focus circle {
     stroke-width: 3.5;
+  }
+  .card-share {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
   }
   .racemic-choice {
     display: flex;
