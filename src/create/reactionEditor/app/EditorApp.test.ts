@@ -67,12 +67,10 @@ async function createSn2Draft(
   await fireEvent.input(screen.getByLabelText(/What is this reaction called/), {
     target: { value: "SN2 test" },
   });
-  await fireEvent.input(screen.getByLabelText(/What reacts/), { target: { value: "[OH-].CBr" } });
-  const pushArrows = screen.getByRole("button", { name: "Push the arrows →" });
-  await waitFor(() => {
-    expect(pushArrows.hasAttribute("disabled")).toBe(false);
-  });
-  await fireEvent.click(pushArrows);
+  await fireEvent.click(await screen.findByRole("button", { name: "Paste SMILES" }));
+  await fireEvent.input(screen.getByLabelText("SMILES"), { target: { value: "[OH-].CBr" } });
+  await fireEvent.click(screen.getByRole("button", { name: "Add" }));
+  await fireEvent.click(screen.getByRole("button", { name: "Push the arrows →" }));
   await screen.findByRole("heading", { name: "SN2 test" });
 }
 
