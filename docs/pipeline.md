@@ -7,7 +7,7 @@
 
 **Value** (1–5): expected effect on week-1 return, the long-run cohort plateau, and how often learners send the site
 to someone else. **Complexity** (1–5): engineering plus ongoing authoring, including new chemistry models. Both are
-judgement calls. **Status**: *agreed* = in the spec, not built; *new* = not in the spec; *deferred* = deferred in the
+judgement calls. **Status**: *agreed* = in the spec (ticked once built); *new* = not in the spec; *deferred* = deferred in the
 spec.
 
 This order differs from the agreed "Next work" in `docs/curriculum.md` (stereo questions, conditions and Concepts,
@@ -33,7 +33,8 @@ at 0.1+ a week (see Targets).
   - Complexity: selection UI, deck storage in progress, a link format, a deck page. Mastery, filters and practice runs
     are reused.
   - Depends on: none. Review stacks could later narrow to a deck.
-- [x] **3. Share button on every reaction** — new · value 4 · complexity 1
+- [x] **3. Share button on every reaction** — agreed · value 4 · complexity 1
+  - **Built 2026-11-30** (PR #37; SPEC §5, "Share button"). Since item 4 its link carries `?via=share`.
   - A Share button on the step screen, there during a run and on the finished view, that copies the reaction's link
     to the clipboard and says "Link copied".
   - Value: the simplest way to make sharing a habit: one tap at the moment a learner finds a reaction interesting or
@@ -42,13 +43,14 @@ at 0.1+ a week (see Targets).
     goes to today's daily, not to the reaction, so the hidden name isn't given away.
   - Depends on: none. Link previews make the copied link look better when pasted.
 - [x] **4. Shared-link counter in the weekly ping** — agreed · value 3 · complexity 1
-  - One more aggregate field on a device's first ping: whether it first arrived through a shared deck or reaction
-    link.
+  - **Built 2026-11-30** (PR #42; SPEC §5, "Shared-link counter"). One more aggregate field on **every** ping:
+    whether the device opened a shared link (`?via=share`) before its first check. Read on the Weekly return page's
+    New devices table.
   - Value: without it there is no telling whether sharing works, or which initiative caused growth. Keeps the ping's
     no-identifier design.
-  - Complexity: a flag in progress, one field in the ping, one column on the Weekly return page, a line in the privacy
-    note.
-  - Depends on: changes an agreed design (SPEC §5, weekly return ping): needs the owner's decision.
+  - Complexity: a flag in progress, one field in the ping, an arrival column in the counters (migration 0007), a New
+    devices table on the Weekly return page, a line in the privacy note.
+  - Depends on: share button. Changed the agreed weekly return ping, decided by the owner 2026-11-30.
 - [ ] **5. Course and textbook decks** — new · value 4 · complexity 2
   - Ready-made decks matched to common course structures and textbook chapters (for example, by Clayden chapter),
     listed on a Decks page.

@@ -147,7 +147,7 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--accent-sof
     <p class="lede">Candidate work as a to-do list, scored for how much it should help retention and sharing against how hard it is to build and keep supplied with content. The scores are judgement calls to argue with, not measurements.</p>
     <p class="note">These are not agreed decisions. An item moves into the spec (<code>SPEC.md</code> and <code>spec.html</code>) once the owner agrees it, and is ticked here when built. The assistant's copy is <code>pipeline.md</code>; keep both in sync. The order differs from the agreed "Next work" in the curriculum roadmap: it puts organisation and sharing first.</p>
     <div class="key">
-      <span><i class="dot agreed"></i> Agreed in the spec, not yet built</span>
+      <span><i class="dot agreed"></i> Agreed in the spec (ticked once built)</span>
       <span><i class="dot new"></i> New (not in the spec)</span>
       <span><i class="dot deferred"></i> Deferred in the spec</span>
     </div>
@@ -270,16 +270,16 @@ const ITEMS = [
     value: "Turns a daunting library into a goal with an end, and gives learners something to send: \"the CHEM2001 week 5 mechanisms\". A lecturer or TA posting one deck can bring a whole class.",
     cost: "Selection UI, deck storage in progress, a link format, a deck page. Mastery, filters and practise runs are reused.",
     dep: "None. Review stacks could later narrow to a deck." },
-  { id: "sharebtn", phase: 1, done: true, name: "Share button on every reaction", short: "Share button", status: "new", v: 4, c: 1,
-    what: "A Share button on the step screen, there during a run and on the finished view, that copies the reaction's link to the clipboard and says \"Link copied\".",
+  { id: "sharebtn", phase: 1, done: true, name: "Share button on every reaction", short: "Share button", status: "agreed", v: 4, c: 1,
+    what: "Built 30 Nov (PR #37; spec §5, Share button). A Share button on the step screen, there during a run and on the finished view, that copies the reaction's link to the clipboard and says \"Link copied\". Since #4 the link carries ?via=share.",
     value: "The simplest way to make sharing a habit: one tap at the moment a learner finds a reaction interesting or hard. It is the basic action that decks, link previews and the daily result build on.",
-    cost: "One button using the clipboard, with a fallback that selects the link text. On the daily, the link should go to today's daily, not to the reaction, so the hidden name isn't given away.",
+    cost: "One button using the clipboard, with a fallback that selects the link text. On the daily, the link goes to today's daily, not to the reaction, so the hidden name isn't given away.",
     dep: "None. Link previews make the copied link look better when pasted." },
   { id: "pingref", phase: 1, done: true, name: "Shared-link counter in the weekly ping", short: "Share counter", status: "agreed", v: 3, c: 1,
-    what: "One more aggregate field on a device's first ping: whether it first arrived through a shared deck or reaction link.",
+    what: "Built 30 Nov (PR #42; spec §5, Shared-link counter). One more aggregate field on every ping: whether the device opened a shared link (?via=share) before its first check. Read on the Weekly return page's New devices table.",
     value: "Without it there is no telling whether sharing works, or which initiative caused growth. It keeps the ping's no-identifier design.",
-    cost: "A flag in progress, one field in the ping, one column on the Weekly return page, a line in the privacy note.",
-    dep: "Changes an agreed design (the weekly return ping): needs the owner's decision." },
+    cost: "A flag in progress, one field in the ping, an arrival column in the counters (migration 0007), a New devices table on the Weekly return page, a line in the privacy note.",
+    dep: "Share button. Changed the agreed weekly return ping, decided by the owner on 30 Nov." },
   { id: "coursedecks", phase: 1, done: false, name: "Course and textbook decks", short: "Course decks", status: "new", v: 4, c: 2,
     what: "Ready-made decks matched to common course structures and textbook chapters (for example, by Clayden chapter), listed on a Decks page.",
     value: "Students search for help with their course, not with \"named reactions\". Course-shaped decks are what lecturers link from a unit page.",
