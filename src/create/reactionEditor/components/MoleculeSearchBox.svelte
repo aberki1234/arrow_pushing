@@ -87,6 +87,7 @@
   <input
     id="start-molecule-search"
     bind:this={input}
+    readonly={busy}
     bind:value={query}
     placeholder="Type a name or formula: hydroxide, NaOH, tert-butyl bromide, Br2…"
     autocomplete="off"

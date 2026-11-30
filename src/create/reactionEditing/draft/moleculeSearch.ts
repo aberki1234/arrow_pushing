@@ -108,7 +108,7 @@ const escaped = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, "\
 /** Words that, after a molecule's name, make it the kind of reaction rather than a reactant. */
 const KINDS_OF_REACTION =
   "reductions?|formations?|additions?|shifts?|transfers?|abstractions?|migrations?|eliminations?|" +
-  "substitutions?|attacks?|hydrolysis|exchanges?";
+  "substitutions?|attacks?|hydrolysis|exchanges?|displacements?|openings?|cleavages?|couplings?";
 
 /**
  * A formula or abbreviation (any capital) matches only as written; a name in any case; neither

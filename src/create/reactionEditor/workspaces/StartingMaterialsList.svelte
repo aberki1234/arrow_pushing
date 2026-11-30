@@ -55,7 +55,7 @@
 
   const nextKey = (): number => Math.max(0, ...materials.map((material) => material.key)) + 1;
 
-  function add(molecule: Pick<CommonMolecule, "name" | "smiles">): boolean {
+  function add(molecule: Pick<CommonMolecule, "name" | "smiles" | "standsFor">): boolean {
     const check = previewOfPastedSmiles(molecule.smiles, toolkit);
     if (check.outcome !== "drawn") {
       message = check.outcome === "refused" ? check.reason : "";
@@ -64,7 +64,11 @@
     const again = materials.some((material) => material.smiles === molecule.smiles);
     note = again ? `Added a second ${molecule.name}; remove it with ✕ if that was a slip.` : "";
     message = "";
-    onChange([...materials, { key: nextKey(), name: molecule.name, smiles: molecule.smiles }]);
+    const name =
+      molecule.standsFor === undefined
+        ? molecule.name
+        : `${molecule.name} (for ${molecule.standsFor})`;
+    onChange([...materials, { key: nextKey(), name, smiles: molecule.smiles }]);
     return true;
   }
 
@@ -95,8 +99,10 @@
     if (smiles === undefined) {
       message = "Nothing was drawn, or the drawing could not be read.";
     } else if (drawing === "new" || drawing === null) {
-      const drawnSoFar = materials.filter((material) => material.name.startsWith(DRAWN)).length;
-      add({ name: `${DRAWN} ${String(drawnSoFar + 1)}`, smiles });
+      const numbers = materials.map((material) =>
+        Number(/^Drawn molecule (\d+)$/.exec(material.name)?.[1] ?? 0),
+      );
+      add({ name: `${DRAWN} ${String(Math.max(0, ...numbers) + 1)}`, smiles });
     } else {
       const redrawn = drawing;
       onChange(
@@ -140,38 +146,38 @@
       <li class="card flat molecule">
         <div class="thumb">
           {#if thumbnail.outcome === "drawn"}<StateThumbnail drawing={thumbnail.drawing} />{/if}
+          <span class="corner">
+            <button
+              class="btn sm ghost"
+              title="Redraw in the structure editor"
+              aria-label={`Redraw ${material.name}`}
+              onclick={() => {
+                drawing = material;
+              }}
+            >
+              ✎
+            </button>
+            <button
+              class="btn sm ghost"
+              title="Remove"
+              aria-label={`Remove ${material.name}`}
+              onclick={() => {
+                removed(material.key);
+              }}
+            >
+              ✕
+            </button>
+          </span>
         </div>
-        <div class="row card-foot">
-          <input
-            class="name"
-            aria-label="Name of this molecule"
-            title="Click to rename"
-            value={material.name}
-            onchange={(event) => {
-              renamed(material.key, event.currentTarget.value);
-            }}
-          />
-          <button
-            class="btn sm ghost"
-            title="Redraw in the structure editor"
-            aria-label={`Redraw ${material.name}`}
-            onclick={() => {
-              drawing = material;
-            }}
-          >
-            ✎
-          </button>
-          <button
-            class="btn sm ghost"
-            title="Remove"
-            aria-label={`Remove ${material.name}`}
-            onclick={() => {
-              removed(material.key);
-            }}
-          >
-            ✕
-          </button>
-        </div>
+        <input
+          class="name"
+          aria-label="Name of this molecule"
+          title={`${material.name}: click to rename`}
+          value={material.name}
+          onchange={(event) => {
+            renamed(material.key, event.currentTarget.value);
+          }}
+        />
       </li>
     {/each}
   </ul>
@@ -256,27 +262,32 @@
     padding: 0;
     margin: 6px 0 10px;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 8px;
   }
   .molecule {
     padding: 6px 8px;
   }
   .thumb {
+    position: relative;
     height: 90px;
+    margin-top: 22px;
     display: grid;
     place-items: center;
+  }
+  .corner {
+    position: absolute;
+    top: -24px;
+    right: -4px;
+    display: flex;
+    gap: 2px;
   }
   .thumb :global(svg) {
     max-height: 90px;
   }
-  .card-foot {
-    gap: 2px;
-    flex-wrap: nowrap;
-  }
   .name {
-    flex: 1;
-    min-width: 0;
+    width: 100%;
+    margin-top: 4px;
     border: 1px solid transparent;
     background: transparent;
     font-size: 0.85rem;

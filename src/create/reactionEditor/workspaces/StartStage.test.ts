@@ -39,7 +39,7 @@ async function named(title: string): Promise<void> {
   });
 }
 
-describe("StartStage", () => {
+describe("StartStage adding molecules", () => {
   it("offers the molecules the reaction's name mentions, one click each", async () => {
     const { created } = renderedStart();
     await named("SN2 of bromomethane with hydroxide");
@@ -69,6 +69,18 @@ describe("StartStage", () => {
     );
     await fireEvent.click(screen.getByRole("button", { name: "Push the arrows →" }));
     expect(created[0]?.pastedSmiles).toBe("CC(C)(C)Br");
+  });
+});
+
+describe("StartStage cards and messages", () => {
+  it("names on its card what a stand-in replaces", async () => {
+    renderedStart();
+    await named("Bromination with FeBr3");
+    await fireEvent.click(screen.getByRole("button", { name: "+ aluminium bromide" }));
+    expect(screen.getByLabelText("Name of this molecule")).toHaveProperty(
+      "value",
+      "aluminium bromide (for FeBr₃)",
+    );
   });
 
   it("removes a molecule with its ✕ and offers its chip again", async () => {

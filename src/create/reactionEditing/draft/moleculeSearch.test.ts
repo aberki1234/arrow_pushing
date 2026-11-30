@@ -74,6 +74,9 @@ describe("moleculesNamedIn", () => {
       namesOf(moleculesNamedIn("Hydride reduction of cyclohexanone", COMMON_MOLECULES)),
     ).toEqual(["cyclohexanone"]);
     expect(moleculesNamedIn("Amide formation", COMMON_MOLECULES)).toEqual([]);
+    expect(
+      namesOf(moleculesNamedIn("Bromide displacement on 1-bromobutane", COMMON_MOLECULES)),
+    ).toEqual(["1-bromobutane"]);
     expect(namesOf(moleculesNamedIn("Opening an epoxide with azide", COMMON_MOLECULES))).toEqual([
       "azide",
     ]);

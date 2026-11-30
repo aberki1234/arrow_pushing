@@ -11,6 +11,8 @@ export type NameLookup =
   | { readonly outcome: "found"; readonly molecule: CommonMolecule }
   | { readonly outcome: "not found"; readonly reason: string };
 
+/** A lookup not answered by then is given up, as if offline. */
+const LOOKUP_TIMEOUT_MILLISECONDS = 8000;
 const PUBCHEM_NAME_ADDRESS = "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/";
 
 /** PubChem's first property record (its keys are PubChem's own PascalCase). */
@@ -27,6 +29,7 @@ const textOf = (value: unknown): string | undefined =>
 export async function lookUpMoleculeName(
   typedName: string,
   fetchFunction: typeof fetch = fetch,
+  timeoutMilliseconds = LOOKUP_TIMEOUT_MILLISECONDS,
 ): Promise<NameLookup> {
   const name = typedName.trim();
   const notFound: NameLookup = {
@@ -35,7 +38,9 @@ export async function lookUpMoleculeName(
   };
   try {
     const address = `${PUBCHEM_NAME_ADDRESS}${encodeURIComponent(name)}/property/SMILES,Title/JSON`;
-    const response = await fetchFunction(address);
+    const response = await fetchFunction(address, {
+      signal: AbortSignal.timeout(timeoutMilliseconds),
+    });
     if (!response.ok) {
       return notFound;
     }

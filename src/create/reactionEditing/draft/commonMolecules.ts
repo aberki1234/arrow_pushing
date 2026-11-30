@@ -17,6 +17,8 @@ export interface CommonMolecule {
   readonly smiles: string;
   /** Shown with the suggestion: why this molecule stands in for the one typed. */
   readonly note?: string;
+  /** A stand-in: the formula it replaces, named on its card ("aluminium bromide (for FeBr₃)"). */
+  readonly standsFor?: string;
 }
 
 /** Iron is not an element states can hold yet: its Lewis acids are offered as aluminium's. */
@@ -97,6 +99,7 @@ const ELECTROPHILES: readonly CommonMolecule[] = [
   {
     ...entry("aluminium bromide", "Br[Al](Br)Br", "FeBr3", "iron(III) bromide", "ferric bromide"),
     note: IRON_NOTE("FeBr₃"),
+    standsFor: "FeBr₃",
   },
   {
     ...entry(
@@ -107,6 +110,7 @@ const ELECTROPHILES: readonly CommonMolecule[] = [
       "ferric chloride",
     ),
     note: IRON_NOTE("FeCl₃"),
+    standsFor: "FeCl₃",
   },
   entry("boron trifluoride", "FB(F)F", "BF3"),
   entry("borane", "B", "BH3"),

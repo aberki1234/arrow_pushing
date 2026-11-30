@@ -41,12 +41,27 @@ describe("lookUpMoleculeName", () => {
       molecule: { name: "ethanol", smiles: "CCO", aliases: [] },
     });
   });
+});
 
+describe("lookUpMoleculeName when PubChem cannot help", () => {
   it("says when PubChem does not know the name", async () => {
     const pubChem = answering(404, `{"Fault": {"Code": "PUGREST.NotFound"}}`);
     expect(await lookUpMoleculeName("flubberane", pubChem.fetch)).toEqual({
       outcome: "not found",
       reason: 'No molecule called "flubberane" was found. Check the spelling, or draw it.',
+    });
+  });
+
+  it("gives up when PubChem does not answer in time", async () => {
+    const silent = ((address: string, init?: RequestInit) =>
+      new Promise((resolve, reject) => {
+        init?.signal?.addEventListener("abort", () => {
+          reject(new DOMException("aborted", "AbortError"));
+        });
+      })) as typeof fetch;
+    expect(await lookUpMoleculeName("ethanol", silent, 10)).toEqual({
+      outcome: "not found",
+      reason: "The name could not be looked up (are you offline?). Draw the molecule instead.",
     });
   });
 
