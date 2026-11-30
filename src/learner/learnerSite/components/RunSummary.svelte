@@ -2,19 +2,21 @@
   // The finished view of a run, in both modes (decided 2026-11-25, item 7b): the reaction named,
   // one tile per step taken, step by step, the mechanism summary and the attribution. A daily
   // run adds its points, the streak and the time to the next puzzle (no share text or Copy since
-  // item 11).
+  // item 11); Share copies a link only (SPEC §5, "Share button").
   import type { Snippet } from "svelte";
   import { timeUntilNextPuzzleText } from "../../dailyPuzzle/dailyPuzzle.js";
   import type { SessionReaction } from "../../stepSession/sessionReaction.js";
   import { maximumPoints, totalPoints } from "../../stepSession/stepScoring.js";
   import type { StepResult } from "../../stepSession/stepSession.js";
   import ResultTiles from "./ResultTiles.svelte";
+  import ShareButton from "./ShareButton.svelte";
   import {
     type FinishedViewExtras,
     attributionText,
     summarySteps,
   } from "../model/runSummaryView.js";
   import { siteRouteHash } from "../model/siteRoutes.js";
+  import { shareHashOf } from "../model/shareLink.js";
 
   const {
     reaction,
@@ -32,6 +34,14 @@
   } = $props();
 
   const steps = $derived(summarySteps(reaction, stepResults));
+  // A finished daily still shares the daily: the friend gets today's puzzle unspoilt.
+  const shareHash = $derived(
+    shareHashOf({
+      isDaily: daily !== null,
+      reactionSlug: reaction.reactionSlug,
+      reactionVersion: reaction.reactionVersion,
+    }),
+  );
   const modeLabel = $derived(
     daily === null ? "Practice" : `Daily puzzle #${String(daily.puzzleNumber)}`,
   );
@@ -63,7 +73,7 @@
         : `${String(extras.masteryBefore)}% → `}{extras.masteryAfter}%
     </p>
   {/if}
-  <div class="row mt">{@render actions()}</div>
+  <div class="row mt">{@render actions()}<ShareButton {shareHash} /></div>
 </section>
 
 {#if extras !== null && (extras.watchOutRows.length > 0 || extras.relatedCards.length > 0)}
