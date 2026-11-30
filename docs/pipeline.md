@@ -26,6 +26,9 @@ at 0.1+ a week (see Targets).
   - Complexity: a page and a choice of reactions; the engine and modes already exist.
   - Depends on: none. Pairs well with decks.
 - [ ] **2. Custom decks with share links** — new · value 5 · complexity 2
+  - **Planned and prototyped 2026-11-30:** `docs/custom-decks.md` / `docs/custom-decks.html` (a proposal with
+    questions for the owner); three variants on the throwaway branch `prototype/custom-decks`. Recommended: decks as
+    a second view of Practice ("All reactions | My decks").
   - Pick reactions into a named deck (from Practice, a track or a search); practise only that deck, with "7 of 12
     mastered" progress. The deck is encoded in the link, so sending it needs no server or account.
   - Value: turns a daunting library into a goal with an end, and gives learners something to send ("the CHEM2001

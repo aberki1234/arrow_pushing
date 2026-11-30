@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArrowPush — custom decks with share links: plan</title>
+<style>
+  :root { --bg:#f7f5f0; --surface:#fff; --ink:#1d2433; --muted:#5d667a; --line:#e2ded3; --accent:#5b4bdb; --soft:#ece9ff; --warn:#fff0c7; --warnink:#7a4f00; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#12141c; --surface:#1b1e2a; --ink:#eceef6; --muted:#a0a8bd; --line:#2e3345; --accent:#8c80ff; --soft:#2a2755; --warn:#3a2f10; --warnink:#f1b73e; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 ui-rounded,"Segoe UI",system-ui,sans-serif; }
+  .layout { max-width:1060px; margin:0 auto; padding:24px 16px 80px; display:grid; grid-template-columns:210px minmax(0,1fr); gap:32px; }
+  @media (max-width:820px){ .layout{grid-template-columns:1fr} nav.toc{position:static!important} }
+  nav.toc { position:sticky; top:16px; align-self:start; font-size:.9rem; }
+  nav.toc a { display:block; padding:5px 10px; border-radius:8px; color:var(--muted); text-decoration:none; font-weight:600; }
+  nav.toc a:hover { background:var(--soft); color:var(--accent); }
+  h1 { font-size:2rem; margin:0 0 4px; } h2 { font-size:1.35rem; margin:40px 0 10px; padding-top:8px; border-top:1px solid var(--line); } h3 { font-size:1.02rem; margin:20px 0 6px; }
+  p, li { margin:0 0 .6em; } ul { padding-left:20px; margin:0 0 1em; } .muted { color:var(--muted); }
+  .note { background:var(--warn); color:var(--warnink); border-radius:12px; padding:10px 14px; font-size:.92rem; margin:14px 0; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px 18px; margin:12px 0; }
+  code { background:var(--soft); border-radius:6px; padding:1px 6px; font-size:.9em; }
+  .tag { display:inline-block; font-size:.72rem; font-weight:800; padding:2px 9px; border-radius:99px; background:var(--soft); color:var(--accent); vertical-align:2px; letter-spacing:.03em; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; } th,td { text-align:left; padding:8px; border-bottom:1px solid var(--line); vertical-align:top; } th { color:var(--muted); font-size:.75rem; text-transform:uppercase; letter-spacing:.05em; }
+  pre { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 14px; overflow:auto; font-size:.84rem; line-height:1.45; }
+  pre code { background:none; padding:0; border-radius:0; font-size:inherit; }
+  table { border-collapse:collapse; width:100%; margin:10px 0 16px; font-size:.92rem; background:var(--surface); }
+  th, td { border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; } th { background:var(--soft); }
+<style>
+  .rec { background:var(--soft); border-radius:12px; padding:10px 14px; margin:14px 0; }
+  ol.q > li { margin-bottom:.8em; }
+</style>
+</head><body><div class="layout"><nav class="toc">
+<a href="#s1">1. What it adds</a><a href="#s2">2. The prototype</a><a href="#s3">3. Flows</a><a href="#s4">4. The deck link</a><a href="#s5">5. Storage</a><a href="#s6">6. Routes</a><a href="#s7">7. Terms</a><a href="#s8">8. Build order</a><a href="#s9">9. Questions for you</a>
+</nav><main>
+<h1>Custom decks with share links <span class="tag">PIPELINE ITEM 2</span></h1>
+<p class="muted">The plan, 30 Nov 2026. The assistant's copy is <code>docs/custom-decks.md</code>.</p>
+<blockquote><b>Status: a proposal for your review. Not agreed.</b> Nothing here is in the spec yet; your answers to §9 decide what goes in. The prototype is on the throwaway branch <code>prototype/custom-decks</code> and is never merged (§2).</blockquote>
+
+<h2 id="s1">1. What it adds</h2>
+<p>A <b>deck</b> is the learner's own named list of reactions ("CHEM2001 week 5: enolates"), kept on their device. Practice gets a second view, <b>My decks</b>, beside the library. A deck page shows "7 of 12 mastered", a <b>Practise next</b> button and the reactions in the deck's order, like a problem set. While a reaction from a deck is played, the step screen offers <b>Back to deck</b>, and the finished view offers <b>Next in deck</b>. <b>Share</b> copies a link that holds the deck's name and its reactions, so sending a deck needs no server and no account. A lecturer can post one link for a whole class.</p>
+<p>Decks reuse what already exists: mastery per reaction, the practice filters and search, practice runs (no new run mode), the Share button and its <code>?via=share</code> mark, the problem-set page's look, and Learn's "Next in set".</p>
+
+<h2 id="s2">2. The prototype (done 30 Nov)</h2>
+<div class="card">
+<p><b>To try it:</b> check out <code>prototype/custom-decks</code>, run <code>make dev</code> and open <code>http://localhost:5173/?variant=A#/practice</code>. Switch variants with the black bar at the bottom or the ← → keys.</p>
+<p class="muted">Decks live in memory only, so a reload starts again from three sample decks. "fake mastery" makes up progress for reactions you haven't tried. "open a shared link" opens a deck link that includes one reaction that no longer exists. All 251 published reactions are used.</p>
+</div>
+<table>
+<tr><th>Variant</th><th>Shape</th><th>Adding reactions</th></tr>
+<tr><td><b>A. Two views</b></td><td>"All reactions | My decks" tabs at the top of Practice. A deck opens as its own page, with scheme cards in order like a problem set.</td><td>A "＋ Deck" menu on every card (tick decks, or make a new one). From a deck, "＋ Add reactions" opens the library in an <b>adding mode</b>: "Adding to X", ＋ Add / ✓ Added on each card, "Add all N shown", Done.</td></tr>
+<tr><td><b>B. Decks as a filter</b></td><td>No new view. A row of deck chips sits above the filters; choosing one narrows the same list and shows a strip with progress, Practise next and Share.</td><td><b>Select</b> puts a tick box on every card and a tray at the bottom: "N selected · Select all shown · Add to deck ▾ / New deck… · Add".</td></tr>
+<tr><td><b>C. Side panel</b></td><td>Two panes: the library, and a sticky deck panel on the right (above the list on a phone). An open deck is a compact text list with ↑ ↓ ×.</td><td>With a deck open, every card has ＋ Add / ✓ In deck, plus "Add all N shown".</td></tr>
+</table>
+<p>All three share the <b>shared-link page</b> ("Shared with you", Save to my decks, Practise next without saving, "1 no longer on the site") and the <b>deck strip</b> on the step screen (Deck · 2 of 12 · Back to deck · Next in deck).</p>
+
+<h3>What the prototype showed</h3>
+<p class="muted">I clicked through every flow in headless Chromium at desktop and phone widths; there were no console errors.</p>
+<ul>
+<li><b>Building a deck of 12 needs a mode, not a menu.</b> A per-card menu suits "add this one" but is slow for a course week. A's adding mode and C's open panel make it one tap per reaction; B's Select tray works but adds a dropdown and a separate Add step.</li>
+<li><b>A search becomes a deck in four taps</b> (search "aldol", then Select all shown, New deck…, Add). Keep this whichever variant wins.</li>
+<li><b>The deck page needs the schemes.</b> C's compact text list is quick to edit, but reactions are hard to recognise by name alone. A's page (the problem-set look) reads best and is already familiar from Learn.</li>
+<li><b>C fails on a phone:</b> the panel sits above 251 cards, and an open deck pushes the library off the screen.</li>
+<li><b>B loses the deck's order</b>, because the list follows the library's order. It also mixes two ideas in one row of chips: filtering the library and choosing a deck.</li>
+<li><b>Without Next in deck, the learner falls out of the deck</b> after one reaction, so the strip is essential. In the real build it belongs on the finished view, as Learn's Next in set does.</li>
+<li><b>A shared deck must explain itself</b> ("Shared with you … your progress counts either way") and must show missing reactions rather than drop them silently.</li>
+<li><b>Deleting a deck needs a confirmation that says your progress stays</b> (mastery belongs to each reaction, not to the deck).</li>
+</ul>
+<div class="rec"><b>Recommendation: variant A</b>, with "Add all N shown" in its adding mode (already in the prototype). It leaves the Practice library unchanged for anyone who never makes a deck, gives decks a page that looks like a problem set, and works on a phone.</div>
+
+<h2 id="s3">3. Flows (variant A)</h2>
+<ul>
+<li><b>Make a deck:</b> My decks → New deck (give it a name) → the library opens in adding mode → ＋ Add on reactions, or filter or search and use "Add all N shown" → Done → the deck page. Or use "＋ Deck" on any library card and tick a deck or name a new one.</li>
+<li><b>From elsewhere</b> (a later build step): "＋ Deck" on the finished view of any run; "Save as deck" on a problem set, which copies its reactions in order.</li>
+<li><b>Practise:</b> a deck's <b>Practise next: &lt;title&gt;</b> plays the first reaction in deck order that isn't mastered yet (the button says "Start" before any are practised); any reaction on the deck page can also be played. The step screen shows a breadcrumb ("‹ CHEM2001 week 5"), and the finished view shows <b>Next in deck: &lt;title&gt;</b> (the next unmastered reaction after this one, wrapping round) or <b>Deck mastered ✓</b>. These are ordinary practice runs, so they count everywhere (mastery, Review).</li>
+<li><b>Edit:</b> on the deck page: Rename, ↑ ↓ to reorder, Remove from deck, ＋ Add reactions, and Delete deck ("Your progress on its reactions stays").</li>
+<li><b>Share:</b> the Share button on the deck page copies the deck's link (§4) and says "Link copied".</li>
+<li><b>Receive:</b> the link opens the deck page with "Shared with you" and Save to my decks. Practise next works without saving (§9 Q2). A reaction that is no longer in the catalogue shows as "no longer on the site" and is skipped.</li>
+</ul>
+
+<h2 id="s4">4. The deck link</h2>
+<pre><code>https://arrowpushing.com/?via=share#/practice/deck?name=CHEM2001+week+5&amp;r=aldol-addition,claisen-condensation,…</code></pre>
+<ul>
+<li><b>Slugs, not versions:</b> a deck plays each reaction's latest version, as Learn does. Mastery belongs to the slug, so a new version doesn't reset a deck's progress.</li>
+<li><b>Readable on purpose:</b> a lecturer can see what a link holds, and slugs stay stable where catalogue positions don't (a compact encoding by position would break whenever reactions are added). 12 reactions make a link of about 350 characters. A <b>cap of 60 reactions</b> keeps it under about 2,000 characters, which every chat app and browser accepts.</li>
+<li><b>The name</b> is at most 80 characters. The order of the reactions in <code>r</code> is the deck's order.</li>
+<li><b>No server:</b> nothing is stored anywhere except the opener's device. The <code>?via=share</code> mark is the existing one, so the shared-link counter (item 4) already counts people arriving through deck links. The ping doesn't change.</li>
+<li><b>Unknown or malformed parts are ignored:</b> an unknown slug is listed as missing, a malformed slug is dropped, and a link with no valid reaction shows "This deck link is empty or broken".</li>
+</ul>
+
+<h2 id="s5">5. Storage</h2>
+<p>A new optional progress field, <code>decks</code>, added to <code>schema/progress.schema.json</code> and included in export and import:</p>
+<pre><code>"decks": [
+  { "deckId": "k3f9q2", "name": "CHEM2001 week 5: enolates",
+    "reactionSlugs": ["aldol-addition", "claisen-condensation"],
+    "createdAt": "2026-11-30T10:12:00Z", "updatedAt": "2026-11-30T10:20:00Z" }
+]</code></pre>
+<ul>
+<li><code>deckId</code> is random (6–10 lowercase letters and digits) and is used only in the device's own routes, never in a link.</li>
+<li><b>Import</b> merges by <code>deckId</code>. When both sides have the same deck, the one with the later <code>updatedAt</code> wins. A deck saved from a link becomes an ordinary deck, so the learner can edit it freely.</li>
+<li>Opening a link that is already saved (same name, same reactions) opens the saved deck instead of offering a second copy.</li>
+<li>Mastery, practised counts and Next in deck are <b>worked out from the runs</b>, never stored, the same way Review's schedule is.</li>
+</ul>
+
+<h2 id="s6">6. Routes</h2>
+<table>
+<tr><th>Hash</th><th>Page</th></tr>
+<tr><td><code>#/practice</code></td><td>the library (unchanged; the view switch shows "All reactions")</td></tr>
+<tr><td><code>#/practice/decks</code></td><td>My decks</td></tr>
+<tr><td><code>#/practice/deck/&lt;deckId&gt;</code></td><td>a deck</td></tr>
+<tr><td><code>#/practice/deck/&lt;deckId&gt;?add</code></td><td>the library in adding mode for that deck</td></tr>
+<tr><td><code>#/practice/deck/&lt;deckId&gt;/&lt;slug&gt;</code></td><td>a reaction played from the deck (its latest version), with the breadcrumb and Next in deck</td></tr>
+<tr><td><code>#/practice/deck?name=…&amp;r=…</code></td><td>a shared deck</td></tr>
+</table>
+
+<h2 id="s7">7. Terms (to add to <code>schema-design.md</code> §0)</h2>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td><b>deck</b></td><td>A learner's own named, ordered list of reaction slugs, kept in progress. Not a problem set (authored, inside a track, teaching one concept) and not a Review stack (a way of narrowing the review queue).</td></tr>
+<tr><td><b>deck link</b></td><td>A link that holds a deck's name and slugs (§4).</td></tr>
+<tr><td><b>next in deck</b></td><td>The first reaction after the current one, in deck order and wrapping round, that isn't mastered.</td></tr>
+</table>
+
+<h2 id="s8">8. Build order (strict TDD, like every build item)</h2>
+<ol>
+<li>Add the terms (§7) to <code>schema-design.md</code> §0 and <code>decks</code> to the progress schema; update SPEC §1 and §5 from your answers.</li>
+<li>A new folder <code>src/learner/customDecks/</code> (also added to dependency-cruiser and <code>docs/code-layout.md</code>): deck progress and next in deck; making, renaming, reordering, adding and removing (pure functions over progress); writing and reading the deck link, with malformed links as fixtures; merging on import.</li>
+<li>Routes and the Practice view switch; the My decks page; the deck page (built from the problem-set page's parts); the "＋ Deck" menu; adding mode with "Add all N shown".</li>
+<li>Playing from a deck: a play context like Learn's (breadcrumb, Next in deck, Deck mastered).</li>
+<li>The shared-deck page and Save to my decks.</li>
+<li>Other entry points: "＋ Deck" on the finished view; "Save as deck" on a problem set.</li>
+<li>Tick item 2 in the pipeline.</li>
+</ol>
+<p class="muted">About 4–6 working sessions; the complexity score of 2 still holds.</p>
+
+<h2 id="s9">9. Questions for you</h2>
+<ol class="q">
+<li><b>Which variant?</b> Recommended: <b>A</b> (two views), with "Add all N shown" in adding mode.</li>
+<li><b>When is a shared deck saved?</b> (a) only when the learner presses Save to my decks; or (b) <b>recommended:</b> automatically, the first time they start a reaction from it, with the banner then saying "Saved to your decks · Remove". A link in a chat is hard to find again, and a deck someone only glanced at doesn't clutter My decks.</li>
+<li><b>Order:</b> <b>recommended:</b> the deck's own order, with Practise next = the first reaction not yet mastered. The alternative is a fresh shuffle each time.</li>
+<li><b>What the progress line counts:</b> <b>recommended:</b> "7 of 12 mastered · 9 practised" (the pipeline's wording plus a practised count, as problem sets show both done and mastery).</li>
+<li><b>Cap:</b> 60 reactions per deck, because of link length. Is that enough?</li>
+<li><b>Home:</b> should Home get a small "Continue your deck" card for the deck played last, like Continue learning? Recommended: yes, in build step 6.</li>
+<li><b>Later, not now:</b> narrowing Review to a deck (an "Only review" chip per deck); course and textbook decks (item 5), which would reuse the deck page and link format as ready-made decks.</li>
+</ol>
+</main></div></body></html>
