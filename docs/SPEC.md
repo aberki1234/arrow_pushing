@@ -737,6 +737,29 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
       caption, explanation and details. A changed or removed text shows deletions and insertions word by word;
       a new wrong answer is drawn with its arrows when they are exact.
 
+- **Account deletion (2026-11-30; defaults chosen while building it, open to change):**
+  - **Where:** a signed-in user opens **Your account** in the top bar (just before Sign out) on Create: who is
+    signed in, what deleting removes and keeps, and **Delete my account**, enabled only once they type `DELETE`.
+    Afterwards they are signed out (Better Auth's sign-out cookies) and Create starts again at its sign-in page
+    (`reactionEditor/pages/AccountPage.svelte`).
+  - **Deleted, in one transaction:** the `users` row, their sessions, sign-in accounts (GitHub / Google links),
+    the verifications naming them, their access tokens, and every **unpublished** version they authored (draft,
+    submitted, changes requested) with the reviews of those versions; a reaction whose only version was one of
+    those goes too.
+  - **Kept:** their **published** versions, unchanged (CC BY-SA 4.0 cannot be withdrawn; the credits inside the
+    published document stay as published, and so does the licence agreement date on each version). Every row
+    still naming them is given to the **site owner's account** (the oldest owner): the published versions'
+    `author_user_id`, the reactions they own (`owner_user_id`) and the reviews they wrote (`reviewer_user_id`).
+    Migration 0006 lets a published version's `author_user_id` alone change; everything else stays immutable.
+  - **The owner's account cannot be deleted** (site action `deleteOwnAccount`, every role but the owner's;
+    refused 403 `owner-account-kept`, and Your account says why). Refused 409 `no-site-owner` while there is no
+    owner's account to keep the published work.
+  - **Server:** `DELETE /api/me` with `{confirmation: "DELETE"}`: a session only (an access token is refused),
+    the server's own Origin, and always the session's own user (`backendServer/routes/accountRoutes.ts`,
+    `reactionDatabase/users/accountDeletion.ts`). Better Auth's own `deleteUser` stays off: it would delete
+    outside this transaction, and the foreign keys would refuse it.
+  - The About page's privacy note says a Create account can be deleted and what stays.
+
 - **Drafting with an assistant (decided 2026-11-26).** To speed up content, an assistant drafts reactions and the
   owner only reviews them (and corrects conditions) in Create before publishing.
   - **Phase 1 (build item 10):** the assistant (Claude Code in this repository) writes reaction files locally,

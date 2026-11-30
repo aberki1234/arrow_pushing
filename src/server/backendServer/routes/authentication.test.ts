@@ -200,7 +200,10 @@ describe("anyone signs in as a contributor", () => {
     const meResponse = await application.request(`${TEST_BASE_URL}/api/me`, {
       headers: { cookie: sessionCookieHeader },
     });
-    expect(await meResponse.json()).toMatchObject({ siteRole: "blocked", siteActions: [] });
+    expect(await meResponse.json()).toMatchObject({
+      siteRole: "blocked",
+      siteActions: ["deleteOwnAccount"],
+    });
   });
 });
 

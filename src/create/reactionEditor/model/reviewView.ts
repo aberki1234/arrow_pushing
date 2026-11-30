@@ -23,13 +23,14 @@ import type { ListedReactionFile } from "./reactionFileStoreInterface.js";
 /** As reactionDatabase/reactions/reactionVersions.ts. */
 export const MAXIMUM_OPEN_DRAFTS = 20;
 
-export type CreateSection = "mine" | "review" | "users" | "weeklyReturn";
+export type CreateSection = "mine" | "review" | "users" | "weeklyReturn" | "account";
 
 export const CREATE_SECTION_TO_LABEL: Readonly<Record<CreateSection, string>> = {
   mine: "Your mechanisms",
   review: "Review",
   users: "Users",
   weeklyReturn: "Weekly return",
+  account: "Your account",
 };
 
 export const QUEUE_KIND_TO_LABEL: Readonly<Record<QueueKind, string>> = {

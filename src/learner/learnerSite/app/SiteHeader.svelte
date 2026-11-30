@@ -3,7 +3,8 @@
   // Home · Daily · Learn · Practice · Progress · Create, and a light/dark theme switch remembered
   // for both sites (sharedTheme.ts). Create passes onCurrentTab, so that its own tab
   // goes back to Your mechanisms without reloading the page, and onSignOut while someone is
-  // signed in, for a Sign out button beside Theme. About (the source code, licences and credits)
+  // signed in, for a Sign out button beside Theme, with Your account (onYourAccount) just before
+  // it. About (the source code, licences and credits)
   // sits just left of Theme.
   import { saveTheme } from "../io/sharedTheme.js";
   import { brandMarkGeometry } from "../model/brandMark.js";
@@ -16,6 +17,7 @@
     brandHref,
     onCurrentTab,
     onSignOut,
+    onYourAccount,
   }: {
     tabs: readonly NavigationTab[];
     /** The About link (siteNavigation.ts aboutLink). */
@@ -26,6 +28,8 @@
     onCurrentTab?: (() => void) | undefined;
     /** Create, while someone is signed in: end the session. */
     onSignOut?: (() => void) | undefined;
+    /** Create, while someone is signed in: open Your account (deleting the account). */
+    onYourAccount?: (() => void) | undefined;
   } = $props();
 
   const mark = brandMarkGeometry();
@@ -118,6 +122,18 @@
         </a>
       {/each}
       <span class="spacer"></span>
+      {#if onYourAccount !== undefined}
+        <button
+          class="iconbtn"
+          type="button"
+          onclick={() => {
+            closeMenu();
+            onYourAccount();
+          }}
+        >
+          Your account
+        </button>
+      {/if}
       {#if onSignOut !== undefined}
         <button class="iconbtn" type="button" onclick={onSignOut}>Sign out</button>
       {/if}

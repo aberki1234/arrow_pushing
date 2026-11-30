@@ -2,7 +2,8 @@
   // The About page (#/about, 2026-11-27): the source code, which the AGPL asks that every user of
   // the running site be offered; the two licences (code AGPL-3.0-or-later, reaction content
   // CC BY-SA 4.0); the credits; how to contribute; and privacy: exactly what the weekly return
-  // ping sends (docs/SPEC.md §5), with a link to its toggle on the Progress page.
+  // ping sends (docs/SPEC.md §5), with a link to its toggle on the Progress page, and that a
+  // Create account can be deleted (docs/SPEC.md §6, "Account deletion").
   import { SOURCE_CODE_ADDRESS } from "../model/siteNavigation.js";
   import { siteRouteHash } from "../model/siteRoutes.js";
 
@@ -101,6 +102,12 @@
       turn the message off on the <a href={siteRouteHash({ routeName: "progress" })}>
         Progress page
       </a>.
+    </p>
+    <p>
+      If you sign in to Create to write reactions, you can delete your account there, under Your
+      account. That removes your sign-in, your sessions and every unpublished draft. Your published
+      reactions stay, with the credits they were published with, because CC BY-SA 4.0 cannot be
+      withdrawn.
     </p>
   </section>
 </div>
