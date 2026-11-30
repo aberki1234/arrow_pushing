@@ -52,6 +52,7 @@ describe("applying the migrations", () => {
       "0004_access_tokens.sql",
       "0005_weekly_return_counters.sql",
       "0006_reassigning_published_authors.sql",
+      "0007_shared_link_arrival.sql",
     ]);
     expect(await applyMigrations(connection)).toEqual([]);
   });

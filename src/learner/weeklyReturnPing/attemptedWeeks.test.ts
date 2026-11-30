@@ -10,6 +10,7 @@ import {
   pingToSend,
   withCheckInWeek,
   withPingDelivered,
+  withSharedLinkOpened,
 } from "./attemptedWeeks.js";
 
 describe("recording a check", () => {
@@ -72,6 +73,7 @@ describe("the ping to send", () => {
       isoWeek: "2026-W49",
       playedInPreviousWeek: true,
       firstPlayedWeek: "2026-W48",
+      arrivedThroughSharedLink: false,
     });
   });
 
@@ -85,6 +87,7 @@ describe("the ping to send", () => {
       isoWeek: "2026-W49",
       playedInPreviousWeek: false,
       firstPlayedWeek: "2026-W49",
+      arrivedThroughSharedLink: false,
     });
   });
 
@@ -188,5 +191,53 @@ describe("merging on import", () => {
     expect(mergedAttemptedWeeks({}, oldDevice)).toEqual(oldDevice);
     expect(mergedAttemptedWeeks(oldDevice, {})).toEqual(oldDevice);
     expect(mergedAttemptedWeeks({}, {})).toEqual({});
+  });
+});
+
+describe("arriving through a shared link (SPEC §5, shared-link counter)", () => {
+  test("a shared link opened before the device's first check marks it", () => {
+    expect(withSharedLinkOpened({})).toEqual({ arrivedThroughSharedLink: true });
+  });
+
+  test("the mark is kept through the first check and later weeks", () => {
+    const opened = withSharedLinkOpened({});
+    const later = withCheckInWeek(withCheckInWeek(opened, "2026-W49"), "2026-W50");
+    expect(later.arrivedThroughSharedLink).toBe(true);
+  });
+
+  test("a shared link opened after the first check changes nothing", () => {
+    const played = withCheckInWeek({}, "2026-W49");
+    expect(withSharedLinkOpened(played)).toEqual(played);
+  });
+
+  test("every ping says whether the device arrived through a shared link", () => {
+    const sharedArrival = withCheckInWeek(withSharedLinkOpened({}), "2026-W49");
+    expect(pingToSend(sharedArrival, "2026-W49", true)?.arrivedThroughSharedLink).toBe(true);
+    const otherArrival = withCheckInWeek({}, "2026-W49");
+    expect(pingToSend(otherArrival, "2026-W49", true)?.arrivedThroughSharedLink).toBe(false);
+  });
+
+  test("on import, the side with the earlier first week decides; a tie keeps a mark", () => {
+    const earlierUnmarked = withCheckInWeek({}, "2026-W48");
+    const laterMarked = withCheckInWeek(withSharedLinkOpened({}), "2026-W50");
+    expect(mergedAttemptedWeeks(laterMarked, earlierUnmarked).arrivedThroughSharedLink).toBe(
+      undefined,
+    );
+    expect(mergedAttemptedWeeks(earlierUnmarked, laterMarked).arrivedThroughSharedLink).toBe(
+      undefined,
+    );
+    const earlierMarked = withCheckInWeek(withSharedLinkOpened({}), "2026-W48");
+    expect(mergedAttemptedWeeks(laterMarked, earlierMarked).arrivedThroughSharedLink).toBe(true);
+    expect(mergedAttemptedWeeks(earlierUnmarked, earlierMarked).arrivedThroughSharedLink).toBe(
+      true,
+    );
+  });
+
+  test("on import, a side that never checked does not pass its mark on", () => {
+    const played = withCheckInWeek({}, "2026-W48");
+    expect(mergedAttemptedWeeks(played, withSharedLinkOpened({}))).toEqual(played);
+    expect(mergedAttemptedWeeks({}, withSharedLinkOpened({}))).toEqual({
+      arrivedThroughSharedLink: true,
+    });
   });
 });

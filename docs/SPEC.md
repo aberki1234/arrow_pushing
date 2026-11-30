@@ -392,6 +392,21 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
     `settings`; the About note links to it.
   - **Known biases, stated whenever the numbers are quoted:** it counts devices, not people (a phone and a laptop
     count twice); private browsing and cleared storage look like new learners, so return is understated.
+  - **Shared-link counter (owner, 2026-11-30; pipeline item 4):** how many new learners arrive through a shared
+    link. The Share button's link carries **`?via=share`** in its query (before the hash). On opening, the site takes
+    the mark off the address (`history.replaceState`) and, if the device has made **no check yet**, sets the
+    progress field **`arrivedThroughSharedLink: true`** (any shared link opened before the first check counts, even
+    if the first check comes on a later visit; a link opened after it changes nothing; never unset). It goes into
+    export and import; **import** keeps the mark of the side with the earlier first week (either side's when both
+    started the same week). **Every ping** carries `arrivedThroughSharedLink` (true or false), so the retention of
+    shared-link arrivals can later be compared with everyone else's; a ping without it (a learner site built before
+    the field) is still accepted and counted as **not reported**, a non-boolean value is refused. The counters gain
+    an **arrival** key column (`shared_link`, `other`, `not_reported`; migration 0007; older counters are
+    `not_reported`). The Weekly return page gains a third table, **New devices**, one row per week: new devices
+    (active in their first played week), those through a shared link, their **share of new** (of new devices that
+    reported their arrival) and **per active device** (new through a shared link ÷ active devices, printed as
+    0.10), with the same intervals and greying. The About note names the fourth field and the `?via=share` mark.
+    Understated: a link opened without a check, or by someone already using the site, is not counted.
   - **Not covered:** per-attempt data (wrong arrows, misconceptions matched) for research or the corpus. That needs
     a separate **opt-in** setting, off until the learner turns it on, and ethics approval first; not decided.
 - **Daily mode (decided 2026-11-25, item 7b):** each step is worth **3 points**, −1 per wrong check, −1 per hint, never
@@ -407,7 +422,8 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
   accent colour) and the finished view have a **Share** button that copies a link and nothing else, saying "Link copied"; where the clipboard is
   refused it shows the link in a selected box to copy by hand. The link is the reaction version being played
   (`#/play/<slug>@<version>`); in a daily, during or after, it is `#/daily`, so the hidden name is not given away
-  (`learnerSite/model/shareLink.ts`, `components/ShareButton.svelte`).
+  (`learnerSite/model/shareLink.ts`, `components/ShareButton.svelte`). The copied link also carries `?via=share`
+  for the shared-link counter (§5, Weekly return ping).
 - **Home, practice, progress (decided 2026-11-25, item 7c):** **mastery** of a reaction = points of its most recent
   finished run (either mode, same scoring) ÷ that run's maximum, grouped by slug so a new version does not reset it;
   **mastered** = 100%; class mastery averages every catalogue reaction of the class (untried = 0%). **First-try rate**:

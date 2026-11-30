@@ -1,7 +1,7 @@
 /**
- * Tests for pingCounting.ts and migration 0005: the weekly return counters on PGlite (docs/SPEC.md
- * §5, "Weekly return ping"). The reference is the spec's rule "counters, not rows": the tests read
- * the tables directly to check what is, and is not, stored.
+ * Tests for pingCounting.ts and migrations 0005 and 0007: the weekly return counters on PGlite
+ * (docs/SPEC.md §5, "Weekly return ping"). The reference is the spec's rule "counters, not
+ * rows": the tests read the tables directly to check what is, and is not, stored.
  */
 import { sql } from "kysely";
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from "vitest";
@@ -47,7 +47,7 @@ describe("counting pings", () => {
       .selectFrom("arrowpush.weeklyReturnPingCounts")
       .selectAll()
       .execute();
-    expect(rows).toEqual([{ ...RETURNING_PING, pingCount: 3 }]);
+    expect(rows).toEqual([{ ...RETURNING_PING, arrival: "not_reported", pingCount: 3 }]);
   });
 
   test("each (week, played before, first week) has its own counter", async () => {
@@ -77,6 +77,23 @@ describe("counting pings", () => {
   });
 });
 
+describe("counting by arrival (SPEC §5, shared-link counter)", () => {
+  test("each arrival (shared link, other, not reported) has its own counter", async () => {
+    await countPing(database, { ...RETURNING_PING, arrivedThroughSharedLink: true });
+    await countPing(database, { ...RETURNING_PING, arrivedThroughSharedLink: true });
+    await countPing(database, { ...RETURNING_PING, arrivedThroughSharedLink: false });
+    await countPing(database, RETURNING_PING);
+    const counts = await readWeeklyReturnCounts(database);
+    expect(
+      counts.pingCounters.map((counter) => [counter.arrival, counter.pingCount]).sort(),
+    ).toEqual([
+      ["not_reported", 1],
+      ["other", 1],
+      ["shared_link", 2],
+    ]);
+  });
+});
+
 describe("counting refusals", () => {
   test("refusals add up per week of arrival and refusal kind", async () => {
     await countRefusal(database, "2026-W49", "impossible");
@@ -97,7 +114,7 @@ describe("counting refusals", () => {
   });
 });
 
-describe("migration 0005", () => {
+describe("migrations 0005 and 0007", () => {
   test("the tables hold counters only: no address, user agent or time of a ping", async () => {
     // CAMEL_CASE_PLUGIN renames result keys: table_name reads as tableName.
     const columns = await sql<{ tableName: string; columnName: string }>`
@@ -109,6 +126,7 @@ describe("migration 0005", () => {
       "weekly_return_ping_counts.played_in_previous_week",
       "weekly_return_ping_counts.first_played_week",
       "weekly_return_ping_counts.ping_count",
+      "weekly_return_ping_counts.arrival",
       "weekly_return_refusal_counts.iso_week",
       "weekly_return_refusal_counts.refusal_kind",
       "weekly_return_refusal_counts.refusal_count",

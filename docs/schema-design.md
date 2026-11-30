@@ -85,7 +85,9 @@ Each term below means exactly one thing in the docs, the JSON and the code.
 | **compared entry / change key / version change** | What the review screen compares between two versions: one reaction field, a state's structure or one of its learner texts, a step's arrows or texts (`reactionEditing/review/versionChanges.ts`). Its **change key** names it in both versions (`state:reactants hintTiers:1`) and is what a pinned note points at; a **version change** is one added, removed or changed. |
 | **active week** | A UTC ISO week in which a device made at least one check (an assessed arrow or stereo check, right or wrong) in any run, finished or not (SPEC §5 "Weekly return ping"; `learner/weeklyReturnPing/checkDetection.ts`). |
 | **weekly return ping** | The one anonymous message a device sends per UTC ISO week, on its first check that week: `{isoWeek, playedInPreviousWeek, firstPlayedWeek}`, no identifier (`core/weeklyReturn/weeklyReturnPing.ts`). The server keeps only counters of pings and of refused pings (`server/weeklyReturnCounters/`). |
-| **attempted weeks** | The four optional progress fields the ping is worked out from: `firstAttemptedUtcWeek` (the cohort), `lastAttemptedUtcWeek`, `attemptedUtcWeekBeforeLast` (so a retried ping knows the week before), `lastPingedUtcWeek` (`learner/weeklyReturnPing/attemptedWeeks.ts`). |
+| **attempted weeks** | The four optional progress fields the ping is worked out from: `firstAttemptedUtcWeek` (the cohort), `lastAttemptedUtcWeek`, `attemptedUtcWeekBeforeLast` (so a retried ping knows the week before), `lastPingedUtcWeek`, with the shared-link mark `arrivedThroughSharedLink` (`learner/weeklyReturnPing/attemptedWeeks.ts`). |
+| **shared-link arrival** | A device that opened a Share button link (marked `?via=share`) before its first check; carried on every ping as `arrivedThroughSharedLink` and counted under the **arrival** `shared_link`, `other` or `not_reported` (a site built before the field) (SPEC §5 "Shared-link counter"; `core/weeklyReturn/weeklyReturnPing.ts`). |
+| **new device** | A device active in its first played week; the New devices table gives, per week, those through a shared link as a share of new devices that reported their arrival and per active device (`core/weeklyReturn/weeklyReturnTables.ts`). |
 | **cohort / return rate** | A cohort is the devices whose first played week is the same week; the return rate of week W is the devices active in W that were also active in W−1, over the devices active in W−1 (`core/weeklyReturn/weeklyReturnTables.ts`). |
 
 Abbreviations: `lp` = lone pair; `rad` = radical (unpaired electron); SMILES = simplified molecular-input line-entry
@@ -1138,6 +1140,10 @@ RDKit (RDKit.js) on every valid SMILES case and every example state (`src/toolin
     `0005_weekly_return_counters.sql`; routes `POST /api/weekly-return-ping`, `GET /api/weekly-return`; the
     Progress page toggle, the About page's privacy note, Create's Weekly return page. Needs `LEARNER_SITE_ADDRESS`
     on Render before pings are accepted.
+    **13a. Shared-link counter** (decided 2026-11-30, SPEC §5 "Shared-link counter"; branch
+    `shared-link-counter`): the Share button's `?via=share` mark (`learnerSite/model/shareLink.ts`), noted on
+    opening (`learnerSite/io/sharedLinkArrival.ts`) as the progress field `arrivedThroughSharedLink`; the ping's
+    fourth field and its arrival; migration `0007_shared_link_arrival.sql`; the New devices table.
 
 ## 12. Corrections to the mockup content
 

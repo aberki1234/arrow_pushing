@@ -13,10 +13,12 @@ import {
   cohortRetentionRows,
   deviceShare,
   deviceShareText,
+  perDeviceText,
   refusalSummaryText,
   weeklyReturnRows,
   wilsonInterval,
 } from "./weeklyReturnTables.js";
+import type { DeviceArrival } from "./weeklyReturnPing.js";
 
 const PRINTED_PRECISION = 0.00005;
 
@@ -64,8 +66,9 @@ function counter(
   firstPlayedWeek: string,
   playedInPreviousWeek: boolean,
   pingCount: number,
+  arrival: DeviceArrival = "not_reported",
 ): WeeklyReturnPingCounter {
-  return { isoWeek, firstPlayedWeek, playedInPreviousWeek, pingCount };
+  return { isoWeek, firstPlayedWeek, playedInPreviousWeek, pingCount, arrival };
 }
 
 /**
@@ -109,6 +112,51 @@ describe("the weekly return table", () => {
     expect(week52?.returnRate?.denominatorDevices).toBe(25);
     const afterAnEmptyWeek = weeklyReturnRows(PING_COUNTERS, "2026-W53")[0];
     expect(afterAnEmptyWeek?.returnRate).toBeNull();
+  });
+});
+
+/**
+ * Launch in 2026-W50, 40 devices: 20 new (4 through a shared link, 12 other, 4 from an older site
+ * that does not report), 20 of the W48 cohort, 6 of them marked as arrived through a shared link
+ * (not new, so not counted as new through one).
+ */
+const ARRIVAL_COUNTERS: readonly WeeklyReturnPingCounter[] = [
+  counter("2026-W50", "2026-W50", false, 4, "shared_link"),
+  counter("2026-W50", "2026-W50", false, 12, "other"),
+  counter("2026-W50", "2026-W50", false, 4, "not_reported"),
+  counter("2026-W50", "2026-W48", true, 6, "shared_link"),
+  counter("2026-W50", "2026-W48", false, 14, "other"),
+];
+
+describe("the weekly return table's new devices (SPEC §5, shared-link counter)", () => {
+  test("new devices are those in their first played week, by arrival", () => {
+    const [week50] = weeklyReturnRows(ARRIVAL_COUNTERS, "2026-W50");
+    expect(week50).toMatchObject({ activeDevices: 40, newDevices: 20, newThroughSharedLink: 4 });
+  });
+
+  test("the share of new devices through a shared link leaves out those not reported", () => {
+    const [week50] = weeklyReturnRows(ARRIVAL_COUNTERS, "2026-W50");
+    expect(week50?.sharedLinkShareOfNew?.numeratorDevices).toBe(4);
+    expect(week50?.sharedLinkShareOfNew?.denominatorDevices).toBe(16);
+  });
+
+  test("new devices through a shared link per active device", () => {
+    const [week50] = weeklyReturnRows(ARRIVAL_COUNTERS, "2026-W50");
+    expect(week50?.newThroughSharedLinkPerActive?.numeratorDevices).toBe(4);
+    expect(week50?.newThroughSharedLinkPerActive?.denominatorDevices).toBe(40);
+    expect(week50?.newThroughSharedLinkPerActive?.shareFraction).toBeCloseTo(0.1, 10);
+  });
+
+  test("no share without new devices that reported, and no rate without active devices", () => {
+    const [week51] = weeklyReturnRows(ARRIVAL_COUNTERS, "2026-W51");
+    expect(week51).toMatchObject({
+      newDevices: 0,
+      newThroughSharedLink: 0,
+      sharedLinkShareOfNew: null,
+      newThroughSharedLinkPerActive: null,
+    });
+    const onlyUnreported = [counter("2026-W50", "2026-W50", false, 3)];
+    expect(weeklyReturnRows(onlyUnreported, "2026-W50")[0]?.sharedLinkShareOfNew).toBeNull();
   });
 });
 
@@ -199,5 +247,13 @@ describe("the refusals line", () => {
 
   test("none refused says so", () => {
     expect(refusalSummaryText([], "2026-W51")).toBe("Refused pings: none.");
+  });
+});
+
+describe("a share printed per device", () => {
+  test("two decimal places, with its interval", () => {
+    const share = deviceShare(4, 40);
+    const { lowerBound, upperBound } = share.interval;
+    expect(perDeviceText(share)).toBe(`0.10 (${lowerBound.toFixed(2)}–${upperBound.toFixed(2)})`);
   });
 });
