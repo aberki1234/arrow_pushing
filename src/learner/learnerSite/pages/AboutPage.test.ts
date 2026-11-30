@@ -55,6 +55,8 @@ test("the privacy note says exactly what the weekly ping sends and links to the 
     "the week (in UTC)",
     "whether you also played the week before",
     "the week you first played",
+    "whether you first came through a link someone shared",
+    "?via=share",
     "no identifier",
     "stay in this browser",
   ]) {

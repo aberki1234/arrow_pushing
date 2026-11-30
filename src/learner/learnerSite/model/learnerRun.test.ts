@@ -415,7 +415,12 @@ describe("the weekly return ping (docs/SPEC.md §5)", () => {
     const run = afterWrongCheck(await loadRun(PRACTICE_SN2, deps), deps);
     await settled();
     expect(sentPings).toEqual([
-      { isoWeek: "2026-W49", playedInPreviousWeek: false, firstPlayedWeek: "2026-W49" },
+      {
+        isoWeek: "2026-W49",
+        playedInPreviousWeek: false,
+        firstPlayedWeek: "2026-W49",
+        arrivedThroughSharedLink: false,
+      },
     ]);
     expect(readProgress(deps.storage).lastPingedUtcWeek).toBe("2026-W49");
     runAfterStep(run, checkArrows(sessionOf(run)), deps);

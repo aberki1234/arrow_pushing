@@ -4,7 +4,7 @@
  * 2026-12-06 (UTC).
  */
 import { describe, expect, test } from "vitest";
-import { checkWeeklyReturnPing } from "./weeklyReturnPing.js";
+import { arrivalOf, checkWeeklyReturnPing } from "./weeklyReturnPing.js";
 
 const WEDNESDAY_OF_W49 = new Date("2026-12-02T12:00:00Z");
 
@@ -37,6 +37,28 @@ describe("accepted pings", () => {
     expect(
       verdictOf({ isoWeek: "2026-W49", playedInPreviousWeek: false, firstPlayedWeek: "2026-W48" }),
     ).toBe("accepted");
+  });
+});
+
+describe("the shared-link arrival (SPEC §5, shared-link counter)", () => {
+  test("a ping saying whether the device arrived through a shared link is accepted as sent", () => {
+    for (const arrivedThroughSharedLink of [true, false]) {
+      const ping = { ...validPing, arrivedThroughSharedLink };
+      expect(checkWeeklyReturnPing(ping, WEDNESDAY_OF_W49)).toEqual({
+        pingVerdict: "accepted",
+        ping,
+      });
+    }
+  });
+
+  test("a ping from a site built before the field (three fields) is still accepted", () => {
+    expect(verdictOf(validPing)).toBe("accepted");
+  });
+
+  test("the arrival counted: shared link, other, or not reported by an older site", () => {
+    expect(arrivalOf({ ...validPing, arrivedThroughSharedLink: true })).toBe("shared_link");
+    expect(arrivalOf({ ...validPing, arrivedThroughSharedLink: false })).toBe("other");
+    expect(arrivalOf(validPing)).toBe("not_reported");
   });
 });
 
@@ -88,6 +110,10 @@ describe("pings refused for their shape", () => {
 
   test.each([null, "text", 7, [validPing]])("a body that is not an object (%s)", (body) => {
     expect(verdictOf(body)).toBe("impossible");
+  });
+
+  test("arrivedThroughSharedLink not a boolean", () => {
+    expect(verdictOf({ ...validPing, arrivedThroughSharedLink: "yes" })).toBe("impossible");
   });
 
   test("a refusal says why, for the server's log of the request", () => {

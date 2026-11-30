@@ -167,7 +167,7 @@ describe("GET /api/weekly-return", () => {
     });
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({
-      pingCounters: [{ ...firstWeekPing(), pingCount: 1 }],
+      pingCounters: [{ ...firstWeekPing(), arrival: "not_reported", pingCount: 1 }],
       refusalCounters: [],
       currentIsoWeek: utcIsoWeekOf(new Date()),
     });

@@ -1,17 +1,17 @@
 /**
  * The weekly return ping's counters in Postgres (docs/SPEC.md §5, "Weekly return ping"; tables
- * from migration 0005).
+ * from migration 0005, arrival from 0007).
  *
  * Rules
- *   - A ping adds one to the count for its (isoWeek, playedInPreviousWeek, firstPlayedWeek);
- *     nothing else about it, or about the request, is stored.
+ *   - A ping adds one to the count for its (isoWeek, playedInPreviousWeek, firstPlayedWeek,
+ *     arrival); nothing else about it, or about the request, is stored.
  *   - A refused ping adds one to the count for (the week it arrived in, why it was refused).
  *   - Counts are added in one statement (insert, or add one on conflict), so concurrent pings
  *     never lose a count.
  */
 import { sql } from "kysely";
 import type { ReactionDatabase } from "../reactionDatabase/model/databaseTables.js";
-import type { WeeklyReturnPing } from "../../core/weeklyReturn/weeklyReturnPing.js";
+import { arrivalOf, type WeeklyReturnPing } from "../../core/weeklyReturn/weeklyReturnPing.js";
 import type {
   PingRefusalKind,
   WeeklyReturnPingCounter,
@@ -28,10 +28,16 @@ export interface WeeklyReturnCounts {
 export async function countPing(database: ReactionDatabase, ping: WeeklyReturnPing): Promise<void> {
   await database
     .insertInto("arrowpush.weeklyReturnPingCounts")
-    .values({ ...ping, pingCount: 1 })
+    .values({
+      isoWeek: ping.isoWeek,
+      playedInPreviousWeek: ping.playedInPreviousWeek,
+      firstPlayedWeek: ping.firstPlayedWeek,
+      arrival: arrivalOf(ping),
+      pingCount: 1,
+    })
     .onConflict((conflict) =>
       conflict
-        .columns(["isoWeek", "playedInPreviousWeek", "firstPlayedWeek"])
+        .columns(["isoWeek", "playedInPreviousWeek", "firstPlayedWeek", "arrival"])
         .doUpdateSet({ pingCount: sql<number>`weekly_return_ping_counts.ping_count + 1` }),
     )
     .execute();
@@ -60,10 +66,11 @@ export async function readWeeklyReturnCounts(
 ): Promise<WeeklyReturnCounts> {
   const pingCounters = await database
     .selectFrom("arrowpush.weeklyReturnPingCounts")
-    .select(["isoWeek", "playedInPreviousWeek", "firstPlayedWeek", "pingCount"])
+    .select(["isoWeek", "playedInPreviousWeek", "firstPlayedWeek", "arrival", "pingCount"])
     .orderBy("isoWeek")
     .orderBy("firstPlayedWeek")
     .orderBy("playedInPreviousWeek")
+    .orderBy("arrival")
     .execute();
   const refusalCounters = await database
     .selectFrom("arrowpush.weeklyReturnRefusalCounts")

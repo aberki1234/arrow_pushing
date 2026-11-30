@@ -1,6 +1,7 @@
 <script lang="ts">
   // The owner's Weekly return page (docs/SPEC.md §5, "Weekly return ping"): the weekly return
-  // table, the cohort retention table and the refusals line, built from the server's counters by
+  // table, the cohort retention table, the new devices table (shared-link counter) and the
+  // refusals line, built from the server's counters by
   // src/core/weeklyReturn/weeklyReturnTables.ts. A rate from under 20 devices is greyed.
   import {
     type CohortCell,
@@ -10,6 +11,7 @@
     MINIMUM_DEVICES_TO_QUOTE,
     cohortRetentionRows,
     deviceShareText,
+    perDeviceText,
     refusalSummaryText,
     weeklyReturnRows,
   } from "../../../core/weeklyReturn/weeklyReturnTables.js";
@@ -61,6 +63,20 @@
   }
 </script>
 
+{#snippet shareCell(
+  share: DeviceShare | null,
+  shownAs: (share: DeviceShare) => string,
+  absent: string,
+)}
+  {#if share === null}
+    <td class="muted">{absent}</td>
+  {:else if share.tooFewToQuote}
+    <td class="muted too-few" title={TOO_FEW_TITLE}>{shownAs(share)}</td>
+  {:else}
+    <td>{shownAs(share)}</td>
+  {/if}
+{/snippet}
+
 <h2 class="mt2">Weekly return</h2>
 <p class="small muted">
   Counts of devices, not people; private browsing and cleared storage look like new learners, so
@@ -88,13 +104,7 @@
             <td>{row.isoWeek}</td>
             <td>{row.activeDevices}</td>
             <td>{row.returningDevices}</td>
-            {#if row.returnRate === null}
-              <td class="muted">not measured</td>
-            {:else if row.returnRate.tooFewToQuote}
-              <td class="muted too-few" title={TOO_FEW_TITLE}>{deviceShareText(row.returnRate)}</td>
-            {:else}
-              <td>{deviceShareText(row.returnRate)}</td>
-            {/if}
+            {@render shareCell(row.returnRate, deviceShareText, "not measured")}
           </tr>
         {/each}
       </tbody>
@@ -122,6 +132,33 @@
                 </td>
               {/if}
             {/each}
+          </tr>
+        {/each}
+      </tbody>
+    </table>
+  </section>
+  <section class="card flat mt">
+    <p class="small muted">
+      New devices: those in their first played week. Through a shared link: they opened a Share
+      button link before their first check. The share of new leaves out devices whose site did not
+      yet report it; per active device is new through a shared link ÷ all active devices.
+    </p>
+    <table class="users" aria-label="New devices">
+      <thead>
+        <tr>
+          <th>Week</th><th>New devices</th><th>Through a shared link</th><th>Share of new</th><th>
+            Per active device
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {#each returnRows as row (row.isoWeek)}
+          <tr>
+            <td>{row.isoWeek}</td>
+            <td>{row.newDevices}</td>
+            <td>{row.newThroughSharedLink}</td>
+            {@render shareCell(row.sharedLinkShareOfNew, deviceShareText, "none reported")}
+            {@render shareCell(row.newThroughSharedLinkPerActive, perDeviceText, "no devices")}
           </tr>
         {/each}
       </tbody>

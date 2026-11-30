@@ -201,7 +201,7 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--accent-sof
     <ul class="note" style="margin:0;padding-left:18px;display:grid;gap:6px;max-width:72ch">
       <li><strong>Hidden outcome in the challenge</strong> is already how the engine works: the product is never shown before a run in any mode. The real cost is authoring accepted alternative routes, since a graduate learner with only the conditions will draw more reasonable alternatives.</li>
       <li><strong>Decks versus Learn versus Review stacks:</strong> three ways to organise content can confuse. Keep decks as "your own list or your course's list", and let Review's "Only review" chips narrow to a deck.</li>
-      <li><strong>The shared-link counter</strong> adds a field to the agreed weekly return ping, so it needs a decision and a privacy note update.</li>
+      <li><strong>The shared-link counter</strong>: decided 30 Nov and in the spec. It goes on every ping, and any shared link opened before a device's first check counts. The privacy note says so.</li>
       <li><strong>The daily share</strong> reverses the 2026-11-26 removal of the emoji share line. The suggestion is a plain line and a link, not the emoji grid.</li>
       <li><strong>Small numbers:</strong> any rate with fewer than 20 devices behind it is noise (about ±20 points). Until cohorts are bigger, watching a few students use the site tells more.</li>
     </ul>
@@ -227,7 +227,7 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--accent-sof
     </table></div>
     <p class="note">The plateau matters most: a cohort curve that keeps falling after week 8 means no lasting habit, whatever week 1 says.</p>
     <h3>Increase per user</h3>
-    <p class="note">New learners each active learner brings in: new devices whose first ping says they arrived through a shared reaction or deck link in a week, divided by the devices active that week. Measurable only once #4, the shared-link counter, is built; until then it is not measured.</p>
+    <p class="note">New learners each active learner brings in: new devices whose ping says they arrived through a shared link (opened before their first check) in a week, divided by the devices active that week. Read it from the Weekly return page’s <strong>New devices</strong> table (#4, built 30 Nov): the “Per active device” and “Share of new” columns. Weeks before it went live are not measured.</p>
     <div class="table-scroll"><table class="targets">
       <thead><tr><th>Measure</th><th>Healthy</th><th>Strong</th><th>Target</th></tr></thead>
       <tbody>
@@ -257,7 +257,7 @@ const ITEMS = [
     value: "The simplest way to make sharing a habit: one tap at the moment a learner finds a reaction interesting or hard. It is the basic action that decks, link previews and the daily result build on.",
     cost: "One button using the clipboard, with a fallback that selects the link text. On the daily, the link should go to today's daily, not to the reaction, so the hidden name isn't given away.",
     dep: "None. Link previews make the copied link look better when pasted." },
-  { id: "pingref", phase: 1, done: false, name: "Shared-link counter in the weekly ping", short: "Share counter", status: "new", v: 3, c: 1,
+  { id: "pingref", phase: 1, done: true, name: "Shared-link counter in the weekly ping", short: "Share counter", status: "agreed", v: 3, c: 1,
     what: "One more aggregate field on a device's first ping: whether it first arrived through a shared deck or reaction link.",
     value: "Without it there is no telling whether sharing works, or which initiative caused growth. It keeps the ping's no-identifier design.",
     cost: "A flag in progress, one field in the ping, one column on the Weekly return page, a line in the privacy note.",
@@ -330,7 +330,7 @@ const ITEMS = [
 ];
 
 const PHASES = {
-  1: { name: "Phase 1 — Make it shareable and less daunting", metric: "Watch: cohort week 1, and the size of new cohorts. Target: week 1 at 30%+; new learners per active learner at 0.1+ a week, once counted." },
+  1: { name: "Phase 1 — Make it shareable and less daunting", metric: "Watch: cohort week 1, and the size of new cohorts. Target: week 1 at 30%+; new learners per active learner at 0.1+ a week." },
   2: { name: "Phase 2 — Give people a reason to come back weekly", metric: "Watch: weekly return rate; the plateau at weeks 8–12. Target: weekly return 55%+; weeks 8–12 flat at 10%+." },
   3: { name: "Phase 3 — Widen the chemistry", metric: "Watch: new cohorts from graduate students; keeping the challenge supplied in year two. Target: hold the phase 1 and 2 targets while cohorts grow." },
   4: { name: "Later — not scheduled", metric: "" }

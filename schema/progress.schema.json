@@ -35,6 +35,10 @@
       "description": "Weekly return ping: the last week whose ping the server accepted.",
       "$ref": "#/$defs/isoWeekText"
     },
+    "arrivedThroughSharedLink": {
+      "description": "Weekly return ping: true when the device opened a shared link (the Share button's, marked ?via=share) before its first check; sent on every ping.",
+      "type": "boolean"
+    },
     "settings": {
       "type": "object",
       "additionalProperties": false,

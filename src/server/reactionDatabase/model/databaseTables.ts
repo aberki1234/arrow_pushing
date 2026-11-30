@@ -14,6 +14,7 @@
  */
 import { CamelCasePlugin, type ColumnType, type Generated, type Kysely } from "kysely";
 import type { PingRefusalKind } from "../../../core/weeklyReturn/weeklyReturnTables.js";
+import type { DeviceArrival } from "../../../core/weeklyReturn/weeklyReturnPing.js";
 
 export type SiteRole = "contributor" | "reviewer" | "owner" | "blocked";
 
@@ -137,6 +138,7 @@ export interface WeeklyReturnPingCountsTable {
   playedInPreviousWeek: boolean;
   firstPlayedWeek: string;
   pingCount: number;
+  arrival: DeviceArrival;
 }
 
 /** Refused pings per week of arrival and refusal kind. */

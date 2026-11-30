@@ -83,12 +83,13 @@ export interface DailyInProgress {
   readonly snapshot: SessionSnapshot;
 }
 
-/** The four progress fields of the weekly return ping (attemptedWeeks.ts). */
+/** The progress fields of the weekly return ping (attemptedWeeks.ts). */
 const ATTEMPTED_WEEK_FIELD_NAMES = [
   "firstAttemptedUtcWeek",
   "lastAttemptedUtcWeek",
   "attemptedUtcWeekBeforeLast",
   "lastPingedUtcWeek",
+  "arrivedThroughSharedLink",
 ] as const satisfies readonly (keyof AttemptedWeeks)[];
 
 const PROGRESS_SCHEMA_ID = "urn:mech-training:schema:progress:1";
@@ -179,20 +180,21 @@ export function withSendAnonymousUsageCounts(
 export function attemptedWeeksOf(progress: LearnerProgress): AttemptedWeeks {
   const storedWeeks = Object.fromEntries(
     ATTEMPTED_WEEK_FIELD_NAMES.flatMap((fieldName) => {
-      const week = progress[fieldName];
-      return week === undefined ? [] : [[fieldName, week]];
+      const fieldValue = progress[fieldName];
+      return fieldValue === undefined ? [] : [[fieldName, fieldValue]];
     }),
   ) as AttemptedWeeks;
   if (storedWeeks.firstAttemptedUtcWeek !== undefined) {
     return storedWeeks;
   }
-  const { lastPingedUtcWeek } = storedWeeks;
+  const { lastPingedUtcWeek, arrivedThroughSharedLink } = storedWeeks;
   return {
     ...attemptedWeeksFromHistory(
       progress.runs.map((run) => run.startedAt),
       Object.keys(progress.dateToDailyResult),
     ),
     ...(lastPingedUtcWeek === undefined ? {} : { lastPingedUtcWeek }),
+    ...(arrivedThroughSharedLink === undefined ? {} : { arrivedThroughSharedLink }),
   };
 }
 

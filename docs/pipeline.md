@@ -15,8 +15,8 @@ Challenge, then single-electron transfer and transition metals): it puts organis
 
 ## Phase 1 — Make it shareable and less daunting
 
-Watch: cohort week 1, and the size of new cohorts. Target: cohort week 1 at 30%+; once the shared-link counter is
-in, new learners per active learner at 0.1+ a week (see Targets).
+Watch: cohort week 1, and the size of new cohorts. Target: cohort week 1 at 30%+; new learners per active learner
+at 0.1+ a week (see Targets).
 
 - [ ] **1. Guided first session** — new · value 4 · complexity 1
   - A "Start here" path for a first visit: three or four short reactions picked by level, ending on a visible result
@@ -41,7 +41,7 @@ in, new learners per active learner at 0.1+ a week (see Targets).
   - Complexity: one button using the clipboard, with a fallback that selects the link text. On the daily, the link
     goes to today's daily, not to the reaction, so the hidden name isn't given away.
   - Depends on: none. Link previews make the copied link look better when pasted.
-- [ ] **4. Shared-link counter in the weekly ping** — new · value 3 · complexity 1
+- [x] **4. Shared-link counter in the weekly ping** — agreed · value 3 · complexity 1
   - One more aggregate field on a device's first ping: whether it first arrived through a shared deck or reaction
     link.
   - Value: without it there is no telling whether sharing works, or which initiative caused growth. Keeps the ping's
@@ -146,7 +146,8 @@ targets while cohorts grow.
   mode). The real cost is authoring accepted alternative routes.
 - **Decks versus Learn versus Review stacks**: three ways to organise content can confuse. Keep decks as "your own
   list or your course's list", and let Review's "Only review" chips narrow to a deck.
-- **The shared-link counter** adds a field to the agreed weekly return ping: needs a decision and a privacy note update.
+- **The shared-link counter**: decided 2026-11-30 (SPEC §5): on every ping, any shared link opened before the first
+  check counts; privacy note updated.
 - **The daily share** reverses the 2026-11-26 removal of the emoji share line; the suggestion is a plain line and a
   link, not the emoji grid.
 - **Small numbers**: any rate with fewer than 20 devices behind it is noise (about ±20 points).
@@ -170,9 +171,10 @@ from the same point in the university year.
 
 The plateau matters most: a cohort curve that keeps falling after week 8 means no lasting habit, whatever week 1 says.
 
-**Increase per user** (new learners each active learner brings in): new devices whose first ping says they arrived
-through a shared reaction or deck link in week W, ÷ devices active in week W. Measurable only once item 4 (the
-shared-link counter) is built; until then, not measured.
+**Increase per user** (new learners each active learner brings in): new devices whose ping says they arrived
+through a shared link (opened before their first check) in week W, ÷ devices active in week W. Read from the
+Weekly return page's **New devices** table (item 4, built 2026-11-30): its "Per active device" and "Share of new"
+columns. Weeks before it went live are not measured.
 
 | Measure | Healthy | Strong | Target |
 |---|---|---|---|

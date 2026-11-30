@@ -5,14 +5,19 @@
  *
  * Terms
  *   active week   a UTC ISO week in which the device made at least one check in any run.
- *   ping          {isoWeek, playedInPreviousWeek, firstPlayedWeek}; nothing else, no identifier.
+ *   ping          {isoWeek, playedInPreviousWeek, firstPlayedWeek, arrivedThroughSharedLink};
+ *                 nothing else, no identifier. A site built before arrivedThroughSharedLink sends
+ *                 the first three only: still accepted, its arrival counted as not reported.
+ *   arrival       how the device came to the site, as counted: through a shared link, other, or
+ *                 not reported.
  *
  * A ping is refused as impossible when
  *   - isoWeek is not the week it arrives in (the previous week is also accepted on Monday before
  *     01:00 UTC, for a device clock a little behind);
  *   - firstPlayedWeek is after isoWeek, or before EARLIEST_FIRST_PLAYED_WEEK;
  *   - playedInPreviousWeek is true in the device's first week;
- *   - the body is not an object of exactly these three fields with these types.
+ *   - the body is not an object of these fields with these types (the three week fields
+ *     required, arrivedThroughSharedLink optional), or has any other field.
  */
 import { isRecord } from "../jsonValues/jsonValues.js";
 import { isIsoWeekText, utcIsoWeekOf, weeksBetween } from "./utcIsoWeeks.js";
@@ -23,7 +28,12 @@ export const EARLIEST_FIRST_PLAYED_WEEK = "2026-W48";
 /** How long into Monday (UTC) a ping for the previous week is still accepted: one hour. */
 export const PREVIOUS_WEEK_GRACE_MILLISECONDS = 60 * 60 * 1000;
 
-const PING_FIELD_NAMES = ["isoWeek", "playedInPreviousWeek", "firstPlayedWeek"] as const;
+const PING_FIELD_NAMES = [
+  "isoWeek",
+  "playedInPreviousWeek",
+  "firstPlayedWeek",
+  "arrivedThroughSharedLink",
+] as const;
 
 export interface WeeklyReturnPing {
   /** The UTC ISO week the ping is for: the week of the device's first check that week. */
@@ -32,7 +42,15 @@ export interface WeeklyReturnPing {
   readonly playedInPreviousWeek: boolean;
   /** The UTC ISO week of the device's first check ever: its cohort. */
   readonly firstPlayedWeek: string;
+  /**
+   * Whether the device opened a shared link (the Share button's) before its first check; absent
+   * in a ping from a site built before the field.
+   */
+  readonly arrivedThroughSharedLink?: boolean;
 }
+
+/** How a device came to the site, as counted (SQL values, as PingRefusalKind's). */
+export type DeviceArrival = "shared_link" | "other" | "not_reported";
 
 export type PingCheckOutcome =
   | { readonly pingVerdict: "accepted"; readonly ping: WeeklyReturnPing }
@@ -49,14 +67,28 @@ function pingShapeOf(body: unknown): WeeklyReturnPing | string {
   if (extraFieldNames.length > 0) {
     return `unexpected field: ${extraFieldNames.join(", ")}`;
   }
-  const { isoWeek, playedInPreviousWeek, firstPlayedWeek } = body;
+  const { isoWeek, playedInPreviousWeek, firstPlayedWeek, arrivedThroughSharedLink } = body;
   if (!isIsoWeekText(isoWeek) || !isIsoWeekText(firstPlayedWeek)) {
     return "isoWeek and firstPlayedWeek must be ISO week texts such as 2026-W49";
   }
   if (typeof playedInPreviousWeek !== "boolean") {
     return "playedInPreviousWeek must be true or false";
   }
-  return { isoWeek, playedInPreviousWeek, firstPlayedWeek };
+  if (arrivedThroughSharedLink === undefined) {
+    return { isoWeek, playedInPreviousWeek, firstPlayedWeek };
+  }
+  if (typeof arrivedThroughSharedLink !== "boolean") {
+    return "arrivedThroughSharedLink must be true or false";
+  }
+  return { isoWeek, playedInPreviousWeek, firstPlayedWeek, arrivedThroughSharedLink };
+}
+
+/** The arrival a ping is counted under. */
+export function arrivalOf(ping: WeeklyReturnPing): DeviceArrival {
+  if (ping.arrivedThroughSharedLink === undefined) {
+    return "not_reported";
+  }
+  return ping.arrivedThroughSharedLink ? "shared_link" : "other";
 }
 
 /** The weeks a ping arriving at `receivedAt` may be for: this week, and last week just after. */

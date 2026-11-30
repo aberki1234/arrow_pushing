@@ -33,7 +33,19 @@ beforeEach(async () => {
 });
 
 const WEDNESDAY_OF_W49 = new Date("2026-12-02T12:00:00Z");
-const VALID_BODY = { isoWeek: "2026-W49", playedInPreviousWeek: true, firstPlayedWeek: "2026-W48" };
+const VALID_BODY = {
+  isoWeek: "2026-W49",
+  playedInPreviousWeek: true,
+  firstPlayedWeek: "2026-W48",
+  arrivedThroughSharedLink: true,
+};
+const VALID_BODY_COUNTER = {
+  isoWeek: "2026-W49",
+  playedInPreviousWeek: true,
+  firstPlayedWeek: "2026-W48",
+  arrival: "shared_link",
+  pingCount: 1,
+};
 
 function pingRequest(
   body: unknown,
@@ -54,7 +66,7 @@ test("a valid ping is counted", async () => {
   );
   expect(receipt).toBe("counted");
   const counts = await readWeeklyReturnCounts(database);
-  expect(counts.pingCounters).toEqual([{ ...VALID_BODY, pingCount: 1 }]);
+  expect(counts.pingCounters).toEqual([VALID_BODY_COUNTER]);
 });
 
 test("an impossible ping is not counted; its refusal is, under the week it arrived", async () => {
@@ -88,7 +100,7 @@ test("over the limit: refused before any check, counted once per address per hou
   ];
   expect(receipts).toEqual(["rateLimited", "rateLimited"]);
   const counts = await readWeeklyReturnCounts(database);
-  expect(counts.pingCounters).toEqual([{ ...VALID_BODY, pingCount: 1 }]);
+  expect(counts.pingCounters).toEqual([VALID_BODY_COUNTER]);
   expect(counts.refusalCounters).toEqual([
     { isoWeek: "2026-W49", refusalKind: "rate_limited", refusalCount: 1 },
   ]);

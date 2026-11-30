@@ -6,7 +6,11 @@
  *   active week     a UTC ISO week in which the device made at least one check in any run,
  *                   finished or not (runs are recorded only when finished, so the record is kept
  *                   here, updated on each check).
- *   attempted weeks the four optional progress fields below.
+ *   attempted weeks the four optional week fields below, with arrivedThroughSharedLink: the
+ *                   progress fields the ping is worked out from.
+ *   shared-link arrival  the device opened a shared link (the Share button's) before its first
+ *                   check (SPEC §5, shared-link counter). Marked then and never unmarked; a link
+ *                   opened after the first check changes nothing.
  *
  * Why four fields: the first check of week W moves lastAttemptedUtcWeek to W at once, but the
  * ping for W may fail and be retried later that week. attemptedUtcWeekBeforeLast keeps the week
@@ -28,6 +32,15 @@ export interface AttemptedWeeks {
   readonly attemptedUtcWeekBeforeLast?: string;
   /** The last week a ping was delivered (the server answered with success). */
   readonly lastPingedUtcWeek?: string;
+  /** True when the device opened a shared link before its first check; absent otherwise. */
+  readonly arrivedThroughSharedLink?: boolean;
+}
+
+/** The record after a shared link was opened: marked only while there is no check yet. */
+export function withSharedLinkOpened(attemptedWeeks: AttemptedWeeks): AttemptedWeeks {
+  return attemptedWeeks.firstAttemptedUtcWeek === undefined
+    ? { ...attemptedWeeks, arrivedThroughSharedLink: true }
+    : attemptedWeeks;
 }
 
 /** The record after a check made in `checkWeek`; unchanged when that week is already recorded. */
@@ -90,17 +103,30 @@ function earlierOrLaterWeek(
 
 /** The record without its undefined fields, so it equals one that never had them. */
 function withoutUndefinedFields(
-  attemptedWeeks: Readonly<Record<keyof AttemptedWeeks, string | undefined>>,
+  attemptedWeeks: Readonly<Record<keyof AttemptedWeeks, string | boolean | undefined>>,
 ): AttemptedWeeks {
   return Object.fromEntries(
-    Object.entries(attemptedWeeks).filter(([, week]) => week !== undefined),
+    Object.entries(attemptedWeeks).filter(([, fieldValue]) => fieldValue !== undefined),
   );
+}
+
+/**
+ * The merged shared-link mark: that of the side whose first week is the merged first week (the
+ * device the learner started on); either side's when both started the same week or neither has.
+ */
+function mergedSharedLinkMark(
+  sides: readonly AttemptedWeeks[],
+  firstWeek: string | undefined,
+): true | undefined {
+  const startingSides = sides.filter((side) => side.firstAttemptedUtcWeek === firstWeek);
+  return startingSides.some((side) => side.arrivedThroughSharedLink === true) ? true : undefined;
 }
 
 /**
  * The record after importing a progress file, treated as the same learner: the earlier first
  * week; the last and before-last weeks of whichever side played more recently; the later pinged
- * week (so moving devices is not counted twice in one week).
+ * week (so moving devices is not counted twice in one week); the shared-link mark of the side
+ * with the earlier first week.
  */
 export function mergedAttemptedWeeks(
   currentWeeks: AttemptedWeeks,
@@ -116,12 +142,13 @@ export function mergedAttemptedWeeks(
     currentWeeks.lastAttemptedUtcWeek !== latestWeek
       ? importedWeeks
       : currentWeeks;
+  const firstWeek = earlierOrLaterWeek(
+    currentWeeks.firstAttemptedUtcWeek,
+    importedWeeks.firstAttemptedUtcWeek,
+    "earlier",
+  );
   return withoutUndefinedFields({
-    firstAttemptedUtcWeek: earlierOrLaterWeek(
-      currentWeeks.firstAttemptedUtcWeek,
-      importedWeeks.firstAttemptedUtcWeek,
-      "earlier",
-    ),
+    firstAttemptedUtcWeek: firstWeek,
     lastAttemptedUtcWeek: moreRecentSide.lastAttemptedUtcWeek,
     attemptedUtcWeekBeforeLast: moreRecentSide.attemptedUtcWeekBeforeLast,
     lastPingedUtcWeek: earlierOrLaterWeek(
@@ -129,6 +156,7 @@ export function mergedAttemptedWeeks(
       importedWeeks.lastPingedUtcWeek,
       "later",
     ),
+    arrivedThroughSharedLink: mergedSharedLinkMark([currentWeeks, importedWeeks], firstWeek),
   });
 }
 
@@ -153,6 +181,7 @@ export function pingToSend(
     playedInPreviousWeek:
       attemptedWeeks.attemptedUtcWeekBeforeLast === previousIsoWeek(currentWeek),
     firstPlayedWeek: firstAttemptedUtcWeek,
+    arrivedThroughSharedLink: attemptedWeeks.arrivedThroughSharedLink === true,
   };
 }
 
