@@ -403,6 +403,11 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
   attribution; daily adds points, streak and the time to the next puzzle. **No share text or Copy button**
   (removed 2026-11-26 at the owner's request, item 11: the emoji line `ArrowPush #142 🟩🟨🟥 5/9` looked jarring);
   a result is always shown as the ✓ ~ ✕ tiles with "5 / 9 points" in ordinary text.
+  **Share button (owner, 2026-11-30):** the step screen (at the bottom right of the step's card, "Step 2 of 3", during any run, in the
+  accent colour) and the finished view have a **Share** button that copies a link and nothing else, saying "Link copied"; where the clipboard is
+  refused it shows the link in a selected box to copy by hand. The link is the reaction version being played
+  (`#/play/<slug>@<version>`); in a daily, during or after, it is `#/daily`, so the hidden name is not given away
+  (`learnerSite/model/shareLink.ts`, `components/ShareButton.svelte`).
 - **Home, practice, progress (decided 2026-11-25, item 7c):** **mastery** of a reaction = points of its most recent
   finished run (either mode, same scoring) ÷ that run's maximum, grouped by slug so a new version does not reset it;
   **mastered** = 100%; class mastery averages every catalogue reaction of the class (untried = 0%). **First-try rate**:

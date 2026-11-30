@@ -5,7 +5,7 @@
  * feedback panel, moving on, and Escape. Layout is checked by eye in a browser, not here.
  */
 import { fireEvent, render, screen, within } from "@testing-library/svelte";
-import { beforeAll, expect, test } from "vitest";
+import { beforeAll, expect, test, vi } from "vitest";
 import type { StepSession } from "../../stepSession/stepSession.js";
 import { startStepSession } from "../../stepSession/stepSession.js";
 import { exampleSessionReaction } from "../../../testSupport/exampleSessions.js";
@@ -187,4 +187,35 @@ test("after a right racemic answer, the product is drawn with its own wedges", a
   await fireEvent.click(screen.getByRole("button", { name: "Check product" }));
   expect(screen.getByRole("status").textContent).toContain("Correct");
   expect(rendered.container.querySelectorAll(".wedge, .hash").length).toBeGreaterThan(0);
+});
+
+test("Share during a run copies the link to the reaction version being played", async () => {
+  const writeText = vi.fn(() => Promise.resolve());
+  Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+  renderSn2();
+  // It sits in the step's card ("Step 1 of 1"), beside the drawing, not up in the header.
+  const stepCard = screen.getByText(/^Step \d+ of \d+$/).closest<HTMLElement>(".card");
+  if (stepCard === null) {
+    throw new Error("no step card");
+  }
+  await fireEvent.click(within(stepCard).getByRole("button", { name: "Share" }));
+  expect(screen.getAllByRole("button", { name: "Share" })).toHaveLength(1);
+  expect(writeText).toHaveBeenCalledWith(
+    expect.stringMatching(/#\/play\/sn2-hydroxide-bromomethane@\d+$/),
+  );
+});
+
+test("Share during a daily puzzle copies the daily's link, not the hidden reaction's", async () => {
+  const writeText = vi.fn(() => Promise.resolve());
+  Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+  render(StepPlay, {
+    props: {
+      session: startStepSession(exampleSessionReaction("sn2-hydroxide-bromomethane"), "daily"),
+      update: () => undefined,
+      heading: "Daily puzzle #1",
+      subtitle: "",
+    },
+  });
+  await fireEvent.click(screen.getByRole("button", { name: "Share" }));
+  expect(writeText).toHaveBeenCalledWith(expect.stringMatching(/#\/daily$/));
 });
