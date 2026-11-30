@@ -21,6 +21,8 @@
  *   track-slug-duplicated              two track files share a trackSlug
  *   mistake-families-not-valid         --mistake-families cannot be read or has a lint error
  *                                      (docs/schema-design.md §6.2)
+ *   starter-decks-not-valid            --starter-decks cannot be read, breaks its schema or names
+ *                                      a reaction that is not published (SPEC §5, "Decks")
  */
 
 /** `errorCode` is one of the codes above; the message says where and why, for people. */

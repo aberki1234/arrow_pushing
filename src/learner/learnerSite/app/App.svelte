@@ -10,6 +10,12 @@
   import PracticePage from "../pages/PracticePage.svelte";
   import ProgressPage from "../pages/ProgressPage.svelte";
   import ReviewPage from "../pages/ReviewPage.svelte";
+  import DeckPage from "../pages/DeckPage.svelte";
+  import DeckPlay from "../pages/DeckPlay.svelte";
+  import DecksPage from "../pages/DecksPage.svelte";
+  import UnsavedDeckPage from "../pages/UnsavedDeckPage.svelte";
+  import { unsavedDeckFromQuery } from "../../customDecks/deckLinks.js";
+  import { tabOfRoute } from "../model/deckView.js";
   import SiteHeader from "./SiteHeader.svelte";
   import StepScreen from "../workspaces/StepScreen.svelte";
   import TrackPage from "../pages/TrackPage.svelte";
@@ -31,7 +37,7 @@
   const currentTab = $derived<NavigationTabName | null>(
     route.routeName === "about"
       ? "about"
-      : (tabs.find((tab) => tab.tabName === route.routeName)?.tabName ?? null),
+      : (tabs.find((tab) => tab.tabName === tabOfRoute(route))?.tabName ?? null),
   );
 
   onMount(() => {
@@ -85,6 +91,32 @@
         {/if}
       {:else if route.routeName === "practice"}
         <PracticePage {catalogue} practiceQuery={route.practiceQuery} />
+      {:else if route.routeName === "decks"}
+        <DecksPage {catalogue} />
+      {:else if route.routeName === "deck"}
+        {#key `${route.deckId}?${String(route.addingQuery !== null)}`}
+          <DeckPage {catalogue} deckId={route.deckId} addingQuery={route.addingQuery} />
+        {/key}
+      {:else if route.routeName === "deckPlay"}
+        {#key `${route.deckId}/${route.reactionSlug}`}
+          <DeckPlay {catalogue} deckId={route.deckId} reactionSlug={route.reactionSlug} />
+        {/key}
+      {:else if route.routeName === "deckLink"}
+        {#key route.deckLinkQuery}
+          <UnsavedDeckPage {catalogue} unsavedDeck={unsavedDeckFromQuery(route.deckLinkQuery)} />
+        {/key}
+      {:else if route.routeName === "starterDeck"}
+        {@const starterDeckSlug = route.starterDeckSlug}
+        {@const starterDeck = catalogue.starterDecks?.find(
+          (candidate) => candidate.starterDeckSlug === starterDeckSlug,
+        )}
+        {#key route.starterDeckSlug}
+          <UnsavedDeckPage
+            {catalogue}
+            unsavedDeck={starterDeck ?? null}
+            description={starterDeck?.description ?? null}
+          />
+        {/key}
       {:else if route.routeName === "progress"}
         <ProgressPage {catalogue} />
       {:else if route.routeName === "review"}

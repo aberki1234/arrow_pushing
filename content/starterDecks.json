@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "starterDecks": [
+    {
+      "starterDeckSlug": "substitution-or-elimination",
+      "name": "Substitution or elimination?",
+      "description": "An exam favourite: when a nucleophile substitutes, when a base eliminates, and which way.",
+      "reactionSlugs": [
+        "sn2-2-bromobutane-inversion",
+        "tert-butyl-bromide-hydrolysis",
+        "e2-2-bromobutane-zaitsev",
+        "e2-tert-amyl-bromide-hofmann",
+        "e1-tert-butanol-dehydration",
+        "1-bromopropane-and-ethoxide",
+        "tert-butyl-bromide-and-ethoxide",
+        "1-bromopropane-and-tert-butoxide"
+      ]
+    },
+    {
+      "starterDeckSlug": "enolates-in-one-week",
+      "name": "Enolates in one week",
+      "description": "A course week on enolates, from enolisation to the Robinson annulation.",
+      "reactionSlugs": [
+        "base-catalysed-enolisation-of-acetone",
+        "acid-catalysed-enolisation-of-acetone",
+        "lda-and-cyclohexanone-methylation",
+        "kinetic-enolate-of-2-methylcyclohexanone",
+        "aldol-addition-base",
+        "claisen-schmidt-condensation",
+        "claisen-condensation-of-ethyl-acetate",
+        "dieckmann-cyclisation",
+        "knoevenagel-condensation",
+        "mannich-reaction",
+        "robinson-michael-step",
+        "robinson-aldol-and-dehydration"
+      ]
+    },
+    {
+      "starterDeckSlug": "named-reactions-for-finals",
+      "name": "Named reactions for finals",
+      "description": "Twelve named reactions that turn up in final-year exams, mixed.",
+      "reactionSlugs": [
+        "swern-oxidation",
+        "wittig-methylenation-cyclohexanone",
+        "baeyer-villiger-oxidation",
+        "wolff-kishner-reduction",
+        "beckmann-rearrangement",
+        "horner-wadsworth-emmons",
+        "luche-reduction",
+        "curtius-rearrangement",
+        "cope-rearrangement",
+        "simmons-smith-cyclopropanation",
+        "allyl-vinyl-ether-claisen",
+        "mannich-reaction"
+      ]
+    },
+    {
+      "starterDeckSlug": "pericyclic-warm-up",
+      "name": "Pericyclic warm-up",
+      "description": "Seven pericyclic reactions to get the arrows moving in a ring.",
+      "reactionSlugs": [
+        "butadiene-and-ethene-diels-alder",
+        "diels-alder-regiochemistry",
+        "cyclopentadiene-and-maleic-anhydride",
+        "hexatriene-electrocyclisation",
+        "cyclobutene-ring-opening",
+        "cope-rearrangement",
+        "azide-alkyne-cycloaddition"
+      ]
+    }
+  ]
+}

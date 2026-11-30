@@ -20,9 +20,9 @@ the same subfolder, or in a folder without subfolders, may import each other fre
 
 | Tier | Folders, lowest first | What it holds |
 | --- | --- | --- |
-| **core** | jsonValues, arrowNotation, stateGraphs, reactionFiles, attemptAssessment, stereoQuestions, trackFiles, mistakeFamilyFiles, catalogue, weeklyReturn | The domain model and the reaction, track and mistake-families file formats. Pure, shared by everything. |
+| **core** | jsonValues, arrowNotation, stateGraphs, reactionFiles, attemptAssessment, stereoQuestions, trackFiles, mistakeFamilyFiles, starterDeckFiles, catalogue, weeklyReturn | The domain model and the reaction, track and mistake-families file formats. Pure, shared by everything. |
 | **drawing** | moleculeDrawing | Turning states into SVG drawings. Pure. |
-| **learner** | stepSession, weeklyReturnPing, learnerProgress, dailyPuzzle, learnerStatistics, spacedReview, learnTracks, siteData, learnerSite | Everything the learner site needs, from a step session to the Svelte app. Never reaches RDKit.js or Node. |
+| **learner** | stepSession, weeklyReturnPing, learnerProgress, dailyPuzzle, learnerStatistics, spacedReview, learnTracks, customDecks, siteData, learnerSite | Everything the learner site needs, from a step session to the Svelte app. Never reaches RDKit.js or Node. |
 | **tooling** | chemistryToolkit, reactionLinting, catalogueBuilding, draftSync, buildTools | RDKit.js and the Node tools that check, build and push content. |
 | **create** | reactionEditing, reactionEditor, editorFileServer | The authoring decisions and the Create app. |
 | **server** | reactionDatabase, weeklyReturnCounters, backendServer | Postgres and the HTTP server. |
@@ -108,6 +108,11 @@ What each subfolder holds:
   kind lives: migration `0005_weekly_return_counters.sql` and its table types in `reactionDatabase/`,
   `backendServer/routes/weeklyReturnRoutes.ts`, the hook in `learnerSite/model/learnerRun.ts`, the toggle on
   `ProgressPage.svelte`, the privacy note on `AboutPage.svelte`, and `reactionEditor/pages/WeeklyReturnPage.svelte`.
+
+- **Decks** (SPEC §5, "Decks"): the `Deck` type and its merge on import sit in `learner/learnerProgress/` (which
+  stores them); making and changing decks, their progress and deck links in `learner/customDecks/`; the starter
+  decks file in `core/starterDeckFiles/`, checked and copied by `catalogueBuilding/assembly/starterDeckCompiling.ts`;
+  the pages in `learnerSite/` (the library itself moved to `workspaces/PracticeLibrary.svelte`).
 
 - `coordinateSeeding.ts` (laying out a state's 2D coordinates with RDKit.js) lives in `tooling/chemistryToolkit/`:
   both the linter's `seed-coordinates` command and `reactionEditing` use it, so it must sit below both.

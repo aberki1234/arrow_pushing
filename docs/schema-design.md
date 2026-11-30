@@ -700,6 +700,11 @@ current state the wrong checks, hints and feedback shown; not the arrows being d
   9c). Done and mastered for set items are derived
   from `runs`, nothing new stored, except **`lastProblemSetRef`** (`"<trackSlug>/<problemSetSlug>"`, the last
   problem set touched, for Home's Continue learning card).
+* **Decks (decided 2026-11-30, pipeline item 2; SPEC §5 "Decks"):** an optional **`decks`** array, each deck
+  `{deckId, name, reactionSlugs, createdAt, updatedAt}` (`deckId` 6–12 lowercase letters and digits; `name` 1–80
+  characters; at most 60 unique slugs, in the deck's order). Import merges by `deckId`, the later `updatedAt`
+  winning. A deck's progress is derived from `runs`; deck runs are ordinary `practice` runs. The catalogue gains an
+  optional **`starterDecks`** array, copied from `content/starterDecks.json` (`schema/starterDecks.schema.json`).
 
 ## 8. Postgres (editor and submissions only)
 

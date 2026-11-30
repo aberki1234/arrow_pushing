@@ -2,11 +2,21 @@
   // Practice mode: one practice run of a reaction version (model/learnerRun.ts), which records
   // itself in the learner's progress when complete; the finished view then replaces the screen.
   // Played from a problem set (learnContext, item 9b) it shows the breadcrumb, and the finished
-  // view offers Next in set instead of related reactions.
+  // view offers Next in set instead of related reactions; played from a deck (deckContext, SPEC
+  // §5 "Decks"), the same with Next in deck. Otherwise the finished view has a "＋ Deck" menu.
   import type { Catalogue } from "../../../core/catalogue/catalogueReading.js";
   import type { StepSession } from "../../stepSession/stepSession.js";
   import type { LearnPlayContext } from "../../learnTracks/learnPlayContext.js";
   import { runDependencies } from "../io/runDependencies.js";
+  import { changeStoredProgress, storedProgress } from "../io/deckSaving.js";
+  import {
+    newDeckId,
+    withNewDeck,
+    withReactionRemoved,
+    withReactionsAdded,
+  } from "../../customDecks/deckEditing.js";
+  import type { DeckPlayContext } from "../model/deckView.js";
+  import AddToDeckMenu from "../components/AddToDeckMenu.svelte";
   import { learnHash } from "../model/learnView.js";
   import { type LearnerRun, loadRun, runAfterStep, startRun } from "../model/learnerRun.js";
   import RunSummary from "../components/RunSummary.svelte";
@@ -16,11 +26,37 @@
     catalogue,
     reactionVersionRef,
     learnContext = null,
+    deckContext = null,
   }: {
     catalogue: Catalogue;
     reactionVersionRef: string;
     learnContext?: LearnPlayContext | null;
+    deckContext?: DeckPlayContext | null;
   } = $props();
+
+  let decks = $state.raw(storedProgress().decks ?? []);
+  const reactionSlug = $derived(reactionVersionRef.split("@")[0] ?? "");
+
+  function toggleInDeck(deckId: string, isIn: boolean): void {
+    decks =
+      changeStoredProgress((current, now) =>
+        isIn
+          ? withReactionsAdded(current, deckId, [reactionSlug], now)
+          : withReactionRemoved(current, deckId, reactionSlug, now),
+      ).decks ?? [];
+  }
+
+  function createDeck(name: string): void {
+    decks =
+      changeStoredProgress((current, now) =>
+        withNewDeck(current, {
+          deckId: newDeckId(Math.random),
+          name,
+          reactionSlugs: [reactionSlug],
+          madeAt: now,
+        }),
+      ).decks ?? [];
+  }
 
   const dependencies = $derived(runDependencies(catalogue));
   let run: LearnerRun | null = $state.raw(null);
@@ -29,7 +65,7 @@
     const setting = {
       runMode: "practice",
       reactionVersionRef,
-      inProblemSet: learnContext !== null,
+      inProblemSet: learnContext !== null || deckContext !== null,
     } as const;
     void loadRun(setting, dependencies).then((loaded) => {
       run = loaded;
@@ -73,6 +109,22 @@
   <a class="btn" href={learnHash(trackSlug, problemSetSlug)}>Back to {context.problemSet.title}</a>
 {/snippet}
 
+{#snippet deckActions(context: DeckPlayContext)}
+  {@const afterRun = context.afterRun()}
+  {#if afterRun.next !== null}
+    <a class="btn primary" href={afterRun.next.href}>Next in deck: {afterRun.next.title}</a>
+  {/if}
+  {#if afterRun.isDeckMastered}
+    <span class="pill good">Deck mastered ✓</span>
+  {/if}
+  <a class="btn" href={context.deckHref}>Back to {context.deckName}</a>
+{/snippet}
+
+{#if deckContext !== null}
+  <p class="small muted mt breadcrumb">
+    <a href={deckContext.deckHref}>{deckContext.breadcrumbText}</a>
+  </p>
+{/if}
 {#if learnContext !== null}
   <p class="small muted mt breadcrumb">
     <a href={learnHash(learnContext.track.trackSlug, learnContext.problemSet.problemSetSlug)}>
@@ -97,10 +149,13 @@
   >
     {#snippet actions()}
       <button class="btn" type="button" onclick={restart}>↺ Play again</button>
-      {#if learnContext === null}
-        <a class="btn primary" href="#/practice">Another reaction</a>
-      {:else}
+      {#if learnContext !== null}
         {@render learnActions(learnContext)}
+      {:else if deckContext !== null}
+        {@render deckActions(deckContext)}
+      {:else}
+        <a class="btn primary" href="#/practice">Another reaction</a>
+        <AddToDeckMenu {decks} {reactionSlug} onToggle={toggleInDeck} onCreate={createDeck} />
       {/if}
     {/snippet}
   </RunSummary>

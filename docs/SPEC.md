@@ -510,8 +510,9 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
     and above continue practising. **Progress** gained a **Tracks** section (each track's done / total and mastery,
     problem set by problem set), removed on 2026-11-26 at the owner's request: the Learn page shows the same. The
     only new stored field is the last problem set touched.
-- **Decks (owner, 2026-11-30; pipeline item 2; plan and prototype findings `docs/custom-decks.md`; terms in
-  `docs/schema-design.md` §0):** prototype **variant A** ("Two views"), with starter decks.
+- **Decks (owner, 2026-11-30; pipeline item 2; built 2026-11-30: `learner/customDecks/`, the deck pages in
+  `learnerSite/pages/`; plan and prototype findings `docs/custom-decks.md`; terms in `docs/schema-design.md` §0):**
+  prototype **variant A** ("Two views"), with starter decks.
   - **Practice has two views,** "All reactions | My decks" (tabs under the heading). All reactions is the library as
     before. Routes: `#/practice/decks` (My decks), `#/practice/deck/<deckId>` (a deck), `#/practice/deck/<deckId>?add`
     (the library in adding mode), `#/practice/deck/<deckId>/<slug>` (a reaction played from the deck),

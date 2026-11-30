@@ -23,6 +23,7 @@ import {
   type ProblemSet,
   trackSchema,
 } from "../trackFiles/trackSchemaViolations.js";
+import type { StarterDeck } from "../starterDeckFiles/starterDeckFiles.js";
 
 /** A state's drawing fields, as a reaction's or a track's card draws it (item 11). */
 export interface SchemeState {
@@ -94,6 +95,8 @@ export interface Catalogue {
   readonly tracks?: readonly CatalogueTrack[];
   /** In their order; absent in catalogues built without mistake families. */
   readonly mistakeFamilies?: readonly CatalogueMistakeFamily[];
+  /** Ready-made decks (SPEC §5, "Decks"), in their order; absent when built without them. */
+  readonly starterDecks?: readonly StarterDeck[];
   readonly dateToDailyReactionVersionRef: Readonly<Record<string, string>>;
 }
 

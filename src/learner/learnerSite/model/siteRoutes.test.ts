@@ -82,3 +82,40 @@ test("a malformed Learn hash is home", () => {
     expect(parseSiteRoute(hash)).toEqual({ routeName: "home" });
   }
 });
+
+test("deck routes (SPEC §5, Decks)", () => {
+  const hashToRoute: [string, SiteRoute][] = [
+    ["#/practice/decks", { routeName: "decks" }],
+    ["#/practice/deck/k3f9q2ab", { routeName: "deck", deckId: "k3f9q2ab", addingQuery: null }],
+    ["#/practice/deck/k3f9q2ab?add", { routeName: "deck", deckId: "k3f9q2ab", addingQuery: "" }],
+    [
+      "#/practice/deck/k3f9q2ab?add&type=carbonyl",
+      { routeName: "deck", deckId: "k3f9q2ab", addingQuery: "type=carbonyl" },
+    ],
+    [
+      "#/practice/deck/k3f9q2ab/aldol-addition-base",
+      { routeName: "deckPlay", deckId: "k3f9q2ab", reactionSlug: "aldol-addition-base" },
+    ],
+    ["#/practice/deck?name=X&r=a,b", { routeName: "deckLink", deckLinkQuery: "name=X&r=a,b" }],
+    [
+      "#/practice/starter/pericyclic-warm-up",
+      { routeName: "starterDeck", starterDeckSlug: "pericyclic-warm-up" },
+    ],
+  ];
+  for (const [hash, route] of hashToRoute) {
+    expect(parseSiteRoute(hash)).toEqual(route);
+    expect(siteRouteHash(route)).toBe(hash);
+  }
+});
+
+test("a malformed deck hash is home", () => {
+  for (const hash of [
+    "#/practice/deck/",
+    "#/practice/deck/BAD",
+    "#/practice/starter/",
+    "#/practice/deck/abcdef12/BAD",
+    "#/practice/decksx",
+  ]) {
+    expect(parseSiteRoute(hash)).toEqual({ routeName: "home" });
+  }
+});

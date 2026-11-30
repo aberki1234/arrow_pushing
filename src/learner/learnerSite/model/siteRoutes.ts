@@ -9,9 +9,29 @@
  *   #/play/<slug>@<version>             play a reaction version in practice mode
  *   #/learn[/<track>[/<problem set>[/<reaction slug>]]]   the Learn tracks, a track, a problem
  *                                       set, and its latest version played from that problem set
+ *   #/practice/decks                    My decks (SPEC §5, "Decks")
+ *   #/practice/deck/<deckId>[?add[&<filters>]]   a deck; with ?add, the library in adding mode
+ *   #/practice/deck/<deckId>/<slug>     a reaction's latest version played from a deck
+ *   #/practice/deck?name=…&r=…          a deck link
+ *   #/practice/starter/<starterDeckSlug>   a starter deck
  * Anything else is home.
  */
+
+/** The deck routes (SPEC §5, "Decks"), all under Practice. */
+export type DeckRoute =
+  | { readonly routeName: "decks" }
+  | {
+      readonly routeName: "deck";
+      readonly deckId: string;
+      /** null: the deck page; otherwise adding mode, with the library's filter query. */
+      readonly addingQuery: string | null;
+    }
+  | { readonly routeName: "deckPlay"; readonly deckId: string; readonly reactionSlug: string }
+  | { readonly routeName: "deckLink"; readonly deckLinkQuery: string }
+  | { readonly routeName: "starterDeck"; readonly starterDeckSlug: string };
+
 export type SiteRoute =
+  | DeckRoute
   | { readonly routeName: "home" }
   | { readonly routeName: "daily" }
   | { readonly routeName: "progress" }
@@ -38,6 +58,63 @@ const PLAY_HASH_PATTERN = /^#\/play\/([a-z0-9]+(?:-[a-z0-9]+)*@[1-9][0-9]*)$/;
 const LEARN_HASH = "#/learn";
 // Up to three slugs after #/learn: a track, a problem set and a reaction.
 const LEARN_HASH_PATTERN = /^#\/learn((?:\/[a-z0-9]+(?:-[a-z0-9]+)*){0,3})$/;
+
+const DECKS_HASH = "#/practice/decks";
+const DECK_HASH = "#/practice/deck";
+const STARTER_DECK_HASH = "#/practice/starter";
+const SLUG = "[a-z0-9]+(?:-[a-z0-9]+)*";
+const DECK_HASH_PATTERN = new RegExp(`^#/practice/deck/([a-z0-9]{6,12})(?:/(${SLUG})|\\?(.*))?$`);
+const STARTER_DECK_HASH_PATTERN = new RegExp(`^#/practice/starter/(${SLUG})$`);
+const ADDING_MARK = "add";
+
+/** The adding query of a deck page's query ("add&type=x" -> "type=x"), or null if not adding. */
+function addingQueryOf(deckQuery: string): string | null {
+  const [mark, ...rest] = deckQuery.split("&");
+  return mark === ADDING_MARK ? rest.join("&") : null;
+}
+
+/** The deck route of a hash, or null if it is not one. */
+function parsedDeckRoute(locationHash: string): DeckRoute | null {
+  if (locationHash === DECKS_HASH) {
+    return { routeName: "decks" };
+  }
+  if (locationHash.startsWith(`${DECK_HASH}?`)) {
+    return { routeName: "deckLink", deckLinkQuery: locationHash.slice(DECK_HASH.length + 1) };
+  }
+  const starterMatch = STARTER_DECK_HASH_PATTERN.exec(locationHash);
+  if (starterMatch?.[1] !== undefined) {
+    return { routeName: "starterDeck", starterDeckSlug: starterMatch[1] };
+  }
+  const deckMatch = DECK_HASH_PATTERN.exec(locationHash);
+  const [, deckId, reactionSlug, deckQuery] = deckMatch ?? [];
+  if (deckId === undefined) {
+    return null;
+  }
+  return reactionSlug === undefined
+    ? { routeName: "deck", deckId, addingQuery: addingQueryOf(deckQuery ?? "") }
+    : { routeName: "deckPlay", deckId, reactionSlug };
+}
+
+/** The hash of a deck route. */
+export function deckRouteHash(route: DeckRoute): string {
+  switch (route.routeName) {
+    case "decks":
+      return DECKS_HASH;
+    case "deck":
+      if (route.addingQuery === null) {
+        return `${DECK_HASH}/${route.deckId}`;
+      }
+      return [`${DECK_HASH}/${route.deckId}?${ADDING_MARK}`, route.addingQuery]
+        .filter((part) => part !== "")
+        .join("&");
+    case "deckPlay":
+      return `${DECK_HASH}/${route.deckId}/${route.reactionSlug}`;
+    case "deckLink":
+      return `${DECK_HASH}?${route.deckLinkQuery}`;
+    case "starterDeck":
+      return `${STARTER_DECK_HASH}/${route.starterDeckSlug}`;
+  }
+}
 
 /** The Learn route of a hash, or null if it is not one. */
 function parsedLearnRoute(locationHash: string): SiteRoute | null {
@@ -67,9 +144,9 @@ export function parseSiteRoute(locationHash: string): SiteRoute {
   if (locationHash === PRACTICE_HASH || locationHash.startsWith(`${PRACTICE_HASH}?`)) {
     return { routeName: "practice", practiceQuery: locationHash.slice(PRACTICE_HASH.length + 1) };
   }
-  const learnRoute = parsedLearnRoute(locationHash);
-  if (learnRoute !== null) {
-    return learnRoute;
+  const learnOrDeckRoute = parsedLearnRoute(locationHash) ?? parsedDeckRoute(locationHash);
+  if (learnOrDeckRoute !== null) {
+    return learnOrDeckRoute;
   }
   const playMatch = PLAY_HASH_PATTERN.exec(locationHash);
   return playMatch?.[1] === undefined
@@ -97,5 +174,7 @@ export function siteRouteHash(route: SiteRoute): string {
         .join("/");
     case "home":
       return "#/";
+    default:
+      return deckRouteHash(route);
   }
 }

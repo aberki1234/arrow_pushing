@@ -1,6 +1,6 @@
 # Custom decks with share links (pipeline item 2): plan
 
-> **Status: agreed 2026-11-30** (the owner's answers to §9 are below; SPEC §1 and §5, "Decks"). Where this page and
+> **Status: agreed and built 2026-11-30** (the owner's answers to §9 are below; SPEC §1 and §5, "Decks"). Where this page and
 > the spec differ, the spec wins. Human copy: `docs/custom-decks.html`. Prototype: branch
 > `prototype/custom-decks` (throwaway, never merged; §2).
 
