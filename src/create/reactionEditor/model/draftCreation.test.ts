@@ -4,7 +4,7 @@ import {
   type ChemistryToolkit,
   loadChemistryToolkit,
 } from "../../../tooling/chemistryToolkit/chemistryToolkit.js";
-import { createdDraft, previewOfPastedSmiles } from "./draftCreation.js";
+import { createdDraft, previewOfPastedSmiles, smilesOfDrawing } from "./draftCreation.js";
 
 let toolkit: ChemistryToolkit;
 
@@ -66,5 +66,21 @@ describe("previewOfPastedSmiles", () => {
     expect(previewOfPastedSmiles("  ", toolkit)).toEqual({ outcome: "empty" });
     const preview = previewOfPastedSmiles("C1CC(", toolkit);
     expect(preview.outcome === "refused" && preview.reason).toContain("cannot read");
+  });
+});
+
+describe("starting materials without SMILES (2026-11-30)", () => {
+  it("asks for the molecules when none were given", () => {
+    expect(
+      createdDraft({ title: "SN2", pastedSmiles: " ", conditionsLabel: "" }, [], toolkit),
+    ).toEqual({ outcome: "refused", reason: "Add the molecules that react." });
+  });
+
+  it("reads one drawn molecule as plain SMILES for the molecule list", () => {
+    const drawn = toolkit.laidOutMolblock("CC(C)(C)Br") ?? "";
+    const smiles = smilesOfDrawing(drawn, toolkit) ?? "";
+    expect(smiles).not.toMatch(/:\d/);
+    expect(toolkit.canonicalStereoSmiles(smiles)).toBe(toolkit.canonicalStereoSmiles("CC(C)(C)Br"));
+    expect(smilesOfDrawing("not a molfile", toolkit)).toBeUndefined();
   });
 });

@@ -175,7 +175,7 @@
         <ul>
           <li>A second page in the same project (<code>make editor</code>, then open <code>http://localhost:5174/</code>; logic in <code>src/create/reactionEditing/</code>, the page in <code>src/create/reactionEditor/</code>), never put on the learner host. A drawn step is kept only if the validator accepts its arrows. New states and steps are named <code>state-N</code> and <code>step-N</code> until 8b’s fields rename them; a draft is saved as <code>content/reactions/&lt;slug&gt;.json</code>. <b>Play as learner</b> runs the unsaved reaction in the real step screen, from the start or any state, once every step reproduces.</li>
           <li>Until 8c, reactions live in <code>content/reactions/</code> and the editor saves there while <code>make editor</code> runs (Download / Open file also work). Git keeps the history.</li>
-          <li><b>Start structure:</b> paste SMILES (aromatic is fine); it is kekulized and atoms numbered automatically. <b>Ketcher comes later.</b></li>
+          <li><b>Start structure:</b> any SMILES (aromatic is fine); it is kekulized and atoms numbered automatically. Since 30 Nov 2026 you rarely type it: the Start stage builds it from molecules found by name or drawn.</li>
           <li>A generated state <b>keeps every atom where it was</b>; you tidy by dragging. A result identical to an existing state <b>joins it automatically</b>.</li>
           <li><b>Show H</b> on any atom makes one hydrogen tappable, in every state containing that atom.</li>
           <li>After changing an earlier state, <b>regenerate the states after this one</b> on request; steps that no longer work are listed and left alone.</li>
@@ -201,7 +201,13 @@
           <li><b>Create home</b> (“Your mechanisms”): each reaction with a thumbnail, its status and a progress line; <b>New mechanism</b>; <b>Improve a published one</b> (the next version).</li>
           <li><b>Four stages</b>, a suggested order, never locked:
             <ol>
-              <li><b>Start:</b> the name, the starting materials (SMILES, with example chips; the sketcher comes later) drawn live, optional conditions. Nothing else.</li>
+              <li><b>Start:</b> the name, the starting materials, optional conditions. Nothing else. <b>Changed 30 Nov 2026</b> (typing SMILES was annoying; of two prototypes, an independent reviewer preferred the molecule list to an inline Ketcher canvas): the starting materials are <b>a list of molecule cards</b> (drawing, editable name, ✎ redraw, ✕ remove), added by
+                <ul>
+                  <li><b>name</b>: a search box over about 140 common reagents and substrates (names, formulas, abbreviations: hydroxide, NaOH, tBuBr, Br2; small typos forgiven), and otherwise an <b>online PubChem lookup</b> (only the typed name is sent);</li>
+                  <li><b>the reaction's name</b>: molecules it mentions appear as one-click chips;</li>
+                  <li><b>drawing</b> one in Ketcher, or <b>pasting SMILES</b> as a fallback.</li>
+                </ul>
+                FeBr₃ / FeCl₃ are offered as AlBr₃ / AlCl₃ with a note (iron cannot be drawn yet). The molecules together are drawn as the first state, laid out automatically (a drawn layout is not kept). A missing name or molecule is said beside the field.</li>
               <li><b>Mechanism:</b> the drawing with Arrow, Fish-hook, Move atoms and <b>⋯ More</b> (Show H, Add a molecule, Wedges, Shorten a group, Edit as SMILES); a row of state thumbnails; <b>Make the step</b>, refused with the reason if the arrows don't work; then an optional “Why does this step happen?”, another step, or another correct route.</li>
               <li><b>Teaching:</b> a to-do list made from what the draft contains (the checks' findings shown on their item), grouped by step: the learner's question, hints, why it happens, common wrong answers (drawn, then the message), the summary (needed, since the file format requires it; the mockup showed it optional). One item open at a time, beside its drawing.</li>
               <li><b>Publish:</b> Play as learner; the checks as tasks with <b>Fix →</b>; reaction type and a suggested difficulty; <b>More details</b> (authors, references, caption); <b>Advanced</b> (step keys, state names, partial arrow sets, spectators, notes on atoms, the SMILES); the licence tick; Publish (Submit for review for a contributor).</li>

@@ -519,8 +519,9 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
     `reactionVersion` inside; versions arrive with 8c. Generated names are `state-N` and `step-N` (renamed in 8b).
   - A drawn step is kept only if the **validator accepts its arrows** for that step (so redundant arrows are refused
     too): 8a cannot make a step that lint rule 6 rejects.
-  - **Start state:** paste any SMILES RDKit.js reads (aromatic, charges, radicals); it is kekulized and heavy
-    atoms are numbered 1…n in SMILES order; hydrogens stay implicit. **Ketcher is deferred** (later in item 8 or v2).
+  - **Start state:** any SMILES RDKit.js reads (aromatic, charges, radicals); it is kekulized and heavy
+    atoms are numbered 1…n in SMILES order; hydrogens stay implicit. Since 2026-11-30 the author rarely types it:
+    the Start stage builds it from a list of molecules found by name or drawn (see "Create", stage 1).
   - **Generated states keep every atom's coordinates** from the from-state; atoms added by a change step get
     RDKit.js coordinates clear of the others. The author tidies by dragging.
   - A result **identical** to an existing state (up to skeleton symmetry) **joins it automatically** ("joins state
@@ -603,8 +604,21 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
     requested / published) and a progress line ("mechanism done, teaching 4 of 9"); **New mechanism**; **Improve a
     published one** (Edit → version n+1, as in 8c).
   - **Four stages**, shown as a stepper; a suggested order, never locked:
-    1. **Start:** the reaction's name, the starting materials (SMILES, with a few example chips; the sketcher stays
-       deferred) with a live drawing, and optional conditions. Nothing else; the slug is made from the name.
+    1. **Start:** the reaction's name, the starting materials, and optional conditions. Nothing else; the slug
+       is made from the name. **Changed 2026-11-30 (the owner: typing SMILES was annoying; two prototypes rated by
+       an independent reviewer, the molecule list chosen over an inline Ketcher canvas):** the starting materials
+       are a **list of molecules, each a card** (its drawing, an editable name, ✎ redraw in Ketcher, ✕ remove),
+       added by
+       - **name**: a box searching Create's own list of about 140 common reagents and substrates
+         (`reactionEditing/draft/commonMolecules.ts`; names, formulas, abbreviations: hydroxide, NaOH, tBuBr, Br2;
+         a salt is its reacting ion; small typos forgiven), and, failing that, **looked up online on PubChem**
+         (only the typed name is sent; the card keeps the typed name);
+       - **the reaction's name**: molecules it mentions are offered as one-click chips (not a name used as the
+         kind of reaction, "hydride reduction");
+       - **drawing** one in Ketcher (a dialog), or **pasting SMILES** (kept as a fallback).
+       Iron is not an element states hold, so FeBr₃ / FeCl₃ are offered as AlBr₃ / AlCl₃ with a note saying so.
+       Together they are drawn as the first state; the molecules are joined as SMILES and laid out by RDKit (a
+       drawn layout is not kept). A missing name or no molecules is said beside the field.
     2. **Mechanism:** the drawing with **Arrow**, **Fish-hook**, **Move atoms** and **⋯ More** (Show H, Add a
        molecule = a change step, Wedges, Shorten a group = abbreviated groups, Edit as SMILES with regenerate); a
        **row of state thumbnails** under the drawing; **Make the step**, refused at once with the reason when the
