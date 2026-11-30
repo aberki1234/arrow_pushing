@@ -15,6 +15,8 @@
   import { topBarLinks } from "../../../learner/learnerSite/model/siteNavigation.js";
   import { publishAndDescribe } from "../io/batchPublishing.js";
   import { deleteAndDescribe } from "../io/draftDeleting.js";
+  import { downloadDraft } from "../io/draftDownload.js";
+  import AccountPage from "../pages/AccountPage.svelte";
   import CreateHome from "../pages/CreateHome.svelte";
   import CreateSubnav from "../components/CreateSubnav.svelte";
   import CreateWorkspace from "../workspaces/CreateWorkspace.svelte";
@@ -192,7 +194,7 @@
   }
 
   function leaveToHome(): void {
-    void goHome();
+    showSection("mine");
   }
 
   function open(fileName: string): void {
@@ -359,15 +361,6 @@
       session = { ...current, message: { tone: "bad", text: `Not published: ${reasonOf(error)}` } };
     }
   }
-
-  function download(current: EditorSession): void {
-    const text = `${JSON.stringify(currentDraft(current), null, 2)}\n`;
-    const link = window.document.createElement("a");
-    link.href = URL.createObjectURL(new Blob([text], { type: "application/json" }));
-    link.download = current.fileName;
-    link.click();
-    URL.revokeObjectURL(link.href);
-  }
 </script>
 
 <SiteHeader
@@ -378,6 +371,11 @@
   onSignOut={signedInUser !== null && contributing !== undefined
     ? () => {
         void signOut();
+      }
+    : undefined}
+  onYourAccount={signedInUser !== null && contributing !== undefined
+    ? () => {
+        showSection("account");
       }
     : undefined}
 />
@@ -410,6 +408,8 @@
         }}
       />
     {/if}
+  {:else if view === "home" && section === "account" && contributing && signedInUser}
+    <AccountPage client={contributing} user={signedInUser} {goToAddress} />
   {:else if view === "home" && (section === "users" || section === "weeklyReturn") && contributing}
     <OwnerSectionPage ownerSection={section} client={contributing} />
   {:else if view === "home"}
@@ -485,7 +485,7 @@
         preview = startPreview(currentDraft(current), stateId);
       }}
       onDownload={() => {
-        download(current);
+        downloadDraft(current.fileName, currentDraft(current));
       }}
       onPublish={publishing !== undefined && mayPublish
         ? (licenceAgreed: boolean) => {

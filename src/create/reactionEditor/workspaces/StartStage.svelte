@@ -1,11 +1,12 @@
 <script lang="ts">
   // Create's Start stage (docs/SPEC.md §5, "Create", stage 1): only the reaction's name, the
-  // starting materials as SMILES (drawn as they are typed) and optional conditions. Before the
-  // draft exists this makes it; after, it edits the name and conditions.
+  // starting materials (by name, drawn or as SMILES: StartingMaterialsList) and optional
+  // conditions. Before the draft exists this makes it; after, it edits the name and conditions.
   import type { ChemistryToolkit } from "../../../tooling/chemistryToolkit/chemistryToolkit.js";
   import { setReactionField } from "../../reactionEditing/draft/fieldEdits.js";
   import type { ReactionDocument } from "../../reactionEditing/draft/reactionDraft.js";
-  import { type DraftStart, previewOfPastedSmiles } from "../model/draftCreation.js";
+  import type { DraftStart, StartingMaterial } from "../model/draftCreation.js";
+  import StartingMaterialsList from "./StartingMaterialsList.svelte";
   import { draftDrawing } from "../model/editorView.js";
   import StateThumbnail from "../components/StateThumbnail.svelte";
 
@@ -26,15 +27,26 @@
     onNext: () => void;
   } = $props();
 
-  const EXAMPLES = [
-    { label: "hydroxide + bromomethane", smiles: "[OH-].CBr" },
-    { label: "benzene + Br₂", smiles: "c1ccccc1.BrBr" },
-  ];
-
   let title = $state("");
-  let pastedSmiles = $state("");
   let conditionsLabel = $state("");
-  const preview = $derived(toolkit === null ? null : previewOfPastedSmiles(pastedSmiles, toolkit));
+  let materials: StartingMaterial[] = $state([]);
+  /** Set by the first press of "Push the arrows": then what is missing is shown in place. */
+  let attempted = $state(false);
+  const nameProblem = $derived(
+    attempted && title.trim() === "" ? "Give the reaction a name first." : "",
+  );
+  const materialsProblem = $derived(
+    attempted && materials.length === 0 ? "Add the molecules that react." : "",
+  );
+
+  function create(): void {
+    attempted = true;
+    if (title.trim() === "" || materials.length === 0) {
+      return;
+    }
+    const pastedSmiles = materials.map((material) => material.smiles).join(".");
+    onCreate({ title, pastedSmiles, conditionsLabel });
+  }
   const startDrawing = $derived(
     document === null ? null : draftDrawing(document, String(document.startStateId)).drawing,
   );
@@ -45,46 +57,36 @@
 <section class="card narrow mt" aria-label="Start">
   {#if document === null}
     <label class="f" for="start-name">What is this reaction called?</label>
-    <input id="start-name" bind:value={title} placeholder="e.g. SN2 of bromomethane" />
-    <label class="f" for="start-smiles">What reacts? (SMILES; molecules joined by .)</label>
-    <div class="row small muted">
-      or try:
-      {#each EXAMPLES as example (example.smiles)}
-        <button
-          class="chip"
-          onclick={() => {
-            pastedSmiles = example.smiles;
-          }}
-        >
-          {example.label}
-        </button>
-      {/each}
-    </div>
-    <input id="start-smiles" class="mono" bind:value={pastedSmiles} placeholder="[OH-].CBr" />
-    <div class="card flat mt preview" aria-live="polite">
-      {#if toolkit === null}
-        <p class="small muted">Loading the chemistry toolkit…</p>
-      {:else if preview?.outcome === "drawn"}
-        <StateThumbnail drawing={preview.drawing} />
-      {:else if preview?.outcome === "refused"}
-        <p class="small message bad">{preview.reason}</p>
-      {:else}
-        <p class="small muted">The molecules are drawn here as you type.</p>
-      {/if}
-    </div>
+    <input
+      id="start-name"
+      bind:value={title}
+      placeholder="e.g. SN2 of bromomethane with hydroxide"
+      aria-invalid={nameProblem !== ""}
+    />
+    {#if nameProblem !== ""}
+      <p class="small message bad" role="status">{nameProblem}</p>
+    {/if}
+    <p class="f" id="start-what-reacts">What reacts?</p>
+    {#if toolkit === null}
+      <p class="small muted">Loading the chemistry toolkit…</p>
+    {:else}
+      <StartingMaterialsList
+        {toolkit}
+        {title}
+        {materials}
+        problem={materialsProblem}
+        onChange={(changed: StartingMaterial[]) => {
+          materials = changed;
+        }}
+      />
+    {/if}
     <label class="f" for="start-conditions">
       Conditions over the arrow <span class="optional">optional</span>
     </label>
     <input id="start-conditions" bind:value={conditionsLabel} placeholder="e.g. NaOH, EtOH/H₂O" />
     <div class="row spread mt">
       <span class="small muted">That's all for now. Type, difficulty and teaching come later.</span>
-      <button
-        class="btn primary"
-        disabled={toolkit === null}
-        onclick={() => {
-          onCreate({ title, pastedSmiles, conditionsLabel });
-        }}
-      >
+      <button class="btn primary" disabled={toolkit === null} onclick={create}>
         Push the arrows →
       </button>
     </div>

@@ -15,6 +15,7 @@ const CODE_TO_STATUS: Record<RefusalCode, number> = {
   "not-version-author": 403,
   "not-allowed": 403,
   "own-submission": 403,
+  "owner-account-kept": 403,
   "reaction-not-found": 404,
   "version-not-found": 404,
   "user-not-found": 404,
@@ -25,6 +26,7 @@ const CODE_TO_STATUS: Record<RefusalCode, number> = {
   "not-submittable": 409,
   "not-submitted": 409,
   "draft-changed": 409,
+  "no-site-owner": 409,
   "draft-has-lint-errors": 422,
   "licence-not-agreed": 422,
 };

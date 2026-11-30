@@ -71,12 +71,10 @@ async function createSn2Draft(
   await fireEvent.input(screen.getByLabelText(/What is this reaction called/), {
     target: { value: "SN2 test" },
   });
-  await fireEvent.input(screen.getByLabelText(/What reacts/), { target: { value: "[OH-].CBr" } });
-  const pushArrows = screen.getByRole("button", { name: "Push the arrows →" });
-  await waitFor(() => {
-    expect(pushArrows.hasAttribute("disabled")).toBe(false);
-  });
-  await fireEvent.click(pushArrows);
+  await fireEvent.click(await screen.findByRole("button", { name: "Paste SMILES" }));
+  await fireEvent.input(screen.getByLabelText("SMILES"), { target: { value: "[OH-].CBr" } });
+  await fireEvent.click(screen.getByRole("button", { name: "Add" }));
+  await fireEvent.click(screen.getByRole("button", { name: "Push the arrows →" }));
   await screen.findByRole("heading", { name: "SN2 test" });
 }
 
@@ -453,6 +451,26 @@ test("an edit submitted before the autosave's wait is not saved again after Subm
   await screen.findByText("Submitted for review.");
   await new Promise((resolve) => setTimeout(resolve, 400));
   expect(contributorStore.calls.at(-1)).toMatch(/^submit sn2-test/);
+});
+
+test("Your account deletes the account once DELETE is typed, then starts again", async () => {
+  const visitedAddresses: string[] = [];
+  const serverStore = memoryServerStore(true, ["createReactions", "deleteOwnAccount"]);
+  renderOnServer(serverStore, (address) => visitedAddresses.push(address));
+  const yourAccount = await screen.findByRole("button", { name: "Your account" });
+  await fireEvent.click(yourAccount);
+  await screen.findByRole("heading", { name: "Your account" });
+  await fireEvent.click(screen.getByRole("link", { name: "Create" }));
+  await screen.findByRole("region", { name: "Your mechanisms" });
+  await fireEvent.click(yourAccount);
+  await fireEvent.input(screen.getByLabelText(/Type DELETE to confirm/), {
+    target: { value: "DELETE" },
+  });
+  await fireEvent.click(screen.getByRole("button", { name: "Delete my account" }));
+  await waitFor(() => {
+    expect(visitedAddresses).toEqual(["/"]);
+  });
+  expect(serverStore.calls).toContain("delete-account DELETE");
 });
 
 test("Sign out (only when signed in) ends the session and reloads Create", async () => {

@@ -403,6 +403,11 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
   attribution; daily adds points, streak and the time to the next puzzle. **No share text or Copy button**
   (removed 2026-11-26 at the owner's request, item 11: the emoji line `ArrowPush #142 🟩🟨🟥 5/9` looked jarring);
   a result is always shown as the ✓ ~ ✕ tiles with "5 / 9 points" in ordinary text.
+  **Share button (owner, 2026-11-30):** the step screen (at the bottom right of the step's card, "Step 2 of 3", during any run, in the
+  accent colour) and the finished view have a **Share** button that copies a link and nothing else, saying "Link copied"; where the clipboard is
+  refused it shows the link in a selected box to copy by hand. The link is the reaction version being played
+  (`#/play/<slug>@<version>`); in a daily, during or after, it is `#/daily`, so the hidden name is not given away
+  (`learnerSite/model/shareLink.ts`, `components/ShareButton.svelte`).
 - **Home, practice, progress (decided 2026-11-25, item 7c):** **mastery** of a reaction = points of its most recent
   finished run (either mode, same scoring) ÷ that run's maximum, grouped by slug so a new version does not reset it;
   **mastered** = 100%; class mastery averages every catalogue reaction of the class (untried = 0%). **First-try rate**:
@@ -519,8 +524,9 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
     `reactionVersion` inside; versions arrive with 8c. Generated names are `state-N` and `step-N` (renamed in 8b).
   - A drawn step is kept only if the **validator accepts its arrows** for that step (so redundant arrows are refused
     too): 8a cannot make a step that lint rule 6 rejects.
-  - **Start state:** paste any SMILES RDKit.js reads (aromatic, charges, radicals); it is kekulized and heavy
-    atoms are numbered 1…n in SMILES order; hydrogens stay implicit. **Ketcher is deferred** (later in item 8 or v2).
+  - **Start state:** any SMILES RDKit.js reads (aromatic, charges, radicals); it is kekulized and heavy
+    atoms are numbered 1…n in SMILES order; hydrogens stay implicit. Since 2026-11-30 the author rarely types it:
+    the Start stage builds it from a list of molecules found by name or drawn (see "Create", stage 1).
   - **Generated states keep every atom's coordinates** from the from-state; atoms added by a change step get
     RDKit.js coordinates clear of the others. The author tidies by dragging.
   - A result **identical** to an existing state (up to skeleton symmetry) **joins it automatically** ("joins state
@@ -603,8 +609,21 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
     requested / published) and a progress line ("mechanism done, teaching 4 of 9"); **New mechanism**; **Improve a
     published one** (Edit → version n+1, as in 8c).
   - **Four stages**, shown as a stepper; a suggested order, never locked:
-    1. **Start:** the reaction's name, the starting materials (SMILES, with a few example chips; the sketcher stays
-       deferred) with a live drawing, and optional conditions. Nothing else; the slug is made from the name.
+    1. **Start:** the reaction's name, the starting materials, and optional conditions. Nothing else; the slug
+       is made from the name. **Changed 2026-11-30 (the owner: typing SMILES was annoying; two prototypes rated by
+       an independent reviewer, the molecule list chosen over an inline Ketcher canvas):** the starting materials
+       are a **list of molecules, each a card** (its drawing, an editable name, ✎ redraw in Ketcher, ✕ remove),
+       added by
+       - **name**: a box searching Create's own list of about 140 common reagents and substrates
+         (`reactionEditing/draft/commonMolecules.ts`; names, formulas, abbreviations: hydroxide, NaOH, tBuBr, Br2;
+         a salt is its reacting ion; small typos forgiven), and, failing that, **looked up online on PubChem**
+         (only the typed name is sent; the card keeps the typed name);
+       - **the reaction's name**: molecules it mentions are offered as one-click chips (not a name used as the
+         kind of reaction, "hydride reduction");
+       - **drawing** one in Ketcher (a dialog), or **pasting SMILES** (kept as a fallback).
+       Iron is not an element states hold, so FeBr₃ / FeCl₃ are offered as AlBr₃ / AlCl₃ with a note saying so.
+       Together they are drawn as the first state; the molecules are joined as SMILES and laid out by RDKit (a
+       drawn layout is not kept). A missing name or no molecules is said beside the field.
     2. **Mechanism:** the drawing with **Arrow**, **Fish-hook**, **Move atoms** and **⋯ More** (Show H, Add a
        molecule = a change step, Wedges, Shorten a group = abbreviated groups, Edit as SMILES with regenerate); a
        **row of state thumbnails** under the drawing; **Make the step**, refused at once with the reason when the
@@ -744,6 +763,29 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
       each hint, each wrong answer (by its id), each partial answer, each step's arrows, partial arrow sets,
       caption, explanation and details. A changed or removed text shows deletions and insertions word by word;
       a new wrong answer is drawn with its arrows when they are exact.
+
+- **Account deletion (2026-11-30; defaults chosen while building it, open to change):**
+  - **Where:** a signed-in user opens **Your account** in the top bar (just before Sign out) on Create: who is
+    signed in, what deleting removes and keeps, and **Delete my account**, enabled only once they type `DELETE`.
+    Afterwards they are signed out (Better Auth's sign-out cookies) and Create starts again at its sign-in page
+    (`reactionEditor/pages/AccountPage.svelte`).
+  - **Deleted, in one transaction:** the `users` row, their sessions, sign-in accounts (GitHub / Google links),
+    the verifications naming them, their access tokens, and every **unpublished** version they authored (draft,
+    submitted, changes requested) with the reviews of those versions; a reaction whose only version was one of
+    those goes too.
+  - **Kept:** their **published** versions, unchanged (CC BY-SA 4.0 cannot be withdrawn; the credits inside the
+    published document stay as published, and so does the licence agreement date on each version). Every row
+    still naming them is given to the **site owner's account** (the oldest owner): the published versions'
+    `author_user_id`, the reactions they own (`owner_user_id`) and the reviews they wrote (`reviewer_user_id`).
+    Migration 0006 lets a published version's `author_user_id` alone change; everything else stays immutable.
+  - **The owner's account cannot be deleted** (site action `deleteOwnAccount`, every role but the owner's;
+    refused 403 `owner-account-kept`, and Your account says why). Refused 409 `no-site-owner` while there is no
+    owner's account to keep the published work.
+  - **Server:** `DELETE /api/me` with `{confirmation: "DELETE"}`: a session only (an access token is refused),
+    the server's own Origin, and always the session's own user (`backendServer/routes/accountRoutes.ts`,
+    `reactionDatabase/users/accountDeletion.ts`). Better Auth's own `deleteUser` stays off: it would delete
+    outside this transaction, and the foreign keys would refuse it.
+  - The About page's privacy note says a Create account can be deleted and what stays.
 
 - **Drafting with an assistant (decided 2026-11-26).** To speed up content, an assistant drafts reactions and the
   owner only reviews them (and corrects conditions) in Create before publishing.

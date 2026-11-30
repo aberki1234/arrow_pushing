@@ -22,7 +22,9 @@ export type RefusalCode =
   | "user-not-found"
   | "role-not-assignable"
   | "access-token-not-found"
-  | "draft-changed";
+  | "draft-changed"
+  | "owner-account-kept"
+  | "no-site-owner";
 
 export class ReactionDatabaseError extends Error {
   override readonly name = "ReactionDatabaseError";

@@ -15,7 +15,8 @@ Challenge, then single-electron transfer and transition metals): it puts organis
 
 ## Phase 1 — Make it shareable and less daunting
 
-Watch: cohort week 1, and the size of new cohorts.
+Watch: cohort week 1, and the size of new cohorts. Target: cohort week 1 at 30%+; once the shared-link counter is
+in, new learners per active learner at 0.1+ a week (see Targets).
 
 - [ ] **1. Guided first session** — new · value 4 · complexity 1
   - A "Start here" path for a first visit: three or four short reactions picked by level, ending on a visible result
@@ -64,7 +65,7 @@ Watch: cohort week 1, and the size of new cohorts.
 
 ## Phase 2 — Give people a reason to come back weekly
 
-Watch: weekly return rate; the plateau at weeks 8–12.
+Watch: weekly return rate; the plateau at weeks 8–12. Target: weekly return rate at 55%+; weeks 8–12 flat at 10%+.
 
 - [ ] **7. Weekly synthesis challenge** — agreed · value 5 · complexity 4
   - The agreed Challenge tab (SPEC §1, `docs/curriculum.md` "Challenges"): one graduate problem a week, as a synthesis
@@ -91,7 +92,8 @@ Watch: weekly return rate; the plateau at weeks 8–12.
 
 ## Phase 3 — Widen the chemistry
 
-Watch: new cohorts from graduate students; keeping the challenge supplied in year two.
+Watch: new cohorts from graduate students; keeping the challenge supplied in year two. Target: hold the phase 1 and 2
+targets while cohorts grow.
 
 - [ ] **10. Stereo questions on published reactions** — agreed · value 2 · complexity 2
   - Add stereo questions reaction by reaction, then the X1 track (curriculum "Next work", item 1).
@@ -149,8 +151,35 @@ Watch: new cohorts from graduate students; keeping the challenge supplied in yea
   link, not the emoji grid.
 - **Small numbers**: any rate with fewer than 20 devices behind it is noise (about ±20 points).
 
-## Healthy retention, for reference
+## Targets
 
-From the Weekly return page (SPEC §5): cohort week 1 healthy at 25–35% (strong 40%+); week 4 at 15–20%; weeks 8–12
-should **flatten** at 10% or more rather than keep falling; weekly return rate healthy at 50–60% (strong 70%+); quick
-ratio ((new + returning after a gap) ÷ lost) above 1. Compare cohorts from the same point in the university year.
+Read from the Weekly return page (SPEC §5). Proposed, not agreed: judgement calls from typical consumer and education
+apps, to be revised once a full university term of cohorts exists. A target counts as met only when the rate's
+denominator is 20 devices or more and the Wilson interval's lower end clears the target's lower end. Compare cohorts
+from the same point in the university year.
+
+**Healthy cohort retention** (share of a `firstPlayedWeek` cohort active in week N since; the cohort retention table):
+
+| Measure | Healthy | Strong | Target | Where to read it |
+|---|---|---|---|---|
+| Cohort week 1 | 25–35% | 40%+ | 30%+ | Cohort retention, column 1 |
+| Cohort week 4 | 15–20% | 25%+ | 18%+ | Cohort retention, column 4 |
+| Cohort weeks 8–12 | flat at 10%+ | flat at 15%+ | flat at 10%+ (no fall from week 8 to 12) | Cohort retention, columns 8–12 |
+| Weekly return rate | 50–60% | 70%+ | 55%+ | Weekly return, return rate |
+| Quick ratio | above 1 | 2+ | above 1 | (new + returning after a gap) ÷ lost, worked out by hand from the weekly return table |
+
+The plateau matters most: a cohort curve that keeps falling after week 8 means no lasting habit, whatever week 1 says.
+
+**Increase per user** (new learners each active learner brings in): new devices whose first ping says they arrived
+through a shared reaction or deck link in week W, ÷ devices active in week W. Measurable only once item 4 (the
+shared-link counter) is built; until then, not measured.
+
+| Measure | Healthy | Strong | Target |
+|---|---|---|---|
+| New learners per active learner, per week | 0.05–0.1 | 0.2+ | 0.1+ |
+| Share of a week's new cohort arriving through a shared link | 20–30% | 50%+ | 30%+ |
+
+At 0.1 a week, ten active learners bring in one new learner each week; with week-1 retention at 30%, sharing then
+adds steadily to the base without being viral (viral would need each learner to bring in more than one over their
+time on the site). It understates sharing: a link sent and opened by someone who already uses the site, or opened
+without an attempt, does not count.

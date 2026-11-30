@@ -73,7 +73,8 @@ Each term below means exactly one thing in the docs, the JSON and the code.
 | **creation stage** | One of Create's four stages: `start`, `mechanism`, `teaching`, `publish` (SPEC §5 "Create"). |
 | **teaching item** | One entry of the Teaching to-do list (a state's learner prompt, hint tiers or misconceptions, a step's explanation or caption, the mechanism summary), with its need (needed / recommended / optional) and status (missing / started / done). Built from the draft's fields, not from lint. |
 | **check task** | A lint finding as Create's Publish stage shows it: plain words, the creation stage that fixes it, and its place. |
-| **site role / site action** | A user's role (`owner`, `reviewer`, `contributor`, `blocked`) and what it allows (`createReactions`, `seeEveryReaction`, `submitForReview`, `publish` (directly, the owner only), `review`, `manageUsers`); decided only in `reactionDatabase/model/sitePermissions.ts`. |
+| **site role / site action** | A user's role (`owner`, `reviewer`, `contributor`, `blocked`) and what it allows (`createReactions`, `seeEveryReaction`, `submitForReview`, `publish` (directly, the owner only), `review`, `manageUsers`, `deleteOwnAccount` (everyone but the owner)); decided only in `reactionDatabase/model/sitePermissions.ts`. |
+| **account deletion / keeping owner** | A signed-in user deleting their own account: their sign-in rows, access tokens and unpublished versions go, their published versions stay; the **keeping owner** (the oldest user with site role `owner`) is given every row still naming them (`reactionDatabase/users/accountDeletion.ts`, SPEC §6 "Account deletion"). |
 | **version author** | The user who wrote a reaction version (`reaction_versions.author_user_id`); only they save it. Not the reaction's owner, who made version 1. |
 | **review decision** | A reviewer's `publish` or `changes_requested` on a submitted version, stored in `reviews` with an overall comment and **pinned notes**. Not an attempt assessment. |
 | **stereo question** | A step's optional request to draw the product's stereochemistry after correct arrows (`step.stereoQuestion`, docs/stereo-question.md). A wrong answer counts as a wrong check. |
@@ -712,6 +713,7 @@ reaction_versions(reaction_id uuid → reactions, reaction_version int, pk(react
   -- at most one unpublished version per reaction:
   unique index on (reaction_id) where submission_status <> 'published'
   -- trigger: refuse UPDATE/DELETE of a row whose OLD.submission_status = 'published'
+  --   (migration 0006, 2026-11-30: except an UPDATE changing author_user_id alone, for account deletion)
 
 reviews(id uuid pk, reaction_id, reaction_version → reaction_versions, reviewer_user_id → users,
         review_decision text check (review_decision in ('publish','changes_requested')), comment text, created_at)

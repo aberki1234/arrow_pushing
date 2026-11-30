@@ -1,5 +1,6 @@
 <script lang="ts">
-  // The step's prompt, the arrow type, the arrows drawn and the hints. The step buttons are in
+  // The step's prompt, the arrow type, the arrows drawn and the hints, with Share at the card's
+  // bottom right (beside the drawing, where it is seen). The step buttons are in
   // StepActionBar.svelte (issue #30).
   import { describeCurvedArrow } from "../../stepSession/arrowDescriptions.js";
   import type { ArrowType } from "../../stepSession/arrowPicking.js";
@@ -13,17 +14,21 @@
     hasLimitedAttempts,
   } from "../../stepSession/stepSession.js";
   import { stepCounterText } from "../model/stepScreenView.js";
+  import ShareButton from "./ShareButton.svelte";
 
   const {
     session,
     update,
     radical,
     onArrowsChanged,
+    shareHash,
   }: {
     session: StepSession;
     update: (next: StepSession) => void;
     radical: boolean;
     onArrowsChanged: () => void;
+    /** What Share links to (model/shareLink.ts). */
+    shareHash: string;
   } = $props();
 
   const drawing = $derived(session.phase === "drawing");
@@ -138,4 +143,15 @@
         "costs a point."
       : "Practice: hints are free."}
   </div>
+  <div class="card-share">
+    <ShareButton {shareHash} />
+  </div>
 </div>
+
+<style>
+  .card-share {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+  }
+</style>

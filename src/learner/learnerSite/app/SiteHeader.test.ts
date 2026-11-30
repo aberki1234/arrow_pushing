@@ -43,6 +43,36 @@ test("keeps About just before the theme switch on Create, after Sign out", () =>
   expect(source.nextElementSibling?.textContent).toContain("Theme");
 });
 
+test("puts Your account just before Sign out on Create, and the menu closes on it", async () => {
+  let accountOpenings = 0;
+  render(SiteHeader, {
+    props: {
+      tabs: navigationTabs({ learnerSiteAddress: null, createAddress: "/" }),
+      about: aboutLink(null),
+      currentTab: "create",
+      brandHref: "/",
+      onSignOut: () => undefined,
+      onYourAccount: () => {
+        accountOpenings += 1;
+      },
+    },
+  });
+  const yourAccount = screen.getByRole("button", { name: "Your account" });
+  expect(yourAccount.nextElementSibling?.textContent).toBe("Sign out");
+  const menuButton = screen.getByRole("button", { name: "Menu" });
+  await fireEvent.click(menuButton);
+  await fireEvent.click(yourAccount);
+  expect(accountOpenings).toBe(1);
+  expect(menuButton.getAttribute("aria-expanded")).toBe("false");
+});
+
+test("shows no Your account without onYourAccount (the learner site)", () => {
+  render(SiteHeader, {
+    props: { tabs: learnerTabs, about: aboutLink(""), currentTab: null, brandHref: "#/" },
+  });
+  expect(screen.queryByRole("button", { name: "Your account" })).toBeNull();
+});
+
 test("draws the brand mark as the curved arrow on an accent tile", () => {
   render(SiteHeader, {
     props: { tabs: learnerTabs, about: aboutLink(""), currentTab: null, brandHref: "#/" },

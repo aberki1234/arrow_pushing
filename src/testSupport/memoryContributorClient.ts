@@ -51,9 +51,25 @@ export function memoryContributorClient(calls: string[]): ContributorClient {
       calls.push(`review ${reactionSlug} ${decision.reviewDecision} ${decision.comment}`);
       return Promise.resolve({ outcome: "done" });
     },
+    ...accountAndOwnerCalls(calls),
+  };
+}
+
+/** Signing out, deleting the account, and the owner's pages (empty). */
+function accountAndOwnerCalls(
+  calls: string[],
+): Pick<
+  ContributorClient,
+  "signOut" | "deleteAccount" | "users" | "setRole" | "weeklyReturnCounts"
+> {
+  return {
     signOut: (): Promise<void> => {
       calls.push("sign-out");
       return Promise.resolve();
+    },
+    deleteAccount: (confirmation): Promise<RequestOutcome> => {
+      calls.push(`delete-account ${confirmation}`);
+      return Promise.resolve({ outcome: "done" });
     },
     users: () => Promise.resolve([]),
     setRole: () => Promise.resolve({ outcome: "done" }),
