@@ -429,6 +429,26 @@ test("an edit submitted before the autosave's wait is not saved again after Subm
   expect(contributorStore.calls.at(-1)).toMatch(/^submit sn2-test/);
 });
 
+test("Your account deletes the account once DELETE is typed, then starts again", async () => {
+  const visitedAddresses: string[] = [];
+  const serverStore = memoryServerStore(true, ["createReactions", "deleteOwnAccount"]);
+  renderOnServer(serverStore, (address) => visitedAddresses.push(address));
+  const yourAccount = await screen.findByRole("button", { name: "Your account" });
+  await fireEvent.click(yourAccount);
+  await screen.findByRole("heading", { name: "Your account" });
+  await fireEvent.click(screen.getByRole("link", { name: "Create" }));
+  await screen.findByRole("region", { name: "Your mechanisms" });
+  await fireEvent.click(yourAccount);
+  await fireEvent.input(screen.getByLabelText(/Type DELETE to confirm/), {
+    target: { value: "DELETE" },
+  });
+  await fireEvent.click(screen.getByRole("button", { name: "Delete my account" }));
+  await waitFor(() => {
+    expect(visitedAddresses).toEqual(["/"]);
+  });
+  expect(serverStore.calls).toContain("delete-account DELETE");
+});
+
 test("Sign out (only when signed in) ends the session and reloads Create", async () => {
   const visitedAddresses: string[] = [];
   const serverStore = memoryServerStore(true);

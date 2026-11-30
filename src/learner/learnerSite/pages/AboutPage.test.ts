@@ -64,3 +64,18 @@ test("the privacy note says exactly what the weekly ping sends and links to the 
     "#/progress",
   );
 });
+
+test("the privacy note says a Create account can be deleted, and what stays", () => {
+  render(AboutPage, { props: { createAddress: null } });
+  const privacy = screen.getByRole("heading", { name: "Privacy" }).closest("section");
+  const privacyText = (privacy?.textContent ?? "").replace(/\s+/g, " ");
+  for (const statement of [
+    "delete your account",
+    "Your account",
+    "unpublished",
+    "published reactions stay",
+    "CC BY-SA 4.0",
+  ]) {
+    expect(privacyText).toContain(statement);
+  }
+});

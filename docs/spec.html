@@ -239,6 +239,14 @@
               <li>“What changed” lists each item separately (each hint, each wrong answer, each step's arrows and texts, each structure, the reaction's details), text with deletions and insertions word by word; a new wrong answer is drawn with its arrows when they are exact.</li>
             </ul></li>
         </ul></li>
+      <li><b>Account deletion (2026-11-30; defaults chosen while building it, say if you want any changed):</b>
+        <ul>
+          <li><b>Where:</b> anyone signed in to Create opens <b>Your account</b> in the top bar (just before Sign out). It says what deleting removes and what it keeps; <b>Delete my account</b> works only once they type DELETE. Afterwards they are signed out and land on Create's sign-in page.</li>
+          <li><b>Deleted, all at once (one database transaction):</b> their account and sign-in (the GitHub / Google link, sessions), any access tokens, and every reaction version they had not published yet (drafts, in review, changes requested) with the reviewers' notes on them. A reaction whose only version was one of those goes too.</li>
+          <li><b>Kept:</b> their <b>published</b> reactions, unchanged: CC BY-SA 4.0 cannot be withdrawn, and the credits written in each published reaction stay as published. Anything else that pointed at them (the published versions, the reactions they owned, the reviews they wrote) now points at <b>your</b> account, so nothing in the database is left dangling.</li>
+          <li><b>Your own account cannot be deleted</b> (it keeps the published work of deleted accounts); Your account says so.</li>
+          <li>The About page's privacy note now says a Create account can be deleted and what stays.</li>
+        </ul></li>
     </ul>
 
     <div class="card"><h3>Drafting with an assistant <span class="tag ok">decided 2026-11-26</span></h3>
