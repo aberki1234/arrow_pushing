@@ -63,6 +63,21 @@ export interface ProgressSettings {
   readonly sendAnonymousUsageCounts?: boolean;
 }
 
+/**
+ * A deck (SPEC §5, "Decks"): the learner's own named, ordered list of reaction slugs, played at
+ * their latest versions. Made and changed in learner/customDecks/.
+ */
+export interface Deck {
+  /** Random, only for the device's own routes (never in a deck link). */
+  readonly deckId: string;
+  readonly name: string;
+  /** In the deck's order; no repeats; at most 60. */
+  readonly reactionSlugs: readonly string[];
+  /** ISO times. Import keeps the deck with the later updatedAt. */
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
 /** The progress, with the weekly return ping's attempted weeks (all optional). */
 export interface LearnerProgress extends AttemptedWeeks {
   readonly formatVersion: 1;
@@ -71,6 +86,8 @@ export interface LearnerProgress extends AttemptedWeeks {
   readonly settings: ProgressSettings;
   /** The last problem set touched, "<trackSlug>/<problemSetSlug>", for Home (item 9b). */
   readonly lastProblemSetRef?: string;
+  /** The learner's decks, in the order they were made (absent: none yet). */
+  readonly decks?: readonly Deck[];
 }
 
 export interface DailyInProgress {

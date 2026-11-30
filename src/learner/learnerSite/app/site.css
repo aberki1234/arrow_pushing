@@ -1216,3 +1216,97 @@ details.level > summary::-webkit-details-marker {
   display: grid;
   gap: 8px;
 }
+
+/* Decks (SPEC §5, "Decks"): Practice's view switch, My decks, a deck page and the ＋ Deck menu. */
+.tabs a {
+  color: var(--muted);
+  padding: 8px 14px;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+.tabs a[aria-current="page"] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.linkish {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--accent);
+  cursor: pointer;
+  font: inherit;
+}
+.linkish.muted {
+  color: var(--muted);
+}
+.linkish[disabled] {
+  color: var(--line);
+  cursor: default;
+}
+.deck-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.deck-card h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.deck-title {
+  margin-bottom: 4px;
+}
+.deck-name-input {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 8px 0;
+}
+.deck-item-tools {
+  gap: 14px;
+}
+.adding-banner,
+.shared-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0;
+  border-left: 4px solid var(--accent);
+}
+.shared-banner p {
+  flex-basis: 100%;
+  margin: 0;
+}
+.btn.in-deck {
+  border-color: var(--good);
+  color: var(--good);
+}
+.deck-menu-anchor {
+  position: relative;
+  display: inline-block;
+}
+.deck-menu {
+  position: absolute;
+  z-index: 20;
+  top: 110%;
+  left: 0;
+  min-width: 260px;
+  padding: 10px;
+  box-shadow: var(--shadow);
+}
+.deck-menu-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 0;
+}
+.deck-menu-new input {
+  width: auto;
+  flex: 1 1 140px;
+  min-width: 0;
+}
+.deck-reactions {
+  margin-top: 18px;
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mech-training:schema:starter-decks:1",
+  "title": "Starter decks",
+  "description": "content/starterDecks.json: ready-made decks shown under Starter decks on Practice's My decks, so it is clear what decks do (docs/SPEC.md section 5, Decks). The catalogue build refuses a file naming a reaction that is not published, and copies the decks into catalogue.json as starterDecks.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["formatVersion", "starterDecks"],
+  "properties": {
+    "formatVersion": { "const": 1 },
+    "starterDecks": {
+      "description": "In the order My decks lists them.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/starterDeck" }
+    }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "starterDeck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["starterDeckSlug", "name", "description", "reactionSlugs"],
+      "properties": {
+        "starterDeckSlug": { "$ref": "#/$defs/slug" },
+        "name": {
+          "description": "The deck's name, as a learner would name it; it becomes the saved deck's name.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "description": {
+          "description": "One learner-facing line on what the deck is for.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "reactionSlugs": {
+          "description": "Published reaction slugs, in the deck's order.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 60,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/slug" }
+        }
+      }
+    }
+  }
+}

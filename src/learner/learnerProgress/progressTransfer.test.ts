@@ -3,6 +3,7 @@ import { describe, expect, test } from "vitest";
 import { dailyResultOf, runOf, stepOf } from "../../testSupport/progressExamples.js";
 import {
   DAILY_IN_PROGRESS_STORAGE_KEY,
+  type Deck,
   type LearnerProgress,
   PROGRESS_STORAGE_KEY,
   type ProgressStorage,
@@ -109,4 +110,51 @@ test("import merges the attempted weeks as the same learner (docs/SPEC.md §5)",
       lastPingedUtcWeek: "2026-W49",
     });
   }
+});
+
+describe("import: decks (SPEC §5, Decks)", () => {
+  const deckOf = (deckId: string, name: string, updatedAt: string): Deck => ({
+    deckId,
+    name,
+    reactionSlugs: ["aldol-addition-base"],
+    createdAt: "2026-11-30T09:00:00.000Z",
+    updatedAt,
+  });
+
+  test("decks merge by id, the later updatedAt winning; new ones are added", () => {
+    const current: LearnerProgress = {
+      ...emptyProgress(),
+      decks: [
+        deckOf("deck01", "Mine, newer", "2026-11-30T12:00:00.000Z"),
+        deckOf("deck02", "Kept", "2026-11-30T10:00:00.000Z"),
+      ],
+    };
+    const imported: LearnerProgress = {
+      ...emptyProgress(),
+      decks: [
+        deckOf("deck01", "Theirs, older", "2026-11-30T11:00:00.000Z"),
+        deckOf("deck02", "Theirs, newer", "2026-11-30T11:00:00.000Z"),
+        deckOf("deck03", "New", "2026-11-30T11:00:00.000Z"),
+      ],
+    };
+    const outcome = importProgress(current, exportText(imported));
+    if (outcome.importOutcome !== "merged") {
+      throw new Error(outcome.refusalMessage);
+    }
+    expect(outcome.mergedProgress.decks?.map((deck) => deck.name)).toEqual([
+      "Mine, newer",
+      "Theirs, newer",
+      "New",
+    ]);
+  });
+
+  test("progress without decks imports as before", () => {
+    const outcome = importProgress(inBrowser(), exportText(exported()));
+    expect(outcome.importOutcome === "merged" && outcome.mergedProgress.decks).toBeUndefined();
+  });
+
+  test("a deck breaking the schema refuses the file", () => {
+    const broken = { ...emptyProgress(), decks: [{ deckId: "X", name: "", reactionSlugs: [] }] };
+    expect(importProgress(inBrowser(), JSON.stringify(broken)).importOutcome).toBe("refused");
+  });
 });

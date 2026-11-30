@@ -16,6 +16,8 @@
   import { findProblemSet } from "../../learnTracks/learnPlayContext.js";
   import { nextUpInProblemSet, problemSetProgress } from "../../learnTracks/trackProgress.js";
   import { browserStorage } from "../io/browserStorage.js";
+  import { saveUnsavedDeck } from "../io/deckSaving.js";
+  import { deckRouteHash } from "../model/siteRoutes.js";
   import type { SetItem } from "../../../core/trackFiles/trackSchemaViolations.js";
   import CheckpointRun from "../workspaces/CheckpointRun.svelte";
   import ConceptCard from "../components/ConceptCard.svelte";
@@ -47,6 +49,19 @@
       writeProgress(browserStorage, touched);
     }
   });
+
+  /** Save the problem set's reactions, in order, as a deck (SPEC §5, "Decks"), and open it. */
+  function saveAsDeck(
+    trackTitle: string,
+    problemSetTitle: string,
+    setItems: readonly SetItem[],
+  ): void {
+    const deckId = saveUnsavedDeck({
+      name: `${trackTitle}: ${problemSetTitle}`,
+      reactionSlugs: setItems.map((setItem) => setItem.reactionSlug),
+    });
+    window.location.hash = deckRouteHash({ routeName: "deck", deckId, addingQuery: null });
+  }
 
   function entryOf(reactionSlug: string): Catalogue["reactions"][number] | undefined {
     return catalogue.reactions.find((entry) => entry.reactionSlug === reactionSlug);
@@ -170,5 +185,16 @@
       {/if}
     {/if}
     <a class="btn" href={learnHash(track.trackSlug)}>Back to {track.title}</a>
+    {#if !problemSet.checkpoint}
+      <button
+        class="btn"
+        type="button"
+        onclick={() => {
+          saveAsDeck(track.title, problemSet.title, problemSet.setItems);
+        }}
+      >
+        Save as deck
+      </button>
+    {/if}
   </div>
 {/if}

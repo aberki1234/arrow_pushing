@@ -99,6 +99,10 @@
       <tr><td><b>mechanism family</b></td><td>Polar, radical or pericyclic, read from a reaction's classes. Not a reaction class (carbonyl, addition …).</td></tr>
       <tr><td><b>spacing level</b></td><td>How far a spaced-review item has got: 0–4, gaps of 1, 3, 7, 14 and 30 days; a clean pass at the last level retires it.</td></tr>
       <tr><td><b>review sitting</b></td><td>One go at the Review tab: up to 10 plays plus repeats. Not a run, which is one reaction.</td></tr>
+      <tr><td><b>deck</b></td><td>A learner's own named, ordered list of reaction slugs (at most 60), kept in progress as <code>decks</code> (spec §5, Decks). Not a problem set (authored, in a track, teaching one concept) and not a Review stack (a narrowing of the review queue).</td></tr>
+      <tr><td><b>deck link</b></td><td>A link holding a deck's name and slugs: <code>#/practice/deck?name=…&amp;r=…</code>. Opening one shows an <b>unsaved deck</b> until it is saved.</td></tr>
+      <tr><td><b>starter deck</b></td><td>A ready-made deck in <code>content/starterDecks.json</code>, built into the catalogue as <code>starterDecks</code>; it opens like a deck link.</td></tr>
+      <tr><td><b>next in deck</b></td><td>The first reaction after the current one, in deck order and wrapping, that is not mastered. <b>Practise next</b> on a deck is the first not mastered from the start.</td></tr>
       <tr><td><b>access token</b></td><td>A personal token (<code>Authorization: Bearer …</code>) standing for one user, stored hashed, revocable, expiring; it may only read that user's reactions and save drafts (item 10). Not a session, which a browser holds.</td></tr>
       <tr><td><b>draft sync</b></td><td>Pushing a local, lint-clean reaction file to the server as a draft and fetching a draft back, refused when the draft changed since it was last seen (item 10).</td></tr>
           <tr><td><b>creation stage</b></td><td>One of Create's four stages: start, mechanism, teaching, publish.</td></tr>
@@ -485,6 +489,7 @@ atomSelector        := O1 | O* (any O) | @nucleophile (a role) | *</code></pre>
       <li>Mastery and misconception history are grouped by slug, step key and tag, so a new version doesn't reset them.</li>
       <li><span class="tag ok">built</span> in item 7c. <b>Mastery</b> = the score of the most recent run of a reaction (100% = mastered). Recurring mistakes are counted from the feedback shown, grouped by misconception tag. <b>Import</b> merges a file into what's in the browser and never overwrites a day already played.</li>
       <li><b>Item 9</b> (decided 2026-11-25): a run's mode can also be <code>checkpoint</code> (daily scoring, names hidden), and a checkpoint run records its <code>problemSetRef</code> (<code>&lt;track&gt;/&lt;problem set&gt;</code>). Done and mastered for set items are worked out from the runs; the only new saved field is <code>lastProblemSetRef</code>, the last problem set touched, for Home's Continue learning card.</li>
+      <li><b>Decks</b> (decided 2026-11-30, pipeline item 2; spec §5, Decks): an optional <code>decks</code> list, each with <code>deckId</code>, <code>name</code> (1–80 characters), <code>reactionSlugs</code> (at most 60, in the deck's order), <code>createdAt</code> and <code>updatedAt</code>. Import merges by <code>deckId</code>, the later <code>updatedAt</code> winning. A deck's progress is worked out from the runs; playing from a deck makes ordinary practice runs. The catalogue gains an optional <code>starterDecks</code> list, copied from <code>content/starterDecks.json</code>.</li>
     </ul>
 
     <h2 id="postgres">8 · Postgres (editor and submissions only)</h2>

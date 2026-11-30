@@ -39,6 +39,11 @@
       "description": "Weekly return ping: true when the device opened a shared link (the Share button's, marked ?via=share) before its first check; sent on every ping.",
       "type": "boolean"
     },
+    "decks": {
+      "description": "The learner's decks (docs/SPEC.md section 5, Decks), in the order they were made.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/deck" }
+    },
     "settings": {
       "type": "object",
       "additionalProperties": false,
@@ -57,6 +62,24 @@
     "isoWeekText": { "type": "string", "pattern": "^[0-9]{4}-W(0[1-9]|[1-4][0-9]|5[0-3])$" },
     "reactionVersionRef": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*@[1-9][0-9]*$" },
     "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "deck": {
+      "description": "A deck: a name and an ordered list of reaction slugs, played at their latest versions. Import keeps the deck with the later updatedAt.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["deckId", "name", "reactionSlugs", "createdAt", "updatedAt"],
+      "properties": {
+        "deckId": { "type": "string", "pattern": "^[a-z0-9]{6,12}$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "reactionSlugs": {
+          "type": "array",
+          "maxItems": 60,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/slug" }
+        },
+        "createdAt": { "type": "string", "minLength": 1 },
+        "updatedAt": { "type": "string", "minLength": 1 }
+      }
+    },
     "stepResult": {
       "type": "object",
       "additionalProperties": false,

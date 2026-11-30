@@ -4,7 +4,8 @@
  *
  * Command
  *   build FILE... --out FOLDER (--previous-catalogue FILE | --start-new-calendar)
- *         [--tracks-folder FOLDER] [--mistake-families FILE] [--build-date YYYY-MM-DD]
+ *         [--tracks-folder FOLDER] [--mistake-families FILE] [--starter-decks FILE]
+ *         [--build-date YYYY-MM-DD]
  *         [--built-at YYYY-MM-DDTHH:MM:SSZ]
  *     Read and lint the published reaction files, check them against the previous catalogue,
  *     extend the daily calendar and write catalogue.json plus r/<slug>/<version>.<hash>.json into
@@ -16,6 +17,9 @@
  *     --mistake-families: content/mistakeFamilies.json (docs/schema-design.md §6.2), linted against
  *     the tags of the given reactions (an error refuses the build); the catalogue then lists the
  *     families and maps each entry's misconception ids to them. Without it, it has neither.
+ *     --starter-decks: content/starterDecks.json (SPEC §5, "Decks"), checked against its schema
+ *     and the given reactions (a problem refuses the build) and copied into the catalogue as
+ *     starterDecks. Without it, the catalogue has none.
  *     --build-date and --built-at default to the current UTC date and time.
  * A malformed command prints the usage and exits with 2.
  */
@@ -33,6 +37,7 @@ import {
 import { checkOutputFolderUsable, writeSite } from "../output/siteWriting.js";
 import { compileTracks, readTrackFolder } from "../assembly/trackCompiling.js";
 import { readMistakeFamiliesFile } from "../assembly/mistakeFamilyCompiling.js";
+import { readStarterDecksFile } from "../assembly/starterDeckCompiling.js";
 
 const EXIT_SUCCESS = 0;
 const EXIT_FAILURE = 1; // the build refused
@@ -40,8 +45,9 @@ const EXIT_MALFORMED_COMMAND = 2;
 const USAGE =
   "usage: catalogue-building build FILE... --out FOLDER " +
   "(--previous-catalogue FILE | --start-new-calendar)\n" +
-  "       [--tracks-folder FOLDER] [--mistake-families FILE] [--build-date YYYY-MM-DD]\n" +
-  "       [--built-at YYYY-MM-DDTHH:MM:SSZ]";
+  "       [--tracks-folder FOLDER] [--mistake-families FILE] [--starter-decks FILE]\n" +
+  "       [--build-date YYYY-MM-DD]" +
+  " [--built-at YYYY-MM-DDTHH:MM:SSZ]";
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const MOMENT_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
 
@@ -56,6 +62,8 @@ interface BuildCommand {
   readonly tracksFolder: string | undefined;
   /** undefined: no mistake families. */
   readonly mistakeFamiliesPath: string | undefined;
+  /** undefined: no starter decks. */
+  readonly starterDecksPath: string | undefined;
   readonly buildDate: string | undefined;
   readonly builtAt: string | undefined;
 }
@@ -102,6 +110,7 @@ function parsedBuildCommand(argumentTexts: readonly string[]): BuildCommand | un
         "start-new-calendar": { type: "boolean" },
         "tracks-folder": { type: "string" },
         "mistake-families": { type: "string" },
+        "starter-decks": { type: "string" },
         "build-date": { type: "string" },
         "built-at": { type: "string" },
       },
@@ -128,6 +137,7 @@ function parsedBuildCommand(argumentTexts: readonly string[]): BuildCommand | un
     previousCataloguePath: values["previous-catalogue"],
     tracksFolder: values["tracks-folder"],
     mistakeFamiliesPath: values["mistake-families"],
+    starterDecksPath: values["starter-decks"],
     buildDate: values["build-date"],
     builtAt: values["built-at"],
   };
@@ -201,7 +211,16 @@ async function runBuild(command: BuildCommand, printLine: PrintLine): Promise<vo
     tracks,
     mistakeFamilies,
   );
-  writeSite(command.outputFolder, catalogue, publishedVersions, conceptFigureCopies);
+  const starterDecks =
+    command.starterDecksPath === undefined
+      ? undefined
+      : readStarterDecksFile(command.starterDecksPath, publishedReactionSlugs);
+  writeSite(
+    command.outputFolder,
+    starterDecks === undefined ? catalogue : { ...catalogue, starterDecks },
+    publishedVersions,
+    conceptFigureCopies,
+  );
 }
 
 /** Run one command; returns the exit status. */

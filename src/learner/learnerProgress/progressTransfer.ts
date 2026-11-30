@@ -5,11 +5,13 @@
  * Import checks the file against schema/progress.schema.json and merges it into the progress in
  * the browser: runs are added unless one with the same ref and start time is there; a daily result
  * is added for a date that has none (the browser's own result wins); settings are kept; the weekly
- * return ping's attempted weeks merge as one learner's (attemptedWeeks.mergedAttemptedWeeks). A
- * file that is not valid progress changes nothing.
+ * return ping's attempted weeks merge as one learner's (attemptedWeeks.mergedAttemptedWeeks);
+ * decks merge by deckId, the later updatedAt winning (SPEC §5, "Decks"). A file that is not valid
+ * progress changes nothing.
  */
 import {
   DAILY_IN_PROGRESS_STORAGE_KEY,
+  type Deck,
   type LearnerProgress,
   PROGRESS_STORAGE_KEY,
   type ProgressStorage,
@@ -41,6 +43,27 @@ export function exportText(progress: LearnerProgress): string {
   return `${JSON.stringify(progress, null, EXPORT_INDENT)}\n`;
 }
 
+/**
+ * Both sides' decks by deckId, the later updatedAt winning (the current one on a tie): the
+ * current decks in their order, then the imported ones that are new. undefined when neither has
+ * any.
+ */
+function mergedDecks(
+  currentDecks: readonly Deck[] | undefined,
+  importedDecks: readonly Deck[] | undefined,
+): Deck[] | undefined {
+  if (currentDecks === undefined && importedDecks === undefined) {
+    return undefined;
+  }
+  const idToImported = new Map((importedDecks ?? []).map((deck) => [deck.deckId, deck]));
+  const kept = (currentDecks ?? []).map((deck) => {
+    const imported = idToImported.get(deck.deckId);
+    return imported !== undefined && imported.updatedAt > deck.updatedAt ? imported : deck;
+  });
+  const knownIds = new Set(kept.map((deck) => deck.deckId));
+  return [...kept, ...(importedDecks ?? []).filter((deck) => !knownIds.has(deck.deckId))];
+}
+
 export function importProgress(current: LearnerProgress, fileText: string): ImportOutcome {
   const imported = progressFromText(fileText);
   if (imported === null) {
@@ -56,9 +79,11 @@ export function importProgress(current: LearnerProgress, fileText: string): Impo
   const newDates = Object.entries(imported.dateToDailyResult).filter(
     ([localDate]) => !Object.hasOwn(current.dateToDailyResult, localDate),
   );
+  const decks = mergedDecks(current.decks, imported.decks);
   const mergedWithoutWeeks: LearnerProgress = {
     ...newRuns.reduce(withRun, current),
     dateToDailyResult: { ...current.dateToDailyResult, ...Object.fromEntries(newDates) },
+    ...(decks === undefined ? {} : { decks }),
   };
   return {
     importOutcome: "merged",
