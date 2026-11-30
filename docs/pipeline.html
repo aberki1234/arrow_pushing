@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArrowPush — planned pipeline</title>
+<style>
+/* One reading column: a value × complexity grid, then the to-do list by phase. Colours are the learner site's tokens. */
+:root {
+  --bg: #f7f5f0; --surface: #ffffff; --ink: #1d2433; --muted: #5d667a; --line: #e2ded3;
+  --accent: #5b4bdb; --accent-ink: #ffffff; --accent-soft: #ece9ff;
+  --good: #1b8f5a; --good-soft: #dcf4e7; --warn: #a76b00; --warn-soft: #fff0c7; --bad: #cf3a54; --bad-soft: #fde3e8;
+  --cell: #f1eee7; --cell-hot: #e6e2fb;
+  --display: ui-rounded, "Segoe UI", system-ui, sans-serif;
+  --body: ui-rounded, "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12141c; --surface: #1b1e2a; --ink: #eceef6; --muted: #a0a8bd; --line: #2e3345;
+  --accent: #8c80ff; --accent-ink: #12141c; --accent-soft: #2a2755;
+  --good: #4cd08e; --good-soft: #15332a; --warn: #f1b73e; --warn-soft: #3a2f10; --bad: #ff7189; --bad-soft: #3d1b24;
+  --cell: #191c27; --cell-hot: #25234a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12141c; --surface: #1b1e2a; --ink: #eceef6; --muted: #a0a8bd; --line: #2e3345;
+  --accent: #8c80ff; --accent-ink: #12141c; --accent-soft: #2a2755;
+  --good: #4cd08e; --good-soft: #15332a; --warn: #f1b73e; --warn-soft: #3a2f10; --bad: #ff7189; --bad-soft: #3d1b24;
+  --cell: #191c27; --cell-hot: #25234a; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 44px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.1; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.05rem; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); font-weight: 600; }
+header { display: grid; gap: 14px; }
+header .brand { display: flex; align-items: center; gap: 10px; }
+header .brand svg { flex: none; }
+.lede { color: var(--muted); font-size: 1.05rem; }
+section { display: grid; gap: 16px; }
+.note { font-size: 0.88rem; color: var(--muted); }
+
+/* key */
+.key { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.85rem; color: var(--muted); }
+.key span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* status pills */
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.03em;
+  padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.pill.agreed { background: var(--good-soft); color: var(--good); }
+.pill.new { background: var(--accent-soft); color: var(--accent); }
+.pill.deferred { background: var(--warn-soft); color: var(--warn); }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.dot.agreed { background: var(--good); } .dot.new { background: var(--accent); } .dot.deferred { background: var(--warn); }
+
+/* matrix */
+.matrix-scroll { overflow-x: auto; }
+.matrix { display: grid; grid-template-columns: 34px repeat(5, minmax(118px, 1fr)); gap: 4px; min-width: 660px; }
+.matrix .ylab, .matrix .xlab { font-size: 0.75rem; color: var(--muted); display: flex; align-items: center; justify-content: center;
+  font-variant-numeric: tabular-nums; }
+.matrix .xlab { padding-top: 4px; }
+.matrix .axis-y { grid-column: 1; writing-mode: vertical-rl; transform: rotate(180deg); }
+.cell { background: var(--cell); border-radius: 6px; min-height: 76px; padding: 6px; display: flex; flex-wrap: wrap;
+  align-content: flex-start; gap: 4px; }
+.cell.hot { background: var(--cell-hot); }
+.chip { font: inherit; font-size: 0.76rem; line-height: 1.25; text-align: left; border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); border-radius: 5px; padding: 3px 6px; cursor: pointer; display: inline-flex; gap: 5px; align-items: baseline; }
+.chip b { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); font-weight: 500; }
+.chip.agreed { border-left: 3px solid var(--good); } .chip.new { border-left: 3px solid var(--accent); } .chip.deferred { border-left: 3px solid var(--warn); }
+.chip:hover, .chip:focus-visible { border-color: var(--accent); outline: none; }
+.axis-row { display: grid; grid-template-columns: 34px 1fr; min-width: 660px; }
+.axis-row div:last-child { text-align: center; font-size: 0.78rem; color: var(--muted); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+.quad-legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; font-size: 0.86rem; }
+.quad-legend div { display: grid; gap: 2px; }
+.quad-legend strong { font-family: var(--display); }
+
+/* order */
+.order { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; counter-reset: phase; }
+.phase { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 8px; align-content: start; }
+.phase h3 { display: flex; gap: 8px; align-items: baseline; }
+.phase h3 span { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); }
+.phase ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; font-size: 0.9rem; }
+.phase .metric { font-size: 0.82rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; }
+
+/* controls */
+.controls { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; background: var(--surface); }
+.seg button { font: inherit; font-size: 0.84rem; border: 0; background: transparent; color: var(--ink); padding: 6px 12px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.controls label { font-size: 0.8rem; color: var(--muted); margin-right: 8px; }
+
+/* list */
+.list { display: grid; gap: 10px; }
+.item { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px; gap: 10px 24px; scroll-margin-top: 16px; }
+.item.flash { outline: 2px solid var(--accent); outline-offset: 2px; }
+.item .head { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: baseline; }
+.item .num { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+.item .body { display: grid; gap: 8px; min-width: 0; }
+.item .why { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 4px 12px; font-size: 0.9rem; }
+.item .why dt { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; padding-top: 2px; }
+.item .why dd { margin: 0; }
+.scores { display: grid; gap: 10px; align-content: start; }
+.score { display: grid; gap: 4px; }
+.score .lab { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.score .lab strong { color: var(--ink); font-weight: 600; }
+.bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
+.bar i { height: 7px; border-radius: 2px; background: var(--line); }
+.bar.v i.on { background: var(--good); }
+.bar.c i.on { background: var(--bad); }
+.dep { font-size: 0.82rem; color: var(--muted); }
+@media (max-width: 640px) {
+  .item { grid-template-columns: minmax(0, 1fr); }
+  .item .why { grid-template-columns: minmax(0, 1fr); }
+  .item .why dd { margin-bottom: 6px; }
+}
+@media (prefers-reduced-motion: no-preference) { .item { transition: outline-color .3s; } }
+.group { display: grid; gap: 10px; }
+.group + .group { margin-top: 18px; }
+.group-head { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.group-head .metric { font-size: 0.84rem; color: var(--muted); }
+.item .head input { width: 17px; height: 17px; margin: 0; accent-color: var(--good); align-self: center; }
+.item.done { opacity: 0.6; }
+.item.done h3 { text-decoration: line-through; }
+code { font-family: var(--mono); font-size: 0.88em; background: var(--accent-soft); border-radius: 4px; padding: 1px 5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="var(--accent)"/><path d="M9 23 C 9 11, 23 9, 25 17" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/><path d="M20.5 15.5 L 25.6 18.6 L 27 12.8 Z" fill="var(--accent-ink)"/></svg>
+      <span class="eyebrow">ArrowPush · planned pipeline · drafted 2026-11-30</span>
+    </div>
+    <h1>Planned pipeline</h1>
+    <p class="lede">Candidate work as a to-do list, scored for how much it should help retention and sharing against how hard it is to build and keep supplied with content. The scores are judgement calls to argue with, not measurements.</p>
+    <p class="note">These are not agreed decisions. An item moves into the spec (<code>SPEC.md</code> and <code>spec.html</code>) once the owner agrees it, and is ticked here when built. The assistant's copy is <code>pipeline.md</code>; keep both in sync. The order differs from the agreed "Next work" in the curriculum roadmap: it puts organisation and sharing first.</p>
+    <div class="key">
+      <span><i class="dot agreed"></i> Agreed in the spec, not yet built</span>
+      <span><i class="dot new"></i> New (not in the spec)</span>
+      <span><i class="dot deferred"></i> Deferred in the spec</span>
+    </div>
+  </header>
+
+  <section>
+    <div>
+      <div class="eyebrow">Overview</div>
+      <h2>Value against complexity</h2>
+    </div>
+    <p class="note"><strong>Value</strong> (1–5): the expected effect on week-1 return, the long-run cohort plateau, and how often learners send the site to someone else. <strong>Complexity</strong> (1–5): engineering plus ongoing authoring, including new chemistry models the validator would need. Select an item to jump to it in the list.</p>
+    <div class="matrix-scroll">
+      <div class="matrix" id="matrix" role="grid" aria-label="Items placed by value and complexity"></div>
+      <div class="axis-row"><div></div><div>Complexity →</div></div>
+    </div>
+    <div class="quad-legend">
+      <div><strong>Top left: do first</strong><span class="note">High value, low complexity. Mostly organisation, sharing and measurement.</span></div>
+      <div><strong>Top right: big bets</strong><span class="note">High value, but needs a real build or a new model. Plan them, bank content first.</span></div>
+      <div><strong>Bottom left: fill-ins</strong><span class="note">Cheap and useful, but they won't move retention on their own.</span></div>
+      <div><strong>Bottom right: hold</strong><span class="note">Expensive for what they return now. Revisit when the numbers say so.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div>
+      <div class="eyebrow">To do</div>
+      <h2>The pipeline</h2>
+    </div>
+    <div class="controls">
+      <div><label id="sort-l">Sort</label><span class="seg" role="group" aria-labelledby="sort-l" id="sort">
+        <button type="button" data-v="order" aria-pressed="true">By phase</button>
+        <button type="button" data-v="value" aria-pressed="false">Value</button>
+        <button type="button" data-v="ease" aria-pressed="false">Least effort</button>
+      </span></div>
+      <div><label id="filt-l">Show</label><span class="seg" role="group" aria-labelledby="filt-l" id="filter">
+        <button type="button" data-v="all" aria-pressed="true">All</button>
+        <button type="button" data-v="open" aria-pressed="false">Not done</button>
+        <button type="button" data-v="new" aria-pressed="false">New</button>
+        <button type="button" data-v="agreed" aria-pressed="false">Agreed</button>
+        <button type="button" data-v="deferred" aria-pressed="false">Deferred</button>
+      </span></div>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section>
+    <div>
+      <div class="eyebrow">Notes</div>
+      <h2>Things to settle</h2>
+    </div>
+    <ul class="note" style="margin:0;padding-left:18px;display:grid;gap:6px;max-width:72ch">
+      <li><strong>Hidden outcome in the challenge</strong> is already how the engine works: the product is never shown before a run in any mode. The real cost is authoring accepted alternative routes, since a graduate learner with only the conditions will draw more reasonable alternatives.</li>
+      <li><strong>Decks versus Learn versus Review stacks:</strong> three ways to organise content can confuse. Keep decks as "your own list or your course's list", and let Review's "Only review" chips narrow to a deck.</li>
+      <li><strong>The shared-link counter</strong> adds a field to the agreed weekly return ping, so it needs a decision and a privacy note update.</li>
+      <li><strong>The daily share</strong> reverses the 2026-11-26 removal of the emoji share line. The suggestion is a plain line and a link, not the emoji grid.</li>
+      <li><strong>Small numbers:</strong> any rate with fewer than 20 devices behind it is noise (about ±20 points). Until cohorts are bigger, watching a few students use the site tells more.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div>
+      <div class="eyebrow">Reference</div>
+      <h2>Healthy retention</h2>
+    </div>
+    <p class="note">From the Weekly return page: cohort week 1 healthy at 25–35% (strong 40%+); week 4 at 15–20%; weeks 8–12 should <strong>flatten</strong> at 10% or more rather than keep falling; weekly return rate healthy at 50–60% (strong 70%+); quick ratio ((new + returning after a gap) ÷ lost) above 1. Compare cohorts from the same point in the university year.</p>
+  </section>
+</div>
+
+<script>
+// Tick an item by setting done: true here and its box in pipeline.md.
+const ITEMS = [
+  { id: "onboarding", phase: 1, done: false, name: "Guided first session", short: "First session", status: "new", v: 4, c: 1,
+    what: "A \"Start here\" path for a first visit: three or four short reactions picked by level, ending on a visible result and a suggested deck or track to continue with.",
+    value: "Week-1 return depends on whether the first visit ends with a sense of progress. Today a new visitor faces 251 reactions, 29 tracks and the daily at once.",
+    cost: "A page and a choice of reactions; the engine and modes already exist.",
+    dep: "None. Pairs well with decks." },
+  { id: "decks", phase: 1, done: false, name: "Custom decks with share links", short: "Decks + links", status: "new", v: 5, c: 2,
+    what: "Pick reactions into a named deck (from Practice, a track or a search); practise only that deck, with \"7 of 12 mastered\" progress. The deck is encoded in the link, so sending it needs no server or account.",
+    value: "Turns a daunting library into a goal with an end, and gives learners something to send: \"the CHEM2001 week 5 mechanisms\". A lecturer or TA posting one deck can bring a whole class.",
+    cost: "Selection UI, deck storage in progress, a link format, a deck page. Mastery, filters and practise runs are reused.",
+    dep: "None. Review stacks could later narrow to a deck." },
+  { id: "sharebtn", phase: 1, done: false, name: "Share button on every reaction", short: "Share button", status: "new", v: 4, c: 1,
+    what: "A Share button on the step screen, there during a run and on the finished view, that copies the reaction's link to the clipboard and says \"Link copied\".",
+    value: "The simplest way to make sharing a habit: one tap at the moment a learner finds a reaction interesting or hard. It is the basic action that decks, link previews and the daily result build on.",
+    cost: "One button using the clipboard, with a fallback that selects the link text. On the daily, the link should go to today's daily, not to the reaction, so the hidden name isn't given away.",
+    dep: "None. Link previews make the copied link look better when pasted." },
+  { id: "pingref", phase: 1, done: false, name: "Shared-link counter in the weekly ping", short: "Share counter", status: "new", v: 3, c: 1,
+    what: "One more aggregate field on a device's first ping: whether it first arrived through a shared deck or reaction link.",
+    value: "Without it there is no telling whether sharing works, or which initiative caused growth. It keeps the ping's no-identifier design.",
+    cost: "A flag in progress, one field in the ping, one column on the Weekly return page, a line in the privacy note.",
+    dep: "Changes an agreed design (the weekly return ping): needs the owner's decision." },
+  { id: "coursedecks", phase: 1, done: false, name: "Course and textbook decks", short: "Course decks", status: "new", v: 4, c: 2,
+    what: "Ready-made decks matched to common course structures and textbook chapters (for example, by Clayden chapter), listed on a Decks page.",
+    value: "Students search for help with their course, not with \"named reactions\". Course-shaped decks are what lecturers link from a unit page.",
+    cost: "Mostly content: mapping existing reactions to chapters. Little code once decks exist.",
+    dep: "Custom decks." },
+  { id: "conditions", phase: 1, done: false, name: "Conditions shown prominently", short: "Conditions", status: "agreed", v: 3, c: 1,
+    what: "The step screen shows the conditions beside the reaction at reading size (SPEC §3).",
+    value: "Every track gains, and the challenge format (conditions given, outcome hidden) relies on the conditions being read first.",
+    cost: "A layout change on the step screen.",
+    dep: "None. Before the challenge." },
+  { id: "challenge", phase: 2, done: false, name: "Weekly synthesis challenge", short: "Weekly challenge", status: "agreed", v: 5, c: 4,
+    what: "The agreed Challenge tab: one graduate problem a week, as a synthesis route map or a mechanism puzzle week, with daily scoring, a debrief and an archive.",
+    value: "A weekly cadence matches the \"active week\" in the return metric exactly, and synthesis \"problem of the week\" is already a tradition in research groups, so it gets passed around.",
+    cost: "Route map, debrief, weekly calendar and archive in the site; a problem authored every week for ever, with accepted alternative routes. Bank 8–12 weeks before launch.",
+    dep: "Conditions shown prominently. Transition metals by year two." },
+  { id: "preview", phase: 2, done: false, name: "Link previews for shared reactions and decks", short: "Link previews", status: "new", v: 4, c: 3,
+    what: "A shared reaction or deck link shows the starting structure and the title when pasted into a chat, through a static page per reaction with preview tags and a pre-rendered image.",
+    value: "Shared links get tapped far more often when they show something. A structure with \"Can you push the arrows?\" invites a try.",
+    cost: "Build-time pages and images for 251 reactions; deck links need a generic image, because a deck in the link isn't known at build time.",
+    dep: "Share button; decks (for deck links)." },
+  { id: "dailyshare", phase: 2, done: false, name: "A shareable daily result", short: "Daily share", status: "new", v: 3, c: 1,
+    what: "The Share button on the finished daily copies a plain line with the score (\"ArrowPush daily, 30 Nov: 7 / 9\") as well as the link, no emoji grid.",
+    value: "The daily is the site's most game-like mode; a low-key share brings friends in to try the same puzzle.",
+    cost: "One button and a line of text.",
+    dep: "Share button. Reverses the 2026-11-26 removal of the share line: needs the owner's decision." },
+  { id: "stereo", phase: 3, done: false, name: "Stereo questions on published reactions", short: "Stereo questions", status: "agreed", v: 2, c: 2,
+    what: "Add stereo questions reaction by reaction, then the X1 track (agreed Next work, item 1).",
+    value: "Depth and correctness for learners who already use the site; little effect on return or sharing.",
+    cost: "The validator is done (28 Nov); the cost is authoring across 14 tracks.",
+    dep: "None." },
+  { id: "concepts", phase: 3, done: false, name: "Concepts strand (X1–X4)", short: "Concepts", status: "agreed", v: 3, c: 3,
+    what: "Cross-cutting tracks: stereochemistry, conditions, disconnections and similar.",
+    value: "Fills the gap between knowing reactions and reasoning about them, which is what exams test.",
+    cost: "Four new tracks of content.",
+    dep: "Stereo questions (X1), conditions (X2)." },
+  { id: "set", phase: 3, done: false, name: "Single-electron transfer", short: "Electron transfer", status: "agreed", v: 2, c: 3,
+    what: "An electron as a reagent (Na/NH₃, Li, SmI₂, DDQ): radical anions and SET steps drawn with fish-hooks.",
+    value: "Completes Birch, SmI₂ and PMB removal in C5 and A7. Worth doing, but it won't change retention.",
+    cost: "Extends the state model and arrow application with electrons as reagents.",
+    dep: "None." },
+  { id: "tm", phase: 3, done: false, name: "Transition metal catalysis", short: "Transition metals", status: "agreed", v: 4, c: 5,
+    what: "Pd, Cu, Ru, Rh, Ni and more, with an electron-counting model so oxidative addition, migratory insertion and reductive elimination can be drawn and checked.",
+    value: "Reaches graduate students and organometallics courses, opens C3–C5, A4, A7 and A9, and keeps the challenge supplied after its main-group year. Interactive arrow-pushing for catalytic cycles is rare.",
+    cost: "A new chemistry model (oxidation state, d-electron count, 16/18 electrons, hapticity, ligand exchange). Textbooks draw these steps inconsistently with curved arrows, so deciding what counts as correct is itself design work.",
+    dep: "Single-electron transfer first, per the curriculum." },
+  { id: "pwa", phase: 4, done: false, name: "Installable app", short: "Install", status: "new", v: 2, c: 2,
+    what: "A web app manifest and an offline cache so the site can be added to a phone's home screen.",
+    value: "A home-screen icon helps daily-puzzle habits a little. Most of the return value comes from content, not this.",
+    cost: "A manifest and a service worker for the static site.",
+    dep: "None." },
+  { id: "excited", phase: 4, done: false, name: "Excited states", short: "Excited states", status: "agreed", v: 2, c: 3,
+    what: "hν as a step: an excited state or triplet diradical drawn as a state (A8).",
+    value: "Photochemistry is a small part of most courses.",
+    cost: "New state kinds in the model and drawing.",
+    dep: "None." },
+  { id: "whole", phase: 4, done: false, name: "Whole-mechanism mode", short: "Whole mechanism", status: "deferred", v: 3, c: 4,
+    what: "Draw the arrows for several steps at once before checking, or join reactions into one run.",
+    value: "Closer to exam conditions for advanced learners; the step-by-step mode already serves most needs.",
+    cost: "Validation across multiple steps without intermediate feedback; new feedback design.",
+    dep: "None." },
+  { id: "accounts", phase: 4, done: false, name: "Learner accounts and sync", short: "Accounts", status: "deferred", v: 2, c: 5,
+    what: "Sign-in so progress follows a learner across devices; leaderboards would build on it.",
+    value: "Fixes the phone-plus-laptop double count, but works against the no-cookie, no-banner design, and sign-up friction lowers first-visit conversion.",
+    cost: "Server-side progress, auth for learners, privacy and deletion, consent.",
+    dep: "Export and import already cover moving devices." }
+];
+
+const PHASES = {
+  1: { name: "Phase 1 — Make it shareable and less daunting", metric: "Watch: cohort week 1, and the size of new cohorts." },
+  2: { name: "Phase 2 — Give people a reason to come back weekly", metric: "Watch: weekly return rate; the plateau at weeks 8–12." },
+  3: { name: "Phase 3 — Widen the chemistry", metric: "Watch: new cohorts from graduate students; keeping the challenge supplied in year two." },
+  4: { name: "Later — not scheduled", metric: "" }
+};
+ITEMS.forEach((i, k) => { i.n = k + 1; });
+let sortBy = "order", filter = "all";
+
+function bars(score, kind) {
+  return `<div class="bar ${kind}" aria-hidden="true">${[1,2,3,4,5].map(k => `<i class="${k <= score ? "on" : ""}"></i>`).join("")}</div>`;
+}
+const statusLabel = { agreed: "Agreed", new: "New", deferred: "Deferred" };
+
+function renderMatrix() {
+  const m = document.getElementById("matrix");
+  let html = "";
+  for (let v = 5; v >= 1; v--) {
+    html += `<div class="ylab">${v}</div>`;
+    for (let c = 1; c <= 5; c++) {
+      const here = ITEMS.filter(i => i.v === v && i.c === c);
+      const hot = v >= 4 && c <= 2;
+      html += `<div class="cell${hot ? " hot" : ""}" role="gridcell" aria-label="Value ${v}, complexity ${c}">` +
+        here.map(i => `<button type="button" class="chip ${i.status}" data-go="${i.id}" title="${i.name}"><b>${i.n}</b>${i.done ? "✓ " : ""}${i.short}</button>`).join("") + `</div>`;
+    }
+  }
+  html += `<div class="ylab" style="font-weight:600;letter-spacing:.05em">V↑</div>` + [1,2,3,4,5].map(c => `<div class="xlab">${c}</div>`).join("");
+  m.innerHTML = html;
+}
+
+function card(i) {
+  return `
+    <article class="item${i.done ? " done" : ""}" id="it-${i.id}">
+      <div class="body">
+        <div class="head"><input type="checkbox" disabled ${i.done ? "checked" : ""} aria-label="${i.done ? "Done" : "Not done"}"><span class="num">#${i.n}</span><h3>${i.name}</h3><span class="pill ${i.status}">${statusLabel[i.status]}</span></div>
+        <p>${i.what}</p>
+        <dl class="why">
+          <dt>Value</dt><dd>${i.value}</dd>
+          <dt>Complexity</dt><dd>${i.cost}</dd>
+        </dl>
+        <div class="dep">Depends on: ${i.dep}</div>
+      </div>
+      <div class="scores">
+        <div class="score"><div class="lab"><span>Value</span><strong>${i.v} / 5</strong></div>${bars(i.v, "v")}</div>
+        <div class="score"><div class="lab"><span>Complexity</span><strong>${i.c} / 5</strong></div>${bars(i.c, "c")}</div>
+      </div>
+    </article>`;
+}
+
+function renderList() {
+  const rows = ITEMS.filter(i => filter === "all" || (filter === "open" ? !i.done : i.status === filter));
+  const list = document.getElementById("list");
+  if (!rows.length) { list.innerHTML = `<p class="note">Nothing in this group.</p>`; return; }
+  if (sortBy === "order") {
+    list.innerHTML = Object.keys(PHASES).map(p => {
+      const inPhase = rows.filter(i => i.phase === Number(p));
+      if (!inPhase.length) return "";
+      const done = inPhase.filter(i => i.done).length;
+      return `<div class="group"><div class="group-head"><h3>${PHASES[p].name}</h3><span class="metric">${done} of ${inPhase.length} done${PHASES[p].metric ? " · " + PHASES[p].metric : ""}</span></div>${inPhase.map(card).join("")}</div>`;
+    }).join("");
+    return;
+  }
+  const sorted = rows.slice().sort((a, b) =>
+    sortBy === "value" ? (b.v - a.v) || (a.c - b.c) || (a.n - b.n)
+    : (a.c - b.c) || (b.v - a.v) || (a.n - b.n));
+  list.innerHTML = sorted.map(card).join("");
+}
+
+function seg(id, set) {
+  const el = document.getElementById(id);
+  el.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    el.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    set(b.dataset.v); renderList();
+  });
+}
+seg("sort", v => { sortBy = v; });
+seg("filter", v => { filter = v; });
+
+document.getElementById("matrix").addEventListener("click", e => {
+  const b = e.target.closest("[data-go]"); if (!b) return;
+  let el = document.getElementById("it-" + b.dataset.go);
+  if (!el) { filter = "all"; document.querySelectorAll("#filter button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.v === "all"))); renderList(); el = document.getElementById("it-" + b.dataset.go); }
+  el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1400);
+});
+
+renderMatrix();
+renderList();
+</script>
+</body>
+</html>
