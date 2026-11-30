@@ -203,6 +203,8 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--accent-sof
       <li><strong>Decks versus Learn versus Review stacks:</strong> three ways to organise content can confuse. Keep decks as "your own list or your course's list", and let Review's "Only review" chips narrow to a deck.</li>
       <li><strong>The shared-link counter</strong>: decided 30 Nov and in the spec. It goes on every ping, and any shared link opened before a device's first check counts. The privacy note says so.</li>
       <li><strong>The daily share</strong> reverses the 2026-11-26 removal of the emoji share line. The suggestion is a plain line and a link, not the emoji grid.</li>
+      <li><strong>The Short and the daily:</strong> a Short must not give away the day’s daily. The suggestion: each Short walks through <em>yesterday’s</em> daily (already revealed) and ends on today’s starting material and conditions as a teaser, linking to the daily. The alternative is a different reaction shown only up to its first step, linking to that reaction.</li>
+      <li><strong>The arrival field:</strong> the ping’s true/false shared-link flag would become a first-arrival kind (shared link, Short, other): whichever mark the device opened first before its first check.</li>
       <li><strong>Small numbers:</strong> any rate with fewer than 20 devices behind it is noise (about ±20 points). Until cohorts are bigger, watching a few students use the site tells more.</li>
     </ul>
   </section>
@@ -236,6 +238,22 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--accent-sof
       </tbody>
     </table></div>
     <p class="note">At 0.1 a week, ten active learners bring in one new learner each week; with week-1 retention at 30%, sharing adds steadily to the base without being viral (that would need each learner to bring in more than one over their whole time on the site). It understates sharing: a link opened by someone who already uses the site, or opened without an attempt, does not count.</p>
+    <h3>Audience model</h3>
+    <p class="note">Let <strong>g</strong> be new learners through a shared link per active learner per week, and <strong>L</strong> the average number of active weeks per new learner (the area under the cohort retention curve: weeks 0, 1, 2, … added up). Each learner then brings in, over their time on the site, <strong>R = g × L</strong> new learners.</p>
+    <ul class="note" style="margin:0;padding-left:18px;display:grid;gap:6px;max-width:72ch">
+      <li><strong>R ≥ 1:</strong> the audience sustains itself with no outside inflow. Retention and sharing trade one for one.</li>
+      <li><strong>R &lt; 1</strong> (now): with an outside inflow of I new learners a week (search, lecturers, Shorts) it settles at I ÷ (1 − R) new learners a week, and <strong>active ≈ I × L ÷ (1 − R)</strong>. L counts twice, so better retention pays whatever the inflow.</li>
+      <li><strong>Reading R:</strong> at steady state the “Share of new” column estimates R directly. While the audience grows fast it reads low.</li>
+    </ul>
+    <div class="table-scroll"><table class="targets">
+      <thead><tr><th>Tail after week 12 (at the retention targets)</th><th>L, active weeks per learner</th><th>g for R = 1</th><th>R at g = 0.1</th></tr></thead>
+      <tbody>
+        <tr><td>None (stops at week 12)</td><td>about 2.9</td><td>0.35</td><td class="target">0.29</td></tr>
+        <tr><td>10% kept to week 26 (a semester)</td><td>about 4.3</td><td>0.23</td><td class="target">0.43</td></tr>
+        <tr><td>10% kept to week 52 (a year)</td><td>about 6.9</td><td>0.15</td><td class="target">0.69</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">So the targets are not self-sustaining: at g = 0.1 it would take L ≥ 10 (about 17% of each cohort active every week for a year). Plan on a steady outside inflow (#7, the daily Short) multiplied 1.4–3× by sharing, and work on retention regardless. The summer break cuts the tail, so judge R within one university year (the semester row). Shared links only: word of mouth by other means makes the true R higher.</p>
   </section>
 </div>
 
@@ -252,7 +270,7 @@ const ITEMS = [
     value: "Turns a daunting library into a goal with an end, and gives learners something to send: \"the CHEM2001 week 5 mechanisms\". A lecturer or TA posting one deck can bring a whole class.",
     cost: "Selection UI, deck storage in progress, a link format, a deck page. Mastery, filters and practise runs are reused.",
     dep: "None. Review stacks could later narrow to a deck." },
-  { id: "sharebtn", phase: 1, done: false, name: "Share button on every reaction", short: "Share button", status: "new", v: 4, c: 1,
+  { id: "sharebtn", phase: 1, done: true, name: "Share button on every reaction", short: "Share button", status: "new", v: 4, c: 1,
     what: "A Share button on the step screen, there during a run and on the finished view, that copies the reaction's link to the clipboard and says \"Link copied\".",
     value: "The simplest way to make sharing a habit: one tap at the moment a learner finds a reaction interesting or hard. It is the basic action that decks, link previews and the daily result build on.",
     cost: "One button using the clipboard, with a fallback that selects the link text. On the daily, the link should go to today's daily, not to the reaction, so the hidden name isn't given away.",
@@ -272,6 +290,11 @@ const ITEMS = [
     value: "Every track gains, and the challenge format (conditions given, outcome hidden) relies on the conditions being read first.",
     cost: "A layout change on the step screen.",
     dep: "None. Before the challenge." },
+  { id: "short", phase: 1, done: false, name: "Daily mechanism Short", short: "Daily Short", status: "new", v: 4, c: 2,
+    what: "A short vertical video each day (YouTube Shorts, TikTok, Reels): a mechanism shown step by step, the arrows appearing one step per beat, ending on “try it yourself” with a link to the site marked ?via=short.",
+    value: "Raises the outside inflow, which sets the audience’s size while each learner brings in fewer than one other (see the audience model under Targets): every arrival from a Short becomes about 1.4–3 learners once sharing is counted. Word of mouth alone is too slow at today’s numbers.",
+    cost: "Generated from the published reaction files, not made by hand: the site’s own drawing rendered frame by frame (a headless browser, then ffmpeg), one step per beat, with a caption and an optional voice-over (complexity 4 if hand-made). The daily calendar already picks a reaction each day. Ongoing: choosing, checking and posting, batched a week ahead. First step: a ?via=short arrival, so a Short’s inflow is counted apart from shared links.",
+    dep: "Shared-link counter (built). Turns the ping’s shared-link flag into an arrival kind: needs the owner’s decision." },
   { id: "challenge", phase: 2, done: false, name: "Weekly synthesis challenge", short: "Weekly challenge", status: "agreed", v: 5, c: 4,
     what: "The agreed Challenge tab: one graduate problem a week, as a synthesis route map or a mechanism puzzle week, with daily scoring, a debrief and an archive.",
     value: "A weekly cadence matches the \"active week\" in the return metric exactly, and synthesis \"problem of the week\" is already a tradition in research groups, so it gets passed around.",
