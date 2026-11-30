@@ -33,7 +33,7 @@
 </nav><main>
 <h1>Custom decks with share links <span class="tag">PIPELINE ITEM 2</span></h1>
 <p class="muted">The plan, 30 Nov 2026. The assistant's copy is <code>docs/custom-decks.md</code>.</p>
-<blockquote><b>Status: a proposal for your review. Not agreed.</b> Nothing here is in the spec yet; your answers to §9 decide what goes in. The prototype is on the throwaway branch <code>prototype/custom-decks</code> and is never merged (§2).</blockquote>
+<blockquote><b>Status: agreed 30 Nov 2026.</b> Your answers to §9 are recorded below and in the spec (§1 and §5, Decks). Where this page and the spec differ, the spec wins. The prototype is on the throwaway branch <code>prototype/custom-decks</code> and is never merged (§2).</blockquote>
 
 <h2 id="s1">1. What it adds</h2>
 <p>A <b>deck</b> is the learner's own named list of reactions ("CHEM2001 week 5: enolates"), kept on their device. Practice gets a second view, <b>My decks</b>, beside the library. A deck page shows "7 of 12 mastered", a <b>Practise next</b> button and the reactions in the deck's order, like a problem set. While a reaction from a deck is played, the step screen offers <b>Back to deck</b>, and the finished view offers <b>Next in deck</b>. <b>Share</b> copies a link that holds the deck's name and its reactions, so sending a deck needs no server and no account. A lecturer can post one link for a whole class.</p>
@@ -140,5 +140,15 @@
 <li><b>Cap:</b> 60 reactions per deck, because of link length. Is that enough?</li>
 <li><b>Home:</b> should Home get a small "Continue your deck" card for the deck played last, like Continue learning? Recommended: yes, in build step 6.</li>
 <li><b>Later, not now:</b> narrowing Review to a deck (an "Only review" chip per deck); course and textbook decks (item 5), which would reuse the deck page and link format as ready-made decks.</li>
+</ol>
+<h3>Your answers (30 Nov)</h3>
+<ol>
+<li><b>Variant A</b>, with <b>a default set of decks</b> (starter decks) so it's clear what decks do: written in <code>content/starterDecks.json</code>, built into the catalogue, listed under “Starter decks” on My decks.</li>
+<li><b>Yes</b>: a shared or starter deck is saved by itself the first time you start one of its reactions.</li>
+<li><b>A deck keeps its own order.</b></li>
+<li><b>Yes</b>: “7 of 12 mastered · 9 practised”.</li>
+<li><b>Yes</b>: at most 60 reactions.</li>
+<li><b>No Home card</b>: Home is already busy.</li>
+<li>Not answered; stays “later”.</li>
 </ol>
 </main></div></body></html>

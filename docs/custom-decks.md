@@ -1,7 +1,7 @@
 # Custom decks with share links (pipeline item 2): plan
 
-> **Status: proposal, for the owner's review (2026-11-30). Not agreed.** Nothing here is in `docs/SPEC.md` yet; the
-> answers to §9 decide what goes in. Human copy: `docs/custom-decks.html`. Prototype: branch
+> **Status: agreed 2026-11-30** (the owner's answers to §9 are below; SPEC §1 and §5, "Decks"). Where this page and
+> the spec differ, the spec wins. Human copy: `docs/custom-decks.html`. Prototype: branch
 > `prototype/custom-decks` (throwaway, never merged; §2).
 
 ## 1. What it adds
@@ -159,3 +159,14 @@ About 4–6 working sessions; the complexity score of 2 holds.
    in step 6.
 7. **Later, not now:** Review narrowed to a deck (an "Only review" chip per deck); course and textbook decks (item 5)
    reuse the deck page and the link format as ready-made decks.
+
+### The owner's answers (2026-11-30)
+
+1. **Variant A**, with **a default set of decks** (starter decks) so it is clear what decks do: hand-written in
+   `content/starterDecks.json`, built into the catalogue, listed under "Starter decks" on My decks.
+2. **Yes:** a shared (or starter) deck is saved by itself the first time a reaction is started from it.
+3. **The deck keeps its own order.**
+4. **Yes:** "7 of 12 mastered · 9 practised".
+5. **Yes:** at most 60 reactions.
+6. **No Home card:** Home is already busy.
+7. Not answered; stays "later".

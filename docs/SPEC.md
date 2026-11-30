@@ -21,6 +21,8 @@ next state, with origin/verdict tracking.
     share grid per step: 🟩 first try / 🟨 retry or hint / 🟥 missed; tiles also carry glyphs (✓ ~ ✕), not colour alone.
     Seeded by date (no server needed).
   - **Practice:** untimed, unlimited attempts, free hints; filter by type/difficulty/status; search.
+    **Decks (owner, 2026-11-30; pipeline item 2):** Practice has a second view, **My decks**: the learner's own named,
+    ordered lists of reactions, practised one after another and sent to others as a link (§5, "Decks").
   - **Which reactions go in the daily puzzle (owner, 2026-11-26):** by default only a reaction in which some step forms
     or breaks a σ bond other than an acidic X–H (X = O, N, S, a halogen): a heavy-atom σ bond, a C–H, a B–H.
     Resonance drills and plain proton transfers are practice and Learn only (`dailyPuzzleEligible` false). Create
@@ -508,6 +510,45 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
     and above continue practising. **Progress** gained a **Tracks** section (each track's done / total and mastery,
     problem set by problem set), removed on 2026-11-26 at the owner's request: the Learn page shows the same. The
     only new stored field is the last problem set touched.
+- **Decks (owner, 2026-11-30; pipeline item 2; plan and prototype findings `docs/custom-decks.md`; terms in
+  `docs/schema-design.md` §0):** prototype **variant A** ("Two views"), with starter decks.
+  - **Practice has two views,** "All reactions | My decks" (tabs under the heading). All reactions is the library as
+    before. Routes: `#/practice/decks` (My decks), `#/practice/deck/<deckId>` (a deck), `#/practice/deck/<deckId>?add`
+    (the library in adding mode), `#/practice/deck/<deckId>/<slug>` (a reaction played from the deck),
+    `#/practice/deck?name=…&r=…` (a deck link).
+  - **A deck** is a name (at most 80 characters) and an ordered list of reaction slugs (at most **60**), stored in
+    progress as `decks` (`deckId`, `name`, `reactionSlugs`, `createdAt`, `updatedAt`); export and import carry it, and
+    import merges by `deckId`, the later `updatedAt` winning. Mastery, practised counts and Next in deck are worked
+    out from the runs, never stored. A deck always plays each reaction's latest version.
+  - **Order:** a deck keeps its own order (reordered with ↑ ↓ on the deck page). **Practise next** = the first
+    reaction in deck order not yet mastered ("Start" before any is practised).
+  - **Progress line:** "7 of 12 mastered · 9 practised" with a bar, on the deck card and the deck page.
+  - **My decks:** "Your decks" (cards with the progress line and Practise next, and New deck) and **Starter decks**
+    (below; see next item). Empty: "No decks yet" with a line on what a deck is for.
+  - **Making and editing:** a "＋ Deck" menu on every library card (tick decks, or name a new one); New deck opens
+    the library in **adding mode** ("Adding to X", ＋ Add / ✓ Added on each card, "Add all N shown", Done). The deck
+    page: Rename, ↑ ↓, Remove from deck, ＋ Add reactions, Share, Delete deck (confirmed: "Your progress on its
+    reactions stays"). "Save as deck" on a problem set copies its reactions in order; the finished view of a run
+    has "＋ Deck".
+  - **Playing from a deck:** ordinary practice runs (mode `practice`), counted everywhere. The step screen shows a
+    breadcrumb ("CHEM2001 week 5 · 2 of 12"); the finished view replaces the related reactions with **Next in
+    deck: …** (the next reaction after this one, wrapping, not yet mastered) or **Deck mastered ✓**, and a link back.
+  - **Deck link:** `?via=share#/practice/deck?name=<name>&r=<slug>,<slug>,…` (readable; slugs, not versions; order
+    as in `r`). The deck page's **Share** button copies it. No server: nothing is stored except on the opener's
+    device; the shared-link counter counts arrivals through it as any shared link. An unknown slug is listed as "no
+    longer on the site" and skipped; a malformed one is dropped; a link with no valid reaction says "This deck link
+    is empty or broken".
+  - **Opening a deck link** shows the deck page with "Shared with you" and Save to my decks. **The first time the
+    learner starts a reaction from it, it is saved to Your decks** by itself (the banner then says "Saved to your
+    decks"). A link whose name and reactions match a saved deck opens the saved deck.
+  - **Starter decks:** a few ready-made decks so it is clear what decks do, hand-written in
+    `content/starterDecks.json` (`schema/starterDecks.schema.json`: a slug, a name, a one-line description and the
+    reaction slugs), checked and copied into `catalogue.json` as `starterDecks` by the catalogue build (an unknown
+    reaction refuses the build). Shown under "Starter decks" on My decks for every learner; one opens like a deck link
+    and is saved to Your decks on its first play, where it can be changed. The assistant drafts them; the owner
+    revises them as content.
+  - **No Home card** for decks (owner, 2026-11-30: Home is busy enough).
+  - **Later:** Review narrowed to a deck; course and textbook decks (pipeline item 5) as more starter decks.
 - **Content format:** **one JSON file per reaction version** (schema: `docs/schema-design.md`). Per reaction: metadata, a graph of
   states (atom-mapped SMILES + coordinates, learner prompt, 3 hint tiers, misconceptions) joined by steps (canonical
   arrows, route preference, optional partial arrow sets, explanation), mechanism summary, version, author, licence.
