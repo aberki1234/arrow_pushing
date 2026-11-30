@@ -8,6 +8,8 @@ import type { ListedReactionFile } from "./reactionFileStoreInterface.js";
 import {
   changesRequestedBanner,
   createSections,
+  deleteDraftQuestion,
+  isDeletableDraft,
   openDraftsLine,
   publishedToImprove,
   queueLine,
@@ -106,6 +108,41 @@ describe("Your mechanisms and Improve a published one", () => {
     expect(changesRequestedBanner(two, "me")).toBe(
       "A reviewer asked for changes to 2 of your mechanisms",
     );
+  });
+});
+
+describe("deleting a draft", () => {
+  it("offers it on one's own unpublished versions only", () => {
+    const deletable = FILES.filter((file) => isDeletableDraft(file, "me")).map(
+      (file) => file.reactionSlug,
+    );
+    expect(deletable).toEqual(["pinacol", "radical", "sn2"]);
+    expect(
+      isDeletableDraft(listed({ reactionSlug: "theirs", newestAuthorUserId: "ml" }), "me"),
+    ).toBe(false);
+  });
+
+  it("offers it on every file of content/reactions/ (no user, no status)", () => {
+    const file: ListedReactionFile = {
+      fileName: "sn2-test.json",
+      reactionSlug: "sn2-test",
+      title: null,
+      creationProgress: null,
+    };
+    expect(isDeletableDraft(file, null)).toBe(true);
+    expect(deleteDraftQuestion(file)).toBe("Delete sn2-test.json? This cannot be undone.");
+  });
+
+  it("says what stays: the published version before it, and that it leaves review", () => {
+    expect(deleteDraftQuestion(listed({ reactionSlug: "pinacol" }))).toBe(
+      "Delete pinacol? This cannot be undone.",
+    );
+    expect(deleteDraftQuestion(listed({ reactionSlug: "sn2", newestReactionVersion: 3 }))).toBe(
+      "Delete version 3 of sn2? Version 2 stays published. This cannot be undone.",
+    );
+    expect(
+      deleteDraftQuestion(listed({ reactionSlug: "radical", newestSubmissionStatus: "submitted" })),
+    ).toBe("Delete radical? It leaves the review queue. This cannot be undone.");
   });
 });
 

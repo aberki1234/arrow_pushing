@@ -100,7 +100,25 @@ describe("saving and reading", () => {
   );
 
   it("refuses other methods", () => {
-    expect(request("DELETE", "/sn2-test.json").status).toBe(405);
+    expect(request("POST", "/sn2-test.json").status).toBe(405);
     expect(request("POST", "/").status).toBe(405);
+    expect(request("DELETE", "/").status).toBe(405);
+  });
+});
+
+describe("deleting", () => {
+  it("deletes the file, which is then not found", () => {
+    request("PUT", "/sn2-test.json", JSON.stringify(draft));
+    expect(request("DELETE", "/sn2-test.json")).toEqual({
+      status: 200,
+      body: { deletedFileName: "sn2-test.json" },
+    });
+    expect(existsSync(join(folder, "sn2-test.json"))).toBe(false);
+    expect(request("GET", "/sn2-test.json").status).toBe(404);
+  });
+
+  it("answers 404 for a file that is not there and refuses a bad name", () => {
+    expect(request("DELETE", "/missing.json").status).toBe(404);
+    expect(request("DELETE", "/../escape.json").status).toBe(400);
   });
 });

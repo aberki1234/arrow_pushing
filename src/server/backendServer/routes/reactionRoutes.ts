@@ -21,6 +21,9 @@
  *                                                     (409 draft-changed) unless the stored draft
  *                                                     is the one expected; answers the save and
  *                                                     its draftContentHash
+ *   DELETE /api/reactions/:slug/draft                 delete one's unpublished version
+ *                                                     (draftDeletion.ts); answers {reactionSlug,
+ *                                                     deletedReactionVersion, isReactionDeleted}
  *   POST /api/reactions/:slug/next-version            "Edit" (or "Suggest version n+1" of
  *                                                     someone else's): version n+1 as a draft
  *   POST /api/reactions/:slug/publish                 body {licenceAgreed: boolean}; answers the
@@ -34,6 +37,7 @@ import { type Context, Hono } from "hono";
 import type { ReactionDatabase } from "../../reactionDatabase/model/databaseTables.js";
 import { publishedVersionsForExport } from "../../reactionDatabase/transfer/publishedExport.js";
 import { saveDraftIfUnchanged } from "../../reactionDatabase/reactions/draftChangeCheck.js";
+import { deleteUnpublishedVersion } from "../../reactionDatabase/reactions/draftDeletion.js";
 import { publishDraft } from "../../reactionDatabase/reactions/publishing.js";
 import { ReactionDatabaseError } from "../../reactionDatabase/model/reactionDatabaseErrors.js";
 import {
@@ -85,7 +89,7 @@ function expectedDraftHash(context: Context): string | null | undefined {
   return ifMatch === undefined ? undefined : ifMatch.replace(/^"(.*)"$/, "$1");
 }
 
-/** Listing, reading, saving a draft and "Edit" (version n+1). */
+/** Listing and reading. */
 function addVersionRoutes(routes: Hono<ServerEnvironment>, database: ReactionDatabase): void {
   routes.get("/reactions", async (context) => {
     const listings = await listReactionsFor(database, context.get("signedInUser").userId);
@@ -111,7 +115,10 @@ function addVersionRoutes(routes: Hono<ServerEnvironment>, database: ReactionDat
       await readReactionVersionFor(database, userId, context.req.param("slug"), reactionVersion),
     );
   });
+}
 
+/** Saving or deleting a draft and "Edit" (version n+1). */
+function addDraftRoutes(routes: Hono<ServerEnvironment>, database: ReactionDatabase): void {
   routes.put("/reactions/:slug/draft", async (context) => {
     const reactionDocument = await jsonObjectBody(context);
     if (reactionDocument === undefined) {
@@ -123,6 +130,13 @@ function addVersionRoutes(routes: Hono<ServerEnvironment>, database: ReactionDat
     const { userId } = context.get("signedInUser");
     return context.json(
       await saveDraftIfUnchanged(database, reactionDocument, userId, expectedDraftHash(context)),
+    );
+  });
+
+  routes.delete("/reactions/:slug/draft", async (context) => {
+    const { userId } = context.get("signedInUser");
+    return context.json(
+      await deleteUnpublishedVersion(database, context.req.param("slug"), userId),
     );
   });
 
@@ -158,6 +172,7 @@ export function reactionRoutes(
   routes.use("/reactions", requireSignIn(authentication, dependencies.database));
   routes.use("/reactions/*", requireSignIn(authentication, dependencies.database));
   addVersionRoutes(routes, dependencies.database);
+  addDraftRoutes(routes, dependencies.database);
   addPublishRoute(routes, dependencies);
   return routes;
 }

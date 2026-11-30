@@ -97,6 +97,7 @@ it("refuses (403) every other route, even for the owner", async () => {
   for (const [method, path] of [
     ["POST", `/api/reactions/${SN2_SLUG}/publish`],
     ["POST", `/api/reactions/${SN2_SLUG}/next-version`],
+    ["DELETE", `/api/reactions/${SN2_SLUG}/draft`],
     ["POST", `/api/reactions/${SN2_SLUG}/submit`],
     ["GET", "/api/review-queue"],
     ["GET", "/api/users"],

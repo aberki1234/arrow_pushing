@@ -77,9 +77,9 @@ What each subfolder holds:
   and the Teaching checklist; `publishing/` Publish tasks, the progress line, suggestions, Play as learner;
   `review/` the reviewer's diff.
 - **reactionEditor** — `model/` editorSession, editorView, createView, fieldText, draftCreation, reviewView and the
-  store interfaces; `io/` the file-store and server adapters, contributorClient, batchPublishing, the lint worker,
-  fieldFocus; `workspaces/` the four stages, TeachingItemPane, CreateWorkspace, ReviewerNotes, SignInCard; `pages/`
-  CreateHome, ReviewQueue, ReviewScreen, UsersPage; `app/` EditorApp and the entry.
+  store interfaces; `io/` the file-store and server adapters, contributorClient, batchPublishing, draftDeleting, the
+  lint worker, fieldFocus; `workspaces/` the four stages, TeachingItemPane, CreateWorkspace, ReviewerNotes,
+  SignInCard; `pages/` CreateHome, ReviewQueue, ReviewScreen, UsersPage; `app/` EditorApp and the entry.
 - **learnerSite** — `model/` view models and routes; `components/` the tiles, cards, scheme, MoleculeCanvas,
   ArrowControls, StepActionBar, RunSummary; `io/` storage, loading, theme cookie; `workspaces/` StepPlay, StepScreen,
   CheckpointRun; `pages/` the routed pages; `app/` App, SiteHeader, the entry and `icons/` (favicon, apple-touch icon; Create keeps a copy in its own `app/icons/`).

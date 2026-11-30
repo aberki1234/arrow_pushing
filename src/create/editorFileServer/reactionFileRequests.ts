@@ -11,10 +11,11 @@
  * reactionEditing/publishing/creationProgress.ts)
  *   GET  /<name>.json   the parsed file; 404 if it is not there
  *   PUT  /<name>.json   save the body (a JSON object) as 2-space JSON; creates the folder
+ *   DELETE /<name>.json delete the file (Delete draft on Create's home); 404 if it is not there
  * A name is a slug ("sn2-test.json"), so no path can leave the folder (400 otherwise). Other
  * methods answer 405. Every answer is JSON; an error is {"error": message}.
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { creationProgress } from "../reactionEditing/publishing/creationProgress.js";
 import { isRecord } from "../../core/jsonValues/jsonValues.js";
@@ -85,6 +86,13 @@ function fileRequest(request: FileRequest, folder: string, fileName: string): Fi
     mkdirSync(folder, { recursive: true });
     writeFileSync(filePath, `${JSON.stringify(document, null, 2)}\n`, "utf-8");
     return answer(200, { savedFileName: fileName });
+  }
+  if (request.method === "DELETE") {
+    if (!existsSync(filePath)) {
+      return answer(404, { error: `no file ${fileName}` });
+    }
+    rmSync(filePath);
+    return answer(200, { deletedFileName: fileName });
   }
   return answer(405, { error: `${request.method} is not used here` });
 }
