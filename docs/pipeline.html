@@ -84,6 +84,20 @@ section { display: grid; gap: 16px; }
 .phase h3 span { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); }
 .phase ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; font-size: 0.9rem; }
 .phase .metric { font-size: 0.82rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; }
+.phase p { margin: 0; font-size: 0.9rem; }
+
+/* progress */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 6px; }
+.stat .big { font-family: var(--display); font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.stat .big small { font-size: 0.95rem; color: var(--muted); font-weight: 500; }
+.stat .lab { font-size: 0.8rem; color: var(--muted); }
+.meter { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--good); }
+.standing { margin: 0; padding-left: 18px; display: grid; gap: 6px; max-width: 76ch; font-size: 0.92rem; }
+.phase.now { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.phase ul.tick { list-style: none; padding-left: 0; }
+.phase .ask { font-size: 0.84rem; background: var(--warn-soft); color: var(--ink); border-radius: 6px; padding: 6px 8px; }
 
 /* controls */
 .controls { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; }
@@ -133,6 +147,22 @@ table.targets th { font-size: 0.75rem; text-transform: uppercase; letter-spacing
 table.targets tbody tr:last-child td { border-bottom: 0; }
 table.targets td.target { color: var(--accent); font-weight: 600; }
 .item.done h3 { text-decoration: line-through; }
+/* scoreboard */
+.board { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.reading { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; }
+.reading .name { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+.reading .val { font-family: var(--display); font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.reading .val small { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+.reading .detail { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.gauge { position: relative; height: 8px; border-radius: 4px; background: var(--line); }
+.gauge .ci { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: var(--accent-soft); outline: 1px solid var(--accent); }
+.gauge .pt { position: absolute; top: -3px; width: 4px; height: 14px; margin-left: -2px; border-radius: 2px; background: var(--ink); }
+.gauge .tg { position: absolute; top: -5px; bottom: -5px; width: 0; border-left: 2px dashed var(--good); }
+.pill.on { background: var(--good-soft); color: var(--good); }
+.pill.below { background: var(--bad-soft); color: var(--bad); }
+.pill.unclear { background: var(--warn-soft); color: var(--warn); }
+.pill.few, .pill.none { background: var(--cell); color: var(--muted); }
+.reading.few .val, .reading.none .val { color: var(--muted); }
 code { font-family: var(--mono); font-size: 0.88em; background: var(--accent-soft); border-radius: 4px; padding: 1px 5px; }
 </style>
 </head>
@@ -141,7 +171,7 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--accent-sof
   <header>
     <div class="brand">
       <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="var(--accent)"/><path d="M9 23 C 9 11, 23 9, 25 17" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/><path d="M20.5 15.5 L 25.6 18.6 L 27 12.8 Z" fill="var(--accent-ink)"/></svg>
-      <span class="eyebrow">ArrowPush · planned pipeline · drafted 2026-11-30</span>
+      <span class="eyebrow">ArrowPush · planned pipeline · drafted 2026-11-30 · progress 2026-12-02</span>
     </div>
     <h1>Planned pipeline</h1>
     <p class="lede">Candidate work as a to-do list, scored for how much it should help retention and sharing against how hard it is to build and keep supplied with content. The scores are judgement calls to argue with, not measurements.</p>
@@ -152,6 +182,74 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--accent-sof
       <span><i class="dot deferred"></i> Deferred in the spec</span>
     </div>
   </header>
+
+  <section>
+    <div>
+      <div class="eyebrow">Scoreboard</div>
+      <h2>Readings against the targets</h2>
+    </div>
+    <p class="note" id="board-source"></p>
+    <div class="board" id="board"></div>
+    <div class="table-scroll" id="weeks-wrap"></div>
+    <p class="note">The readings are kept out of the public repository: they live in <code>docs/pipeline-readings.local.js</code> (gitignored), copied by hand from the Weekly return page; <code>docs/pipeline-readings.example.js</code> shows the format. Bar: the dot is the reading, the shaded band its 95% interval, the dashed line the target. A target counts as met only with 20+ devices behind the rate and the interval’s low end above the target (see Targets, below).</p>
+  </section>
+
+  <section>
+    <div>
+      <div class="eyebrow">Progress · 2 Dec</div>
+      <h2>Where things stand</h2>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="big">3 <small>of 18</small></div><div class="meter"><i style="width:17%"></i></div><div class="lab">Pipeline items built (#2, #3, #4)</div></div>
+      <div class="stat"><div class="big">3 <small>of 7</small></div><div class="meter"><i style="width:43%"></i></div><div class="lab">Phase 1 built: sharing and its measurement are in place</div></div>
+      <div class="stat"><div class="big">4</div><div class="lab">Owner decisions waiting before Phase 1 can finish: agree #1 and #5; settle the Short’s arrival field and its daily; the daily share line (#10)</div></div>
+      <div class="stat"><div class="big">4 <small>of 251</small></div><div class="meter"><i style="width:2%"></i></div><div class="lab">Published reactions with a stereo question (#11)</div></div>
+    </div>
+    <ul class="standing">
+      <li><strong>Built in one day (30 Nov):</strong> the Share button (PR #37), the shared-link counter in the weekly ping (PR #42) and custom decks with deck links and four starter decks (PR #45). Alongside them, outside the pipeline: account deletion and draft deletion in Create, and adding starting materials by name.</li>
+      <li><strong>The sharing loop is complete but unmeasured.</strong> A learner can now share a reaction or a deck, and the ping counts arrivals through a shared link. The counter went live on 30 Nov, so no week has been measured yet, and every target needs 20+ devices behind a rate. Read the first full weeks on the Weekly return page before judging #1–#4.</li>
+      <li><strong>Phase 1 has four items left, all cheap:</strong> one agreed and ready to build (#6 conditions, a layout change), one with content in progress (#5: four starter decks exist; course decks are more of the same file), and two that need the owner first (#1 guided first session, #7 the daily Short).</li>
+      <li><strong>The curriculum’s “Next work” has not moved:</strong> stereo questions are on 4 of 251 reactions, and conditions shown prominently is still unbuilt. Both orders agree #6 comes next, so it unblocks the most.</li>
+      <li><strong>The weekly challenge (#8) is the long pole:</strong> it needs 8–12 problems banked before launch. To open with the next university term, banking has to start during Phase 1, not after it.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div>
+      <div class="eyebrow">Next</div>
+      <h2>Milestones to tackle next</h2>
+    </div>
+    <p class="note">Suggested by the assistant from the scores and dependencies, for the owner to accept or reorder. Each milestone ends on something the owner can check on the live site.</p>
+    <div class="order">
+      <div class="phase now">
+        <h3><span>M1</span>Conditions at reading size</h3>
+        <ul><li>#6 Conditions shown prominently</li></ul>
+        <p>Agreed, value 3, complexity 1, and first in both the pipeline and the curriculum’s order. Unblocks the challenge (#8) and X2 (#12).</p>
+        <div class="metric">Done when: every mode shows the conditions beside the reaction at reading size, on a phone too.</div>
+      </div>
+      <div class="phase">
+        <h3><span>M2</span>A first visit with an end</h3>
+        <ul><li>#1 Guided first session</li><li>#5 Course and textbook decks</li></ul>
+        <p>“Start here” can now end on a starter deck, and course decks are more entries in <code>content/starterDecks.json</code> (little code). Rounds out Phase 1’s retention half.</p>
+        <div class="ask">Owner: agree #1 and #5 into the spec; pick which courses or textbook chapters to map first.</div>
+        <div class="metric">Done when: a new visitor lands on Start here, finishes 3–4 reactions and is offered a deck. Watch cohort week 1.</div>
+      </div>
+      <div class="phase">
+        <h3><span>M3</span>Outside inflow</h3>
+        <ul><li><code>?via=short</code> arrival in the ping</li><li>#7 Daily mechanism Short (generator, then a week of posts)</li><li>#10 Shareable daily result</li></ul>
+        <p>The audience model says the targets are not self-sustaining (R below 1), so a steady inflow sets the audience’s size. Measure the arrival first, then generate.</p>
+        <div class="ask">Owner: decide the arrival field (shared link / Short / other), yesterday’s daily or a separate reaction for the Short, and whether to bring back a plain daily share line.</div>
+        <div class="metric">Done when: Shorts are posting and the New devices table splits arrivals by kind.</div>
+      </div>
+      <div class="phase">
+        <h3><span>M4</span>Challenge bank, in parallel</h3>
+        <ul><li>#8 Weekly synthesis challenge: author 8–12 problems with accepted alternative routes</li><li>then the route map, debrief, weekly calendar and archive</li></ul>
+        <p>Content runs alongside M1–M3; the build starts once M1 is in. Launch with a term so the weekly cadence lines up with “active weeks”.</p>
+        <div class="metric">Done when: 8+ weeks banked and lint-clean, and the Challenge tab live for the term’s first week. Watch weekly return and weeks 8–12.</div>
+      </div>
+    </div>
+    <p class="note">After these: link previews (#9) once deck links are being sent, then stereo questions (#11) and the Concepts strand (#12) as steady authoring between challenges. Phase 3’s chemistry models (#13, #14) start while the challenge’s main-group year runs.</p>
+  </section>
 
   <section>
     <div>
@@ -257,7 +355,128 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--accent-sof
   </section>
 </div>
 
+<script src="pipeline-readings.local.js"></script>
 <script>
+// Scoreboard: readings from docs/pipeline-readings.local.js (gitignored; see pipeline-readings.example.js).
+const TARGETS = [
+  { id: "ret", name: "Weekly return rate", target: 0.55, where: "Weekly return table" },
+  { id: "c1", name: "Cohort week 1", target: 0.30, col: 1, where: "Cohort retention, column 1" },
+  { id: "c4", name: "Cohort week 4", target: 0.18, col: 4, where: "Cohort retention, column 4" },
+  { id: "c812", name: "Cohort weeks 8–12 (flat)", target: 0.10, col: 12, where: "Cohort retention, columns 8–12" },
+  { id: "qr", name: "Quick ratio", target: 1, ratio: true, where: "Worked out from the weekly return table" },
+  { id: "g", name: "New learners per active learner", target: 0.10, where: "New devices, per active device" },
+  { id: "share", name: "Share of new through a shared link", target: 0.30, where: "New devices, share of new" }
+];
+const R = window.PIPELINE_READINGS || null;
+
+function wilson(k, n) {
+  const z = 1.96, p = Math.min(1, k / n), d = 1 + z * z / n;
+  const c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d;
+  return [Math.max(0, c - h), Math.min(1, c + h)];
+}
+function weekRange(w) {
+  const [y, n] = w.split("-W").map(Number);
+  const jan4 = new Date(Date.UTC(y, 0, 4)), mon = new Date(jan4);
+  mon.setUTCDate(jan4.getUTCDate() - ((jan4.getUTCDay() + 6) % 7) + (n - 1) * 7);
+  const sun = new Date(mon); sun.setUTCDate(mon.getUTCDate() + 6);
+  const f = d => d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+  return `${f(mon)} – ${f(sun)}`;
+}
+const pct = x => `${Math.round(x * 100)}%`;
+const has = x => typeof x === "number";
+
+function reading(t) {
+  if (!R) return null;
+  const own = R.ownDevices || 0, W = (R.weeks || []).slice().sort((a, b) => a.week.localeCompare(b.week));
+  if (t.id === "ret") {
+    for (let i = W.length - 2; i >= 0; i--) {
+      const a = W[i], b = W[i + 1];
+      if (has(a.active) && has(b.alsoPlayedWeekBefore))
+        return { k: b.alsoPlayedWeekBefore - own, n: a.active - own, partial: b.inProgress,
+          label: `${a.week} → ${b.week}`, detail: `${b.alsoPlayedWeekBefore - own} of ${a.active - own} came back` };
+    }
+  }
+  if (t.id === "qr") {
+    for (let i = W.length - 1; i >= 1; i--) {
+      const a = W[i - 1], b = W[i];
+      if (has(a.active) && has(b.active) && has(b.alsoPlayedWeekBefore)) {
+        const gained = b.active - b.alsoPlayedWeekBefore, lost = a.active - b.alsoPlayedWeekBefore;
+        return { value: gained / lost, n: gained + lost, partial: b.inProgress, label: b.week,
+          detail: `${gained} new or back after a gap ÷ ${lost} lost` };
+      }
+    }
+  }
+  if (t.id === "g" || t.id === "share") {
+    for (let i = W.length - 1; i >= 0; i--) {
+      const w = W[i];
+      if (!has(w.newThroughSharedLink)) continue;
+      const n = t.id === "g" ? w.active - own : w.newDevices;
+      if (!has(n)) continue;
+      return { k: w.newThroughSharedLink, n, partial: w.inProgress, label: w.week, ratioOnly: t.id === "g",
+        detail: `${w.newThroughSharedLink} through a shared link of ${n} ${t.id === "g" ? "active" : "new"}` };
+    }
+  }
+  if (t.col) {
+    const C = (R.cohorts || []).slice().sort((a, b) => b.firstPlayedWeek.localeCompare(a.firstPlayedWeek));
+    const c = C.find(c => has(c.size) && has((c.activeInWeek || [])[t.col]));
+    if (c) {
+      const k = c.activeInWeek[t.col];
+      const r = { k, n: c.size, label: `cohort ${c.firstPlayedWeek}`, detail: `${k} of ${c.size} active in week ${t.col}` };
+      if (t.id === "c812" && has(c.activeInWeek[8])) r.detail += ` (week 8: ${pct(c.activeInWeek[8] / c.size)})`;
+      return r;
+    }
+  }
+  return null;
+}
+
+function judge(t, r) {
+  if (!r) return ["none", "No reading yet"];
+  if (r.n < 20) return ["few", "Too few to quote"];
+  if (t.ratio) return r.value >= t.target ? ["on", "On target"] : ["below", "Below target"];
+  const [lo, hi] = wilson(r.k, r.n);
+  if (lo >= t.target) return ["on", "On target"];
+  if (hi < t.target) return ["below", "Below target"];
+  return ["unclear", "Not yet clear"];
+}
+
+function gauge(t, r) {
+  if (t.ratio || !r) return "";
+  const max = Math.max(0.6, t.target * 2), x = v => `${Math.min(100, v / max * 100)}%`;
+  const [lo, hi] = wilson(r.k, r.n);
+  return `<div class="gauge" aria-hidden="true"><div class="ci" style="left:${x(lo)};width:calc(${x(hi)} - ${x(lo)})"></div><div class="tg" style="left:${x(t.target)}"></div><div class="pt" style="left:${x(r.k / r.n)}"></div></div>`;
+}
+
+function renderBoard() {
+  const src = document.getElementById("board-source");
+  src.innerHTML = R
+    ? `Readings as of <strong>${R.asOf || "?"}</strong>${R.ownDevices ? `, with ${R.ownDevices} of the owner’s own devices taken off each week’s counts` : ""}.${R.note ? " " + R.note : ""}`
+    : `No readings loaded: <code>pipeline-readings.local.js</code> is not beside this page (it is never pushed). Targets only.`;
+  document.getElementById("board").innerHTML = TARGETS.map(t => {
+    const r = reading(t), [cls, word] = judge(t, r);
+    const val = !r ? "—" : t.ratio ? r.value.toFixed(2) : t.id === "g" ? (r.k / r.n).toFixed(2) : pct(r.k / r.n);
+    const ci = r && !t.ratio ? wilson(r.k, r.n) : null;
+    const tgt = t.ratio ? `above ${t.target}` : t.id === "g" ? `${t.target.toFixed(2)}+` : `${pct(t.target)}+`;
+    return `<div class="reading ${cls}">
+      <div class="name">${t.name}</div>
+      <div class="val">${val} <small>target ${tgt}</small></div>
+      ${gauge(t, r)}
+      <div><span class="pill ${cls}">${word}</span>${r && r.partial ? ` <span class="pill none">week in progress</span>` : ""}</div>
+      <div class="detail">${r ? `${r.label}: ${r.detail}${ci ? ` · 95% ${pct(ci[0])}–${pct(ci[1])}` : ""}` : `Read from: ${t.where}`}</div>
+    </div>`;
+  }).join("");
+  const wrap = document.getElementById("weeks-wrap");
+  if (!R || !(R.weeks || []).length) { wrap.innerHTML = ""; return; }
+  const own = R.ownDevices || 0, W = R.weeks.slice().sort((a, b) => b.week.localeCompare(a.week));
+  const cell = v => has(v) ? v : "—";
+  wrap.innerHTML = `<table class="targets"><thead><tr><th>Week</th><th>Active</th><th>Also played the week before</th><th>Return rate into this week</th><th>New</th><th>New through a shared link</th><th>Note</th></tr></thead><tbody>${
+    W.map(w => {
+      const prev = R.weeks.find(p => p.week < w.week && !R.weeks.some(q => q.week > p.week && q.week < w.week));
+      const rr = prev && has(prev.active) && has(w.alsoPlayedWeekBefore) ? pct((w.alsoPlayedWeekBefore - own) / (prev.active - own)) : "—";
+      return `<tr><td>${w.week}<br><span class="note">${weekRange(w.week)}${w.inProgress ? " · so far" : ""}</span></td><td>${has(w.active) ? w.active - own : "—"}</td><td>${has(w.alsoPlayedWeekBefore) ? w.alsoPlayedWeekBefore - own : "—"}</td><td>${rr}</td><td>${cell(w.newDevices)}</td><td>${cell(w.newThroughSharedLink)}</td><td class="note">${w.note || ""}</td></tr>`;
+    }).join("")}</tbody></table>`;
+}
+renderBoard();
+
 // Tick an item by setting done: true here and its box in pipeline.md.
 const ITEMS = [
   { id: "onboarding", phase: 1, done: false, name: "Guided first session", short: "First session", status: "new", v: 4, c: 1,
@@ -266,7 +485,7 @@ const ITEMS = [
     cost: "A page and a choice of reactions; the engine and modes already exist.",
     dep: "None. Pairs well with decks." },
   { id: "decks", phase: 1, done: true, name: "Custom decks with share links", short: "Decks + links", status: "agreed", v: 5, c: 2,
-    what: "Built 30 Nov. Agreed 30 Nov (spec §1 and §5, Decks; plan docs/custom-decks.html): prototype variant A, decks as a second view of Practice (All reactions | My decks), with starter decks. Prototype on the throwaway branch prototype/custom-decks. Pick reactions into a named deck (from Practice, a track or a search); practise only that deck, with \"7 of 12 mastered\" progress. The deck is encoded in the link, so sending it needs no server or account.",
+    what: "Built 30 Nov (PR #45). Agreed 30 Nov (spec §1 and §5, Decks; plan docs/custom-decks.html): prototype variant A, decks as a second view of Practice (All reactions | My decks), with four starter decks in content/starterDecks.json. Prototype on the throwaway branch prototype/custom-decks. Pick reactions into a named deck (from Practice, a track or a search); practise only that deck, with \"7 of 12 mastered\" progress. The deck is encoded in the link, so sending it needs no server or account.",
     value: "Turns a daunting library into a goal with an end, and gives learners something to send: \"the CHEM2001 week 5 mechanisms\". A lecturer or TA posting one deck can bring a whole class.",
     cost: "Selection UI, deck storage in progress, a link format, a deck page. Mastery, filters and practise runs are reused.",
     dep: "None. Review stacks could later narrow to a deck." },
@@ -281,10 +500,10 @@ const ITEMS = [
     cost: "A flag in progress, one field in the ping, an arrival column in the counters (migration 0007), a New devices table on the Weekly return page, a line in the privacy note.",
     dep: "Share button. Changed the agreed weekly return ping, decided by the owner on 30 Nov." },
   { id: "coursedecks", phase: 1, done: false, name: "Course and textbook decks", short: "Course decks", status: "new", v: 4, c: 2,
-    what: "Ready-made decks matched to common course structures and textbook chapters (for example, by Clayden chapter), listed on a Decks page.",
+    what: "Ready-made decks matched to common course structures and textbook chapters (for example, by Clayden chapter). Progress 2 Dec: the mechanism exists. Four starter decks are live on My decks, written in content/starterDecks.json and checked by the catalogue build; course decks are more of the same, perhaps grouped under their own heading.",
     value: "Students search for help with their course, not with \"named reactions\". Course-shaped decks are what lecturers link from a unit page.",
-    cost: "Mostly content: mapping existing reactions to chapters. Little code once decks exist.",
-    dep: "Custom decks." },
+    cost: "Mostly content: mapping existing reactions to chapters. Little code now that starter decks exist.",
+    dep: "Custom decks (built)." },
   { id: "conditions", phase: 1, done: false, name: "Conditions shown prominently", short: "Conditions", status: "agreed", v: 3, c: 1,
     what: "The step screen shows the conditions beside the reaction at reading size (SPEC §3).",
     value: "Every track gains, and the challenge format (conditions given, outcome hidden) relies on the conditions being read first.",
@@ -311,7 +530,7 @@ const ITEMS = [
     cost: "One button and a line of text.",
     dep: "Share button. Reverses the 2026-11-26 removal of the share line: needs the owner's decision." },
   { id: "stereo", phase: 3, done: false, name: "Stereo questions on published reactions", short: "Stereo questions", status: "agreed", v: 2, c: 2,
-    what: "Add stereo questions reaction by reaction, then the X1 track (agreed Next work, item 1).",
+    what: "Add stereo questions reaction by reaction, then the X1 track (agreed Next work, item 1). Progress 2 Dec: 4 of 251 published reactions have one.",
     value: "Depth and correctness for learners who already use the site; little effect on return or sharing.",
     cost: "The validator is done (28 Nov); the cost is authoring across 14 tracks.",
     dep: "None." },

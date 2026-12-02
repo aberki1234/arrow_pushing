@@ -3,7 +3,7 @@
 > Candidate work, scored and ordered, as a to-do list. **Not agreed decisions**: an item moves into `docs/SPEC.md`
 > (and `docs/spec.html`) only once the owner agrees it, and is ticked here when built. The human-readable copy is
 > `docs/pipeline.html`; keep both in sync (each item's `done` flag in the HTML matches its box here).
-> Drafted 2026-11-30 from a discussion of retention and sharing.
+> Drafted 2026-11-30 from a discussion of retention and sharing. Progress reviewed 2026-12-02.
 
 **Value** (1–5): expected effect on week-1 return, the long-run cohort plateau, and how often learners send the site
 to someone else. **Complexity** (1–5): engineering plus ongoing authoring, including new chemistry models. Both are
@@ -12,6 +12,47 @@ spec.
 
 This order differs from the agreed "Next work" in `docs/curriculum.md` (stereo questions, conditions and Concepts,
 Challenge, then single-electron transfer and transition metals): it puts organisation and sharing first.
+
+## Scoreboard (readings kept local)
+
+`docs/pipeline.html` opens with a scoreboard: each target in Targets (below) beside its latest reading, its Wilson
+95% interval and a verdict (on target / below / not yet clear / too few to quote / no reading). The readings are
+**not in the repository** (it is public): they live in `docs/pipeline-readings.local.js` (gitignored, `docs/*.local.js`),
+copied by hand from the Weekly return page; `docs/pipeline-readings.example.js` shows the format. The owner's own
+devices (`ownDevices`) are taken off each week's counts. Never copy readings into a tracked file.
+
+## Where things stand (2026-12-02)
+
+- **Built: 3 of 18** (#2, #3, #4), all of them Phase 1 (**3 of 7**), all on 2026-11-30: Share button (PR #37),
+  shared-link counter (PR #42), custom decks with deck links and four starter decks (PR #45). Outside the pipeline
+  the same day: account deletion and draft deletion in Create, starting materials by name.
+- **The sharing loop is complete but unmeasured.** The counter went live 2026-11-30; no full week is measured yet,
+  and every target needs 20+ devices behind a rate. Read the first full weeks before judging #1–#4.
+- **Phase 1 has four items left, all cheap:** #6 agreed and ready; #5 is content now that starter decks exist; #1
+  and #7 need the owner first.
+- **Curriculum "Next work" has not moved:** stereo questions are on 4 of 251 published reactions; conditions shown
+  prominently is unbuilt. Both orders put #6 next.
+- **The weekly challenge (#8) is the long pole:** 8–12 problems banked before launch, so banking starts during
+  Phase 1 to open with a university term.
+- **Owner decisions waiting (4):** agree #1 and #5 into the spec; the Short's arrival field and which reaction it
+  shows; the daily share line (#10).
+
+## Milestones to tackle next (suggested by the assistant, for the owner to accept or reorder)
+
+1. **M1 — Conditions at reading size:** #6. Agreed, value 3 · complexity 1, first in both orders; unblocks #8 and X2
+   (#12). Done when every mode shows the conditions beside the reaction at reading size, on a phone too.
+2. **M2 — A first visit with an end:** #1 guided first session (ending on a starter deck) and #5 course decks (more
+   entries in `content/starterDecks.json`). Owner: agree both; pick the courses or chapters to map first. Done when a
+   new visitor lands on Start here, finishes 3–4 reactions and is offered a deck. Watch cohort week 1.
+3. **M3 — Outside inflow:** the `?via=short` arrival, then #7 (generator, then a week of posts), and #10. Owner:
+   the arrival field, the Short's reaction, the daily share line. Done when Shorts are posting and the New devices
+   table splits arrivals by kind.
+4. **M4 — Challenge bank, in parallel:** author 8–12 problems for #8 with accepted alternative routes alongside
+   M1–M3; build the route map, debrief, weekly calendar and archive once M1 is in. Launch with a term. Done when 8+
+   weeks are banked and lint-clean and the tab is live for the term's first week.
+
+After these: #9 once deck links are being sent; #11 and #12 as steady authoring between challenges; #13 and #14
+while the challenge's main-group year runs.
 
 ## Phase 1 — Make it shareable and less daunting
 
@@ -26,7 +67,7 @@ at 0.1+ a week (see Targets).
   - Complexity: a page and a choice of reactions; the engine and modes already exist.
   - Depends on: none. Pairs well with decks.
 - [x] **2. Custom decks with share links** — agreed · value 5 · complexity 2
-  - **Built 2026-11-30** (branch `custom-decks`). **Agreed 2026-11-30** (SPEC §1 and §5, "Decks"; plan `docs/custom-decks.md`): prototype variant A, decks as a
+  - **Built 2026-11-30** (PR #45). **Agreed 2026-11-30** (SPEC §1 and §5, "Decks"; plan `docs/custom-decks.md`): prototype variant A, decks as a
     second view of Practice ("All reactions | My decks"), with starter decks. Prototype on the throwaway branch
     `prototype/custom-decks`.
   - Pick reactions into a named deck (from Practice, a track or a search); practise only that deck, with "7 of 12
@@ -57,10 +98,12 @@ at 0.1+ a week (see Targets).
 - [ ] **5. Course and textbook decks** — new · value 4 · complexity 2
   - Ready-made decks matched to common course structures and textbook chapters (for example, by Clayden chapter),
     listed on a Decks page.
+  - **Progress 2026-12-02:** the mechanism exists: four starter decks live on My decks, from
+    `content/starterDecks.json`, checked by the catalogue build. Course decks are more of the same.
   - Value: students look for help with their course, not with "named reactions"; course-shaped decks are what
     lecturers link from a unit page.
-  - Complexity: mostly content (mapping existing reactions to chapters); little code once decks exist.
-  - Depends on: custom decks.
+  - Complexity: mostly content (mapping existing reactions to chapters); little code now that starter decks exist.
+  - Depends on: custom decks (built).
 - [ ] **6. Conditions shown prominently** — agreed · value 3 · complexity 1
   - The step screen shows the conditions beside the reaction at reading size (SPEC §3).
   - Value: every track gains, and the challenge format (conditions given, outcome hidden) relies on the conditions
@@ -118,6 +161,7 @@ targets while cohorts grow.
 
 - [ ] **11. Stereo questions on published reactions** — agreed · value 2 · complexity 2
   - Add stereo questions reaction by reaction, then the X1 track (curriculum "Next work", item 1).
+  - **Progress 2026-12-02:** 4 of 251 published reactions have one.
   - Value: depth and correctness for existing learners; little effect on return or sharing.
   - Complexity: the validator is done (2026-11-28); the cost is authoring across 14 tracks.
   - Depends on: none.
