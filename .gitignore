@@ -18,3 +18,6 @@ vendor/
 # Local drafting work: reaction drafts on their way to Create, plans and reports. Drafts live in
 # Create's database; tracks go live in content/tracks/. Kept out of the public repository.
 content/drafts/
+
+# The pipeline scoreboard's real readings (docs/pipeline.html): kept off the public repository
+docs/*.local.js
