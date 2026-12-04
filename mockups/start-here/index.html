@@ -235,15 +235,47 @@ function end(){
   <section class="card"><div class="results">${rows.map(r=>`<div><span>${esc(r[0])}</span>${tile(r[1])}</div>`).join("")}</div>
   <p class="small muted">${played} reaction${played===1?"":"s"} played · ${mastered} mastered</p>
   ${slips?`<p><b>${slips} past mistake${slips>1?"s":""}</b> will come back to you <b>tomorrow</b> (${tomorrowName()}) in Review, so you can try ${slips>1?"them":"it"} again.</p>`:`<p>No mistakes: nothing to review yet.</p>`}</section>
-  <section class="card"><button class="btn primary" data-act="nope2">Carry on: ${esc(L.deck)} · ${L.deckN} reactions</button>
-  <p class="small">or the <button class="link" data-act="nope2" style="padding:0;min-height:0">${esc(L.track)}</button> track · a new daily puzzle in ${untilMidnight()}</p>
-  <p class="small muted" id="nope2" hidden>Not in this mockup: in the real site this opens the starter deck or the track.</p>${keepLine}</section>`;
+  <section class="card"><p>Where next? We suggest <b>${esc(L.deck)}</b>, a starter deck of ${L.deckN} reactions, or the <b>${esc(L.track)}</b> track. Or pick your own.</p>
+  <button class="btn primary" data-act="todecks">See your suggested deck</button>
+  <p class="small">or <button class="link" data-act="tolearn" style="padding:0;min-height:0">see the suggested track in Learn</button> · a new daily puzzle in ${untilMidnight()}</p>${keepLine}</section>`;
+}
+
+const STARTER = [["Substitution or elimination?","An exam favourite: when a nucleophile substitutes, when a base eliminates, and which way.",8],
+  ["Enolates in one week","A course week on enolates, from enolisation to the Robinson annulation.",12],
+  ["Named reactions for finals","Twelve named reactions that turn up in final-year exams, mixed.",12],
+  ["Pericyclic warm-up","Seven pericyclic reactions to get the arrows moving in a ring.",7]];
+const TRACKS = {
+  starting:[["Foundations",["F1 Curved arrows","F2 Nucleophilic substitution","F3 Elimination","F4 Addition to alkenes","F5 Carbonyl addition","F6 Carboxylic acid derivatives","F7 Electrophilic aromatic substitution"]]],
+  second:[["Core",["C1 Enols and enolates","C2 Carbonyl condensations","C3 Conjugate addition","C4 Nucleophilic aromatic substitution","C5 Oxidation and reduction","C6 Rearrangements","C7 Radical reactions","C8 Pericyclic reactions I","C9 Mechanisms in biology"]]],
+  final:[["Advanced",["A1 Stereoelectronics and conformation","A2 Neighbouring groups","A3 Sigmatropic and named rearrangements","A4 Ylides, carbenes and nitrenes","A5 Heterocycles","A6 Organocatalysis","A7 Protecting groups and chemoselectivity","A8 Pericyclic reactions II"]],["Graduate",["G1 Robinson's tropinone (1917)","G2 Wieland–Miescher ketone","G3 Johnson's progesterone (1971)","G4 Corey's prostaglandin F₂α (1969)","G5 Woodward's reserpine (1956)"]]]
+};
+const sugg = `<span class="tag" style="margin:0;color:var(--accent)">Suggested for you</span>`;
+const hl = on => on ? ` style="border:2px solid var(--accent);box-shadow:0 0 0 4px var(--accent-soft)" id="suggested"` : "";
+function decks(){
+  const L = LEVELS[s.level];
+  return `${mark()}${appBar()}<div class="row"><button class="btn" data-act="nope3">All reactions</button><button class="btn primary">My decks</button></div>
+  <h1>My decks</h1><p class="small muted">Your decks: none yet. One is saved here the first time you play a reaction from it.</p>
+  <h2>Starter decks</h2>
+  ${STARTER.map(d=>`<section class="card"${hl(d[0]===L.deck)}>${d[0]===L.deck?sugg:""}<h2>${esc(d[0])}</h2><p class="small muted">${esc(d[1])} · ${d[2]} reactions</p>
+  <div class="row"><button class="btn ${d[0]===L.deck?"primary":""}" data-act="nope3">Open deck</button></div></section>`).join("")}
+  <p class="small muted" id="nope3" hidden>Not in this mockup: in the real site this opens the deck.</p>
+  <button class="link" data-act="toend">← Back to the end of Start here</button>`;
+}
+function learn(){
+  const L = LEVELS[s.level];
+  return `${mark()}${appBar()}<h1>Learn</h1><p class="small muted">Guided tracks, each teaching one idea a problem set at a time.</p>
+  ${TRACKS[s.level].map(([g,ts])=>`<h2>${g}</h2>${ts.map(t=>{const on=t.slice(3)===L.track;return `<section class="card"${hl(on)}>${on?sugg:""}<b>${esc(t)}</b>
+  <div class="row"><button class="btn ${on?"primary":""}" data-act="nope3">Open track</button></div></section>`;}).join("")}`).join("")}
+  <p class="small muted" id="nope3" hidden>Not in this mockup: in the real site this opens the track.</p>
+  <button class="link" data-act="toend">← Back to the end of Start here</button>`;
 }
 
 function render(){
-  app.innerHTML = { home, tutorial, level, play, end }[s.screen]();
+  app.innerHTML = { home, tutorial, level, play, end, decks, learn }[s.screen]();
+  const sg = document.getElementById("suggested");
+  if (sg) sg.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
-function go(screen){ s.screen=screen; s.copied=false; render(); window.scrollTo(0,0); }
+function go(screen){ s.screen=screen; s.copied=false; window.scrollTo(0,0); render(); }
 function resetTut(){ Object.assign(s,{phase:"a1src",sel:null,arrows:[],msg:null,oops:false,late:false,checked:false}); clearTimeout(s.timer); }
 
 app.addEventListener("click", e => {
@@ -253,7 +285,10 @@ app.addEventListener("click", e => {
   if (b.dataset.res){ s.results[s.idx]=b.dataset.res==="skip"?"skip":b.dataset.res; if (s.idx<2){s.idx++;go("play");} else go("end"); return; }
   const a = b.dataset.act;
   if (a==="start"){ resetTut(); s.tutSkipped=false; go("tutorial"); }
-  else if (a==="nope"||a==="nope2"){ const n=document.getElementById(a); if(n) n.hidden=false; }
+  else if (a==="todecks") go("decks");
+  else if (a==="tolearn") go("learn");
+  else if (a==="toend") go("end");
+  else if (a==="nope"||a==="nope2"||a==="nope3"){ const n=document.getElementById(a); if(n) n.hidden=false; }
   else if (a==="startlater"){ s.tutSkipped=true; go("level"); }
   else if (a==="skiptut"){ clearTimeout(s.timer); s.tutSkipped=true; go("level"); }
   else if (a==="tolevel"){ s.firstFinish=false; go("level"); }

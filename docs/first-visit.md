@@ -65,8 +65,13 @@ One page, `#/start/<level>/done`, reached from the last reaction's finished view
 - **What you've got**: reactions now mastered ("2 mastered"); if a mistake was made, the Review line it created:
   "1 past mistake will come back to you on Tuesday in Review" (the Review schedule already makes this item; the page
   only names it). This is the first reason to return, so it is said plainly.
-- **One next step**, the level's starter deck as the main button ("Carry on: Substitution or elimination? · 8
-  reactions"), the level's track as a second link, and "A new daily puzzle every day" with the time to the next one.
+- **One next step**, the level's starter deck as the main button ("See your suggested deck"), the level's track as a
+  second link, and "A new daily puzzle every day" with the time to the next one. **Neither starts the deck or the track
+  (owner, 2026-12-05):** the button opens **My decks** with the suggested starter deck outlined, labelled "Suggested
+  for you" and scrolled into view, beside the other starter decks; the link opens **Learn** with the suggested track
+  marked the same way among the tracks of its level. The learner chooses. The mark comes from the address only
+  (`#/practice/decks?suggested=<starterDeckSlug>`, `#/learn?suggested=<trackSlug>`): nothing is stored, and it is gone
+  on the next visit.
 - **Keeping your progress** (item 19, §4): "Your progress is saved in this browser on this device" with the suggestions
   that apply to the learner's browser.
 
@@ -148,7 +153,7 @@ from (3) says whether it can be recognised; if so, Reddit joins the notice's lis
    catalogue), the tutorial's guidance state (which tap is expected, whether a tap is accepted in the guided arrow,
    when the highlight shows in the unguided one), the end page's summary from the stored runs (tiles, arrows and
    first tries, the mastered count, the Review item made and its day).
-4. **Routes**: `#/start` and `#/start/tutorial`, `#/start/level` (pick a level), `#/start/<level>/<slug>`,
+4. **Routes**: `?suggested=` on `#/practice/decks` and `#/learn` (outline, label, scroll into view); `#/start` and `#/start/tutorial`, `#/start/level` (pick a level), `#/start/<level>/<slug>`,
    `#/start/<level>/done`.
 5. **Pages**: the tutorial (the step screen with a guidance layer: highlights on pick targets, a line of text,
    refusing other taps during the guided arrow), the level choice, the play page (as `DeckPlay.svelte`), the end page;
@@ -186,6 +191,8 @@ Answered in a grilling session; each recommendation below was accepted.
 5. **Where it is offered**: Home's main button for a device with no finished run, quiet links on Learn and Practice,
    not on arrival through a shared link.
 6. **The end page** as in §2. **Nothing stored.** **No ping change.**
+6b. **The end page points, it does not choose:** the deck button and the track link open My decks and Learn with
+    the suggestion marked ("Suggested for you"), not the deck or track itself; the mark lives in the address only.
 6a. **The tutorial only for a device with no finished run**; from a quiet link later, Start here begins at the level
     choice.
 7. **A static HTML mockup first**, tried on a phone as a private artifact (in the Claude app or Chrome signed in to
