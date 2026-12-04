@@ -550,6 +550,21 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
     revises them as content.
   - **No Home card** for decks (owner, 2026-11-30: Home is busy enough).
   - **Later:** Review narrowed to a deck; course and textbook decks (pipeline item 5) as more starter decks.
+- **Guided first session (owner, 2026-12-05; pipeline item 1; details settled in a plan before the build):** a
+  **Start here** path for a first visit: three or four short reactions picked by the learner's level, ending on a
+  visible result (what they did, what they mastered) and a suggested starter deck or track to carry on with. Aim:
+  cohort week-1 return; a new visitor today faces 251 reactions, 29 tracks and the daily at once. The engine and
+  modes are reused; no new run mode is planned.
+- **Keeping progress (owner, 2026-12-05; pipeline item 19; details settled in a plan before the build):** progress
+  lives only in the browser, and two common cases lose it: a link opened in an app's own browser (Reddit, Discord,
+  Instagram and similar keep separate storage, so a learner who comes back in their usual browser starts from zero
+  and counts as a new device), and Safari on iPhone and iPad, which clears a site's storage after 7 days of use
+  without a visit unless the site is on the Home Screen. The site (a) shows a notice in an app's own browser, where
+  it can be recognised, suggesting opening the site in the learner's browser to keep their progress; (b) asks the
+  browser to keep its storage (`navigator.storage.persist()`) only where that shows no prompt; (c) on iPhone and
+  iPad, after a learner has some progress, suggests adding the site to the Home Screen. No cookie, no identifier, no
+  banner on a first visit beyond (a). Whether a Home Screen copy on iOS starts with empty storage is checked on a
+  device before (c) is built; if it does, (c) goes with export and import.
 - **Content format:** **one JSON file per reaction version** (schema: `docs/schema-design.md`). Per reaction: metadata, a graph of
   states (atom-mapped SMILES + coordinates, learner prompt, 3 hint tiers, misconceptions) joined by steps (canonical
   arrows, route preference, optional partial arrow sets, explanation), mechanism summary, version, author, licence.
@@ -920,7 +935,10 @@ Publish stage, the review queue, the review screen (only what changed, notes) an
   the authoring order (Foundations first). The items below are settled there, track by track, when each is drafted.
   **Revised 2026-11-29:** every track is live except A9; the next work, in order, is stereo questions on published
   reactions, then conditions shown prominently and the Concepts strand, then the Challenge tab, then single-electron
-  transfer and transition metals (`docs/curriculum.md` "Next work").
+  transfer and transition metals (`docs/curriculum.md` "Next work"). **Revised 2026-12-05 (owner, for retention):**
+  after the guided first session and keeping progress (§5), conditions shown prominently and then the **Challenge
+  tab** come first, with several weeks banked before launch so new syntheses need not be assessed every week; stereo
+  questions and the Concepts strand follow.
 - Challenge details (settled when built): the weekday it changes, its file format, whether route-map nodes must be
   played in order, a weekly streak, where the tab sits in the header.
 - **Not planned (2026-11-29):** a retrosynthesis interface, drawing chair conformations, multiple-choice reagent

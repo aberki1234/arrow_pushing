@@ -3,15 +3,17 @@
 > Candidate work, scored and ordered, as a to-do list. **Not agreed decisions**: an item moves into `docs/SPEC.md`
 > (and `docs/spec.html`) only once the owner agrees it, and is ticked here when built. The human-readable copy is
 > `docs/pipeline.html`; keep both in sync (each item's `done` flag in the HTML matches its box here).
-> Drafted 2026-11-30 from a discussion of retention and sharing. Progress reviewed 2026-12-02.
+> Drafted 2026-11-30 from a discussion of retention and sharing. Progress reviewed 2026-12-02. **Reordered for
+> retention 2026-12-05** (owner): keep the learners who arrive first, then the weekly challenge, then outside inflow.
+> Item numbers are fixed (they are quoted in the spec and in pull requests); new items take the next free number.
 
 **Value** (1–5): expected effect on week-1 return, the long-run cohort plateau, and how often learners send the site
 to someone else. **Complexity** (1–5): engineering plus ongoing authoring, including new chemistry models. Both are
 judgement calls. **Status**: *agreed* = in the spec (ticked once built); *new* = not in the spec; *deferred* = deferred in the
 spec.
 
-This order differs from the agreed "Next work" in `docs/curriculum.md` (stereo questions, conditions and Concepts,
-Challenge, then single-electron transfer and transition metals): it puts organisation and sharing first.
+The curriculum's "Next work" (`docs/curriculum.md`) was reordered to match on 2026-12-05: conditions and the
+Challenge tab before stereo questions and the Concepts strand.
 
 ## Scoreboard (readings kept local)
 
@@ -21,146 +23,177 @@ Challenge, then single-electron transfer and transition metals): it puts organis
 copied by hand from the Weekly return page; `docs/pipeline-readings.example.js` shows the format. The owner's own
 devices (`ownDevices`) are taken off each week's counts. Never copy readings into a tracked file.
 
-## Where things stand (2026-12-02)
+## Where things stand (2026-12-05)
 
-- **Built: 3 of 18** (#2, #3, #4), all of them Phase 1 (**3 of 7**), all on 2026-11-30: Share button (PR #37),
-  shared-link counter (PR #42), custom decks with deck links and four starter decks (PR #45). Outside the pipeline
-  the same day: account deletion and draft deletion in Create, starting materials by name.
-- **The sharing loop is complete but unmeasured.** The counter went live 2026-11-30; no full week is measured yet,
-  and every target needs 20+ devices behind a rate. Read the first full weeks before judging #1–#4.
-- **Phase 1 has four items left, all cheap:** #6 agreed and ready; #5 is content now that starter decks exist; #1
-  and #7 need the owner first.
-- **Curriculum "Next work" has not moved:** stereo questions are on 4 of 251 published reactions; conditions shown
-  prominently is unbuilt. Both orders put #6 next.
-- **The weekly challenge (#8) is the long pole:** 8–12 problems banked before launch, so banking starts during
-  Phase 1 to open with a university term.
-- **Owner decisions waiting (4):** agree #1 and #5 into the spec; the Short's arrival field and which reaction it
-  shows; the daily share line (#10).
+- **The owner put retention first (2026-12-05).** New devices arrived faster in week 49 than in week 48, and the
+  first week-1 return reading (the week 48 cohort into week 49) is in the healthy range but too few devices to call
+  against the target (the local scoreboard has the numbers). By the audience model, active ≈ I × L ÷ (1 − R): L, the
+  weeks each learner stays, counts twice, so keeping learners pays whatever the inflow. The week 49 cohort's week-1
+  return is read in week 50.
+- **Agreed 2026-12-05:** #1 guided first session and #19 keeping progress (SPEC §5). Then the weekly synthesis
+  challenge (#8), with weeks banked so new syntheses need not be assessed every week for a while.
+- **Built: 3 of 22** (#2, #3, #4, all 2026-11-30): the sharing loop is in place and the shared-link counter is live;
+  read its New devices table before judging them.
+- **Measurement caveat (#19):** a learner who first opened the site in an app's own browser (Reddit and similar),
+  or whose iPhone Safari cleared the site after 7 days, comes back as a "new" device. Until #19 is built, some new
+  devices are returning learners, and week-1 return reads low.
+- **Owner decisions waiting:** the plan for #1 (the levels offered, the reactions for each, which deck it ends on);
+  the challenge's open details (weekday, file format, whether route-map nodes go in order, a weekly streak, where the
+  tab sits) and which syntheses to bank first; the courses for #5; the Short's arrival field and reaction (#7); the
+  daily share line (#10).
 
-## Milestones to tackle next (suggested by the assistant, for the owner to accept or reorder)
+## Milestones to tackle next (agreed order 2026-12-05)
 
-1. **M1 — Conditions at reading size:** #6. Agreed, value 3 · complexity 1, first in both orders; unblocks #8 and X2
-   (#12). Done when every mode shows the conditions beside the reaction at reading size, on a phone too.
-2. **M2 — A first visit with an end:** #1 guided first session (ending on a starter deck) and #5 course decks (more
-   entries in `content/starterDecks.json`). Owner: agree both; pick the courses or chapters to map first. Done when a
-   new visitor lands on Start here, finishes 3–4 reactions and is offered a deck. Watch cohort week 1.
-3. **M3 — Outside inflow:** the `?via=short` arrival, then #7 (generator, then a week of posts), and #10. Owner:
+1. **M1 — Keep the learners who arrive:** #1 guided first session and #19 keeping progress. Both agreed, value 4
+   and 3, complexity 1 each. A short plan for each first (like `docs/custom-decks.md`), then test first. Done when a
+   new visitor lands on Start here, finishes 3–4 reactions and is offered a deck; an app's own browser shows the
+   "open in your browser" notice; storage is kept where the browser allows it without a prompt. Watch cohort week 1.
+2. **M2 — The weekly challenge:** #6 conditions shown prominently (a layout change; the challenge needs it), then
+   #8. Bank 8–12 problems with accepted alternative routes (banking can start alongside M1), then build the route
+   map, debrief, weekly calendar and archive. Owner: the open details and the first syntheses; the launch week.
+   Done when 8+ weeks are banked and lint-clean and the Challenge tab is live. Watch weekly return and weeks 8–12.
+3. **M3 — A reason for the next visit:** #20 the next visit named, #21 calendar reminder, #22 weekly streak (unless
+   the challenge settles it), #15 installable app, #5 course decks. Each is cheap; together they give every visit an
+   end that points at the next one.
+4. **M4 — Outside inflow:** the `?via=short` arrival, then #7 (generator, then a week of posts), #10 and #9. Owner:
    the arrival field, the Short's reaction, the daily share line. Done when Shorts are posting and the New devices
    table splits arrivals by kind.
-4. **M4 — Challenge bank, in parallel:** author 8–12 problems for #8 with accepted alternative routes alongside
-   M1–M3; build the route map, debrief, weekly calendar and archive once M1 is in. Launch with a term. Done when 8+
-   weeks are banked and lint-clean and the tab is live for the term's first week.
 
-After these: #9 once deck links are being sent; #11 and #12 as steady authoring between challenges; #13 and #14
-while the challenge's main-group year runs.
+After these: #11 and #12 as steady authoring between challenge banks; #13 and #14 while the challenge's main-group
+year runs.
 
-## Phase 1 — Make it shareable and less daunting
+## Phase 1 — Keep the learners who arrive
 
-Watch: cohort week 1, and the size of new cohorts. Target: cohort week 1 at 30%+; new learners per active learner
-at 0.1+ a week (see Targets).
+Watch: cohort week 1. Target: cohort week 1 at 30%+ (see Targets).
 
-- [ ] **1. Guided first session** — new · value 4 · complexity 1
+- [ ] **1. Guided first session** — agreed · value 4 · complexity 1
+  - **Agreed 2026-12-05** (SPEC §5, "Guided first session"); details in a plan before the build.
   - A "Start here" path for a first visit: three or four short reactions picked by level, ending on a visible result
     and a suggested deck or track to continue with.
   - Value: week-1 return depends on whether the first visit ends with a sense of progress; today a new visitor faces
     251 reactions, 29 tracks and the daily at once.
   - Complexity: a page and a choice of reactions; the engine and modes already exist.
-  - Depends on: none. Pairs well with decks.
-- [x] **2. Custom decks with share links** — agreed · value 5 · complexity 2
-  - **Built 2026-11-30** (PR #45). **Agreed 2026-11-30** (SPEC §1 and §5, "Decks"; plan `docs/custom-decks.md`): prototype variant A, decks as a
-    second view of Practice ("All reactions | My decks"), with starter decks. Prototype on the throwaway branch
-    `prototype/custom-decks`.
-  - Pick reactions into a named deck (from Practice, a track or a search); practise only that deck, with "7 of 12
-    mastered" progress. The deck is encoded in the link, so sending it needs no server or account.
-  - Value: turns a daunting library into a goal with an end, and gives learners something to send ("the CHEM2001
-    week 5 mechanisms"). A lecturer or TA posting one deck can bring a whole class.
-  - Complexity: selection UI, deck storage in progress, a link format, a deck page. Mastery, filters and practice runs
-    are reused.
-  - Depends on: none. Review stacks could later narrow to a deck.
-- [x] **3. Share button on every reaction** — agreed · value 4 · complexity 1
-  - **Built 2026-11-30** (PR #37; SPEC §5, "Share button"). Since item 4 its link carries `?via=share`.
-  - A Share button on the step screen, there during a run and on the finished view, that copies the reaction's link
-    to the clipboard and says "Link copied".
-  - Value: the simplest way to make sharing a habit: one tap at the moment a learner finds a reaction interesting or
-    hard. Decks, link previews and the daily result build on it.
-  - Complexity: one button using the clipboard, with a fallback that selects the link text. On the daily, the link
-    goes to today's daily, not to the reaction, so the hidden name isn't given away.
-  - Depends on: none. Link previews make the copied link look better when pasted.
-- [x] **4. Shared-link counter in the weekly ping** — agreed · value 3 · complexity 1
-  - **Built 2026-11-30** (PR #42; SPEC §5, "Shared-link counter"). One more aggregate field on **every** ping:
-    whether the device opened a shared link (`?via=share`) before its first check. Read on the Weekly return page's
-    New devices table.
-  - Value: without it there is no telling whether sharing works, or which initiative caused growth. Keeps the ping's
-    no-identifier design.
-  - Complexity: a flag in progress, one field in the ping, an arrival column in the counters (migration 0007), a New
-    devices table on the Weekly return page, a line in the privacy note.
-  - Depends on: share button. Changed the agreed weekly return ping, decided by the owner 2026-11-30.
-- [ ] **5. Course and textbook decks** — new · value 4 · complexity 2
-  - Ready-made decks matched to common course structures and textbook chapters (for example, by Clayden chapter),
-    listed on a Decks page.
-  - **Progress 2026-12-02:** the mechanism exists: four starter decks live on My decks, from
-    `content/starterDecks.json`, checked by the catalogue build. Course decks are more of the same.
-  - Value: students look for help with their course, not with "named reactions"; course-shaped decks are what
-    lecturers link from a unit page.
-  - Complexity: mostly content (mapping existing reactions to chapters); little code now that starter decks exist.
-  - Depends on: custom decks (built).
+  - Depends on: none. Ends on a starter deck (#2, built).
+- [ ] **19. Keeping progress** — agreed · value 3 · complexity 1
+  - **Agreed 2026-12-05** (SPEC §5, "Keeping progress"); details in a plan before the build.
+  - A notice in an app's own browser (Reddit, Discord, Instagram and similar: separate storage) suggesting the
+    learner open the site in their browser to keep their progress; `navigator.storage.persist()` where it shows no
+    prompt; on iPhone and iPad, once there is progress, a suggestion to add the site to the Home Screen (Safari
+    clears a site's storage after 7 days of use without a visit; Home Screen sites are exempt).
+  - Value: a learner who loses their progress loses their streak, mastery and Review items, the things that bring
+    them back, and is counted as a new device, so week-1 return also reads low.
+  - Complexity: detecting the in-app browsers that can be recognised, one call, two small notices. Check on a device
+    whether a Home Screen copy on iOS starts with empty storage; if so, pair the suggestion with export and import.
+  - Depends on: none. Pairs with #15.
+
+## Phase 2 — Give people a reason to come back weekly
+
+Watch: weekly return rate; the plateau at weeks 8–12. Target: weekly return rate at 55%+; weeks 8–12 flat at 10%+.
+
 - [ ] **6. Conditions shown prominently** — agreed · value 3 · complexity 1
   - The step screen shows the conditions beside the reaction at reading size (SPEC §3).
   - Value: every track gains, and the challenge format (conditions given, outcome hidden) relies on the conditions
     being read first.
   - Complexity: a layout change on the step screen.
   - Depends on: none. Before the challenge.
-- [ ] **7. Daily mechanism Short** — new · value 4 · complexity 2 (generated; 4 if made by hand)
-  - A short vertical video (YouTube Shorts, TikTok, Reels) each day: a mechanism shown step by step, the arrows
-    appearing one step per beat, ending on "try it yourself" with a link to the site marked `?via=short`.
-  - Value: raises the **outside inflow** I, which is what sets the audience's size while R = g × L is below 1
-    (see Targets, "Audience model"): active devices ≈ I × L ÷ (1 − R), so each arrival from a Short becomes about
-    1 ÷ (1 − R) learners once sharing is counted (about 1.4–3 at the targets). Word of mouth alone is too slow at
-    today's numbers. A viewer also gets something ready to send, which helps g a little.
-  - Complexity: **generated from the published reaction files**, not made by hand: the site's own drawing (the
-    scheme and arrows the step screen uses) rendered frame by frame (a headless browser, then ffmpeg), one step per
-    beat, a caption, an optional voice-over. The daily calendar already picks a reaction each day. Ongoing cost:
-    choosing, checking and posting each day (can be batched and scheduled a week ahead).
-  - First step: **a `?via=short` arrival**, so a Short's inflow is counted apart from shared links (one more
-    arrival value and one more column on the New devices table). Without it, a Short's effect can't be told apart
-    from sharing and better retention.
-  - Depends on: shared-link counter (built). Changes the agreed ping (its flag becomes an arrival kind): needs the
-    owner's decision.
-
-## Phase 2 — Give people a reason to come back weekly
-
-Watch: weekly return rate; the plateau at weeks 8–12. Target: weekly return rate at 55%+; weeks 8–12 flat at 10%+.
-
 - [ ] **8. Weekly synthesis challenge** — agreed · value 5 · complexity 4
   - The agreed Challenge tab (SPEC §1, `docs/curriculum.md` "Challenges"): one graduate problem a week, as a synthesis
     route map or a mechanism puzzle week, with daily scoring, a debrief and an archive.
+  - **Next after M1 (owner, 2026-12-05):** new content every week and a steady reason to come back. Bank 8–12 weeks
+    before launch, so the owner need not assess a new synthesis every week for a while; top the bank up a batch at a
+    time.
   - Value: a weekly cadence matches the "active week" in the return metric exactly, and a synthesis "problem of the
     week" is already a tradition in research groups, so it gets passed around.
   - Complexity: route map, debrief, weekly calendar and archive; a problem authored every week, with accepted
-    alternative routes (with only the conditions shown, graduate learners draw more reasonable alternatives). Bank
-    8–12 weeks before launch.
+    alternative routes (with only the conditions shown, graduate learners draw more reasonable alternatives).
   - Depends on: conditions shown prominently. Transition metals by year two.
-- [ ] **9. Link previews for shared reactions and decks** — new · value 4 · complexity 3
-  - A shared reaction or deck link shows the starting structure and the title when pasted into a chat: a static page
-    per reaction with preview tags and a pre-rendered image.
-  - Value: shared links get tapped far more often when they show something.
-  - Complexity: build-time pages and images for every published reaction; deck links need a generic image, because a
-    deck in the link isn't known at build time.
-  - Depends on: share button; decks (for deck links).
+- [ ] **20. The next visit named** — new · value 4 · complexity 1
+  - Every finished view, and Home, says what is next and when: "2 reviews due Tuesday", the track's Next up, the next
+    daily, the challenge's next week.
+  - Value: a visit that ends pointing at a day and a thing to do is more likely to be followed by another.
+  - Complexity: the schedule, Next up and the daily countdown already exist; one line on the finished view and Home.
+  - Depends on: none; richer once #8 is live.
+- [ ] **21. Calendar reminder** — new · value 3 · complexity 1
+  - "Remind me" downloads a repeating calendar event (`.ics`): the daily puzzle at a chosen time, or a weekly review
+    or challenge slot, linking back to the site.
+  - Value: the only reminder that fits the no-account, no-identifier design; the learner's own calendar does the
+    reminding.
+  - Complexity: a small file built on the device; nothing on the server.
+  - Depends on: none.
+- [ ] **22. Weekly streak** — new · value 3 · complexity 1
+  - A streak of active weeks (a week with any finished run), shown beside the daily streak; gentler than a daily
+    streak, and the same "active week" the return metric counts.
+  - Value: rewards exactly the habit the targets measure, without punishing a missed day.
+  - Complexity: worked out from the stored runs, like the daily streak. The challenge's "weekly streak" (an open
+    detail) may be this one.
+  - Depends on: none; settle it with #8's open details.
+- [ ] **15. Installable app** — new · value 3 · complexity 2
+  - A web app manifest and an offline cache so the site can be added to a phone's home screen.
+  - Value: raised from 2 on 2026-12-05: on iPhone a Home Screen site keeps its storage (#19), and a home-screen icon
+    helps daily and weekly habits.
+  - Complexity: a manifest and a service worker for the static site.
+  - Depends on: none. Pairs with #19.
+- [ ] **5. Course and textbook decks** — new · value 4 · complexity 2
+  - Ready-made decks matched to common course structures and textbook chapters (for example, by Clayden chapter),
+    listed with the starter decks.
+  - **Progress 2026-12-02:** the mechanism exists: four starter decks live on My decks, from
+    `content/starterDecks.json`, checked by the catalogue build. Course decks are more of the same.
+  - Value: a goal with an end that matches what students are studying now; course-shaped decks are also what
+    lecturers link from a unit page.
+  - Complexity: mostly content (mapping existing reactions to chapters); little code now that starter decks exist.
+  - Depends on: custom decks (built).
+
+## Phase 3 — Bring more people in
+
+Watch: the size of new cohorts; the New devices table. Target: new learners per active learner at 0.1+ a week.
+
+- [x] **2. Custom decks with share links** — agreed · value 5 · complexity 2
+  - **Built 2026-11-30** (PR #45). **Agreed 2026-11-30** (SPEC §1 and §5, "Decks"; plan `docs/custom-decks.md`):
+    prototype variant A, decks as a second view of Practice ("All reactions | My decks"), with starter decks.
+  - Pick reactions into a named deck; practise only that deck, with "7 of 12 mastered" progress. The deck is encoded
+    in the link, so sending it needs no server or account.
+  - Value: turns a daunting library into a goal with an end, and gives learners something to send. A lecturer or TA
+    posting one deck can bring a whole class.
+  - Depends on: none. Review stacks could later narrow to a deck.
+- [x] **3. Share button on every reaction** — agreed · value 4 · complexity 1
+  - **Built 2026-11-30** (PR #37; SPEC §5, "Share button"). Since item 4 its link carries `?via=share`.
+  - Value: one tap at the moment a learner finds a reaction interesting or hard. Decks, link previews and the daily
+    result build on it.
+- [x] **4. Shared-link counter in the weekly ping** — agreed · value 3 · complexity 1
+  - **Built 2026-11-30** (PR #42; SPEC §5, "Shared-link counter"): whether the device opened a shared link
+    (`?via=share`) before its first check, on every ping. Read on the Weekly return page's New devices table.
+  - Value: without it there is no telling whether sharing works, or which initiative caused growth.
+- [ ] **7. Daily mechanism Short** — new · value 4 · complexity 2 (generated; 4 if made by hand)
+  - A short vertical video (YouTube Shorts, TikTok, Reels) each day: a mechanism shown step by step, the arrows
+    appearing one step per beat, ending on "try it yourself" with a link to the site marked `?via=short`.
+  - Value: raises the **outside inflow** I, which sets the audience's size while R = g × L is below 1 (see Targets,
+    "Audience model"): each arrival from a Short becomes about 1 ÷ (1 − R) learners once sharing is counted.
+  - Complexity: **generated from the published reaction files**: the site's own drawing rendered frame by frame (a
+    headless browser, then ffmpeg), one step per beat, a caption, an optional voice-over. Ongoing cost: choosing,
+    checking and posting (batched a week ahead).
+  - First step: **a `?via=short` arrival**, so a Short's inflow is counted apart from shared links.
+  - Depends on: shared-link counter (built). Changes the agreed ping (its flag becomes an arrival kind): needs the
+    owner's decision.
 - [ ] **10. A shareable daily result** — new · value 3 · complexity 1
   - The Share button on the finished daily copies a plain line with the score ("ArrowPush daily, 30 Nov: 7 / 9") as
     well as the link; no emoji grid.
   - Value: the daily is the most game-like mode; a low-key share brings friends in to try the same puzzle.
   - Complexity: a line of text on the share button.
   - Depends on: share button. Reverses the 2026-11-26 removal of the share line: needs the owner's decision.
+- [ ] **9. Link previews for shared reactions and decks** — new · value 4 · complexity 3
+  - A shared reaction or deck link shows the starting structure and the title when pasted into a chat: a static page
+    per reaction with preview tags and a pre-rendered image.
+  - Value: shared links get tapped far more often when they show something.
+  - Complexity: build-time pages and images for every published reaction; deck links need a generic image.
+  - Depends on: share button; decks (for deck links).
 
-## Phase 3 — Widen the chemistry
+## Phase 4 — Widen the chemistry
 
 Watch: new cohorts from graduate students; keeping the challenge supplied in year two. Target: hold the phase 1 and 2
 targets while cohorts grow.
 
 - [ ] **11. Stereo questions on published reactions** — agreed · value 2 · complexity 2
-  - Add stereo questions reaction by reaction, then the X1 track (curriculum "Next work", item 1).
+  - Add stereo questions reaction by reaction, then the X1 track (curriculum "Next work", item 3 since 2026-12-05).
   - **Progress 2026-12-02:** 4 of 251 published reactions have one.
   - Value: depth and correctness for existing learners; little effect on return or sharing.
   - Complexity: the validator is done (2026-11-28); the cost is authoring across 14 tracks.
@@ -179,18 +212,13 @@ targets while cohorts grow.
   - Pd, Cu, Ru, Rh, Ni and more, with an electron-counting model so oxidative addition, migratory insertion and
     reductive elimination can be drawn and checked.
   - Value: reaches graduate students and organometallics courses, opens C3–C5, A4, A7 and A9, and keeps the challenge
-    supplied after its main-group year. Interactive arrow-pushing for catalytic cycles is rare.
+    supplied after its main-group year.
   - Complexity: a new chemistry model (oxidation state, d-electron count, 16/18 electrons, hapticity, ligand
-    exchange). Textbooks draw these steps inconsistently with curved arrows, so what counts as correct is itself
-    design work. Start while the challenge's main-group year runs.
+    exchange); what counts as correct is itself design work. Start while the challenge's main-group year runs.
   - Depends on: single-electron transfer first, per the curriculum.
 
 ## Later — not scheduled
 
-- [ ] **15. Installable app** — new · value 2 · complexity 2
-  - A web app manifest and an offline cache so the site can be added to a phone's home screen.
-  - Value: a home-screen icon helps daily-puzzle habits a little; most return value comes from content.
-  - Complexity: a manifest and a service worker for the static site.
 - [ ] **16. Excited states** — agreed · value 2 · complexity 3
   - hν as a step: an excited state or triplet diradical drawn as a state (A8).
   - Value: photochemistry is a small part of most courses.
@@ -202,8 +230,11 @@ targets while cohorts grow.
 - [ ] **18. Learner accounts and sync** — deferred · value 2 · complexity 5
   - Sign-in so progress follows a learner across devices; leaderboards would build on it.
   - Value: fixes the phone-plus-laptop double count, but works against the no-cookie, no-banner design, and sign-up
-    friction lowers first-visit conversion. Export and import already cover moving devices.
+    friction lowers first-visit conversion. Export and import already cover moving devices; #19 covers the commoner
+    losses.
   - Complexity: server-side progress, sign-in for learners, privacy and deletion, consent.
+  - Not planned with it: push notifications or email reminders (both need a stored identifier); #21 reminds without
+    one.
 
 ## Things to settle
 
@@ -222,6 +253,8 @@ targets while cohorts grow.
 - **The arrival field**: the ping's `arrivedThroughSharedLink` (true/false) would become a first-arrival kind
   (`shared_link`, `short`, `other`): which mark the device opened first before its first check.
 - **Small numbers**: any rate with fewer than 20 devices behind it is noise (about ±20 points).
+- **"New" devices that are returning learners** (#19): an app's own browser and Safari's 7-day clearing make a
+  returning learner look new, so new cohorts read too large and week-1 return too low until #19 is built.
 
 ## Targets
 
