@@ -470,13 +470,18 @@ streak.
 Suggested build order for capabilities: new main-group elements (done 2026-11-26), then stereo
 validation (done 2026-11-28), then single-electron transfer, then transition metals (a new electron-counting model).
 
-## Next work (decided 2026-11-29)
+## Next work (decided 2026-11-29, reordered 2026-12-05)
 
-1. **Stereo questions on published reactions**, track by track ("Stereo questions to add"); concept cards that say
+Reordered by the owner on 2026-12-05 to favour retention: the Challenge tab moves ahead of stereo questions and the
+Concepts strand, after the guided first session and keeping progress (`docs/pipeline.md`).
+
+1. **Conditions shown prominently** on the step screen (the challenge needs the conditions read first).
+2. **The Challenge tab**, starting with main-group syntheses and mechanism puzzles; 8–12 weeks banked before
+   launch, so new syntheses need not be assessed every week for a while.
+3. **Stereo questions on published reactions**, track by track ("Stereo questions to add"); concept cards that say
    "the app does not check stereochemistry yet" are corrected as each gains its questions. Then X1.
-2. **Conditions shown prominently** on the step screen, then the **Concepts** strand: X2, X3, X4.
-3. **The Challenge tab**, starting with main-group syntheses and mechanism puzzles.
-4. **Single-electron transfer**, then **transition metals** (A9, and to keep Challenges supplied).
+4. The **Concepts** strand: X2, X3, X4.
+5. **Single-electron transfer**, then **transition metals** (A9, and to keep Challenges supplied).
 
 Not needed: a "hide the product" option, since the product is never shown before a run in any mode.
 
@@ -518,6 +523,6 @@ Foundations first: each is a prerequisite of later tracks, and the daily puzzle 
 28. C9 Mechanisms in biology
 29. A9 Metal-catalysed reactions
 
-Items 1–28 are live. Then (decided 2026-11-29, "Next work"): stereo questions and X1, then X2, X3 and X4; A9 waits
-for transition metals. Challenges are authored week by week alongside.
+Items 1–28 are live. Then ("Next work", reordered 2026-12-05): the Challenge tab with a bank of weeks, then stereo
+questions and X1, then X2, X3 and X4; A9 waits for transition metals. Challenges are authored ahead, a bank at a time.
 
