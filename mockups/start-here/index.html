@@ -80,6 +80,7 @@ p{margin:0}
   <span>Pretend:</span>
   <button type="button" id="pNormal" aria-pressed="true">Your own browser</button>
   <button type="button" id="pApp" aria-pressed="false">Instagram's browser (Android)</button>
+  <button type="button" id="pPlayed" aria-pressed="false">Has played before</button>
   <button type="button" id="pRestart">Restart</button>
 </div>
 <script>
@@ -117,6 +118,13 @@ function appBar(){
 const keepLine = `<p class="keep">Your progress is saved in this browser on this device. Bookmark arrowpushing.com to come back to it.</p>`;
 
 function home(){
+  if (s.played) return `${mark()}${appBar()}
+  <section class="card"><h1>Mechanisms, one arrow at a time</h1>
+  <p><b>Push the electrons. Get told why.</b> Draw curved arrows on real mechanisms. The arrows are checked, not just the product.</p>
+  <div class="row"><button class="btn primary" data-act="nope">▶ Today's puzzle</button><button class="btn" data-act="nope">Practice mode</button></div></section>
+  <section class="card ghost" aria-hidden="true"><h2>Continue practising</h2><p class="small muted">Wittig reaction · ●●●</p></section>
+  <p class="small">New here? <button class="link" data-act="startlater" style="padding:0;min-height:0">Start here</button> <span class="muted">(the quiet link, as on Learn and Practice)</span></p>
+  <p class="small muted" id="nope" hidden>Not in this mockup: only Start here works.</p>`;
   return `${mark()}${appBar()}
   <section class="card"><h1>Mechanisms, one arrow at a time</h1>
   <p><b>Push the electrons. Get told why.</b> Draw curved arrows on real mechanisms. The arrows are checked, not just the product.</p>
@@ -210,7 +218,7 @@ function level(){
 }
 function play(){
   const L = LEVELS[s.level], r = L.reactions[s.idx];
-  return `${mark()}${appBar()}<p class="crumb">Start here · ${s.idx+2} of 4</p>
+  return `${mark()}${appBar()}<p class="crumb">Start here · ${s.tutSkipped&&s.played ? `${s.idx+1} of 3` : `${s.idx+2} of 4`}</p>
   <section class="card"><h2>${esc(r[0])}</h2><p class="small muted">${esc(r[1])} · ${dots(r[2])} · ${r[3]} step${r[3]>1?"s":""}</p>
   <div class="fig" style="display:grid;place-items:center;aspect-ratio:400/160"><p class="muted small" style="padding:12px;text-align:center">The real step screen goes here.<br>In this mockup, pretend you played it:</p></div>
   <div class="levels"><button class="btn" data-res="ok">✓ Every step first try</button><button class="btn" data-res="mid">~ Needed a retry or a hint</button><button class="btn" data-res="bad">✕ Missed a step</button></div>
@@ -220,7 +228,7 @@ function tomorrowName(){const d=new Date();d.setDate(d.getDate()+1);return d.toL
 function untilMidnight(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const mins=Math.round((m-n)/60000);return `${Math.floor(mins/60)} h ${mins%60} min`;}
 function end(){
   const L = LEVELS[s.level];
-  const rows = [["Hydroxide and hydronium (tutorial)", s.tutSkipped?"skip":"ok"], ...L.reactions.map((r,i)=>[r[0], s.results[i]])];
+  const rows = [...(s.played&&s.tutSkipped ? [] : [["Hydroxide and hydronium (tutorial)", s.tutSkipped?"skip":"ok"]]), ...L.reactions.map((r,i)=>[r[0], s.results[i]])];
   const tile = r => r==="ok"?`<span class="tile t-ok">✓</span>`:r==="mid"?`<span class="tile t-mid">~</span>`:r==="bad"?`<span class="tile t-bad">✕</span>`:`<span class="small muted">skipped</span>`;
   const played = rows.filter(r=>r[1]!=="skip").length, mastered = rows.filter(r=>r[1]==="ok").length, slips = rows.filter(r=>r[1]==="mid"||r[1]==="bad").length;
   return `${mark()}${appBar()}<p class="crumb">Start here · done</p><h1>You've done Start here</h1>
@@ -246,6 +254,7 @@ app.addEventListener("click", e => {
   const a = b.dataset.act;
   if (a==="start"){ resetTut(); s.tutSkipped=false; go("tutorial"); }
   else if (a==="nope"||a==="nope2"){ const n=document.getElementById(a); if(n) n.hidden=false; }
+  else if (a==="startlater"){ s.tutSkipped=true; go("level"); }
   else if (a==="skiptut"){ clearTimeout(s.timer); s.tutSkipped=true; go("level"); }
   else if (a==="tolevel"){ s.firstFinish=false; go("level"); }
   else if (a==="undo"){ s.arrows.pop(); s.sel=null; s.msg=null; s.oops=false; s.late=false; s.phase=s.arrows.length?"a2src":"a1src"; if(s.arrows.length) arm(); render(); }
@@ -260,6 +269,8 @@ app.addEventListener("keydown", e => { const t=e.target.closest("[data-t]"); if 
 
 const pN=document.getElementById("pNormal"), pA=document.getElementById("pApp");
 function setApp(v){ s.inApp=v; s.barClosed=false; s.barBackShown=false; pN.setAttribute("aria-pressed",String(!v)); pA.setAttribute("aria-pressed",String(v)); render(); }
+const pP=document.getElementById("pPlayed");
+pP.addEventListener("click",()=>{ s.played=!s.played; pP.setAttribute("aria-pressed",String(s.played)); go("home"); });
 pN.addEventListener("click",()=>setApp(false)); pA.addEventListener("click",()=>setApp(true));
 document.getElementById("pRestart").addEventListener("click",()=>{ resetTut(); Object.assign(s,{firstFinish:true,barClosed:false,barBackShown:false,level:null,idx:0,results:[]}); go("home"); });
 render();

@@ -14,7 +14,9 @@ A first-time visitor today lands on Home: a hero with "Today's puzzle" and "Prac
 Practice and Progress, with 251 reactions and 29 tracks behind them. **Start here** gives them a short path with an
 end instead:
 
-1. **The tutorial** (owner, 2026-12-05), the same for everyone: `hydroxide-and-hydronium` (one step, two arrows: one
+1. **The tutorial** (owner, 2026-12-05), **only for a learner who has not finished any reaction yet** (owner,
+   2026-12-05: a learner who opens Start here later, from a quiet link, goes straight to the level choice and plays
+   three reactions, "Start here · 1 of 3"). The same for every level: `hydroxide-and-hydronium` (one step, two arrows: one
    from a lone pair, one from a bond), played on the real step screen with guidance on top. A "Skip tutorial" link
    is always there.
    - **Arrow 1, guided:** a pulsing highlight and a line of text show each tap ("Tap a lone pair on O⁻", then "Now
@@ -184,6 +186,8 @@ Answered in a grilling session; each recommendation below was accepted.
 5. **Where it is offered**: Home's main button for a device with no finished run, quiet links on Learn and Practice,
    not on arrival through a shared link.
 6. **The end page** as in §2. **Nothing stored.** **No ping change.**
+6a. **The tutorial only for a device with no finished run**; from a quiet link later, Start here begins at the level
+    choice.
 7. **A static HTML mockup first**, tried on a phone as a private artifact (in the Claude app or Chrome signed in to
    claude.ai), with switches for the notices; the spec is updated once, after it is tried.
 8. **The app-browser bar** as in §4 (documented app marks; Reddit only on the evidence of §5), with Copy link and Open
