@@ -1,9 +1,9 @@
 # Guided first session and keeping progress (pipeline items 1 and 19): plan
 
-> **Status: a proposal for the owner** (2026-12-05). Both items are agreed in outline (SPEC §5, "Guided first
-> session" and "Keeping progress"); this page settles the details. Nothing here is agreed until the owner answers §8,
-> and the answers then go into the spec. Human copy: `docs/first-visit.html`. Where this page and the spec differ, the
-> spec wins.
+> **Status: decided with the owner 2026-12-05, to be tried in a mockup** (`mockups/start-here/`) before the spec is
+> updated and the build starts. Both items are agreed in outline (SPEC §5, "Guided first session" and "Keeping
+> progress"); the owner's answers are in §8 and the sections below are written to them. Human copy:
+> `docs/first-visit.html`. Where this page and the spec differ, the spec wins.
 
 Both items serve one milestone (pipeline M1, "Keep the learners who arrive"): a first visit that ends with a sense of
 progress, and progress that is still there when the learner comes back. Measured by cohort week 1 (see §7).
@@ -14,31 +14,46 @@ A first-time visitor today lands on Home: a hero with "Today's puzzle" and "Prac
 Practice and Progress, with 251 reactions and 29 tracks behind them. **Start here** gives them a short path with an
 end instead:
 
-1. **Pick a level**: "Where are you with organic chemistry?" with three answers and "Not sure":
+1. **The tutorial** (owner, 2026-12-05), the same for everyone: `hydroxide-and-hydronium` (one step, two arrows: one
+   from a lone pair, one from a bond), played on the real step screen with guidance on top. A "Skip tutorial" link
+   is always there.
+   - **Arrow 1, guided:** a pulsing highlight and a line of text show each tap ("Tap a lone pair on O⁻", then "Now
+     tap the H it attacks"); any of the O⁻ lone pairs will do. A wrong tap gets "Not that one: tap the glowing pair"
+     and nothing else happens.
+   - **Arrow 2, on your own:** the text says what to do ("The O–H bond's electrons go to O: tap the bond, then the
+     O"); a highlight comes only after a wrong tap or about 8 seconds with no tap.
+   - **Check** is then highlighted, with one line on what it does, and one line: "Stuck? Hint shows you, free in
+     practice."
+   - It is an ordinary practice run (mode `practice`): it shows ✓, counts as mastered, and its first check counts the
+     device for the week as any run does.
+   - Not taught here: the ① ② badges and the fish-hook control. They get a one-time tip the first time each appears
+     in a reaction (a small later item, not part of this build).
+2. **Pick a level**: "Where are you with organic chemistry?" with three answers and "Not sure":
    - **Starting out** (first year) → Foundations;
    - **Second year** → Core;
    - **Final year or beyond** → Advanced and Graduate;
    - **Not sure** → Starting out.
    The levels are the curriculum's (`CurriculumLevel`: foundations, core, advanced; graduate is folded into advanced).
-2. **Play four short reactions** chosen for that level, one after another, with the practice rules (unlimited
-   attempts, free hints): the first is one step at tier ●○○ so it ends in a success, and the four together show the
-   range of the level. The step screen shows a breadcrumb ("Start here · 2 of 4") and the finished view has **Next**
-   (as "Next in deck" does), and "Skip this one".
-3. **The end**: a page that shows what the learner did and gives one next step (§2).
+3. **Play three short reactions** chosen for that level, one after another, with the practice rules (unlimited
+   attempts, free hints). The step screen shows a breadcrumb ("Start here · 2 of 4", the tutorial counting as 1) and
+   the finished view has **Next** (as "Next in deck" does), and "Skip this one".
+4. **The end**: a page that shows what the learner did and gives one next step (§2).
 
-Start here reuses what exists: practice runs (mode `practice`, no new run mode, counted everywhere: mastery, Review,
-the weekly ping), the step screen, the deck breadcrumb and "Next in deck" on the finished view, starter decks and
-tracks as the place to go next.
+Start here reuses what exists: practice runs (no new run mode, counted everywhere: mastery, Review, the weekly
+ping), the step screen, the deck breadcrumb and "Next in deck" on the finished view, starter decks and tracks as the
+place to go next.
 
-### The paths (draft; the owner revises them as content)
+### The paths (agreed 2026-12-05)
 
-From the opening problem sets of each level's tracks, 1–2 steps each, the first at tier 1, mixed types:
+From the opening problem sets of each level's tracks, 1–2 steps each, mixed types. The tutorial took
+`hydroxide-and-hydronium` out of Starting out; Second year dropped `radical-bromination-methane` (fish-hooks, not
+taught by the tutorial) and Final year the Wittig reaction (the only ●●●).
 
-| Level | Reactions in order (track, tier, steps) | Ends on |
+| Level | Reactions after the tutorial (track, tier, steps) | Ends on |
 |---|---|---|
-| Starting out | `hydroxide-and-hydronium` (F1, ●○○, 1) · `sn2-hydroxide-bromomethane` (F2, ●○○, 1) · `e2-2-bromopropane-ethoxide` (F3, ●○○, 1) · `propene-and-hbr` (F4, ●○○, 2) | starter deck "Substitution or elimination?"; track F1 Curved arrows |
-| Second year | `butadiene-and-ethene-diels-alder` (C8, ●○○, 1) · `base-catalysed-enolisation-of-acetone` (C1, ●●○, 2) · `methoxide-and-2-4-dinitrochlorobenzene` (C4, ●●○, 2) · `radical-bromination-methane` (C7, ●●○, 2) | starter deck "Enolates in one week"; track C1 Enols and enolates |
-| Final year or beyond | `simmons-smith-cyclopropanation` (A4, ●●○, 1) · `alder-ene-reaction` (A8, ●●○, 1) · `tiffeneau-demjanov-ring-expansion` (C6, ●●○, 2) · `wittig-methylenation-cyclohexanone` (A4, ●●●, 2) | starter deck "Named reactions for finals"; track G1 Robinson's tropinone |
+| Starting out | `sn2-hydroxide-bromomethane` (F2, ●○○, 1) · `e2-2-bromopropane-ethoxide` (F3, ●○○, 1) · `propene-and-hbr` (F4, ●○○, 2) | starter deck "Substitution or elimination?"; track F1 Curved arrows |
+| Second year | `butadiene-and-ethene-diels-alder` (C8, ●○○, 1) · `base-catalysed-enolisation-of-acetone` (C1, ●●○, 2) · `methoxide-and-2-4-dinitrochlorobenzene` (C4, ●●○, 2) | starter deck "Enolates in one week"; track C1 Enols and enolates |
+| Final year or beyond | `simmons-smith-cyclopropanation` (A4, ●●○, 1) · `alder-ene-reaction` (A8, ●●○, 1) · `tiffeneau-demjanov-ring-expansion` (C6, ●●○, 2) | starter deck "Named reactions for finals"; track G1 Robinson's tropinone |
 
 ## 2. The end of Start here
 
@@ -62,7 +77,7 @@ One page, `#/start/<level>/done`, reached from the last reaction's finished view
 - **Not** on arrival through a shared link: someone sent a reaction, a deck or the daily plays that. Their finished
   view may offer "New here? Start here" as a quiet link.
 
-Start here is not remembered: the address carries the level and the reaction (`#/start/<level>/<slug>`), so nothing
+Start here is not remembered: the address carries the step (`#/start/tutorial`, `#/start/<level>/<slug>`), so nothing
 new is stored in progress. A learner who leaves halfway finds the usual Home on their next visit, with Continue
 practising on it.
 
@@ -70,76 +85,80 @@ practising on it.
 
 Progress lives only in `localStorage`. Two common cases lose it:
 
-- **An app's own browser.** A link tapped in Reddit, Instagram, Facebook, Messenger, TikTok, Snapchat, LinkedIn and
+- **An app's own browser.** A link tapped in Facebook, Messenger, Instagram, TikTok, Snapchat, LinkedIn, Line and
   similar often opens inside the app, with storage apart from the learner's usual browser. Progress made there is not
-  in Safari or Chrome when the learner comes back, and the weekly ping counts them as a new device. Some of these can
-  be recognised from the browser's user agent (Facebook, Messenger and Instagram add `FBAN`/`FBAV`/`Instagram`; TikTok,
-  Snapchat, LinkedIn and Line add their own marks). Some cannot: an app that opens links in Safari's "view controller"
-  on iOS looks exactly like Safari, and its storage is still the app's own. Which apps do what is checked on real
-  phones before the list is written (§6, step 7).
+  in Chrome or Safari when the learner comes back, and the weekly ping counts them as a new device. These apps add a
+  documented mark to the browser's user agent (`FBAN`/`FBAV`, `Instagram`, and so on), so they can be recognised. Some
+  app browsers cannot: an app that opens links in Safari's built-in viewer on iOS looks exactly like Safari, and its
+  storage is still the app's own. **Reddit** (the only source of learners so far) is checked by the owner on Android
+  (§5); on Android an app that opens links in a Chrome custom tab shares Chrome's storage and needs no notice.
 - **Safari on iPhone and iPad** deletes all of a site's script-written storage (`localStorage` included) after 7 days
-  of Safari use without visiting the site. Web apps on the Home Screen are exempt. A learner who misses a week comes
-  back to nothing.
+  of Safari use without visiting the site. Web apps on the Home Screen are exempt, but whether a Home Screen copy starts
+  with empty storage cannot be checked without an iPhone (see "Moved to item 15" below).
 
-The site does four things, none sending anything anywhere (the user agent is read on the device only):
+The site does three things, none sending anything anywhere (the user agent is read on the device only):
 
-1. **A notice in a recognised app browser**: a slim bar, not a dialog, from the first page: "You're in Instagram's
-   browser. Progress saved here stays here: open ArrowPush in your own browser to keep it." with **Copy link** and, on
-   Android, **Open in Chrome** (an `intent://` link, which most Android app browsers hand to Chrome). Dismissible; it
-   comes back once, on the first finished view.
+1. **A notice in a recognised app browser** (Facebook, Messenger, Instagram, TikTok, Snapchat, LinkedIn, Line; Reddit
+   only if the §5 test shows it is recognisable and keeps separate storage): a slim bar, not a dialog, from the first
+   page: "You're in Instagram's browser. Progress saved here stays here: open ArrowPush in your own browser to keep
+   it." with **Copy link** and, on Android, **Open in Chrome** (an `intent://` link, which most Android app browsers
+   hand to Chrome). Dismissible; it comes back once, on the first finished view.
 2. **Ask the browser to keep the storage**: `navigator.storage.persist()`, called once after the first finished run,
-   only in browsers where it never shows a prompt (Chromium-based ones grant or refuse silently; Firefox asks the user,
-   so it is not called there; Safari checked on a device).
-3. **On iPhone and iPad (Safari, not already on the Home Screen)**: a suggestion to add ArrowPush to the Home Screen,
-   with the two taps it takes (Share ⎙, then Add to Home Screen). See §5 for the catch and when it is shown.
-4. **One line for everyone** on the first finished view and the end of Start here: "Your progress is saved in this
+   in Chromium-based browsers only (Chrome, Edge, Samsung Internet and others: they grant or refuse silently). Not in
+   Firefox, which asks the user, and not in Safari, which nobody can test.
+3. **One line for everyone** on the first finished view and the end of Start here: "Your progress is saved in this
    browser on this device. Bookmark arrowpushing.com to come back to it." This covers the browsers that cannot be
-   recognised.
+   recognised, including iPhone ones.
 
 The About page's privacy note gains a sentence: the site reads the browser's name on the device to show these
 notices, and sends nothing.
 
-## 5. The Home Screen catch (to check before step 8)
+**Moved to item 15 (owner, 2026-12-05):** the iPhone "Add to Home Screen" suggestion. A Home Screen web app on iOS
+has had its own storage apart from Safari's, so adding the site could start the learner from zero; without a manifest
+the icon may open in Safari and not be exempt from the 7-day rule at all. Neither can be checked without an iPhone. It
+is built with item 15's manifest and a way to move progress across, once someone can test it on an iPhone.
 
-A web app opened from the iOS Home Screen has had **its own storage, apart from Safari's**. If that is still so, adding
-the site to the Home Screen starts the learner from zero, so the suggestion is worth most when there is little to lose:
+## 5. The Reddit check (owner, Android; nothing to build)
 
-- **Recommended:** show it at the end of Start here and on the first finished view (little progress yet), not to a
-  learner with weeks of runs; to them, show it only beside export and import ("Move your progress: Export here, then
-  Import in the Home Screen app").
-- Without a web app manifest (item 15, not built), an icon added to the Home Screen may open in Safari itself rather
-  than as an app, and then it shares Safari's storage and the 7-day rule. Item 15's manifest makes it open as an app,
-  exempt. So item 19's step (3) is best built **with** the manifest part of item 15, or after a device check shows
-  what happens without it.
+1. In the Reddit app, tap a link to arrowpushing.com (the original post, or a link sent to oneself in Reddit chat).
+2. Finish one reaction in the browser that opens.
+3. In that same browser, open whatismybrowser.com and copy its "user agent" line.
+4. Open arrowpushing.com in Chrome on the same phone: does the Progress page show that reaction?
 
-Both points are checked on an iPhone before step 8 of the build; the result is recorded here.
+If (4) shows it, Reddit on Android shares Chrome's storage (a custom tab) and needs no notice. If not, the user agent
+from (3) says whether it can be recognised; if so, Reddit joins the notice's list. Result: *(waiting)*.
 
 ## 6. Build order (strict TDD, as every build item)
 
-1. The owner's answers (§8) into SPEC §5 and `spec.html`; terms in `docs/schema-design.md` §0 (**Start here path**:
-   a level's short ordered list of reactions for a first visit; **app browser**: a browser inside another app, with
-   its own storage).
-2. **Content**: `content/startHere.json` (`schema/startHere.schema.json`: per level a slug list, the starter deck and
-   the track it ends on), hand-written; checked and copied into `catalogue.json` as `startHerePaths` by the catalogue
-   build (an unknown reaction, deck or track refuses the build), like starter decks. New folder
-   `core/startHereFiles/` (schema and types) beside `starterDeckFiles/`.
+0. **Mockup first (owner, 2026-12-05):** `mockups/start-here/index.html`, a throwaway static page, published as a
+   private artifact so the owner can try it on a phone: the Home hero, the tutorial with real tapping on a
+   hand-drawn OH⁻ + H₃O⁺ and the guidance above, the level choice, the three reactions as stand-ins ("pretend you
+   played it: ✓ / ~ / ✕"), the end page, and switches ("Pretend: in Instagram's browser") for the notices. What the
+   owner finds goes into this page, then into SPEC §5 and `spec.html`.
+1. The owner's answers into SPEC §5 and `spec.html`; terms in `docs/schema-design.md` §0 (**Start here path**: the
+   tutorial and a level's short ordered list of reactions for a first visit; **app browser**: a browser inside another
+   app, with its own storage).
+2. **Content**: `content/startHere.json` (`schema/startHere.schema.json`: the tutorial reaction and its guidance, and
+   per level a slug list, the starter deck and the track it ends on), hand-written; checked and copied into
+   `catalogue.json` as `startHere` by the catalogue build (an unknown reaction, deck or track refuses the build), like
+   starter decks. New folder `core/startHereFiles/` (schema and types) beside `starterDeckFiles/`.
 3. **Logic**, new folder `learner/startHere/`: the path for a level, the next reaction (skipping one that left the
-   catalogue), the end page's summary from the stored runs (tiles, arrows and first tries since the path began, the
-   mastered count, the Review item made and its day).
-4. **Routes**: `#/start` (pick a level), `#/start/<level>/<slug>` (a reaction on the path), `#/start/<level>/done`.
-5. **Pages**: `StartHerePage.svelte` (levels), `StartHerePlay.svelte` (the step screen with a breadcrumb and Next, as
-   `DeckPlay.svelte`), `StartHereEnd.svelte`; the Home hero for a device with no finished run; the quiet links on
-   Learn and Practice.
-6. **Browser kind** (item 19), `learnerSite/model/browserKind.ts`: from a user agent and `navigator.standalone`, which
-   app browser (or none), whether iOS Safari, whether Firefox. Pure, with a table of real user agents as the test cases.
-7. **Device check (owner and assistant)**: open a link from Reddit, Instagram, Discord, WhatsApp, Messenger and
-   TikTok on an iPhone and an Android phone; note the user agent (a debug page in development builds shows it) and
-   whether storage is shared with the usual browser. Write the app list from that.
-8. **Notices**: the app-browser bar, the progress line, the Home Screen suggestion (after the §5 check),
-   `navigator.storage.persist()` after the first finished run. The About note.
-9. `docs/code-layout.md` and `.dependency-cruiser.cjs` for the new folders; tick items 1 and 19 in the pipeline.
+   catalogue), the tutorial's guidance state (which tap is expected, whether a tap is accepted in the guided arrow,
+   when the highlight shows in the unguided one), the end page's summary from the stored runs (tiles, arrows and
+   first tries, the mastered count, the Review item made and its day).
+4. **Routes**: `#/start` and `#/start/tutorial`, `#/start/level` (pick a level), `#/start/<level>/<slug>`,
+   `#/start/<level>/done`.
+5. **Pages**: the tutorial (the step screen with a guidance layer: highlights on pick targets, a line of text,
+   refusing other taps during the guided arrow), the level choice, the play page (as `DeckPlay.svelte`), the end page;
+   the Home hero for a device with no finished run; the quiet links on Learn and Practice.
+6. **Browser kind** (item 19), `learnerSite/model/browserKind.ts`: from a user agent, which app browser (or none),
+   whether Android, whether Chromium, whether Firefox. Pure, with a table of real user agents as the test cases.
+7. **Notices**: the app-browser bar, the line for everyone, `navigator.storage.persist()` after the first finished
+   run in Chromium. The About note.
+8. `docs/code-layout.md` and `.dependency-cruiser.cjs` for the new folders; tick items 1 and 19 in the pipeline.
 
-About 4–5 working sessions in all (Start here 3, keeping progress 1–2); complexity 1 each still holds.
+About 5 working sessions in all (Start here with the tutorial 4, keeping progress 1); complexity 1 each still holds,
+the tutorial's guidance layer being the largest piece.
 
 ## 7. How to tell whether it worked
 
@@ -152,28 +171,23 @@ tells more than the numbers while cohorts are small.
 An option, not recommended now: a fifth ping field, "finished Start here before the first week ended", would split
 cohort week 1 by whether Start here was finished. It changes the agreed ping and its privacy note.
 
-## 8. Questions for the owner
+## 8. The owner's answers (2026-12-05)
 
-Start here (item 1):
+Answered in a grilling session; each recommendation below was accepted.
 
-1. **Levels**: three (Starting out, Second year, Final year or beyond) plus "Not sure"? Recommended: yes.
-2. **The paths** (§1 table): four reactions per level, the first one step at ●○○. Keep, or change any reaction?
-3. **Rules**: practice rules (unlimited attempts, free hints), recommended; or daily rules (3 attempts, points)?
-4. **Where it is offered** (§3): Home's main button for a device with no finished run, plus quiet links on Learn and
-   Practice; not on arrival through a shared link. Recommended: yes.
-5. **The end page** (§2): tiles, mastered, the Review line with its day, one next step (the level's starter deck, then
-   its track, then the daily). Recommended: yes.
-6. **Nothing stored**: the address carries the path; Home does not show "Continue Start here". Recommended: yes. (The
-   alternative stores the chosen level in progress, a schema change, to show "Start here · 2 of 4" on Home.)
-7. **Measuring**: no ping change (§7). Recommended: yes.
-
-Keeping progress (item 19):
-
-8. **The app-browser bar** from the first page, dismissible, back once on the first finished view; with Copy link and,
-   on Android, Open in Chrome. Recommended: yes.
-9. **The line for everyone** ("saved in this browser on this device · bookmark") on the first finished view and the
-   end of Start here. Recommended: yes.
-10. **The Home Screen suggestion**: early (end of Start here, first finished view) and beside export and import later;
-    built with the manifest part of item 15, or after the device check (§5). Recommended: decide after the check.
-11. **The device check** (§6 step 7): which phones can you test on (iPhone, Android, both), and which apps did your
-    learners come from (Reddit was the first post)?
+1. **Levels**: three (Starting out, Second year, Final year or beyond) plus "Not sure".
+2. **The paths**: fine as drafted, and **a tutorial reaction first** that shows the tapping (§1), for everyone,
+   before the level choice; each level then plays three reactions.
+3. **The tutorial**: arrow 1 guided (wrong taps refused), arrow 2 on the learner's own with a late highlight, then
+   Check; teaches only start tap, destination tap and Check (one line on Hint); an ordinary practice run; Skip tutorial.
+4. **Rules**: practice rules.
+5. **Where it is offered**: Home's main button for a device with no finished run, quiet links on Learn and Practice,
+   not on arrival through a shared link.
+6. **The end page** as in §2. **Nothing stored.** **No ping change.**
+7. **A static HTML mockup first**, tried on a phone as a private artifact (in the Claude app or Chrome signed in to
+   claude.ai), with switches for the notices; the spec is updated once, after it is tried.
+8. **The app-browser bar** as in §4 (documented app marks; Reddit only on the evidence of §5), with Copy link and Open
+   in Chrome; **the line for everyone**; `persist()` in Chromium only.
+9. **The iPhone Home Screen suggestion** moves to item 15 (only Android to test on).
+10. **Sources**: Reddit only so far; a YouTube channel may follow to go with the weekly challenge, so the arrival
+    field (item 7) should allow a YouTube value.

@@ -224,7 +224,7 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--accent-sof
         <h3><span>M1</span>Keep the learners who arrive</h3>
         <ul><li>#1 Guided first session</li><li>#19 Keeping progress</li></ul>
         <p>Both agreed, complexity 1. Plan written 5 Dec (<a href="first-visit.html">first-visit.html</a>); then built test first.</p>
-        <div class="ask">Owner: answer the plan’s questions (levels, the paths, where it is offered, the notices) and do the device check with the assistant.</div>
+        <div class="ask">Owner: try the mockup on your phone; run the Reddit check on Android (plan §5).</div>
         <div class="metric">Done when: a new visitor lands on Start here, finishes 3–4 reactions and is offered a deck; an app’s own browser shows the “open in your browser” notice. Watch cohort week 1.</div>
       </div>
       <div class="phase">
@@ -302,7 +302,7 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--accent-sof
       <li><strong>The shared-link counter</strong>: decided 30 Nov and in the spec. It goes on every ping, and any shared link opened before a device's first check counts. The privacy note says so.</li>
       <li><strong>The daily share</strong> reverses the 2026-11-26 removal of the emoji share line. The suggestion is a plain line and a link, not the emoji grid.</li>
       <li><strong>The Short and the daily:</strong> a Short must not give away the day’s daily. The suggestion: each Short walks through <em>yesterday’s</em> daily (already revealed) and ends on today’s starting material and conditions as a teaser, linking to the daily. The alternative is a different reaction shown only up to its first step, linking to that reaction.</li>
-      <li><strong>The arrival field:</strong> the ping’s true/false shared-link flag would become a first-arrival kind (shared link, Short, other): whichever mark the device opened first before its first check.</li>
+      <li><strong>The arrival field:</strong> the ping’s true/false shared-link flag would become a first-arrival kind (shared link, Short, other): whichever mark the device opened first before its first check. A YouTube channel may follow to go with the weekly challenge (owner, 5 Dec), so allow a YouTube kind too.</li>
       <li><strong>“New” devices that are returning learners</strong> (#19): an app’s own browser and Safari’s 7-day clearing make a returning learner look new, so new cohorts read too large and week-1 return too low until #19 is built.</li>
       <li><strong>Small numbers:</strong> any rate with fewer than 20 devices behind it is noise (about ±20 points). Until cohorts are bigger, watching a few students use the site tells more.</li>
     </ul>
@@ -481,7 +481,7 @@ renderBoard();
 // Tick an item by setting done: true here and its box in pipeline.md.
 const ITEMS = [
   { id: "onboarding", n: 1, phase: 1, done: false, name: "Guided first session", short: "First session", status: "agreed", v: 4, c: 1,
-    what: "Agreed 5 Dec (spec §5, Guided first session). Plan 5 Dec, with #19: docs/first-visit.html, waiting for the owner’s answers. A \"Start here\" path for a first visit: three or four short reactions picked by level, ending on a visible result and a suggested deck or track to continue with.",
+    what: "Agreed 5 Dec (spec §5, Guided first session). Plan decided 5 Dec, with #19 (docs/first-visit.html): a tutorial reaction first, then a level and three reactions; tried as a mockup before the build. A \"Start here\" path for a first visit: three or four short reactions picked by level, ending on a visible result and a suggested deck or track to continue with.",
     value: "Week-1 return depends on whether the first visit ends with a sense of progress. Today a new visitor faces 251 reactions, 29 tracks and the daily at once.",
     cost: "A page and a choice of reactions; the engine and modes already exist.",
     dep: "None. Ends on a starter deck (#2, built)." },
@@ -516,7 +516,7 @@ const ITEMS = [
     cost: "Worked out from the stored runs, like the daily streak. The challenge’s weekly streak (an open detail) may be this one.",
     dep: "None; settle it with the challenge’s open details." },
   { id: "pwa", n: 15, phase: 2, done: false, name: "Installable app", short: "Install", status: "new", v: 3, c: 2,
-    what: "A web app manifest and an offline cache so the site can be added to a phone's home screen.",
+    what: "A web app manifest and an offline cache so the site can be added to a phone's home screen. Gained from #19 (5 Dec): the iPhone “Add to Home Screen” suggestion, with a way to move progress into the Home Screen app, built once someone can test it on an iPhone.",
     value: "Raised from 2 on 5 Dec: on iPhone a Home Screen site keeps its storage (#19), and a home-screen icon helps daily and weekly habits.",
     cost: "A manifest and a service worker for the static site.",
     dep: "None. Pairs with #19." },
