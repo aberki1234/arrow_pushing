@@ -1,7 +1,7 @@
 # Guided first session and keeping progress (pipeline items 1 and 19): plan
 
-> **Status: decided with the owner 2026-12-05, to be tried in a mockup** (`mockups/start-here/`) before the spec is
-> updated and the build starts. Both items are agreed in outline (SPEC §5, "Guided first session" and "Keeping
+> **Status: agreed 2026-12-05 after the mockup** (`mockups/start-here/`); written into SPEC §5 ("Start here",
+> "Keeping progress"). Building. Both items are agreed in outline (SPEC §5, "Guided first session" and "Keeping
 > progress"); the owner's answers are in §8 and the sections below are written to them. Human copy:
 > `docs/first-visit.html`. Where this page and the spec differ, the spec wins.
 
