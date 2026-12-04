@@ -223,8 +223,8 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--accent-sof
       <div class="phase now">
         <h3><span>M1</span>Keep the learners who arrive</h3>
         <ul><li>#1 Guided first session</li><li>#19 Keeping progress</li></ul>
-        <p>Both agreed, complexity 1. A short plan for each first (like the decks plan), then built test first.</p>
-        <div class="ask">Owner: review the plan for #1: the levels offered, the reactions for each, which deck it ends on.</div>
+        <p>Both agreed, complexity 1. Plan written 5 Dec (<a href="first-visit.html">first-visit.html</a>); then built test first.</p>
+        <div class="ask">Owner: answer the plan’s questions (levels, the paths, where it is offered, the notices) and do the device check with the assistant.</div>
         <div class="metric">Done when: a new visitor lands on Start here, finishes 3–4 reactions and is offered a deck; an app’s own browser shows the “open in your browser” notice. Watch cohort week 1.</div>
       </div>
       <div class="phase">
@@ -481,12 +481,12 @@ renderBoard();
 // Tick an item by setting done: true here and its box in pipeline.md.
 const ITEMS = [
   { id: "onboarding", n: 1, phase: 1, done: false, name: "Guided first session", short: "First session", status: "agreed", v: 4, c: 1,
-    what: "Agreed 5 Dec (spec §5, Guided first session); details in a plan before the build. A \"Start here\" path for a first visit: three or four short reactions picked by level, ending on a visible result and a suggested deck or track to continue with.",
+    what: "Agreed 5 Dec (spec §5, Guided first session). Plan 5 Dec, with #19: docs/first-visit.html, waiting for the owner’s answers. A \"Start here\" path for a first visit: three or four short reactions picked by level, ending on a visible result and a suggested deck or track to continue with.",
     value: "Week-1 return depends on whether the first visit ends with a sense of progress. Today a new visitor faces 251 reactions, 29 tracks and the daily at once.",
     cost: "A page and a choice of reactions; the engine and modes already exist.",
     dep: "None. Ends on a starter deck (#2, built)." },
   { id: "keep", n: 19, phase: 1, done: false, name: "Keeping progress", short: "Keep progress", status: "agreed", v: 3, c: 1,
-    what: "Agreed 5 Dec (spec §5, Keeping progress); details in a plan before the build. A notice in an app’s own browser (Reddit, Discord, Instagram and similar keep separate storage) suggesting the learner open the site in their browser to keep their progress; asking the browser to keep the site’s storage where that shows no prompt; on iPhone and iPad, once there is progress, a suggestion to add the site to the Home Screen (Safari clears a site’s storage after 7 days of use without a visit; Home Screen sites are exempt).",
+    what: "Agreed 5 Dec (spec §5, Keeping progress). Plan 5 Dec, with #1: docs/first-visit.html. A notice in an app’s own browser (Reddit, Discord, Instagram and similar keep separate storage) suggesting the learner open the site in their browser to keep their progress; asking the browser to keep the site’s storage where that shows no prompt; on iPhone and iPad, once there is progress, a suggestion to add the site to the Home Screen (Safari clears a site’s storage after 7 days of use without a visit; Home Screen sites are exempt).",
     value: "A learner who loses their progress loses their streak, mastery and Review items, the things that bring them back, and is counted as a new device, so week-1 return also reads low.",
     cost: "Recognising the in-app browsers that can be recognised, one call, two small notices. Check on a device whether a Home Screen copy on iOS starts with empty storage; if so, pair the suggestion with export and import.",
     dep: "None. Pairs with #15." },

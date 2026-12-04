@@ -10,7 +10,8 @@ Do not change agreed decisions without asking; update `docs/SPEC.md` and `docs/s
   `src/` is arranged (tiers, subfolder order, subfolder roles); `pipeline.md` / `pipeline.html` = the planned pipeline,
   candidate work scored by value and complexity as a to-do list by phase (not agreed decisions: an item enters the spec
   once the owner agrees it, and is ticked in the pipeline when built). `custom-decks.md` /
-  `custom-decks.html` = pipeline item 2's plan and prototype findings (a proposal). Keep each pair in sync.
+  `custom-decks.html` = pipeline item 2's plan and prototype findings (agreed); `first-visit.md` / `first-visit.html` =
+  pipeline items 1 and 19's plan (Start here, keeping progress; a proposal). Keep each pair in sync.
 - Documents meant for the user to read are written as **HTML** (a `.md` copy for the assistant may sit beside them).
 - Real build follows the user's global strict-TDD protocol and global "Code conventions" (naming, lint, complexity).
   Build order and progress: `docs/schema-design.md` §10.
