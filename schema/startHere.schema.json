@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mech-training:schema:start-here:1",
+  "title": "Start here",
+  "description": "content/startHere.json: the guided first session (docs/SPEC.md section 5, Start here): the tutorial reaction, then per level the starter deck and track suggested once the learner says their level. The catalogue build refuses a file naming a reaction that is not published, a starter deck or a track that does not exist, and copies it into catalogue.json as startHere.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formatVersion",
+    "tutorialReactionSlug",
+    "levels"
+  ],
+  "properties": {
+    "formatVersion": {
+      "const": 1
+    },
+    "tutorialReactionSlug": {
+      "description": "The reaction the tutorial guides a first-time learner through; its first step's canonical arrows are the taps it shows.",
+      "$ref": "#/$defs/slug"
+    },
+    "levels": {
+      "description": "In the order the level choice lists them; the first is also the answer to Not sure.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "$ref": "#/$defs/startHereLevel"
+      }
+    }
+  },
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "startHereLevel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "startHereLevelSlug",
+        "name",
+        "description",
+        "suggestedStarterDeckSlug",
+        "suggestedTrackSlug"
+      ],
+      "properties": {
+        "startHereLevelSlug": {
+          "description": "In the address of the suggestion: #/start/level/<slug>.",
+          "$ref": "#/$defs/slug"
+        },
+        "name": {
+          "description": "The answer as the learner reads it, e.g. Starting out.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "description": {
+          "description": "One line under the name: what the level covers.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "suggestedStarterDeckSlug": {
+          "description": "A starter deck in content/starterDecks.json, marked on My decks from the end page.",
+          "$ref": "#/$defs/slug"
+        },
+        "suggestedTrackSlug": {
+          "description": "A Learn track, marked on Learn from the end page.",
+          "$ref": "#/$defs/slug"
+        }
+      }
+    }
+  }
+}

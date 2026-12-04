@@ -17,6 +17,7 @@ const tiersLowestFirst = [
       "trackFiles",
       "mistakeFamilyFiles",
       "starterDeckFiles",
+      "startHereFiles",
       "catalogue",
       "weeklyReturn",
     ],

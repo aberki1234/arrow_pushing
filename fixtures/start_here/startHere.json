@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "tutorialReactionSlug": "sn2-hydroxide-bromomethane",
+  "levels": [
+    {
+      "startHereLevelSlug": "starting-out",
+      "name": "Starting out",
+      "description": "First year: curved arrows, substitution, elimination.",
+      "suggestedStarterDeckSlug": "first-mechanisms",
+      "suggestedTrackSlug": "first-mechanisms"
+    }
+  ]
+}

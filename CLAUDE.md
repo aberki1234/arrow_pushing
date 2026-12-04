@@ -22,11 +22,11 @@ Do not change agreed decisions without asking; update `docs/SPEC.md` and `docs/s
   Learn track file (`content/tracks/<trackSlug>.json`); `schema/catalogue.schema.json` — the learner site's
   `catalogue.json`; `schema/progress.schema.json` — learner progress in `localStorage`;
   `schema/mistakeFamilies.schema.json` — `content/mistakeFamilies.json`; `schema/starterDecks.schema.json` —
-  `content/starterDecks.json`.
+  `content/starterDecks.json`; `schema/startHere.schema.json` — `content/startHere.json`.
 - `content/` — `published/` (the deploy workflow's backup of every published version), `tracks/` (the live Learn
   tracks), `mistakeFamilies.json` (every misconception tag in a named mistake family, for the Review tab;
   `docs/schema-design.md` §6.2), `starterDecks.json` (the ready-made decks on Practice's My decks; SPEC §5
-  "Decks"), `LICENSE` (CC BY-SA 4.0). `content/drafts/` is gitignored: drafting work (reaction drafts, plans,
+  "Decks"), `startHere.json` (the tutorial and levels of Start here; SPEC §5 "Start here"), `LICENSE` (CC BY-SA 4.0). `content/drafts/` is gitignored: drafting work (reaction drafts, plans,
   reports) stays local and goes to Create as drafts; the repository is public, so no working notes or local paths
   in tracked files.
 - `fixtures/` — shared test cases read by Vitest: `reactions/` (example reactions), `schema_cases/` (invalid edits),
@@ -34,7 +34,8 @@ Do not change agreed decisions without asking; update `docs/SPEC.md` and `docs/s
   `assessment/` (symmetry, resonance, misconception-pattern and attempt cases), `lint_cases/` (edits that break lint rules),
   `catalogue/` (daily calendar cases, catalogue reading cases), `tracks/` (the example Learn track and its figure;
   its lint cases are `lint_cases/track_edits.json`), `mistake_families/` (an example mistake-families file placing
-  the example reactions' tags), `starter_decks/` (an example starter-decks file for `make catalogue`),
+  the example reactions' tags), `starter_decks/` (an example starter-decks file for `make catalogue`), `start_here/` (an example Start here
+  file for `make catalogue`),
   `performance_reactions/` (the slowest published reactions,
   copied as published: the responsiveness budgets in `learner/stepSession/largeReactionResponsiveness.test.ts`,
   issue #1; not linted as examples).
@@ -46,7 +47,7 @@ Do not change agreed decisions without asking; update `docs/SPEC.md` and `docs/s
     preferred route), `attemptAssessment/` (the validator's decision), `stereoQuestions/` (the stereo question:
     question centres, assessing a drawn arrangement, its lint problems), `trackFiles/` (the track schema and types),
     `mistakeFamilyFiles/` (the mistake-families schema and types), `starterDeckFiles/` (the starter-decks schema
-    and types), `catalogue/` (reading `catalogue.json`, reaction version refs),
+    and types), `startHereFiles/` (the Start here schema and types), `catalogue/` (reading `catalogue.json`, reaction version refs),
     `weeklyReturn/` (the weekly return ping: UTC ISO weeks, the ping and the server's check, the owner page's tables).
   - `drawing/`: `moleculeDrawing/` (state → SVG primitives and pick targets, curved-arrow geometry, the scheme).
   - `learner/`: `stepSession/` (taps → arrows, a run through a reaction, scoring, snapshots, feedback text),

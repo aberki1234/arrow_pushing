@@ -1,0 +1,27 @@
+{
+  "formatVersion": 1,
+  "tutorialReactionSlug": "hydroxide-and-hydronium",
+  "levels": [
+    {
+      "startHereLevelSlug": "starting-out",
+      "name": "Starting out",
+      "description": "First year: curved arrows, substitution, elimination.",
+      "suggestedStarterDeckSlug": "substitution-or-elimination",
+      "suggestedTrackSlug": "curved-arrows"
+    },
+    {
+      "startHereLevelSlug": "second-year",
+      "name": "Second year",
+      "description": "Enolates, pericyclic reactions, aromatic substitution.",
+      "suggestedStarterDeckSlug": "enolates-in-one-week",
+      "suggestedTrackSlug": "enols-and-enolates"
+    },
+    {
+      "startHereLevelSlug": "final-year",
+      "name": "Final year or beyond",
+      "description": "Named reactions, rearrangements, synthesis.",
+      "suggestedStarterDeckSlug": "named-reactions-for-finals",
+      "suggestedTrackSlug": "robinson-tropinone"
+    }
+  ]
+}

@@ -24,6 +24,7 @@ import {
   trackSchema,
 } from "../trackFiles/trackSchemaViolations.js";
 import type { StarterDeck } from "../starterDeckFiles/starterDeckFiles.js";
+import type { StartHere } from "../startHereFiles/startHereFiles.js";
 
 /** A state's drawing fields, as a reaction's or a track's card draws it (item 11). */
 export interface SchemeState {
@@ -97,6 +98,8 @@ export interface Catalogue {
   readonly mistakeFamilies?: readonly CatalogueMistakeFamily[];
   /** Ready-made decks (SPEC §5, "Decks"), in their order; absent when built without them. */
   readonly starterDecks?: readonly StarterDeck[];
+  /** The guided first session (SPEC §5, "Start here"); absent when built without it. */
+  readonly startHere?: StartHere;
   readonly dateToDailyReactionVersionRef: Readonly<Record<string, string>>;
 }
 

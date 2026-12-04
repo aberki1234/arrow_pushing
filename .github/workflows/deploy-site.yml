@@ -102,7 +102,7 @@ jobs:
           npx tsx src/tooling/catalogueBuilding/shell/runFromShell.ts build content/published/*/*.json \
             --out build/site $CALENDAR_OPTION --tracks-folder content/tracks \
             --mistake-families content/mistakeFamilies.json \
-            --starter-decks content/starterDecks.json
+            --starter-decks content/starterDecks.json --start-here content/startHere.json
           npx vite build
           cp -r build/app/. build/site/
 
