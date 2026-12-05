@@ -214,6 +214,37 @@ describe("a three-membered ring closure from a bond source", () => {
   });
 });
 
+describe("an electrocyclic closure into a four-membered ring", () => {
+  const newBonds = (
+    graph: ReturnType<typeof stateGraphFromMappedSmiles>,
+    sourceBond: [number, number],
+  ): string[] => {
+    const source = sourceOf(tapToSourceLocus(graph, bond(...sourceBond), [], "pair"));
+    return newBondDestinations(graph, source, []).map(formatElectronLocus);
+  };
+
+  test("the ends of a conjugated triene three bonds apart may bond (6π)", () => {
+    // A cyclooctatriene's 6π closure to bicyclo[4.2.0]octadiene (C1 and C6 are three bonds apart
+    // through C7 and C8): the endiandric acid cascade.
+    const cyclooctatriene = stateGraphFromMappedSmiles(
+      "[CH:1]1=[CH:2][CH:3]=[CH:4][CH:5]=[CH:6][CH2:7][CH2:8]1",
+    );
+    expect(newBonds(cyclooctatriene, [1, 2])).toContain("σ C1-C6");
+  });
+
+  test("not from a σ bond, across a break in the conjugation, or for a diene (4π)", () => {
+    const butadiene = stateGraphFromMappedSmiles("[CH2:1]=[CH:2][CH:3]=[CH2:4]");
+    expect(newBonds(butadiene, [1, 2])).not.toContain("σ C1-C4");
+    const cyclooctatriene = stateGraphFromMappedSmiles(
+      "[CH:1]1=[CH:2][CH:3]=[CH:4][CH:5]=[CH:6][CH2:7][CH2:8]1",
+    );
+    expect(newBonds(cyclooctatriene, [1, 8])).not.toContain("σ C1-C6");
+    // Hexa-1,5-diene: C2 and C5 are three bonds apart, but C3–C4 breaks the conjugation.
+    const hexadiene = stateGraphFromMappedSmiles("[CH2:1]=[CH:2][CH2:3][CH2:4][CH:5]=[CH2:6]");
+    expect(newBonds(hexadiene, [1, 2])).not.toContain("σ C2-C5");
+  });
+});
+
 describe("a d-block metal (docs/transition-metals.md)", () => {
   const cuprateAndAcetate = stateGraphFromMappedSmiles(
     "[CH3:1][Cu-:2][CH3:3].[CH3:5][CH:6]=[CH:7][CH2:8][O:9][C:10](=[O:11])[CH3:12]",

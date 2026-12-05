@@ -11,7 +11,10 @@ Can a student who knows second-year organic chemistry follow each step from the 
 
 - The prompt says what to draw; where the attacking electrons are not the obvious ones it names
   them and how to tap them.
-- Hints rise in three tiers and the third gives every arrow by the labels the screen shows.
+- Hints rise in three tiers and the third gives every arrow; atoms are named by role (the canvas
+  shows no atom numbers), numbers only in brackets. Prompts do not give the answer away.
+- Not-drawn lines on the map name only compounds the learner has seen, and stay short; a side
+  branch's preparation goes in the debrief.
 - Each misconception is an arrow a student would really draw, and its feedback explains the
   difference in chemistry, not just "wrong".
 - Explanations say why (selectivity, driving force, oxidation states), in plain sentences.

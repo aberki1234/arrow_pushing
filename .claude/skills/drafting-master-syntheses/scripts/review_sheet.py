@@ -13,7 +13,8 @@ NOTES.json:
   "challenge": "content/drafts/master/<synthesis>/challenge/<slug>.json",
   "files": [ { "slug": "...", "paperStep": "1 (2 → 3)", "where": "p 2494 left, first scheme",
                "printed": "HTML: the paper's words, quoted, with every condition it prints",
-               "notes": "HTML: stereo question yes/no and the model; what is not printed" }, ... ] }
+               "notes": "HTML: stereo question yes/no and the model; what is not printed",
+               "paper": "optional: this file's paper, when the route spans several" }, ... ] }
 
 Each file's section shows the label, the paper's words, the references in the file, every step's
 arrows and explanation, the misconceptions and the summary, so the owner can check each against
@@ -47,7 +48,7 @@ def section(entry):
 <p class='slug'><code>{esc(entry['slug'])}.json</code> · {esc(r.get('subtitle', ''))}</p>
 <table><tr><th>Label shown</th><td><b>{esc(r['conditionsLabel'])}</b></td></tr>
 <tr><th>The paper prints</th><td>{entry['printed']}</td></tr>
-<tr><th>Where</th><td>{notes['paper']}; {esc(entry['where'])}</td></tr>
+<tr><th>Where</th><td>{entry.get('paper', notes['paper'])}; {esc(entry['where'])}</td></tr>
 <tr><th>References in file</th><td>{'<br>'.join(esc(x) for x in r['references'])}</td></tr>
 <tr><th>Notes</th><td>{entry['notes']}</td></tr></table>
 <details open><summary>Steps ({arrow_steps} with arrows)</summary><ol>{''.join(steps)}</ol></details>

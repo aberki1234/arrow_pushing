@@ -57,9 +57,15 @@ Add a plan table to the sources file. For each operation decide:
   or a measured ratio: no question. Never a double bond in a ring (the linter refuses it).
 - **Drawable in the app.** Check every element against `ELEMENT_TO_VALENCE_ELECTRONS` in
   `src/core/stateGraphs/stateGraph.ts` (only Cr and Cu are d-block metals, their d electrons a
-  tappable "dⁿ" chip) and every arrow against what the picking rules offer (step 4 proves it).
+  tappable "dⁿ" chip) and every arrow against what the picking rules offer (the rules are listed
+  at the top of `src/learner/stepSession/newBondDestinations.ts`; step 4 proves each arrow). Known
+  refusals: a new bond between atoms three bonds apart (a four-membered ring: a 6π→cyclobutene or
+  [2+2] closure); a new bond to an atom that cannot take one (a methyl carbon, water's oxygen);
+  metals other than Cr and Cu as reacting atoms; one-electron (fish-hook) arrows on a metal.
   Anything unsupported is a **blocker**: list it with the smallest app change that would fix it,
-  or the not-drawn fallback, and ask the owner. App changes follow the repo's strict TDD.
+  or the not-drawn fallback, and ask the owner. App changes follow the repo's strict TDD. A
+  blocked step may still be drafted, for when the app catches up: keep it in `blocked/` inside
+  the drafts folder, out of the challenge.
 
 Done when every operation has all four decisions written, and every blocker is listed with its
 proposed fix.
@@ -76,7 +82,8 @@ Done when a numbering table is in the sources file and covers every atom that is
 ### 4. Reaction files
 
 Write one generator script per file using `reaction_builder.py` (its docstring shows the spec),
-with `seed=` the previous file of the route. Follow `reference/authoring.md` for every field:
+with `seed=` the previous file of the route (after a run of not-drawn arrows the molecule has
+changed: start that file from a template, without a seed). Follow `reference/authoring.md` for every field:
 labels, prompts, hints, misconceptions, explanations, references, SMILES gotchas.
 
 Done when, for every file: the linter has no errors (warnings each explained in the review
@@ -143,6 +150,11 @@ With the owner's go-ahead, push the files as drafts:
 
 Drafts render in Create only if Create runs the code the files need (a new element or picking
 rule needs a deploy first).
+
+To fix a reaction that is already published, set `reactionVersion` to n+1 and
+`previousReactionVersion` to n, check the published version is the one you drafted (`pull-draft
+--folder <scratch>` and compare), move the folder's `.draft-sync.json` aside, and push: the push
+opens version n+1 as a draft for the owner to publish.
 
 ## Going live
 

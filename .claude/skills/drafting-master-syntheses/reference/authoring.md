@@ -11,20 +11,32 @@ drafts in `content/drafts/master/periplanone-b/`, with their generator scripts i
 - **`conditionsLabel`**: only what the paper prints for this operation (or for a sister series it
   says is run the same way), in the paper's order: reagent (equiv), solvent, temperature, time;
   sequential additions joined with "; then". Real subscripts and symbols (Me₂CuLi, −78 °C,
-  CrO₃·2Pyr, Bu₄N⁺F⁻). Never a value from a patent, review or memory.
+  CrO₃·2Pyr, Bu₄N⁺F⁻). Never a value from a patent, review or memory. A spaced " · " splits the
+  label: the part before it goes above the arrow, the rest below (a "·" inside a formula, as in
+  BH₃·THF, does not split). Commas keep everything above.
+- **`reactionClasses`**: from the schema's enum only (acid-base, substitution, aromatic
+  substitution, addition, elimination, carbonyl, pericyclic, rearrangement, radical); an oxidation
+  is classed by its mechanism (elimination, substitution).
 - **`title`**: the reaction's name as a chemist would say it ("Cuprate SN2′ on the allylic
   acetate"); **`subtitle`**: "<Author>'s <target>: <what this step builds>".
 - **`learnerPrompt`** on every state a learner starts a step from: what to draw, in one or two
   sentences. When the attacking atom or electrons are not the obvious ones, say which and how to
   tap them (owner, 2026-12-05: a learner did not see that copper itself attacks through its d¹⁰
-  chip). Name an unusual tap target explicitly: "tap its d¹⁰ chip (its d electrons)".
+  chip). Name an unusual tap target explicitly: "tap its d¹⁰ chip (its d electrons)". A prompt
+  must not give the answer away (not "draw the E alkene forming").
+- **Name atoms by their role in learner text** ("the aldehyde carbon", "the far end of the
+  alkene", "copper's d electrons"): the canvas draws no atom numbers. Only the list of drawn arrows
+  names atoms by number (C14), so a number may follow a role in brackets in hint 3.
 - **`hintTiers`**: three, each more specific. 1: the question to ask yourself (which electrophile,
-  why). 2: the atoms involved and how many arrows. 3: every arrow, by atom labels as the screen
-  shows them (C14, O17, Cu80).
+  why). 2: the atoms involved, by role, and how many arrows. 3: every arrow, by role, numbers in
+  brackets: "from the lone pair on the ylide carbon (C50) to the ketone carbon (C1)", never bare
+  "from C50 to C1".
 - **`misconceptions`**: on the state where the wrong first arrow would be drawn. Each needs an
   `arrowPattern` a learner would really draw (direct SN2 instead of SN2′, 1,2- instead of 1,4-, the
   methyl moving straight from a cuprate), a tag, a severity, and feedback that says what that arrow
-  would make and why the real reaction differs. Must not match the correct answer (linted).
+  would make and why the real reaction differs. Must not match the correct answer (linted). A
+  pattern with a wildcard matches before any later, more specific pattern: order the specific
+  ones first.
 - **`explanationAfterStep`**: what just happened and why, in two or three sentences, naming
   oxidation-state changes for metals and the reason for any selectivity (even when there is no
   stereo question).

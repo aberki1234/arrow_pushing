@@ -272,8 +272,10 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
     molecules are laid out apart, and a 2.1-bond-length limit hid every SEAr attack); within one molecule, two
     bonds apart when the receiving atom is electron-poor (the 10f rule: a 1,2-shift) or when the new bond closes a
     three-membered ring onto an atom that loses a leaving group outside the ring (added 2026-12-05, from the owner
-    finding the t-BuOOH epoxide closure undrawable: also Darzens, Favorskii), never three bonds apart,
-    and four or more apart when drawn near (ring closure). The receiving atom must be able to take a bond (now also
+    finding the t-BuOOH epoxide closure undrawable: also Darzens, Favorskii), three bonds apart only as a 6π or
+    8π electrocyclic closure from a π bond onto the far end of its conjugated triene or tetraene (added
+    2026-12-05 for the endiandric acid cascade's cyclooctatriene; butadiene's own closure stays out), and four
+    or more apart when drawn near (ring closure). The receiving atom must be able to take a bond (now also
     a positively charged atom, the P⁺ of a Wittig). Two fish-hooks meeting in one new bond each see it offered.
     A test checks that every authored arrow of the example reactions can be picked, **in any order** (decided
     2026-11-26 from the F1–F5 drafting: a learner never has to draw a step's arrows in one particular order). So a
@@ -590,9 +592,10 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
     are reaction cards like Practice's (item 11), numbered.
   - **Reaction cards (decided 2026-11-26, item 11, `mockups/layout.html`):** Practice, problem sets and the daily
     show a reaction as a horizontal card in the SciFinder layout: the start state's species separated by "+", a
-    reaction arrow with `conditionsLabel` (its first "·" part above, the rest below) and a dashed **"?"** box in
-    place of the product (the product is never shown before a run; only a track's showcase shows it); title, type,
-    difficulty and status on the right. One card per row. The Home daily card shows the mystery reaction this way.
+    reaction arrow with `conditionsLabel` (its part before the first spaced " · " above, the rest below; a "·"
+    inside a formula such as BH₃·THF does not split) and a dashed **"?"** box in place of the product (the
+    product is never shown before a run; only a track's showcase shows it); title, type, difficulty and status on
+    the right. One card per row. The Home daily card shows the mystery reaction this way.
   - **Drawing in the cards (decided 2026-11-26):** RSC / ACS document style, unlike the step screen: one fixed
     bond length (20 px) everywhere, skeletal (carbons unlabelled except a lone or charged carbon or one bonded only
     to heteroatoms in a species of at most two heavy atoms), Arial labels about 0.68 bond lengths high with true sub-

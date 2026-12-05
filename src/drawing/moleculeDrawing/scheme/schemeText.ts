@@ -71,13 +71,17 @@ export function textRunShifts(runs: readonly TextRun[]): number[] {
   });
 }
 
-/** The conditions over the arrow (up to the first "·") and under it (the rest, comma-joined). */
+/**
+ * The conditions over the arrow (up to the first spaced " · ") and under it (the rest,
+ * comma-joined).
+ */
 export function conditionsLabelParts(conditionsLabel: string | undefined): {
   above: string;
   below: string;
 } {
   const [above = "", ...below] = (conditionsLabel ?? "")
-    .split("·")
+    // A spaced "·" separates conditions; one inside a formula (BH₃·THF) does not.
+    .split(/\s+·\s+/u)
     .map((part) => part.trim())
     .filter((part) => part !== "");
   return { above, below: below.join(", ") };

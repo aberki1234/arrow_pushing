@@ -19,7 +19,10 @@
  *     leaving group outside the ring (the epoxide of a peroxide enolate, Darzens, Favorskii).
  *   - Y two bonds from B through a d-block metal A (B and Y both bonded to it): kept, the
  *     reductive elimination of B–Y (docs/transition-metals.md).
- *   - Y three bonds away (a four-membered ring): left out. Four or more: kept (a ring closure).
+ *   - Y three bonds away (a four-membered ring): kept only from a π source, as a 6π or 8π
+ *     electrocyclic closure: Y ends a conjugated triene or tetraene that starts with the source
+ *     bond (a cyclooctatriene's 6π closure). Otherwise left out (butadiene's own C1–C4).
+ *   - Four or more bonds away: kept (a ring closure).
  *   - Nothing from a hydrogen a drawn arrow is already bonding to something else (a base taking
  *     it), and no bond a drawn arrow already forms. None of this depends on the order the arrows
  *     are drawn in (a 1,2-shift is offered onto an atom bonded to a leaving group, before or after
@@ -216,9 +219,10 @@ function isSingleBondToLeavingGroup(graph: StateGraph, target: number, neighbour
  */
 function isOffered(
   graph: StateGraph,
-  [other, target]: readonly [number, number],
+  [former, other, target]: readonly [number, number, number],
   distancesFromFormer: ReadonlyMap<number, number>,
   drawnArrows: readonly CurvedArrow[],
+  isPiSource: boolean,
 ): boolean {
   const distance = distancesFromFormer.get(target);
   if (distance === undefined) {
@@ -242,7 +246,51 @@ function isOffered(
       ? isReductiveElimination || isElectronPoor(graph, target, drawnArrows) || losesLeavingGroup
       : losesLeavingGroup;
   }
+  // Three bonds away, a four-membered ring only as a 6π or 8π electrocyclic closure: the two ends
+  // of a conjugated triene or tetraene that starts with the source π bond (a cyclooctatriene,
+  // whose ends are three bonds apart across the ring). Butadiene's own closure to cyclobutene is
+  // not offered: it would clutter every diene (a Diels–Alder) for a reaction rarely drawn.
+  if (distance === 3) {
+    return isPiSource && endsConjugatedPolyene(graph, former, other, target);
+  }
   return distance >= SMALLEST_RING_CLOSURE_DISTANCE;
+}
+
+/** The fewest and most π bonds an offered electrocyclic closure joins the ends of (6π, 8π). */
+const SMALLEST_ELECTROCYCLIC_PI_BOND_COUNT = 3;
+const LARGEST_ELECTROCYCLIC_PI_BOND_COUNT = 4;
+
+/**
+ * Whether `target` ends a conjugated polyene that starts with the double bond former=other:
+ * from `other`, single and double bonds alternate, the last a double bond onto `target`.
+ */
+function endsConjugatedPolyene(
+  graph: StateGraph,
+  former: number,
+  other: number,
+  target: number,
+): boolean {
+  const order = (atomA: number, atomB: number): number | undefined =>
+    graph.bondToOrder.get(bondKey(atomA, atomB));
+  if ((order(former, other) ?? 0) < 2) {
+    return false;
+  }
+  const extend = (end: number, visited: ReadonlySet<number>, piBondCount: number): boolean =>
+    piBondCount < LARGEST_ELECTROCYCLIC_PI_BOND_COUNT &&
+    neighboursOf(graph, end).some(
+      (single) =>
+        !visited.has(single) &&
+        order(end, single) === 1 &&
+        neighboursOf(graph, single).some(
+          (double) =>
+            !visited.has(double) &&
+            double !== end &&
+            order(single, double) === 2 &&
+            ((double === target && piBondCount + 1 >= SMALLEST_ELECTROCYCLIC_PI_BOND_COUNT) ||
+              extend(double, new Set([...visited, single, double]), piBondCount + 1)),
+        ),
+    );
+  return extend(other, new Set([former, other]), 1);
 }
 
 /**
@@ -272,6 +320,7 @@ export function newBondDestinations(
     return [];
   }
   const formed = formedBondKeys(drawnArrows);
+  const isPiSource = source.locusKind === "piBond";
   // A hydrogen makes one bond: once a drawn arrow bonds it (a base taking it), it cannot also
   // shift. A heavier atom can form a second new bond in the same step (the epoxide oxygen).
   const alreadyBonding = (mapNumber: number): boolean =>
@@ -294,7 +343,7 @@ export function newBondDestinations(
         !graph.bondToOrder.has(key) &&
         !formed.has(key) &&
         canTakeBond(graph, target, drawnArrows) &&
-        isOffered(graph, [other, target], distancesFromFormer, drawnArrows);
+        isOffered(graph, [former, other, target], distancesFromFormer, drawnArrows, isPiSource);
       if (isCandidate) {
         keys.add(key);
       }

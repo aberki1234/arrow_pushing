@@ -18,8 +18,9 @@ steps: dicts with key, to (state id), arrows | added (+ removed), and optionally
 start_extra: fields of the start state (caption, learnerPrompt, hintTiers, misconceptions).
 seed:  optional slug of the route's previous file in the same folder: its product's drawing is
        where this file's start state begins (see layout.py), so consecutive steps look alike.
-post:  optional list of extra scripts (paths) run on the file after layout, before wedges: a
-       per-synthesis tweak such as bending a chain to match the next structure.
+post:  optional list of extra scripts run on the file after layout, before wedges, each a path or
+       [path, argument, ...] (called as: script FILE argument ...): a per-synthesis tweak such as
+       bending a chain to match the next structure.
 Run with the conda environment's python (RDKit).
 """
 import json, os, subprocess, sys, tempfile
@@ -121,8 +122,9 @@ class Synthesis:
         if seed: layout += ["--seed", os.path.join(self.out, seed + ".json")]
         subprocess.run(layout, check=True)
         subprocess.run([sys.executable, os.path.join(HERE, "hplace.py"), path], check=True)
-        for script in post:
-            subprocess.run([sys.executable, script, path], check=True)
+        for script in post:  # a path, or [path, argument, ...]
+            command = [script] if isinstance(script, str) else list(script)
+            subprocess.run([sys.executable, command[0], path, *command[1:]], check=True)
         subprocess.run([sys.executable, os.path.join(HERE, "wedges.py"), path] +
                        [f"{a}:{b}" for a, b in wedge_bonds], check=True)
         check(path)

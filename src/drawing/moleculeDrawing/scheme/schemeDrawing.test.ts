@@ -86,6 +86,11 @@ it("the conditions go above the arrow up to the first ·, the rest below", () =>
   expect(conditionsLabelParts(undefined)).toEqual({ above: "", below: "" });
 });
 
+it("a middle dot inside a formula (BH₃·THF, CrO₃·2Pyr) is no break: only a spaced one is", () => {
+  expect(conditionsLabelParts("BH₃·THF · 0 °C")).toEqual({ above: "BH₃·THF", below: "0 °C" });
+  expect(conditionsLabelParts("CrO₃·2Pyr")).toEqual({ above: "CrO₃·2Pyr", below: "" });
+});
+
 it("butane is four unlabelled carbons joined by bonds one bond length long", () => {
   const species = onlySpecies(
     drawSchemeState({
