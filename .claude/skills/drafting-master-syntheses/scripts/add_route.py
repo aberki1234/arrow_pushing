@@ -24,24 +24,7 @@ p.add_argument("--to"); p.add_argument("--new"); p.add_argument("--caption")
 a = p.parse_args()
 arrows = [x.strip() for x in a.arrows.split(";") if x.strip()]
 
-def place_moved_hydrogens(smiles, xy):
-    """An explicit H drawn far from the atom it is now bonded to (a proton taken) moves beside that
-    atom, on the side away from its other neighbours."""
-    import math
-    from rdkit import Chem
-    mol = Chem.MolFromSmiles(smiles, sanitize=False)
-    for atom in mol.GetAtoms():
-        if atom.GetSymbol() != "H" or atom.GetDegree() != 1:
-            continue
-        h, partner = str(atom.GetAtomMapNum()), atom.GetNeighbors()[0]
-        x0, y0 = xy[str(partner.GetAtomMapNum())]
-        if math.dist(xy[h], (x0, y0)) <= 1.3:
-            continue
-        others = [xy[str(n.GetAtomMapNum())] for n in partner.GetNeighbors() if n.GetIdx() != atom.GetIdx()]
-        dx = sum(x0 - x for x, _ in others) or 1.0
-        dy = sum(y0 - y for _, y in others)
-        norm = math.hypot(dx, dy)
-        xy[h] = [x0 + dx / norm, y0 + dy / norm]
+from hmove import place_moved_hydrogens  # noqa: E402
 
 
 r = json.load(open(a.file))
