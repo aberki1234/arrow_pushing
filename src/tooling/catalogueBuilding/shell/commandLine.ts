@@ -56,6 +56,8 @@ import {
   type MasterCatalogueFields,
   debriefFigureCopies,
   masterCatalogueFields,
+  masterWithheldReactionSlugs,
+  type MasterWithheldReactionSlugs,
   readMasterFiles,
 } from "../assembly/masterCompiling.js";
 import type { ConceptFigureCopy } from "../assembly/trackCompiling.js";
@@ -256,7 +258,11 @@ function readMaster(
   previousCatalogue: unknown,
   buildDate: string,
   printLine: PrintLine,
-): { fields?: MasterCatalogueFields; figureCopies: ConceptFigureCopy[] } {
+): {
+  fields?: MasterCatalogueFields;
+  withheld?: MasterWithheldReactionSlugs;
+  figureCopies: ConceptFigureCopy[];
+} {
   if (command.masterFolder === undefined) {
     return { figureCopies: [] };
   }
@@ -280,7 +286,11 @@ function readMaster(
         `weeks run out after ${lastWeek}`,
     );
   }
-  return { fields, figureCopies: debriefFigureCopies(masterFiles, fields.masterChallenges) };
+  return {
+    fields,
+    withheld: masterWithheldReactionSlugs(masterFiles, fields, buildDate),
+    figureCopies: debriefFigureCopies(masterFiles, fields.masterChallenges),
+  };
 }
 
 /** Every check runs before the first file is written, so a refused build writes nothing. */
@@ -308,16 +318,13 @@ async function runBuild(command: BuildCommand, printLine: PrintLine): Promise<vo
           misconceptionTagsOf(publishedVersions),
           printLine,
         );
-  const catalogue = assembleCatalogue(
-    publishedVersions,
-    previousCatalogue,
-    buildDate,
-    builtAt,
+  const master = readMaster(command, publishedVersions, previousCatalogue, buildDate, printLine);
+  const catalogue = assembleCatalogue(publishedVersions, previousCatalogue, buildDate, builtAt, {
     tracks,
     mistakeFamilies,
-  );
+    masterWithheld: master.withheld,
+  });
   const readyMadeContent = readReadyMadeContent(command, publishedReactionSlugs, tracks);
-  const master = readMaster(command, publishedVersions, previousCatalogue, buildDate, printLine);
   writeSite(
     command.outputFolder,
     { ...catalogue, ...readyMadeContent, ...master.fields },

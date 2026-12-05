@@ -25,7 +25,10 @@ import type { ReactionFile } from "../../../core/reactionFiles/reactionFile.js";
 import { CatalogueBuildError } from "../naming/catalogueBuildErrors.js";
 import { appendedDailyCalendar } from "../naming/dailyCalendar.js";
 import type { PublishedVersion } from "./publishedVersions.js";
-import { reactionVersionRef } from "../../../core/catalogue/reactionVersionRefs.js";
+import {
+  reactionVersionRef,
+  splitReactionVersionRef,
+} from "../../../core/catalogue/reactionVersionRefs.js";
 import type { MistakeFamiliesDocument } from "../../../core/mistakeFamilyFiles/mistakeFamilySchemaViolations.js";
 import {
   catalogueMistakeFamiliesOf,
@@ -233,10 +236,38 @@ function validPreviousCatalogue(previousCatalogue: unknown): BuiltCatalogue {
   return previousCatalogue as BuiltCatalogue; // valid against the schema just above
 }
 
+/** What a catalogue holds beyond its reactions and daily calendar. */
+export interface CatalogueContents {
+  /** The compiled Learn tracks (trackCompiling.ts); none by default. */
+  readonly tracks?: readonly CatalogueTrack[];
+  /** The linted content/mistakeFamilies.json; a catalogue without them by default. */
+  readonly mistakeFamilies?: MistakeFamiliesDocument | undefined;
+  /** The reactions Master keeps back (masterCompiling.ts); none by default. */
+  readonly masterWithheld?: MasterWithheld | undefined;
+}
+
+/** The reactions Master keeps back from the daily and the catalogue. */
+export interface MasterWithheld {
+  readonly notForDaily: ReadonlySet<string>;
+  readonly leftOut: ReadonlySet<string>;
+}
+
+/** The entries without those left out, except those the daily calendar plays. */
+function withoutLeftOut(
+  entries: CatalogueEntry[],
+  leftOut: ReadonlySet<string>,
+  dateToRef: Readonly<Record<string, string>>,
+): CatalogueEntry[] {
+  const dailySlugs = new Set(
+    Object.values(dateToRef).map((ref) => splitReactionVersionRef(ref)[0]),
+  );
+  return entries.filter(
+    (entry) => !leftOut.has(entry.reactionSlug) || dailySlugs.has(entry.reactionSlug),
+  );
+}
+
 /**
- * The new catalogue. `previousCatalogue` undefined starts a new calendar on `buildDate`.
- * `tracks`: the compiled Learn tracks (trackCompiling.ts). `mistakeFamilies`: the linted
- * content/mistakeFamilies.json, or undefined for a catalogue without them. Throws
+ * The new catalogue. `previousCatalogue` undefined starts a new calendar on `buildDate`. Throws
  * CatalogueBuildError (previous-catalogue-invalid, the checks above, or no-eligible-reactions).
  */
 export function assembleCatalogue(
@@ -244,8 +275,7 @@ export function assembleCatalogue(
   previousCatalogue: unknown,
   buildDate: string,
   builtAt: string,
-  tracks: readonly CatalogueTrack[] = [],
-  mistakeFamilies?: MistakeFamiliesDocument,
+  { tracks = [], mistakeFamilies, masterWithheld }: CatalogueContents = {},
 ): BuiltCatalogue {
   let previousDateToRef: Readonly<Record<string, string>> = {};
   if (previousCatalogue !== undefined) {
@@ -255,18 +285,26 @@ export function assembleCatalogue(
   }
   const tagToFamily =
     mistakeFamilies === undefined ? undefined : tagToMistakeFamilySlugOf(mistakeFamilies);
+  const notForDaily = masterWithheld?.notForDaily ?? new Set<string>();
+  const dateToDailyReactionVersionRef = appendedDailyCalendar(
+    previousDateToRef,
+    eligibleVersionRefs(publishedVersions).filter(
+      (ref) => !notForDaily.has(splitReactionVersionRef(ref)[0]),
+    ),
+    buildDate,
+  );
   return {
     formatVersion: CATALOGUE_FORMAT_VERSION,
     builtAt,
-    reactions: catalogueEntries(publishedVersions, tagToFamily),
+    reactions: withoutLeftOut(
+      catalogueEntries(publishedVersions, tagToFamily),
+      masterWithheld?.leftOut ?? new Set(),
+      dateToDailyReactionVersionRef,
+    ),
     tracks: withShowcaseProducts(tracks, publishedVersions),
     ...(mistakeFamilies === undefined
       ? {}
       : { mistakeFamilies: catalogueMistakeFamiliesOf(mistakeFamilies) }),
-    dateToDailyReactionVersionRef: appendedDailyCalendar(
-      previousDateToRef,
-      eligibleVersionRefs(publishedVersions),
-      buildDate,
-    ),
+    dateToDailyReactionVersionRef,
   };
 }

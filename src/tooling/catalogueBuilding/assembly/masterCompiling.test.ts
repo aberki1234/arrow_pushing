@@ -9,6 +9,7 @@ import {
   type ReadMasterFiles,
   debriefFigureCopies,
   masterCatalogueFields,
+  masterWithheldReactionSlugs,
   readMasterFiles,
 } from "./masterCompiling.js";
 
@@ -141,4 +142,29 @@ test("debrief figures of the challenges held are copied to m/<slug>/figures/", (
       sitePath: "m/example-route/figures/route.svg",
     },
   ]);
+});
+
+describe("masterWithheldReactionSlugs", () => {
+  test("a queued challenge's reactions are not for the daily, and stay in for its week", () => {
+    const files = exampleFiles();
+    const fields = masterCatalogueFields(files, PUBLISHED, undefined, "2026-12-10");
+    expect(masterWithheldReactionSlugs(files, fields, "2026-12-10")).toEqual({
+      notForDaily: new Set(["aldol-addition-base"]),
+      leftOut: new Set(),
+    });
+    expect(masterWithheldReactionSlugs(files, fields, "2026-12-13").notForDaily).toEqual(new Set());
+  });
+
+  test("a challenge not ready yet keeps its published reactions out of the catalogue", () => {
+    const published = PUBLISHED.filter(
+      (version) => version.reactionSlug !== "wittig-methylenation-cyclohexanone",
+    );
+    const files = exampleFiles(new Set(published.map((version) => version.reactionSlug)));
+    const fields = masterCatalogueFields(files, published, undefined, "2026-12-10");
+    expect(fields.weekStartToMasterChallengeSlug).toEqual({ "2026-12-06": "example-cascade" });
+    expect(masterWithheldReactionSlugs(files, fields, "2026-12-10")).toEqual({
+      notForDaily: new Set(["sn2-hydroxide-bromomethane", "wittig-methylenation-cyclohexanone"]),
+      leftOut: new Set(["sn2-hydroxide-bromomethane", "wittig-methylenation-cyclohexanone"]),
+    });
+  });
 });

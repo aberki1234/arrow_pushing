@@ -70,6 +70,12 @@ next state, with origin/verdict tracking.
       playable. **The week page links it with a button**, "📚 Archive", beside the time left, so learners see it is
       there; no button before there is an earlier week. No count of weeks: it only grows, and a number on a button
       reads as things to catch up on (owner, 2026-12-05).
+    - **A challenge's reactions stay hidden until its week (owner, 2026-12-05):** a reaction used by a challenge whose
+      week has not started is not in Practice, search, decks or related reactions, and is not picked for a new daily,
+      so its name is not seen early. It joins the library when its week starts (the site checks the week itself, no
+      rebuild needed). A reaction of a challenge that is not ready yet (a step unpublished) or not queued is left out
+      of the catalogue altogether, so publishing a challenge's reactions one by one in Create shows nothing. A
+      reaction also used by a shown challenge, or already played by the daily, is not hidden.
     - **The bank is a queue (variant C's model, reusing the daily calendar's design):** challenges are kept in one
       ordered list with no dates. Each new week takes the next challenge not yet shown, and the week is then frozen
       in an append-only calendar, as the daily's is. To change the order, the owner reorders the entries not yet

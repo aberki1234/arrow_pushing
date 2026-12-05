@@ -15,6 +15,7 @@ import {
 } from "../../../core/catalogue/catalogueReading.js";
 import { lintMasterFolder } from "../../reactionLinting/masterChallenges/masterFolderLint.js";
 import { CatalogueBuildError } from "../naming/catalogueBuildErrors.js";
+import { masterCalendarWeeks, masterWeekStartOf } from "../../../core/catalogue/masterCalendar.js";
 import { frozenMasterCalendar } from "../naming/masterCalendarFreezing.js";
 import { latestVersions, preferredProductStateOf } from "./catalogueAssembly.js";
 import type { MasterChallengeDocument } from "../../../core/masterChallengeFiles/masterChallengeFiles.js";
@@ -165,4 +166,46 @@ export function debriefFigureCopies(
         sitePath: debriefFigureFilePath(challenge.challengeSlug, figurePath),
       })),
     );
+}
+
+/** The reactions a build keeps back for Master (docs/SPEC.md §1 "Master", owner 2026-12-05). */
+export interface MasterWithheldReactionSlugs {
+  /** Not picked for new daily puzzles: used by a challenge not yet shown. */
+  readonly notForDaily: ReadonlySet<string>;
+  /**
+   * Left out of the catalogue: used only by challenges not yet shown and not in it (not ready or
+   * not queued). A queued challenge's reactions stay in, hidden by the site until their week.
+   */
+  readonly leftOut: ReadonlySet<string>;
+}
+
+function reactionSlugsOf(
+  challenges: readonly { readonly steps: readonly { readonly reactionSlug: string }[] }[],
+): Set<string> {
+  return new Set(
+    challenges.flatMap((challenge) => challenge.steps.map((step) => step.reactionSlug)),
+  );
+}
+
+/** What `fields` and the challenge files keep back in a build on `buildDate`. */
+export function masterWithheldReactionSlugs(
+  masterFiles: ReadMasterFiles,
+  fields: MasterCatalogueFields,
+  buildDate: string,
+): MasterWithheldReactionSlugs {
+  const buildWeekStart = masterWeekStartOf(new Date(`${buildDate}T00:00:00Z`));
+  const shown = new Set(
+    masterCalendarWeeks(fields, buildWeekStart).map((week) => week.challengeSlug),
+  );
+  const isShown = (challenge: { readonly challengeSlug: string }): boolean =>
+    shown.has(challenge.challengeSlug);
+  const publicSlugs = reactionSlugsOf(fields.masterChallenges.filter(isShown));
+  const inCatalogue = reactionSlugsOf(fields.masterChallenges);
+  const notForDaily = [
+    ...reactionSlugsOf([...masterFiles.challenges, ...fields.masterChallenges]),
+  ].filter((slug) => !publicSlugs.has(slug));
+  return {
+    notForDaily: new Set(notForDaily),
+    leftOut: new Set(notForDaily.filter((slug) => !inCatalogue.has(slug))),
+  };
 }

@@ -700,6 +700,12 @@ Option 3 of the owner's choice: each new file copies an existing pattern. **A fi
   (`master-challenge-missing`), as do lint errors (`master-files-not-valid`). Debrief figures are served under
   `m/<challengeSlug>/figures/`. A run of a step is stored as run mode `master` with `masterStepRef` (§7); the address
   is `#/master/week/<weekStart>/step/<n>`, never the reaction slug.
+* **Hidden until their week:** the build leaves out of new daily picks every reaction of a challenge not yet shown
+  (any challenge file, queued or not), and leaves out of `reactions` those whose challenge is not in
+  `masterChallenges` (not ready or not queued), unless the daily calendar already plays them. The site drops from
+  `reactions` the reactions of challenges whose week (frozen or projected) starts after this week, except those of a
+  challenge already shown or played by the daily (`core/catalogue/masterHiding.ts`, applied when the catalogue
+  loads). `catalogue.json` itself still names a queued challenge's steps; only the pages hide them.
 * **Lint** (`lint-master`, modelled on `lint-tracks`): the schema; slugs unique; every step's reaction published;
   every queued slug has a file and appears once; figure paths exist. A challenge file not in the queue is a warning.
 
