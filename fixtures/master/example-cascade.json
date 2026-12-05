@@ -1,0 +1,25 @@
+{
+  "formatVersion": 1,
+  "challengeSlug": "example-cascade",
+  "title": "An example cascade (fixture)",
+  "goal": "One step, with a target.",
+  "steps": [
+    {
+      "reactionSlug": "aldol-addition-base"
+    }
+  ],
+  "targetState": {
+    "mappedSmiles": "[CH3:1][OH:2]",
+    "mapNumberToCoordinates": {
+      "1": [
+        0,
+        0
+      ],
+      "2": [
+        1.5,
+        0
+      ]
+    }
+  },
+  "debrief": "One paragraph."
+}

@@ -86,3 +86,29 @@ test("unknown refs, missing files, invalid files and mismatched files are refuse
   expect(await errorCodeOf(load("aldol-addition-base@1"))).toBe("invalid-reaction-file");
   expect(await errorCodeOf(load("sn2-hydroxide-bromomethane@2"))).toBe("invalid-reaction-file");
 });
+
+test("the catalogue leaves out the reactions of a Master week not started", async () => {
+  const withQueuedChallenge = {
+    ...exampleCatalogue(),
+    dateToDailyReactionVersionRef: { "2026-12-01": "sn2-hydroxide-bromomethane@1" },
+    masterChallenges: [
+      {
+        challengeSlug: "next",
+        title: "Next week",
+        goal: "An aldol.",
+        steps: [{ reactionSlug: "aldol-addition-base" }],
+        debrief: "Done.",
+      },
+    ],
+    weekStartToMasterChallengeSlug: { "2026-11-29": null },
+    unshownMasterChallengeSlugs: ["next"],
+  };
+  const fetcher = fakeFetcher({ [CATALOGUE_PATH]: withQueuedChallenge });
+  const slugsOn = async (moment: string): Promise<string[]> =>
+    (await loadCatalogue(fetcher, new Date(moment))).reactions.map((entry) => entry.reactionSlug);
+  expect(await slugsOn("2026-12-05T12:00:00Z")).toEqual(["sn2-hydroxide-bromomethane"]);
+  expect(await slugsOn("2026-12-06T00:00:00Z")).toEqual([
+    "aldol-addition-base",
+    "sn2-hydroxide-bromomethane",
+  ]);
+});

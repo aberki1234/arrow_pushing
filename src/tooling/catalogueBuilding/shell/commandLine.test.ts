@@ -372,3 +372,55 @@ describe("start here", () => {
     expect(existsSync(join(folder, "site", "catalogue.json"))).toBe(false);
   });
 });
+
+const MASTER_OPTIONS = [
+  "--master-folder",
+  `${fixturesFolderPath()}/master`,
+  "--master-queue",
+  `${fixturesFolderPath()}/master_queue/masterQueue.json`,
+];
+
+describe("master", () => {
+  it("--master-folder freezes this week and keeps the rest of the queue unshown", async () => {
+    const outputFolder = join(folder, "site");
+    const options = ["--start-new-calendar", ...MASTER_OPTIONS, ...FIXED_TIMES];
+    expect(await build(exampleReactionPaths(), outputFolder, ...options)).toBe(0);
+    const catalogue = readJsonFile(join(outputFolder, "catalogue.json"));
+    expect(catalogueSchemaViolationPaths(catalogue)).toEqual([]);
+    // 2026-12-01 is a Tuesday: its week started on Sunday 2026-11-29.
+    expect(catalogue.weekStartToMasterChallengeSlug).toEqual({ "2026-11-29": "example-route" });
+    expect(catalogue.unshownMasterChallengeSlugs).toEqual(["example-cascade"]);
+    expect(catalogue.masterChallenges).toHaveLength(2);
+    expect(printedLines).toEqual([
+      "warning: 1 Master challenge(s) left in the queue; weeks run out after 2026-12-06",
+    ]);
+  });
+
+  it("a later build freezes the weeks that started since", async () => {
+    const firstFolder = join(folder, "first");
+    const options = ["--start-new-calendar", ...MASTER_OPTIONS, ...FIXED_TIMES];
+    expect(await build(exampleReactionPaths(), firstFolder, ...options)).toBe(0);
+    const laterFolder = join(folder, "later");
+    const laterOptions = [
+      "--previous-catalogue",
+      join(firstFolder, "catalogue.json"),
+      ...MASTER_OPTIONS,
+      "--build-date",
+      "2026-12-08",
+    ];
+    expect(await build(exampleReactionPaths(), laterFolder, ...laterOptions)).toBe(0);
+    const catalogue = readJsonFile(join(laterFolder, "catalogue.json"));
+    expect(catalogue.weekStartToMasterChallengeSlug).toEqual({
+      "2026-11-29": "example-route",
+      "2026-12-06": "example-cascade",
+    });
+    expect(catalogue.unshownMasterChallengeSlugs).toEqual([]);
+  });
+
+  it("without --master-folder there is no Master; --master-queue alone is malformed", async () => {
+    const outputFolder = await firstSite();
+    expect(readJsonFile(join(outputFolder, "catalogue.json")).masterChallenges).toBeUndefined();
+    const queueOnly = ["--start-new-calendar", ...MASTER_OPTIONS.slice(2)];
+    expect(await build(exampleReactionPaths(), join(folder, "other"), ...queueOnly)).toBe(2);
+  });
+});

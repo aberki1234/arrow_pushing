@@ -34,12 +34,26 @@ next state, with origin/verdict tracking.
     the same engine. A Learn graduate track teaches; a challenge tests: no warm-ups, the daily scoring rules (3
     attempts per step, −1 per wrong check or hint), and a **debrief** after finishing (what the authors did, why, the
     history, the reference) in place of a concept card before. Two formats: a **synthesis week** (one natural-product
-    synthesis as a **route map**: its scheme with the 3–5 mechanistically interesting steps as playable nodes, each an
+    synthesis as a **route map**: its scheme with **every mechanistically distinct step** as a playable node, each an
     ordinary reaction; routine steps shown as "not drawn" arrows with conditions; a node's product appears once it is
     finished) and a **mechanism puzzle week** (one to three surprising literature transformations). Weeks come from
     the frozen calendar like the daily; earlier weeks stay playable in an archive. Content and open details:
     `docs/curriculum.md` "Challenges".
-  - **Master (decided 2026-12-05 from `mockups/weekly-challenge/`, variant B "Route map"; not yet built):** the
+    **What Master is (owner, 2026-12-05):** a proper synthetic and mechanistic challenge, like *Chemistry by Design*
+    but with more weight on stereochemistry and on understanding the chemistry of the route, at the level of an IChO
+    problem. A synthesis week makes playable every step whose mechanism differs from the others and can be drawn (or in
+    principle drawn), however many that is; only steps that repeat a mechanism already played, or protecting-group
+    routine, are "not drawn". (This replaces "the 3–5 mechanistically interesting steps".) **Conditions shown are only
+    those the primary paper prints**, including those it prints for a sister series run the same way; a value found
+    only in a patent or review is not shown. A step whose mechanism the paper does not explain is drawn by its
+    standard mechanism, checked by the owner. **A stereo question is asked only where a standard model predicts the
+    answer** (owner, 2026-12-05): attack anti to a ring substituent, a chair transition state, and the like. Where the
+    selectivity rests on the paper's own argument or a measured ratio (Still's peripheral attack on a medium ring, a
+    facial selectivity the paper does not explain), the step has no stereo question; its explanation still says what
+    formed and why.
+  - **Master (decided 2026-12-05 from `mockups/weekly-challenge/`, variant B "Route map"; built 2026-12-05:
+    `core/masterChallengeFiles/`, `core/catalogue/masterCalendar.ts`, `learner/masterWeeks/`,
+    `pages/MasterWeekPage.svelte`; terms in `docs/schema-design.md` §0):** the
     Challenge tab is called **Master** and sits **after Practice** (Home · Daily · Learn · Practice · Master · Review
     · Progress).
     - **The week (owner, 2026-12-05):** a new challenge every **Sunday at 00:00 UTC**; a week runs Sunday to
@@ -51,9 +65,15 @@ next state, with origin/verdict tracking.
       repair the streak.
     - **Files (owner, 2026-12-05, option 3):** a track-style file per challenge, `content/master/<challengeSlug>.json`,
       and a starter-decks-style queue, `content/masterQueue.json`; the calendar follows the daily's rule but fixes
-      only weeks that have started. Details: `docs/schema-design.md` §6.3.
-    - **The week's page is the route map:** the week's number and dates, title and goal, then the whole scheme as
-      one horizontal strip (scrolls sideways on a phone): structures, "not drawn" arrows (dashed, with their
+      only weeks that have started. A challenge can be set to run for several weeks in a row
+      (`challengeSlugToWeekCount` in the queue; owner, 2026-12-05: Periplanone B runs two weeks, its first being a
+      day long); each repeated week is a fresh run. Details: `docs/schema-design.md` §6.3.
+    - **The week's page is the route map:** the week's number and dates, title and goal, then the whole scheme
+      **laid out as Synfacts draws a route** (owner, 2026-12-05; no sideways scrolling): structures in 3, 2 or 1
+      columns by the map's width (`masterMapColumnCount`), a snake of rows (left to right, then right to left) joined
+      by a down arrow under each row's last structure, with its conditions beside it; in one column every arrow points
+      down (`masterMapLayout`). Each structure is its substrate or product alone (reagents are in the conditions,
+      by-products are left out). A route ending on its last product shows the target in that place: structures, "not drawn" arrows (dashed, with their
       conditions) and the playable steps as buttons on their arrows, with their conditions. Below it, **Your run**:
       one row per step with its score tiles and the total. The **debrief** opens below once every step is done, with
       Share and when the next week opens.
@@ -65,12 +85,44 @@ next state, with origin/verdict tracking.
       reaction slug.
     - **Archive:** a page titled **Archive** (under "Master ›"): one card per earlier week with its number, title, a
       strip of its steps coloured by result, your best score (or "Not tried") and Open map. Every earlier week stays
-      playable.
+      playable. **The week page links it with a button**, "📚 Archive", beside the time left, so learners see it is
+      there; no button before there is an earlier week. No count of weeks: it only grows, and a number on a button
+      reads as things to catch up on (owner, 2026-12-05).
+    - **A New label on the tab (owner, 2026-12-05):** the Master tab shows a small "New" to a returning learner (one
+      with a run on this device) from the week of Master's first challenge for 4 weeks, until they first open Master
+      (progress `masterOpened`). Not to a first-time visitor (every tab is new to them, and Start here comes first),
+      and not before there is a challenge.
+    - **A challenge's reactions stay hidden until its week (owner, 2026-12-05):** a reaction used by a challenge whose
+      week has not started is not in Practice, search, decks or related reactions, and is not picked for a new daily,
+      so its name is not seen early. It joins the library when its week starts (the site checks the week itself, no
+      rebuild needed). A reaction of a challenge that is not ready yet (a step unpublished) or not queued is left out
+      of the catalogue altogether, so publishing a challenge's reactions one by one in Create shows nothing. A
+      reaction also used by a shown challenge, or already played by the daily, is not hidden.
     - **The bank is a queue (variant C's model, reusing the daily calendar's design):** challenges are kept in one
       ordered list with no dates. Each new week takes the next challenge not yet shown, and the week is then frozen
       in an append-only calendar, as the daily's is. To change the order, the owner reorders the entries not yet
       shown; no dates are pinned. The catalogue build warns when fewer than 4 challenges are left unscheduled; if
       the queue runs out, Master says there is no new challenge this week and points to the Archive.
+    - **As built (2026-12-05; the assistant's choices where the above left it open, for the owner to confirm):**
+      - A step is done by its **first finished run** (run mode `master`, recorded with `masterStepRef`
+        `<weekStart>/<stepNumber>`, `docs/schema-design.md` §7); that run is the step's score in Your run and for the
+        streak. A done step can be **played again**; the Archive's card shows each step's **best** run. A step being
+        played is **not saved part-way** (unlike the daily): leaving it starts the step again.
+      - A week **without a challenge** (the queue ran out) neither counts towards nor breaks the weekly streak.
+      - A step is played by the **daily's rules** (3 checks a step; each wrong check and hint costs a point;
+        fish-hooks not preselected). Its screen is headed "Route step 2 of 3", with the mystery line, so that it is
+        not confused with the reaction's own steps.
+      - **Share** copies the week's link (`#/master/week/<weekStart>`), as a daily shares `#/daily`.
+      - **The map's structures:** the first step's start state, then each step's product; a step's own start state
+        is drawn again only after its "not drawn" arrows (elsewhere the previous product stands for it). A structure
+        after a step is a "?" until that step is done, so no later start state gives an earlier product away. If the
+        open step starts below the fold, the page scrolls to it.
+      - A **strip tile** opens its week's route map; an earlier week's page is the same page as this week's, without
+        the time left.
+      - **The calendar** starts at the first build with a ready challenge (its file clean and every step's reaction
+        published; a challenge with an unpublished step stays out of the queue, with a warning). A shown challenge
+        whose file is later removed is carried over from the previous catalogue. The tab is always shown; with no
+        challenge this week, Master says so and points to the Archive.
   - **Review (decided 2026-11-29, issue #24; built 2026-11-29: `learner/spacedReview/`, `pages/ReviewPage.svelte`; terms in `docs/schema-design.md` §0):** a tab that
     brings the learner's **past mistakes** back on a spaced schedule (**spaced review**). Agreed with the owner after
     the prototypes and a grilling session, 2026-11-29.
@@ -218,7 +270,9 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
     Create draws the same way.
   - **Possible new bonds shown:** between molecules, **however far apart they are drawn** (corrected 2026-11-26:
     molecules are laid out apart, and a 2.1-bond-length limit hid every SEAr attack); within one molecule, two
-    bonds apart only when the receiving atom is electron-poor (the 10f rule: a 1,2-shift), never three bonds apart,
+    bonds apart when the receiving atom is electron-poor (the 10f rule: a 1,2-shift) or when the new bond closes a
+    three-membered ring onto an atom that loses a leaving group outside the ring (added 2026-12-05, from the owner
+    finding the t-BuOOH epoxide closure undrawable: also Darzens, Favorskii), never three bonds apart,
     and four or more apart when drawn near (ring closure). The receiving atom must be able to take a bond (now also
     a positively charged atom, the P⁺ of a Wittig). Two fish-hooks meeting in one new bond each see it offered.
     A test checks that every authored arrow of the example reactions can be picked, **in any order** (decided
@@ -283,7 +337,9 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
   - **Layout:** the reaction as the cards draw it (`ReactionScheme.svelte`, reused: the start state's structures, the
     conditions above and below the arrow, a dashed "?" box), in a card between the step tiles and the canvas, on every
     step (it always shows the start, while the canvas shows the current state). The conditions are 15 px; on a wide
-    screen the structures are drawn 1.35 times the cards' size.
+    screen the structures are drawn 1.35 times the cards' size. **Only the substrate is drawn** (owner, 2026-12-05):
+    the largest molecule of the start state; the reagents are named in the conditions and by-products add nothing
+    (the cards still draw every species).
   - **The whole reaction is always on screen, phones included** (owner): the conditions keep their size and only the
     structures shrink to fit the width. If they would go below 0.75 of the cards' size beside the arrow, the arrow
     with its conditions and the "?" move to a second line (the conditions may wrap there) and the structures take the
@@ -1011,8 +1067,9 @@ Publish stage, the review queue, the review screen (only what changed, notes) an
   after the guided first session and keeping progress (§5), conditions shown prominently and then the **Challenge
   tab** come first, with several weeks banked before launch so new syntheses need not be assessed every week; stereo
   questions and the Concepts strand follow.
-- Challenge details: **all settled 2026-12-05** (§1, "Master"; files in `docs/schema-design.md` §6.3). Left for
-  the build: how a challenge run is stored in progress.
+- Challenge details: **all settled 2026-12-05** (§1, "Master"; files in `docs/schema-design.md` §6.3); built the
+  same day, with the choices in §1 "As built" for the owner to confirm. Launch needs 8+ weeks banked in
+  `content/master/` and `content/masterQueue.json`.
 - **Not planned (2026-11-29):** a retrosynthesis interface, drawing chair conformations, multiple-choice reagent
   questions, free drawing of products, energy diagrams.
 - Tracks after "Electrophilic aromatic substitution" (e.g. Zaitsev versus Hofmann, kinetic versus thermodynamic enolates) and their

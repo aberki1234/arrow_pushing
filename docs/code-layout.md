@@ -20,9 +20,9 @@ the same subfolder, or in a folder without subfolders, may import each other fre
 
 | Tier | Folders, lowest first | What it holds |
 | --- | --- | --- |
-| **core** | jsonValues, arrowNotation, stateGraphs, reactionFiles, attemptAssessment, stereoQuestions, trackFiles, mistakeFamilyFiles, starterDeckFiles, startHereFiles, catalogue, weeklyReturn | The domain model and the reaction, track and mistake-families file formats. Pure, shared by everything. |
+| **core** | jsonValues, arrowNotation, stateGraphs, reactionFiles, attemptAssessment, stereoQuestions, trackFiles, mistakeFamilyFiles, starterDeckFiles, startHereFiles, masterChallengeFiles, catalogue, weeklyReturn | The domain model and the reaction, track and mistake-families file formats. Pure, shared by everything. |
 | **drawing** | moleculeDrawing | Turning states into SVG drawings. Pure. |
-| **learner** | stepSession, weeklyReturnPing, learnerProgress, dailyPuzzle, learnerStatistics, spacedReview, learnTracks, customDecks, startHere, siteData, learnerSite | Everything the learner site needs, from a step session to the Svelte app. Never reaches RDKit.js or Node. |
+| **learner** | stepSession, weeklyReturnPing, learnerProgress, dailyPuzzle, learnerStatistics, spacedReview, learnTracks, customDecks, startHere, masterWeeks, siteData, learnerSite | Everything the learner site needs, from a step session to the Svelte app. Never reaches RDKit.js or Node. |
 | **tooling** | chemistryToolkit, reactionLinting, catalogueBuilding, draftSync, buildTools | RDKit.js and the Node tools that check, build and push content. |
 | **create** | reactionEditing, reactionEditor, editorFileServer | The authoring decisions and the Create app. |
 | **server** | reactionDatabase, weeklyReturnCounters, backendServer | Postgres and the HTTP server. |
@@ -63,7 +63,7 @@ Every other subfolder is named after its domain concept (`rules/`, `scheme/`, `m
 | create/reactionEditing | draft → mechanism → outline → teaching → publishing → review | done |
 | create/reactionEditor | model → components → io → workspaces → pages → app | done |
 | learner/learnerSite | model → components → io → workspaces → pages → app | done |
-| tooling/reactionLinting | findings → rules → tracks → shell | done |
+| tooling/reactionLinting | findings → rules → tracks → mistakeFamilies → masterChallenges → shell | done |
 | drawing/moleculeDrawing | shared → state → scheme | done |
 | server/reactionDatabase | model → connection → users → reactions → transfer | done |
 | server/backendServer | requests → settings → routes → shell | done |
@@ -86,7 +86,8 @@ What each subfolder holds:
   ArrowControls, StepActionBar, RunSummary; `io/` storage, loading, theme cookie; `workspaces/` StepPlay, StepScreen,
   CheckpointRun; `pages/` the routed pages; `app/` App, SiteHeader, the entry and `icons/` (favicon, apple-touch icon; Create keeps a copy in its own `app/icons/`).
 - **reactionLinting** — `findings/` the finding type and the linter's reading of a reaction; `rules/` the rule
-  files and `reactionLint.ts`; `tracks/` track lint; `mistakeFamilies/` the mistake-families file lint; `shell/` the command line.
+  files and `reactionLint.ts`; `tracks/` track lint; `mistakeFamilies/` the mistake-families file lint; `masterChallenges/` the Master challenge and queue files'
+  lint; `shell/` the command line.
 - **moleculeDrawing** — `shared/` geometry, layout, labels and abbreviated groups; `state/` a state's drawing and
   curved arrows; `scheme/` the catalogue card scheme.
 - **reactionDatabase** — `model/` table types, errors, permissions; `connection/` Postgres and migrations;

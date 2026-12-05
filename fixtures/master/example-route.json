@@ -1,0 +1,24 @@
+{
+  "formatVersion": 1,
+  "challengeSlug": "example-route",
+  "title": "An example route (fixture)",
+  "goal": "Two steps from the example reactions, to test the Master files.",
+  "steps": [
+    {
+      "reactionSlug": "sn2-hydroxide-bromomethane",
+      "notDrawnBefore": [
+        "MeOH, HBr"
+      ]
+    },
+    {
+      "reactionSlug": "wittig-methylenation-cyclohexanone",
+      "notDrawnBefore": [
+        "Swern [O]"
+      ],
+      "notDrawnAfter": [
+        "H₂, Pd/C"
+      ]
+    }
+  ],
+  "debrief": "**What the example shows.** A route map of two steps.\n\nThe second paragraph."
+}

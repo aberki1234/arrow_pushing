@@ -89,8 +89,7 @@ it("a catalogue built with mistake families carries them and each entry's map", 
     undefined,
     "2026-12-01",
     "2026-12-01T10:00:00Z",
-    [],
-    exampleFamilies(),
+    { mistakeFamilies: exampleFamilies() },
   );
   expect(catalogue.mistakeFamilies).toHaveLength(8);
   expect(catalogue.reactions[0]?.misconceptionIdToMistakeFamilySlug).toMatchObject({

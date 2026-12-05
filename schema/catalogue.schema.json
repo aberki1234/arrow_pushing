@@ -78,6 +78,22 @@
         }
       }
     },
+    "masterChallenges": {
+      "description": "Master (docs/schema-design.md section 6.3): every challenge of a frozen week and of the unshown order, from content/master/ (schema/masterChallenge.schema.json without formatVersion), each step with the end of its reaction's preferred route. Absent in catalogues built without --master-folder.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/catalogueMasterChallenge"}
+    },
+    "weekStartToMasterChallengeSlug": {
+      "description": "The frozen Master weeks: a week's Sunday (UTC) to the challenge it shows, or null when none was queued. A week is frozen once it has started and never changes; weeks after the last take unshownMasterChallengeSlugs in order.",
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/dateText"},
+      "additionalProperties": {"anyOf": [{"$ref": "#/$defs/slug"}, {"type": "null"}]}
+    },
+    "unshownMasterChallengeSlugs": {
+      "description": "The queue's challenges not shown yet, in the order the weeks after the last frozen one show them (content/masterQueue.json); a challenge run for several weeks appears once per week still to run.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/slug"}
+    },
     "dateToDailyReactionVersionRef": {
       "description": "The daily calendar: a learner's local date to the reaction version played that day. Dates are never removed or changed by a later build.",
       "type": "object",
@@ -163,6 +179,38 @@
               "mapNumbers": {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 1}}
             }
           }
+        }
+      }
+    },
+    "catalogueMasterChallenge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["challengeSlug", "title", "goal", "steps", "debrief"],
+      "properties": {
+        "challengeSlug": {"$ref": "#/$defs/slug"},
+        "title": {"type": "string", "minLength": 1},
+        "goal": {"type": "string", "minLength": 1},
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["reactionSlug"],
+            "properties": {
+              "reactionSlug": {"$ref": "#/$defs/slug"},
+              "notDrawnBefore": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+              "notDrawnAfter": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+              "productState": {"$ref": "#/$defs/schemeState"}
+            }
+          }
+        },
+        "targetState": {"$ref": "#/$defs/schemeState"},
+        "debrief": {"type": "string", "minLength": 1},
+        "debriefFigurePaths": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^figures/[a-z0-9]+(-[a-z0-9]+)*\\.svg$"}
         }
       }
     },

@@ -129,3 +129,13 @@ describe("the ☰ menu that holds the links on a phone", () => {
     expect(menuButton.getAttribute("aria-expanded")).toBe("false");
   });
 });
+
+test("a tab with a label shows it after its name", () => {
+  const tabs = learnerTabs.map((tab) =>
+    tab.tabName === "master" ? { ...tab, label: "Master", newLabel: true } : tab,
+  );
+  render(SiteHeader, { props: { tabs, about: aboutLink(""), currentTab: null, brandHref: "#/" } });
+  const master = screen.getByRole("link", { name: /^Master/ });
+  expect(master.textContent.replace(/\s+/g, " ").trim()).toBe("Master New");
+  expect(screen.getByRole("link", { name: "Practice" }).textContent.trim()).toBe("Practice");
+});

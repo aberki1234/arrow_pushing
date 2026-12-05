@@ -431,8 +431,8 @@ track **teaches**; a challenge **tests**.
 
 Two formats:
 
-- **Synthesis week**: one natural-product synthesis as a **route map**, its whole scheme with the 3–5 mechanistically
-  interesting steps as playable nodes. Routine steps (protecting groups, standard oxidations) show as "not drawn"
+- **Synthesis week**: one natural-product synthesis as a **route map**, its whole scheme with every mechanistically
+  distinct step as a playable node (owner, 2026-12-05: an IChO-level challenge, SPEC §1 "What Master is"). Routine steps (protecting groups, standard oxidations) show as "not drawn"
   arrows with their conditions, as the Corey track does. Each node is an ordinary reaction, so a cascade is several
   steps in one node; whole-mechanism mode is not needed. A node's product appears on the map once it is finished.
 - **Mechanism puzzle week**: one to three surprising literature transformations ("explain this"), the classic

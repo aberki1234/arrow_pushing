@@ -68,7 +68,7 @@ describe("starting", () => {
     expect(revealsReactionClass("practice")).toBe(true);
   });
 
-  test.each(["daily", "checkpoint"] as const)(
+  test.each(["daily", "checkpoint", "master"] as const)(
     "in %s mode a radical reaction starts with electron pairs, so nothing tells its class",
     (mode) => {
       const radical = exampleSessionReaction("radical-bromination-methane");
@@ -82,6 +82,10 @@ describe("starting", () => {
     expect(startStepSession(radical, "spacedReview").arrowType).toBe("fishHook");
     expect(revealsReactionClass("spacedReview")).toBe(true);
     expect(hasLimitedAttempts("spacedReview")).toBe(false);
+  });
+
+  test("a Master step has the daily's three checks a step (SPEC §1 Master)", () => {
+    expect(hasLimitedAttempts("master")).toBe(true);
   });
 });
 

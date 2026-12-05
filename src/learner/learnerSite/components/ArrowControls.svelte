@@ -31,6 +31,12 @@
     shareHash: string;
   } = $props();
 
+  const LIMITED_MODE_TO_LABEL: Partial<Record<StepSession["mode"], string>> = {
+    daily: "Daily",
+    checkpoint: "Checkpoint",
+    master: "Master",
+  };
+
   const drawing = $derived(session.phase === "drawing");
   const prompt = $derived(
     session.reaction.stateIdToState.get(session.currentStateId)?.learnerPrompt ?? "",
@@ -139,7 +145,7 @@
   {/if}
   <div class="small muted" style="margin-top:6px">
     {hasLimitedAttempts(session.mode)
-      ? `${session.mode === "daily" ? "Daily" : "Checkpoint"}: each wrong check and each hint ` +
+      ? `${LIMITED_MODE_TO_LABEL[session.mode] ?? "Daily"}: each wrong check and each hint ` +
         "costs a point."
       : "Practice: hints are free."}
   </div>

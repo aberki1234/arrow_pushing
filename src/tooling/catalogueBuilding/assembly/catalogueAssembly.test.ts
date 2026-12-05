@@ -151,10 +151,12 @@ it("a showcased track carries the product where its reaction's preferred route e
       },
     ],
   } as const;
-  const catalogue = assembleCatalogue(versions, undefined, "2026-12-01", BUILT_AT, [
-    { ...unshowcased, showcaseReactionSlug: "aldol-addition-base" },
-    { ...unshowcased, trackSlug: "second", curriculumCode: "F2" },
-  ]);
+  const catalogue = assembleCatalogue(versions, undefined, "2026-12-01", BUILT_AT, {
+    tracks: [
+      { ...unshowcased, showcaseReactionSlug: "aldol-addition-base" },
+      { ...unshowcased, trackSlug: "second", curriculumCode: "F2" },
+    ],
+  });
   const product = stateOf(versions[0] as PublishedVersion, "aldol-product");
   expect(catalogue.tracks?.[0]?.showcaseProductState).toEqual({
     mappedSmiles: product["mappedSmiles"],
@@ -266,9 +268,9 @@ it("assembleCatalogue holds the compiled tracks it is given, and none by default
     ],
   };
   const publishedVersions = [standInVersion("sn2@1")];
-  const withTracks = assembleCatalogue(publishedVersions, undefined, "2026-12-01", BUILT_AT, [
-    track,
-  ]);
+  const withTracks = assembleCatalogue(publishedVersions, undefined, "2026-12-01", BUILT_AT, {
+    tracks: [track],
+  });
   expect(withTracks.tracks).toEqual([track]);
   expect(catalogueSchemaViolationPaths(withTracks)).toEqual([]);
   expect(firstBuild(publishedVersions).tracks).toEqual([]);
@@ -325,4 +327,32 @@ it("checkAgainstPreviousCatalogue refuses a calendar ref to a version not given"
     "calendar-ref-not-published",
     "2026-11-30",
   );
+});
+
+it("Master's reactions are kept out of new daily picks, and left out when not queued", () => {
+  const publishedVersions = ["sn2@1", "aldol@1", "e2@1", "wittig@1"].map((ref) =>
+    standInVersion(ref),
+  );
+  const previous = assembleCatalogue(
+    publishedVersions.slice(0, 1),
+    undefined,
+    "2026-12-01",
+    BUILT_AT,
+  );
+  const catalogue = assembleCatalogue(publishedVersions, previous, "2027-06-01", BUILT_AT, {
+    masterWithheld: {
+      notForDaily: new Set(["aldol", "wittig", "sn2"]),
+      leftOut: new Set(["wittig", "sn2"]),
+    },
+  });
+  const dailySlugs = new Set(
+    Object.values(catalogue.dateToDailyReactionVersionRef).map((ref) => ref.split("@")[0]),
+  );
+  expect([...dailySlugs].sort()).toEqual(["e2", "sn2"]);
+  // sn2 stays in: the daily calendar already plays it.
+  expect(catalogue.reactions.map((entry) => entry.reactionSlug).sort()).toEqual([
+    "aldol",
+    "e2",
+    "sn2",
+  ]);
 });

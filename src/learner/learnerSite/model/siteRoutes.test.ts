@@ -155,3 +155,31 @@ test("a malformed suggestion or Start here hash is home", () => {
     expect(parseSiteRoute(hash)).toEqual({ routeName: "home" });
   }
 });
+
+test("Master's routes: this week, a week, a week's step, the Archive (SPEC §1 Master)", () => {
+  const cases: [string, SiteRoute][] = [
+    ["#/master", { routeName: "master", masterPage: { pageName: "thisWeek" } }],
+    ["#/master/archive", { routeName: "master", masterPage: { pageName: "archive" } }],
+    [
+      "#/master/week/2026-12-06",
+      { routeName: "master", masterPage: { pageName: "week", weekStart: "2026-12-06" } },
+    ],
+    [
+      "#/master/week/2026-12-06/step/2",
+      {
+        routeName: "master",
+        masterPage: { pageName: "step", weekStart: "2026-12-06", stepNumber: 2 },
+      },
+    ],
+  ];
+  for (const [hash, route] of cases) {
+    expect(parseSiteRoute(hash)).toEqual(route);
+    expect(siteRouteHash(route)).toBe(hash);
+  }
+});
+
+test("a malformed Master hash is home", () => {
+  for (const hash of ["#/master/week/6-12-2026", "#/master/week/2026-12-06/step/0", "#/master/x"]) {
+    expect(parseSiteRoute(hash)).toEqual({ routeName: "home" });
+  }
+});

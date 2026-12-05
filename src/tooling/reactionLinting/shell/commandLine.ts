@@ -19,6 +19,11 @@
  *     Lint the mistake-families file (schema/mistakeFamilies.schema.json; docs/schema-design.md
  *     §6.2) against the misconception tags of every reaction file anywhere under FOLDER. Prints one
  *     line per lint finding, as lint does. Exit status 1 if it has an error.
+ *   lint-master FOLDER --queue FILE --published-folder FOLDER
+ *     Lint every Master challenge file (*.json) in the folder and the queue file
+ *     (schema/masterChallenge.schema.json, schema/masterQueue.schema.json; docs/schema-design.md
+ *     §6.3) against the reaction files anywhere under the published folder. Prints one line per
+ *     lint finding, as lint does. Exit status 1 if any file has an error.
  * A malformed command prints the usage and exits with 2.
  */
 import { readFileSync, writeFileSync } from "node:fs";
@@ -32,6 +37,7 @@ import {
   lintMistakeFamiliesFile,
   publishedMisconceptionTagsInFolder,
 } from "../mistakeFamilies/mistakeFamilyFileLint.js";
+import { lintMasterFolder } from "../masterChallenges/masterFolderLint.js";
 import { isRecord } from "../../../core/jsonValues/jsonValues.js";
 
 const EXIT_SUCCESS = 0;
@@ -42,6 +48,7 @@ const USAGE = [
   "       reaction-linting seed-coordinates FILE...",
   "       reaction-linting lint-tracks FILE... --published-folder FOLDER",
   "       reaction-linting lint-mistake-families FILE --published-folder FOLDER",
+  "       reaction-linting lint-master FOLDER --queue FILE --published-folder FOLDER",
 ].join("\n");
 
 type PrintLine = (line: string) => void;
@@ -206,6 +213,46 @@ function runLintMistakeFamilies(argumentTexts: readonly string[], printLine: Pri
   );
 }
 
+/** The folders and queue of lint-master, or undefined if malformed. */
+function parsedLintMaster(
+  argumentTexts: readonly string[],
+): { masterFolder: string; queuePath: string; publishedFolder: string } | undefined {
+  try {
+    const { positionals, values } = parseArgs({
+      args: [...argumentTexts],
+      allowPositionals: true,
+      options: { queue: { type: "string" }, "published-folder": { type: "string" } },
+    });
+    const [masterFolder] = positionals;
+    const { queue: queuePath, "published-folder": publishedFolder } = values;
+    return positionals.length === 1 &&
+      masterFolder !== undefined &&
+      queuePath !== undefined &&
+      publishedFolder !== undefined
+      ? { masterFolder, queuePath, publishedFolder }
+      : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function runLintMaster(argumentTexts: readonly string[], printLine: PrintLine): number {
+  const command = parsedLintMaster(argumentTexts);
+  if (command === undefined) {
+    printLine(USAGE);
+    return EXIT_MALFORMED_COMMAND;
+  }
+  const lint = lintMasterFolder(
+    command.masterFolder,
+    command.queuePath,
+    publishedReactionSlugsInFolder(command.publishedFolder),
+  );
+  const statuses = [...lint.filePathToFindings].map(([filePath, findings]) =>
+    printedFindingsStatus(filePath, findings, printLine),
+  );
+  return Math.max(EXIT_SUCCESS, ...statuses);
+}
+
 /** Run one command; returns the exit status. */
 export async function runReactionLinting(
   argumentTexts: readonly string[],
@@ -217,6 +264,9 @@ export async function runReactionLinting(
   }
   if (command === "lint-mistake-families") {
     return runLintMistakeFamilies(rest, printLine);
+  }
+  if (command === "lint-master") {
+    return runLintMaster(rest, printLine);
   }
   const options = rest.filter((text) => text.startsWith("--"));
   const reactionPaths = rest.filter((text) => !text.startsWith("--"));

@@ -9,6 +9,9 @@ import { describeCurvedArrow, formingAtomChoicePrompt } from "./arrowDescription
 
 test.each([
   ["lp O1 -> σ O1-C2", "lone pair on O1 → new bond O1–C2"],
+  // A d-block metal's nonbonding electrons are its d electrons (docs/transition-metals.md).
+  ["lp Cu8 -> σ Cu8-C2", "d electrons on Cu8 → new bond C2–Cu8"],
+  ["σ Cu8-C2 -> lp Cu8", "bond C2–Cu8 → d electrons on Cu8"],
   ["σ C2-Br3 -> lp Br3", "bond C2–Br3 → lone pair on Br3"],
   ["π C3-C5 -> σ C3-C9", "π bond C3=C5 → new bond C3–C9"],
   ["lp O6 -> π C5-O6", "lone pair on O6 → new π bond C5=O6"],

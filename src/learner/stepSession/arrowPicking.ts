@@ -31,7 +31,7 @@ import type {
   CurvedArrow,
   ElectronLocus,
 } from "../../core/arrowNotation/curvedArrowNotation.js";
-import { type StateGraph, bondKey } from "../../core/stateGraphs/stateGraph.js";
+import { type StateGraph, bondKey, isDBlockMetal } from "../../core/stateGraphs/stateGraph.js";
 import { newBondDestinations } from "./newBondDestinations.js";
 
 export type ArrowType = "pair" | "fishHook";
@@ -151,7 +151,15 @@ export function tapToSourceLocus(
     refusalMessage,
   });
   if (tapped.placeKind === "atom") {
-    return refused(START_FROM_ELECTRONS);
+    // A d-block metal's d electrons are drawn as one label; a tap on the metal means them too.
+    const atom = graph.mapNumberToAtom.get(tapped.mapNumber);
+    const hasDElectrons =
+      atom !== undefined &&
+      isDBlockMetal(atom.element) &&
+      atom.nonbondingElectronCount >= electronsMovedBy(arrowType);
+    return hasDElectrons
+      ? { pickOutcome: "source", source: atomLocus(graph, "lonePair", tapped.mapNumber) }
+      : refused(START_FROM_ELECTRONS);
   }
   if (tapped.placeKind === "lonePair") {
     return { pickOutcome: "source", source: atomLocus(graph, "lonePair", tapped.mapNumber) };

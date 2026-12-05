@@ -25,6 +25,7 @@ import type { ArrowStep, OtherArrangement } from "../reactionFiles/reactionFile.
 import { stereoCarriedOver } from "../stateGraphs/arrowApplication.js";
 import { stateGraphFromMappedSmiles } from "../stateGraphs/mappedSmilesReading.js";
 import {
+  bondKeyMapNumbers,
   bondedNeighbours,
   type DoubleBondRelation,
   type StateGraph,
@@ -79,7 +80,8 @@ export type StereoQuestionProblemId =
   | "enantiomer-rejected-for-racemic-product"
   | "enantiomer-accepted-for-single-enantiomer"
   | "racemic-mixture-right-for-single-enantiomer"
-  | "racemic-mixture-right-with-fixed-centres";
+  | "racemic-mixture-right-with-fixed-centres"
+  | "question-double-bond-in-ring";
 
 export interface StereoQuestionProblem {
   readonly problemId: StereoQuestionProblemId;
@@ -350,6 +352,10 @@ const PROBLEM_MESSAGES: Readonly<Record<StereoQuestionProblemId, string>> = {
   "racemic-mixture-right-with-fixed-centres":
     "The racemic mixture cannot be the answer here: the product has a stereocentre the step " +
     "does not set.",
+  "question-double-bond-in-ring":
+    "A double bond the step sets is in a ring: the stereo question draws a ring bond the same " +
+    "way for cis and trans, so the learner cannot see the choice. Leave its geometry unmarked " +
+    "in the to-state and say it in the explanation.",
 };
 
 function problem(
@@ -417,9 +423,30 @@ function enantiomerProblems(
     .map(([problemId, , level]) => problem(problemId, null, level));
 }
 
+/** Whether the bond `key` lies in a ring: its ends are joined by another path. */
+function bondIsInRing(graph: StateGraph, key: string): boolean {
+  const [first, second] = bondKeyMapNumbers(key);
+  const reached = new Set([first]);
+  const toVisit = [first];
+  for (let current = toVisit.pop(); current !== undefined; current = toVisit.pop()) {
+    for (const { mapNumber } of bondedNeighbours(graph, current)) {
+      const isTheBond = current === first && mapNumber === second;
+      if (mapNumber === second && !isTheBond) {
+        return true;
+      }
+      if (!isTheBond && !reached.has(mapNumber)) {
+        reached.add(mapNumber);
+        toVisit.push(mapNumber);
+      }
+    }
+  }
+  return false;
+}
+
 /**
  * Everything wrong with a step's stereo question (docs/stereo-question.md §4), in a fixed order:
- * the question, then each arrangement (its first problem only), then the enantiomer rules.
+ * the question (a question double bond in a ring), then each arrangement (its first problem
+ * only), then the enantiomer rules.
  * `toStateIsRacemic` is the to-state's `stereoMeaning === "racemic"`.
  */
 export function stereoQuestionProblems(
@@ -432,7 +459,9 @@ export function stereoQuestionProblems(
   if (prepared.questionCentres.length === 0 && prepared.questionDoubleBonds.length === 0) {
     return [problem("stereo-question-without-question-centres", null)];
   }
-  const found: StereoQuestionProblem[] = [];
+  const found: StereoQuestionProblem[] = prepared.questionDoubleBonds
+    .filter((key) => bondIsInRing(toState, key))
+    .map(() => problem("question-double-bond-in-ring", null));
   const earlierKeys: string[] = [];
   (step.stereoQuestion?.otherArrangements ?? []).forEach((arrangement, index) => {
     const arrangementFound = arrangementProblem(arrangement, index, {

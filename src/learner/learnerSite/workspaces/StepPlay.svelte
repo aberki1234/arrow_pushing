@@ -45,6 +45,7 @@
     subtitle,
     tap = tapPlace,
     coach = null,
+    shareHash: givenShareHash = null,
   }: {
     session: StepSession;
     update: (next: StepSession) => void;
@@ -55,6 +56,8 @@
     tap?: (session: StepSession, tapped: TappedPlace) => StepSession;
     /** Start here's coach: its line, its rings and the Check pulse (null: none). */
     coach?: TutorialCoach | null;
+    /** What Share copies in place of the reaction: a Master step shares its week (null: none). */
+    shareHash?: string | null;
   } = $props();
 
   // The cross-fade between states (decided 2026-11-25), off under prefers-reduced-motion.
@@ -65,11 +68,12 @@
 
   const reaction = $derived(session.reaction);
   const shareHash = $derived(
-    shareHashOf({
-      isDaily: session.mode === "daily",
-      reactionSlug: reaction.reactionSlug,
-      reactionVersion: reaction.reactionVersion,
-    }),
+    givenShareHash ??
+      shareHashOf({
+        isDaily: session.mode === "daily",
+        reactionSlug: reaction.reactionSlug,
+        reactionVersion: reaction.reactionVersion,
+      }),
   );
   const scale = $derived(drawingScaleOf(reaction));
   // Derived from the reaction and the state id only: a tap makes a new session but keeps both, so
@@ -171,8 +175,8 @@
     <div class="row">
       {#if session.mode === "daily"}
         <span class="pill new">Daily puzzle</span>
-      {:else if session.mode === "checkpoint"}
-        <span class="pill warn">Checkpoint</span>
+      {:else if session.mode === "checkpoint" || session.mode === "master"}
+        <span class="pill warn">{session.mode === "master" ? "Master" : "Checkpoint"}</span>
       {:else}
         <span class="pill">{session.mode === "spacedReview" ? "Review" : "Practice"}</span>
         {#each reaction.reactionClasses as reactionClass (reactionClass)}

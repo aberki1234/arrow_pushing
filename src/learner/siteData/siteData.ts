@@ -8,6 +8,8 @@ import {
   readCatalogue,
   reactionFilePath,
 } from "../../core/catalogue/catalogueReading.js";
+import { masterWeekStartOf } from "../../core/catalogue/masterCalendar.js";
+import { withoutHiddenMasterReactions } from "../../core/catalogue/masterHiding.js";
 import { reactionVersionRef as refOfVersion } from "../../core/catalogue/reactionVersionRefs.js";
 import type { ReactionFile } from "../../core/reactionFiles/reactionFile.js";
 import { readReactionFile } from "../../core/reactionFiles/reactionFileReading.js";
@@ -40,13 +42,19 @@ export const fetchSiteJson: JsonFetcher = async (sitePath) => {
   return (await response.json()) as unknown;
 };
 
-export async function loadCatalogue(fetcher: JsonFetcher): Promise<Catalogue> {
+/**
+ * The catalogue, without the reactions of Master weeks that have not started at `now`
+ * (masterHiding.ts), so their names are not seen before their week.
+ */
+export async function loadCatalogue(fetcher: JsonFetcher, now = new Date()): Promise<Catalogue> {
   const catalogueDocument = await fetcher(CATALOGUE_PATH);
+  let catalogue: Catalogue;
   try {
-    return readCatalogue(catalogueDocument);
+    catalogue = readCatalogue(catalogueDocument);
   } catch (error) {
     throw new SiteDataError("invalid-catalogue", String(error));
   }
+  return withoutHiddenMasterReactions(catalogue, masterWeekStartOf(now));
 }
 
 /** The reaction file of `reactionVersionRef`, schema-checked, its slug and version matching. */

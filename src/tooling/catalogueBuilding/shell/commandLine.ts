@@ -5,8 +5,8 @@
  * Command
  *   build FILE... --out FOLDER (--previous-catalogue FILE | --start-new-calendar)
  *         [--tracks-folder FOLDER] [--mistake-families FILE] [--starter-decks FILE]
- *         [--start-here FILE] [--build-date YYYY-MM-DD]
- *         [--built-at YYYY-MM-DDTHH:MM:SSZ]
+ *         [--start-here FILE] [--master-folder FOLDER [--master-queue FILE]]
+ *         [--build-date YYYY-MM-DD] [--built-at YYYY-MM-DDTHH:MM:SSZ]
  *     Read and lint the published reaction files, check them against the previous catalogue,
  *     extend the daily calendar and write catalogue.json plus r/<slug>/<version>.<hash>.json into
  *     FOLDER (new or empty). Lint warnings are printed. Exit status 1 with
@@ -23,6 +23,11 @@
  *     --start-here: content/startHere.json (SPEC §5, "Start here"), checked against its schema,
  *     the given reactions, the starter decks and the tracks (a problem refuses the build) and
  *     copied into the catalogue as startHere. Without it, the catalogue has none.
+ *     --master-folder: the Master challenge files (content/master/, figures beside them) and
+ *     --master-queue: their queue (content/masterQueue.json; docs/schema-design.md §6.3), linted
+ *     (an error refuses the build). The weeks that have started are frozen, the rest of the queue
+ *     is kept in order, and figures are copied to m/<challenge slug>/. A warning is printed when
+ *     fewer than 4 challenges are left unshown. Without it, the catalogue has no Master.
  *     --build-date and --built-at default to the current UTC date and time.
  * A malformed command prints the usage and exits with 2.
  */
@@ -44,6 +49,18 @@ import { readStarterDecksFile } from "../assembly/starterDeckCompiling.js";
 import { readStartHereFile } from "../assembly/startHereCompiling.js";
 import type { StarterDeck } from "../../../core/starterDeckFiles/starterDeckFiles.js";
 import type { StartHere } from "../../../core/startHereFiles/startHereFiles.js";
+import { addWeeks, masterWeekStartOf } from "../../../core/catalogue/masterCalendar.js";
+import { readCatalogue } from "../../../core/catalogue/catalogueReading.js";
+import {
+  MASTER_QUEUE_LOW_WARNING_COUNT,
+  type MasterCatalogueFields,
+  debriefFigureCopies,
+  masterCatalogueFields,
+  masterWithheldReactionSlugs,
+  type MasterWithheldReactionSlugs,
+  readMasterFiles,
+} from "../assembly/masterCompiling.js";
+import type { ConceptFigureCopy } from "../assembly/trackCompiling.js";
 
 const EXIT_SUCCESS = 0;
 const EXIT_FAILURE = 1; // the build refused
@@ -52,8 +69,8 @@ const USAGE =
   "usage: catalogue-building build FILE... --out FOLDER " +
   "(--previous-catalogue FILE | --start-new-calendar)\n" +
   "       [--tracks-folder FOLDER] [--mistake-families FILE] [--starter-decks FILE]\n" +
-  "       [--start-here FILE] [--build-date YYYY-MM-DD]" +
-  " [--built-at YYYY-MM-DDTHH:MM:SSZ]";
+  "       [--start-here FILE] [--master-folder FOLDER [--master-queue FILE]]\n" +
+  "       [--build-date YYYY-MM-DD] [--built-at YYYY-MM-DDTHH:MM:SSZ]";
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const MOMENT_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
 
@@ -72,6 +89,8 @@ interface BuildCommand {
   readonly starterDecksPath: string | undefined;
   /** undefined: no Start here. */
   readonly startHerePath: string | undefined;
+  readonly masterFolder: string | undefined;
+  readonly masterQueuePath: string | undefined;
   readonly buildDate: string | undefined;
   readonly builtAt: string | undefined;
 }
@@ -105,6 +124,28 @@ function isRealMoment(text: string): boolean {
   return MOMENT_PATTERN.test(text) && utcSecondText(text) === text;
 }
 
+const BUILD_OPTIONS = {
+  out: { type: "string" },
+  "previous-catalogue": { type: "string" },
+  "start-new-calendar": { type: "boolean" },
+  "tracks-folder": { type: "string" },
+  "mistake-families": { type: "string" },
+  "starter-decks": { type: "string" },
+  "start-here": { type: "string" },
+  "master-folder": { type: "string" },
+  "master-queue": { type: "string" },
+  "build-date": { type: "string" },
+  "built-at": { type: "string" },
+} as const;
+
+/** --build-date and --built-at, when given, name a real date and moment. */
+function timesWellFormed(buildDate: string | undefined, builtAt: string | undefined): boolean {
+  return (
+    (buildDate === undefined || isRealDate(buildDate)) &&
+    (builtAt === undefined || isRealMoment(builtAt))
+  );
+}
+
 /** The build command, or undefined if the arguments are malformed. */
 function parsedBuildCommand(argumentTexts: readonly string[]): BuildCommand | undefined {
   let parsed;
@@ -112,17 +153,7 @@ function parsedBuildCommand(argumentTexts: readonly string[]): BuildCommand | un
     parsed = parseArgs({
       args: [...argumentTexts],
       allowPositionals: true,
-      options: {
-        out: { type: "string" },
-        "previous-catalogue": { type: "string" },
-        "start-new-calendar": { type: "boolean" },
-        "tracks-folder": { type: "string" },
-        "mistake-families": { type: "string" },
-        "starter-decks": { type: "string" },
-        "start-here": { type: "string" },
-        "build-date": { type: "string" },
-        "built-at": { type: "string" },
-      },
+      options: BUILD_OPTIONS,
     });
   } catch {
     return undefined;
@@ -135,8 +166,8 @@ function parsedBuildCommand(argumentTexts: readonly string[]): BuildCommand | un
     reactionPaths.length > 0 &&
     values.out !== undefined &&
     startsNewCalendar !== (values["previous-catalogue"] !== undefined) &&
-    (values["build-date"] === undefined || isRealDate(values["build-date"])) &&
-    (values["built-at"] === undefined || isRealMoment(values["built-at"]));
+    (values["master-queue"] === undefined || values["master-folder"] !== undefined) &&
+    timesWellFormed(values["build-date"], values["built-at"]);
   if (!wellFormed || values.out === undefined) {
     return undefined;
   }
@@ -148,6 +179,8 @@ function parsedBuildCommand(argumentTexts: readonly string[]): BuildCommand | un
     mistakeFamiliesPath: values["mistake-families"],
     starterDecksPath: values["starter-decks"],
     startHerePath: values["start-here"],
+    masterFolder: values["master-folder"],
+    masterQueuePath: values["master-queue"],
     buildDate: values["build-date"],
     builtAt: values["built-at"],
   };
@@ -215,6 +248,51 @@ function readReadyMadeContent(
   };
 }
 
+/**
+ * The catalogue's Master fields and debrief figures, when --master-folder is given. The previous
+ * catalogue has been checked against its schema by then.
+ */
+function readMaster(
+  command: BuildCommand,
+  publishedVersions: readonly PublishedVersion[],
+  previousCatalogue: unknown,
+  buildDate: string,
+  printLine: PrintLine,
+): {
+  fields?: MasterCatalogueFields;
+  withheld?: MasterWithheldReactionSlugs;
+  figureCopies: ConceptFigureCopy[];
+} {
+  if (command.masterFolder === undefined) {
+    return { figureCopies: [] };
+  }
+  const masterFiles = readMasterFiles(
+    command.masterFolder,
+    command.masterQueuePath ?? "",
+    new Set(publishedVersions.map((version) => version.reactionSlug)),
+    printLine,
+  );
+  const fields = masterCatalogueFields(
+    masterFiles,
+    publishedVersions,
+    previousCatalogue === undefined ? undefined : readCatalogue(previousCatalogue),
+    buildDate,
+  );
+  const unshownCount = fields.unshownMasterChallengeSlugs.length;
+  if (unshownCount < MASTER_QUEUE_LOW_WARNING_COUNT) {
+    const lastWeek = addWeeks(masterWeekStartOf(new Date(`${buildDate}T00:00:00Z`)), unshownCount);
+    printLine(
+      `warning: ${String(unshownCount)} Master challenge(s) left in the queue; ` +
+        `weeks run out after ${lastWeek}`,
+    );
+  }
+  return {
+    fields,
+    withheld: masterWithheldReactionSlugs(masterFiles, fields, buildDate),
+    figureCopies: debriefFigureCopies(masterFiles, fields.masterChallenges),
+  };
+}
+
 /** Every check runs before the first file is written, so a refused build writes nothing. */
 async function runBuild(command: BuildCommand, printLine: PrintLine): Promise<void> {
   checkOutputFolderUsable(command.outputFolder);
@@ -240,20 +318,18 @@ async function runBuild(command: BuildCommand, printLine: PrintLine): Promise<vo
           misconceptionTagsOf(publishedVersions),
           printLine,
         );
-  const catalogue = assembleCatalogue(
-    publishedVersions,
-    previousCatalogue,
-    buildDate,
-    builtAt,
+  const master = readMaster(command, publishedVersions, previousCatalogue, buildDate, printLine);
+  const catalogue = assembleCatalogue(publishedVersions, previousCatalogue, buildDate, builtAt, {
     tracks,
     mistakeFamilies,
-  );
+    masterWithheld: master.withheld,
+  });
   const readyMadeContent = readReadyMadeContent(command, publishedReactionSlugs, tracks);
   writeSite(
     command.outputFolder,
-    { ...catalogue, ...readyMadeContent },
+    { ...catalogue, ...readyMadeContent, ...master.fields },
     publishedVersions,
-    conceptFigureCopies,
+    [...conceptFigureCopies, ...master.figureCopies],
   );
 }
 

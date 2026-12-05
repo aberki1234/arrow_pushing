@@ -30,6 +30,7 @@ import {
   screenPoints,
   viewBoxAround,
 } from "../shared/drawingLayout.js";
+import { dElectronAccessibleName, dElectronLabel } from "./dElectronLabel.js";
 import { type ElectronDotKind, placeElectronDots } from "./electronDotPlacement.js";
 import {
   CHARGE_DIRECTION,
@@ -44,10 +45,19 @@ import { type Point, angleFrom, pointAtAngle } from "../shared/planeGeometry.js"
 export const ATOM_TARGET_RADIUS = 16;
 export const BOND_TARGET_RADIUS = 13;
 export const ELECTRON_TARGET_RADIUS = 10;
+/** A d-block metal's chip: its one way into the metal's electrons, so easy to hit. */
+const D_ELECTRON_TARGET_RADIUS = 24;
 /** How far an electron dot sits from its atom's centre. */
 export const ELECTRON_DOT_DISTANCE = 15;
 /** Half the gap between the two dots of a lone pair. */
 export const LONE_PAIR_HALF_GAP = 3.2;
+/**
+ * Distance from a d-block metal's centre to the middle of its d-electron label: more beside the
+ * atom than above or below it, as the label is wider than it is tall.
+ */
+function dLabelDistance(angle: number): number {
+  return 34 + 22 * Math.abs(Math.cos(angle));
+}
 export const VIEW_BOX_PADDING = 34;
 /** What the drawing needs from a state record of the reaction file. */
 export interface StateDisplayFields {
@@ -99,7 +109,10 @@ export interface DrawnElectronDot {
   /** Radians, screen axes. */
   readonly angle: number;
   readonly center: Point;
+  /** Empty for a d-block metal's d electrons, drawn as `label` instead. */
   readonly dotPoints: readonly Point[];
+  /** A d-block metal's d count in its chip, e.g. "d¹⁰" (dElectronLabel.ts). */
+  readonly label?: string;
 }
 
 export interface DrawnAnnotation {
@@ -195,6 +208,19 @@ function drawnElectronDots(
   occupiedAngles: readonly number[],
   authoredDegrees: readonly number[],
 ): DrawnElectronDot[] {
+  const label = dElectronLabel(atom);
+  if (label !== null) {
+    // One labelled target for all the d electrons, where a lone pair would sit; none for d0.
+    const slots = atom.nonbondingElectronCount > 0 ? 1 : 0;
+    return placeElectronDots(occupiedAngles, slots, 0, authoredDegrees).map(({ angle }) => ({
+      dotKind: "lonePair",
+      mapNumber: atom.mapNumber,
+      angle,
+      center: pointAtAngle(point, angle, dLabelDistance(angle)),
+      dotPoints: [],
+      label,
+    }));
+  }
   return placeElectronDots(
     occupiedAngles,
     lonePairCount(atom),
@@ -333,6 +359,7 @@ function drawnPartsOf(
 }
 
 function electronTargetsOf(
+  graph: StateGraph,
   dots: readonly DrawnElectronDot[],
   liveAtoms: ReadonlySet<number>,
   nameOf: (mapNumber: number) => string,
@@ -345,7 +372,7 @@ function electronTargetsOf(
       const common = {
         mapNumbers: [dot.mapNumber],
         center: dot.center,
-        radius: ELECTRON_TARGET_RADIUS,
+        radius: dot.label === undefined ? ELECTRON_TARGET_RADIUS : D_ELECTRON_TARGET_RADIUS,
       };
       if (dot.dotKind === "unpairedElectron") {
         return {
@@ -361,9 +388,20 @@ function electronTargetsOf(
         ...common,
         pickTargetId: `lonePair:${String(dot.mapNumber)}:${String(index)}`,
         targetKind: "lonePair",
-        accessibleName: `lone pair on ${nameOf(dot.mapNumber)}`,
+        accessibleName: lonePairName(graph, dot, nameOf),
       };
     });
+}
+
+function lonePairName(
+  graph: StateGraph,
+  dot: DrawnElectronDot,
+  nameOf: (mapNumber: number) => string,
+): string {
+  const atom = graph.mapNumberToAtom.get(dot.mapNumber);
+  return dot.label !== undefined && atom !== undefined
+    ? dElectronAccessibleName(atom)
+    : `lone pair on ${nameOf(dot.mapNumber)}`;
 }
 
 function pickTargetsOf(graph: StateGraph, parts: DrawnParts, plan: StateDisplayPlan): PickTarget[] {
@@ -398,7 +436,7 @@ function pickTargetsOf(graph: StateGraph, parts: DrawnParts, plan: StateDisplayP
   return [
     ...atomTargets,
     ...bondTargets,
-    ...electronTargetsOf(parts.electronDots, liveAtoms, nameOf),
+    ...electronTargetsOf(graph, parts.electronDots, liveAtoms, nameOf),
   ];
 }
 

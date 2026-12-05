@@ -11,10 +11,12 @@ import {
   textField,
 } from "../../testSupport/fixtureFiles.js";
 import {
+  catalogueMasterChallenge,
   catalogueSchemaViolations,
   catalogueTracks,
   conceptFigureFilePath,
   dailyReactionVersionRefForDate,
+  debriefFigureFilePath,
   localDateText,
   reactionFilePath,
   readCatalogue,
@@ -125,5 +127,53 @@ test("a catalogue built before tracks existed has none", () => {
 test("a concept figure is served under t/<track slug>/", () => {
   expect(conceptFigureFilePath("aromatic-chemistry", "figures/arenium-ion.svg")).toBe(
     "t/aromatic-chemistry/figures/arenium-ion.svg",
+  );
+});
+
+// Master (docs/schema-design.md §6.3)
+const MASTER_FIELDS = {
+  masterChallenges: [
+    {
+      challengeSlug: "example-route",
+      title: "An example route",
+      goal: "Two steps.",
+      steps: [
+        { reactionSlug: "sn2-hydroxide-bromomethane", notDrawnBefore: ["MeOH, HBr"] },
+        {
+          reactionSlug: "aldol-addition-base",
+          productState: { mappedSmiles: "[CH3:1][OH:2]", mapNumberToCoordinates: { "1": [0, 0] } },
+        },
+      ],
+      debrief: "What the authors did.",
+      debriefFigurePaths: ["figures/route.svg"],
+    },
+  ],
+  weekStartToMasterChallengeSlug: { "2026-12-06": "example-route", "2026-12-13": null },
+  unshownMasterChallengeSlugs: ["example-cascade"],
+};
+
+test("a catalogue with Master challenges, frozen weeks and the unshown order is valid", () => {
+  expect(catalogueSchemaViolations({ ...exampleCatalogueDocument(), ...MASTER_FIELDS })).toEqual(
+    [],
+  );
+});
+
+test("a frozen week's key is a date and its challenge a slug", () => {
+  const badWeek = { ...MASTER_FIELDS, weekStartToMasterChallengeSlug: { "6 Dec": "a" } };
+  expect(catalogueSchemaViolations({ ...exampleCatalogueDocument(), ...badWeek })).not.toEqual([]);
+  const badSlug = { ...MASTER_FIELDS, weekStartToMasterChallengeSlug: { "2026-12-06": "A B" } };
+  expect(catalogueSchemaViolations({ ...exampleCatalogueDocument(), ...badSlug })).not.toEqual([]);
+});
+
+test("a Master challenge is found by slug; none in a catalogue without Master", () => {
+  const catalogue = readCatalogue({ ...exampleCatalogueDocument(), ...MASTER_FIELDS });
+  expect(catalogueMasterChallenge(catalogue, "example-route")?.steps).toHaveLength(2);
+  expect(catalogueMasterChallenge(catalogue, "example-cascade")).toBeNull();
+  expect(catalogueMasterChallenge(readCatalogue(exampleCatalogueDocument()), "x")).toBeNull();
+});
+
+test("a debrief figure is served under m/<challenge slug>/", () => {
+  expect(debriefFigureFilePath("example-route", "figures/route.svg")).toBe(
+    "m/example-route/figures/route.svg",
   );
 });

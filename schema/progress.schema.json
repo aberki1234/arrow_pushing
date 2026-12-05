@@ -43,6 +43,10 @@
       "description": "Start here (docs/SPEC.md section 5): true once the tutorial has opened on this device, finished or skipped, so it never opens by itself again; absent before. Import keeps it if either side has it.",
       "const": true
     },
+    "masterOpened": {
+      "description": "Master (docs/SPEC.md section 1): true once the Master tab has been opened on this device, so its tab's New label goes; absent before. Import keeps it if either side has it.",
+      "const": true
+    },
     "decks": {
       "description": "The learner's decks (docs/SPEC.md section 5, Decks), in the order they were made.",
       "type": "array",
@@ -102,7 +106,7 @@
       "required": ["reactionVersionRef", "mode", "startedAt", "stepResults"],
       "properties": {
         "reactionVersionRef": { "$ref": "#/$defs/reactionVersionRef" },
-        "mode": { "enum": ["practice", "daily", "checkpoint", "spacedReview"] },
+        "mode": { "enum": ["practice", "daily", "checkpoint", "spacedReview", "master"] },
         "retestedMistakeFamily": {
           "description": "A spacedReview run played for a mistake retest: the mistake family it retested (content/mistakeFamilies.json; docs/SPEC.md section 1, Review).",
           "$ref": "#/$defs/slug"
@@ -111,6 +115,11 @@
           "description": "A checkpoint run's problem set, <trackSlug>/<problemSetSlug> (item 9c).",
           "type": "string",
           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*/[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "masterStepRef": {
+          "description": "A Master run's step, <weekStart>/<stepNumber>: the week's Sunday (UTC) and the step's place in the challenge, from 1 (docs/schema-design.md section 6.3).",
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}/[1-9][0-9]*$"
         },
         "startedAt": { "type": "string", "minLength": 1 },
         "stepResults": { "type": "array", "items": { "$ref": "#/$defs/stepResult" } }

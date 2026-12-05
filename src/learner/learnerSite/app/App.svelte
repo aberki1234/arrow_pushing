@@ -23,8 +23,18 @@
   import AppBrowserBar from "../components/AppBrowserBar.svelte";
   import StartLevelPage from "../pages/StartLevelPage.svelte";
   import StartTutorialPage from "../pages/StartTutorialPage.svelte";
+  import MasterArchivePage from "../pages/MasterArchivePage.svelte";
+  import MasterWeekPage from "../pages/MasterWeekPage.svelte";
+  import MasterStepRun from "../workspaces/MasterStepRun.svelte";
   import { aboutLink, navigationTabs, type NavigationTabName } from "../model/siteNavigation.js";
   import { parseSiteRoute } from "../model/siteRoutes.js";
+  import { browserStorage } from "../io/browserStorage.js";
+  import {
+    readProgress,
+    withMasterOpened,
+    writeProgress,
+  } from "../../learnerProgress/learnerProgress.js";
+  import { masterNewLabelShown } from "../../masterWeeks/masterWeeks.js";
 
   const {
     createAddress = null,
@@ -35,7 +45,28 @@
 
   let route = $state(parseSiteRoute(window.location.hash));
   const cataloguePromise = loadCatalogue(fetchSiteJson);
-  const tabs = $derived(navigationTabs({ learnerSiteAddress: "", createAddress }));
+  // Master's tab says New to a returning learner until Master is opened (owner, 2026-12-05).
+  let masterNew = $state(false);
+  void cataloguePromise.then(
+    (catalogue) => {
+      masterNew = masterNewLabelShown(catalogue, readProgress(browserStorage), new Date());
+    },
+    () => undefined,
+  );
+  $effect(() => {
+    if (route.routeName === "master") {
+      const progress = readProgress(browserStorage);
+      if (progress.masterOpened !== true) {
+        writeProgress(browserStorage, withMasterOpened(progress));
+      }
+      masterNew = false;
+    }
+  });
+  const tabs = $derived(
+    navigationTabs({ learnerSiteAddress: "", createAddress }).map((tab) =>
+      tab.tabName === "master" && masterNew ? { ...tab, newLabel: true } : tab,
+    ),
+  );
   // A page with a tab of its own marks it; playing a reaction marks none.
   const currentTab = $derived<NavigationTabName | null>(
     route.routeName === "about"
@@ -121,6 +152,26 @@
             description={starterDeck?.description ?? null}
           />
         {/key}
+      {:else if route.routeName === "master"}
+        {@const masterPage = route.masterPage}
+        {#if masterPage.pageName === "archive"}
+          <MasterArchivePage {catalogue} />
+        {:else if masterPage.pageName === "step"}
+          {#key `${masterPage.weekStart}/${String(masterPage.stepNumber)}`}
+            <MasterStepRun
+              {catalogue}
+              weekStart={masterPage.weekStart}
+              stepNumber={masterPage.stepNumber}
+            />
+          {/key}
+        {:else}
+          {#key masterPage.pageName === "week" ? masterPage.weekStart : "thisWeek"}
+            <MasterWeekPage
+              {catalogue}
+              weekStart={masterPage.pageName === "week" ? masterPage.weekStart : null}
+            />
+          {/key}
+        {/if}
       {:else if route.routeName === "startTutorial"}
         <StartTutorialPage {catalogue} />
       {:else if route.routeName === "startLevel"}

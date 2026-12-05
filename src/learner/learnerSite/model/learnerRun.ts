@@ -60,6 +60,13 @@ export type RunSetting =
       readonly problemSetRef: string;
     }
   | {
+      /** A Master step (SPEC §1 "Master"): the daily's rules, the name hidden. */
+      readonly runMode: "master";
+      readonly reactionVersionRef: string;
+      /** The step, "<weekStart>/<stepNumber>", recorded with the run. */
+      readonly masterStepRef: string;
+    }
+  | {
       readonly runMode: "daily";
       /** Today's puzzle, fixed when the run is loaded: it counts for the day it started. */
       readonly puzzle: DailyPuzzle;
@@ -244,7 +251,7 @@ export function runAfterStep(
     saveUnfinishedDaily(playing, dependencies);
     return playing;
   }
-  const record = withRetestedMistakeFamily(
+  const record = withSettingRefs(
     runRecordOf(next, run.startedAt, problemSetRefOf(run.setting)),
     run.setting,
   );
@@ -306,8 +313,14 @@ function problemSetRefOf(setting: RunSetting): string | null {
   return setting.runMode === "checkpoint" ? setting.problemSetRef : null;
 }
 
-/** A mistake-retest play's run records the family it retested (spacingSchedule.ts reads it). */
-function withRetestedMistakeFamily(record: RunRecord, setting: RunSetting): RunRecord {
+/**
+ * A mistake-retest play's run records the family it retested (spacingSchedule.ts reads it); a
+ * Master run records its step (masterWeeks.ts reads it).
+ */
+function withSettingRefs(record: RunRecord, setting: RunSetting): RunRecord {
+  if (setting.runMode === "master") {
+    return { ...record, masterStepRef: setting.masterStepRef };
+  }
   return setting.runMode === "spacedReview" && setting.retestedMistakeFamily !== null
     ? { ...record, retestedMistakeFamily: setting.retestedMistakeFamily }
     : record;

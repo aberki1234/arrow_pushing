@@ -193,6 +193,18 @@ a {
   background: var(--accent-soft);
   color: var(--accent);
 }
+/* A tab's New label (SiteHeader.svelte): Master's, for a few weeks after it opens. */
+.tab-new {
+  margin-left: 5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  vertical-align: 1px;
+}
 /* The ☰ menu (SiteHeader.svelte): on a wide screen the links sit in the bar as if the group
    were not there; at 760 px or less the bar holds the brand and ☰, and the links open below. */
 .nav-links {
@@ -509,6 +521,20 @@ svg.mol {
 }
 .lpd {
   fill: var(--mol);
+}
+/* A d-block metal's d electrons: a chip of two dots and the d count, tapped like a lone pair. */
+.dchip rect {
+  fill: var(--halo);
+  stroke: var(--mol);
+  stroke-width: 1.4;
+}
+.dlbl {
+  font:
+    700 18px ui-sans-serif,
+    system-ui,
+    sans-serif;
+  fill: var(--mol);
+  dominant-baseline: central;
 }
 .faded {
   opacity: 0.35;
@@ -1378,4 +1404,275 @@ details.level > summary::-webkit-details-marker {
   text-align: center;
   padding: 14px;
   font-size: 1.05rem;
+}
+
+/* Master (SPEC §1 "Master", variant B): the route map, wrapped into rows that fit the screen. */
+.tiny {
+  font-size: 0.75rem;
+}
+.master-map {
+  position: relative;
+  margin-top: 12px;
+  padding: 18px 14px;
+  overflow-x: auto;
+}
+/* The map as Synfacts draws a route (owner, 2026-12-05): a grid of structures (odd rows and
+   columns) with across arrows between them and down arrows joining the rows of the snake.
+   The columns are set inline (3, 2 or 1 by the map's width). */
+.master-map-in {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  row-gap: 8px;
+}
+.master-structure .scheme-species {
+  max-width: 100%;
+  height: auto;
+}
+.master-arrows {
+  display: flex;
+  align-items: center;
+}
+.master-arrows.down {
+  flex-direction: column;
+  justify-self: stretch;
+}
+/* An arrow pointing left (the snake's even rows): the head at the line's start. */
+.master-arrow.left .master-line::after {
+  right: auto;
+  left: -1px;
+  border-left: 0;
+  border-right: 10px solid var(--accent);
+}
+.master-arrow.left.not-drawn .master-line::after {
+  border-right-color: var(--muted);
+}
+/* A down arrow: the line, with the step button and conditions beside it, as Synfacts prints
+   them. The line sits in the structures' column centre. */
+.master-arrow.down {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-rows: auto;
+  align-items: center;
+  column-gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+}
+.master-arrow.down .master-line {
+  grid-column: 2;
+  width: 0;
+  height: 52px;
+  border-top: 0;
+  border-left: 3px solid var(--accent);
+}
+.master-arrow.down .master-line::after {
+  right: auto;
+  top: auto;
+  bottom: -1px;
+  left: -8px;
+  border-left: 6.5px solid transparent;
+  border-right: 6.5px solid transparent;
+  border-top: 10px solid var(--accent);
+  border-bottom: 0;
+}
+.master-arrow.down.not-drawn .master-line {
+  border-top: 0;
+  border-left: 2px dashed var(--muted);
+}
+.master-arrow.down.not-drawn .master-line::after {
+  top: auto;
+  left: -7.5px;
+  border-left-color: transparent;
+  border-top-color: var(--muted);
+}
+/* The step button is centred over the conditions, as on an across arrow. The conditions beside a down arrow run wider than half a column, into the empty space next to
+   it, so the arrow stays short (owner, 2026-12-05: structures not far apart against the arrows). */
+.master-side {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: max-content;
+  max-width: 260px;
+}
+.master-side .master-conditions {
+  max-width: 260px;
+  text-align: center;
+}
+/* In one column there is no empty space beside the arrow: the labels wrap in their half. */
+.master-map-in.one-column .master-side,
+.master-map-in.one-column .master-side .master-conditions {
+  width: auto;
+  max-width: 100%;
+}
+.master-arrows.labels-left .master-side {
+  grid-column: 1;
+  justify-self: end;
+}
+/* A structure, centred in its cell, with its caption ("after step 3", "Target") under it. */
+.master-structure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  padding: 0 4px;
+}
+.master-species {
+  display: flex;
+  align-items: center;
+}
+.master-structure.target .master-species {
+  outline: 2px solid var(--accent-soft);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+.master-target-label {
+  color: var(--accent);
+  font-weight: 700;
+  font-family: inherit;
+}
+.master-arrow {
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  justify-items: center;
+  row-gap: 4px;
+  min-width: 120px;
+  padding: 0 6px;
+}
+.master-above,
+.master-below {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.master-above {
+  justify-content: flex-end;
+}
+.master-below {
+  justify-content: flex-start;
+}
+.master-line {
+  position: relative;
+  width: 100%;
+  height: 0;
+  border-top: 3px solid var(--accent);
+}
+/* The head: a triangle whose tip is the line's end, centred on the line (offsets are measured
+   from below the line's border). */
+.master-line::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -8px;
+  border-top: 6.5px solid transparent;
+  border-bottom: 6.5px solid transparent;
+  border-left: 10px solid var(--accent);
+}
+.master-arrow.not-drawn .master-line {
+  border-top: 2px dashed var(--muted);
+}
+.master-arrow.not-drawn .master-line::after {
+  border-left-color: var(--muted);
+  top: -7.5px;
+}
+.master-conditions {
+  max-width: 160px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+.master-step-button {
+  border: 2px solid var(--accent);
+  border-radius: 99px;
+  padding: 4px 12px;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.master-step-button.done {
+  border-color: var(--good);
+  background: var(--good-soft);
+  color: var(--good);
+}
+.master-arrow.next .master-step-button {
+  background: var(--accent);
+  color: var(--accent-ink);
+  animation: button-pulse 1.4s ease-in-out infinite;
+}
+.master-arrow.locked .master-step-button {
+  border-color: var(--line);
+  color: var(--muted);
+  cursor: default;
+}
+.master-step-name {
+  max-width: 150px;
+  font-weight: 800;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .master-arrow.next .master-step-button {
+    animation: none;
+  }
+}
+.master-run-row {
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+/* The weekly streak strip (variant D's): twelve weeks in a row, wrapping on a phone. */
+.master-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  gap: 6px;
+  margin: 10px 0;
+  padding: 0;
+  list-style: none;
+}
+.master-week {
+  display: grid;
+  justify-items: center;
+  padding: 6px 2px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.master-week b {
+  font-size: 1rem;
+}
+.master-week a {
+  display: grid;
+  justify-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+.master-week.finishedInWeek {
+  border-color: var(--good);
+  background: var(--good-soft);
+  color: var(--good);
+}
+.master-week.finishedLater {
+  color: var(--good);
+}
+.master-week.now {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.master-archive {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  margin-top: 12px;
+}
+.master-archive-steps {
+  gap: 6px;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
 }

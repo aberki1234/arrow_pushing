@@ -8,7 +8,14 @@
     conceptCard,
     figureSitePaths,
     open,
-  }: { conceptCard: string; figureSitePaths: readonly string[]; open: boolean } = $props();
+    summaryLabel = "The idea",
+  }: {
+    conceptCard: string;
+    figureSitePaths: readonly string[];
+    open: boolean;
+    /** The fold's heading: Master's debrief uses this card too (SPEC §1 "Master"). */
+    summaryLabel?: string;
+  } = $props();
 
   const blocks = $derived(conceptCardBlocks(conceptCard));
 </script>
@@ -22,7 +29,7 @@
 {/snippet}
 
 <details class="card flat concept mt" {open}>
-  <summary><b>The idea</b></summary>
+  <summary><b>{summaryLabel}</b></summary>
   {#each blocks as block, i (i)}
     {#if block.blockKind === "list"}
       <ul>

@@ -199,20 +199,22 @@ describe("Play again", () => {
   });
 });
 
-describe("a checkpoint run", () => {
-  test("is played by the checkpoint rules and recorded with its problem set", async () => {
+describe("a checkpoint or Master run (SPEC §1 Master)", () => {
+  test.each([
+    { runMode: "checkpoint", reactionVersionRef: SN2_REF, problemSetRef: "first-mechanisms/cp" },
+    { runMode: "master", reactionVersionRef: SN2_REF, masterStepRef: "2026-11-29/1" },
+  ] as const)("is played by its rules and recorded with its ref: $runMode", async (setting) => {
     const deps = dependencies();
-    const setting: RunSetting = {
-      runMode: "checkpoint",
-      reactionVersionRef: SN2_REF,
-      problemSetRef: "first-mechanisms/checkpoint",
-    };
     const run = await loadRun(setting, deps);
-    expect(sessionOf(run).mode).toBe("checkpoint");
+    expect(sessionOf(run).mode).toBe(setting.runMode);
     const finished = await finishedSn2(setting, deps);
+    const refs =
+      "problemSetRef" in setting
+        ? { problemSetRef: setting.problemSetRef }
+        : { masterStepRef: setting.masterStepRef };
     expect(readProgress(deps.storage).runs.at(-1)).toMatchObject({
-      mode: "checkpoint",
-      problemSetRef: "first-mechanisms/checkpoint",
+      mode: setting.runMode,
+      ...refs,
     });
     expect(finished).toMatchObject({ runPhase: "finished", extras: { relatedCards: [] } });
   });

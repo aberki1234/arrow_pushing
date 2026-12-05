@@ -25,6 +25,8 @@ import {
 } from "../trackFiles/trackSchemaViolations.js";
 import type { StarterDeck } from "../starterDeckFiles/starterDeckFiles.js";
 import type { StartHere } from "../startHereFiles/startHereFiles.js";
+import type { MasterChallenge, MasterStep } from "../masterChallengeFiles/masterChallengeFiles.js";
+import type { MasterCalendar } from "./masterCalendar.js";
 
 /** A state's drawing fields, as a reaction's or a track's card draws it (item 11). */
 export interface SchemeState {
@@ -88,7 +90,18 @@ export interface CatalogueTrack {
   readonly problemSets: readonly ProblemSet[];
 }
 
-export interface Catalogue {
+/** A Master step as the catalogue holds it: the step and where its reaction's route ends. */
+export interface CatalogueMasterStep extends MasterStep {
+  /** The end of the latest version's preferred route, drawn on the map once the step is done. */
+  readonly productState?: SchemeState;
+}
+
+/** A Master challenge file without its formatVersion, each step with its product. */
+export interface CatalogueMasterChallenge extends Omit<MasterChallenge, "steps"> {
+  readonly steps: readonly CatalogueMasterStep[];
+}
+
+export interface Catalogue extends MasterCalendar {
   readonly formatVersion: 1;
   readonly builtAt: string;
   readonly reactions: readonly CatalogueEntry[];
@@ -101,6 +114,11 @@ export interface Catalogue {
   /** The guided first session (SPEC §5, "Start here"); absent when built without it. */
   readonly startHere?: StartHere;
   readonly dateToDailyReactionVersionRef: Readonly<Record<string, string>>;
+  /**
+   * Master (docs/schema-design.md §6.3): every challenge of a frozen week and of the unshown
+   * order. With the calendar fields of MasterCalendar; all absent when built without Master.
+   */
+  readonly masterChallenges?: readonly CatalogueMasterChallenge[];
 }
 
 const CONTENT_HASH_CHARACTERS_IN_FILE_NAME = 8;
@@ -173,6 +191,23 @@ export function reactionFilePath(catalogue: Catalogue, reactionVersionRef: strin
 /** The catalogue's tracks, sorted by slug; none for a catalogue built before item 9. */
 export function catalogueTracks(catalogue: Catalogue): readonly CatalogueTrack[] {
   return catalogue.tracks ?? [];
+}
+
+/** The Master challenge with this slug, or null (none in a catalogue built without Master). */
+export function catalogueMasterChallenge(
+  catalogue: Catalogue,
+  challengeSlug: string,
+): CatalogueMasterChallenge | null {
+  return (
+    (catalogue.masterChallenges ?? []).find(
+      (challenge) => challenge.challengeSlug === challengeSlug,
+    ) ?? null
+  );
+}
+
+/** Where a debrief figure is served: ("a-route", "figures/x.svg") -> "m/a-route/figures/x.svg". */
+export function debriefFigureFilePath(challengeSlug: string, debriefFigurePath: string): string {
+  return `m/${challengeSlug}/${debriefFigurePath}`;
 }
 
 /**

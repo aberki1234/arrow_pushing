@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mech-training:schema:master-challenge:1",
+  "title": "Master challenge",
+  "description": "One hand-written file per challenge, content/master/<challengeSlug>.json (docs/schema-design.md section 6.3; docs/SPEC.md section 1, Master): a synthesis as a route map whose steps are published reactions, played one after another, with a debrief once every step is done. Checked by the reaction linter (lint-master) and compiled into catalogue.json by the catalogue build.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["formatVersion", "challengeSlug", "title", "goal", "steps", "debrief"],
+  "properties": {
+    "formatVersion": { "const": 1 },
+    "challengeSlug": { "$ref": "#/$defs/slug" },
+    "title": { "$ref": "#/$defs/nonEmptyText" },
+    "goal": {
+      "$ref": "#/$defs/nonEmptyText",
+      "description": "One line under the title; it must not name the steps' reactions (no spoilers)."
+    },
+    "steps": {
+      "description": "In route order; each opens once the one before it is done. As many as the route has mechanistically distinct steps (SPEC section 1, 'What Master is').",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/step" }
+    },
+    "targetState": {
+      "description": "Optional: the natural product at the end of the map, when it is not the last step's product; in a reaction file's state format (coordinates in RDKit units).",
+      "$ref": "#/$defs/schemeState"
+    },
+    "debrief": {
+      "$ref": "#/$defs/nonEmptyText",
+      "description": "Shown once every step is done: what the authors did, why, the history, the reference. Paragraphs (blank-line separated), **bold**, *italic*, lists, as a concept card."
+    },
+    "debriefFigurePaths": {
+      "description": "Optional SVG figures, relative to the folder of the challenge file.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^figures/[a-z0-9]+(-[a-z0-9]+)*\\.svg$" }
+    }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "nonEmptyText": { "type": "string", "minLength": 1 },
+    "conditionLines": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/nonEmptyText" }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reactionSlug"],
+      "properties": {
+        "reactionSlug": {
+          "$ref": "#/$defs/slug",
+          "description": "A published reaction; always plays its latest version."
+        },
+        "notDrawnBefore": {
+          "description": "Routine steps between the previous step's product (or the start) and this step's starting material, drawn as dashed \"not drawn\" arrows with these conditions, in order.",
+          "$ref": "#/$defs/conditionLines"
+        },
+        "notDrawnAfter": {
+          "description": "Routine steps after this step's product (on the last step: towards the target), drawn the same way.",
+          "$ref": "#/$defs/conditionLines"
+        }
+      }
+    },
+    "schemeState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mappedSmiles", "mapNumberToCoordinates"],
+      "properties": {
+        "mappedSmiles": { "$ref": "#/$defs/nonEmptyText" },
+        "mapNumberToCoordinates": {
+          "type": "object",
+          "propertyNames": { "pattern": "^[1-9][0-9]*$" },
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": "number" }
+          }
+        },
+        "bondToWedgeStyle": {
+          "type": "object",
+          "propertyNames": { "pattern": "^[1-9][0-9]*-[1-9][0-9]*$" },
+          "additionalProperties": { "enum": ["wedge", "dash"] }
+        }
+      }
+    }
+  }
+}
