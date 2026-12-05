@@ -6,8 +6,11 @@
 # Prints the PNG's path. A new hashed asset needs the dev server restarted; content does not.
 set -e
 ROOT=$(git -C "$(dirname "$0")" rev-parse --show-toplevel); cd "$ROOT"
-T=${CLAUDE_JOB_DIR:+$CLAUDE_JOB_DIR/tmp}; T=${T:-$(mktemp -d)}
-DRAFTS=$1; HASH=$2; W=${3:-1300}; H=${4:-1300}; CH=$5
+DRAFTS=${1%/}; HASH=$2; W=${3:-1300}; H=${4:-1300}; CH=$5
+# A scratch folder per drafts folder, and a lock on build/site: several drafting sessions can
+# share the one dev server without overwriting each other's build mid-screenshot.
+T=${CLAUDE_JOB_DIR:+$CLAUDE_JOB_DIR/tmp}; T=${T:-/tmp}/preview-$(basename "$DRAFTS"); mkdir -p "$T"
+mkdir -p build; exec 9>build/.preview.lock; flock 9
 MASTER=(); [ -n "$CH" ] && MASTER=(--master-folder "$CH" --master-queue "$CH/masterQueue.json")
 EXTRA=$(ls "$T"/variants/*.json 2>/dev/null || true)
 rm -rf "$T/site"
