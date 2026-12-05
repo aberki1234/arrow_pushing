@@ -450,9 +450,11 @@ work now (with stereo questions where they apply):
 - Lanosterol biosynthesis: the oxidosqualene cation cascade and its 1,2-shifts
 
 Modern synthesis is mostly Pd, Ru and Rh, so a fresh weekly stream needs transition metals within months; the
-main-group back catalogue covers the first year of weeks. Open (settled when built): the weekday it changes, the file
-format (likely track-like files in `content/challenges/`), whether nodes must be played in route order, a weekly
-streak.
+main-group back catalogue covers the first year of weeks. **Agreed 2026-12-05** (SPEC §1 "Master"): the tab is
+called Master, after Practice; the week is shown as the route map, its steps open in order, a step's name and product
+stay hidden until it is done; earlier weeks are in an Archive; the bank is an ordered queue with no dates, each new
+week taking the next challenge, frozen once shown. Open (settled when built): the weekday it changes, local date or
+UTC, the file format (likely files in `content/challenges/` plus the queue), a weekly streak.
 
 ## Capabilities the curriculum needs
 

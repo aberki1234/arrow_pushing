@@ -38,8 +38,9 @@ devices (`ownDevices`) are taken off each week's counts. Never copy readings int
   or whose iPhone Safari cleared the site after 7 days, comes back as a "new" device. Until #19 is built, some new
   devices are returning learners, and week-1 return reads low.
 - **Owner decisions waiting:** the plan for #1 (the levels offered, the reactions for each, which deck it ends on);
-  the challenge's open details (weekday, file format, whether route-map nodes go in order, a weekly streak, where the
-  tab sits) and which syntheses to bank first; the courses for #5; the Short's arrival field and reaction (#7); the
+  the challenge's remaining details (weekday, local date or UTC, file format, a weekly streak; the route map, step
+  order, the Master tab after Practice, the Archive and the bank as a queue were agreed 2026-12-05, SPEC §1) and
+  which syntheses to bank first; the courses for #5; the Short's arrival field and reaction (#7); the
   daily share line (#10).
 
 ## Milestones to tackle next (agreed order 2026-12-05)
@@ -50,8 +51,8 @@ devices (`ownDevices`) are taken off each week's counts. Never copy readings int
    "open in your browser" notice; storage is kept where the browser allows it without a prompt. Watch cohort week 1.
 2. **M2 — The weekly challenge:** #6 conditions shown prominently (a layout change; the challenge needs it), then
    #8. Bank 8–12 problems with accepted alternative routes (banking can start alongside M1), then build the route
-   map, debrief, weekly calendar and archive. Owner: the open details and the first syntheses; the launch week.
-   Done when 8+ weeks are banked and lint-clean and the Challenge tab is live. Watch weekly return and weeks 8–12.
+   map, debrief, weekly calendar and archive. Owner: the remaining details and the first syntheses; the launch week.
+   Done when 8+ weeks are banked and lint-clean and the Master tab is live. Watch weekly return and weeks 8–12.
 3. **M3 — A reason for the next visit:** #20 the next visit named, #21 calendar reminder, #22 weekly streak (unless
    the challenge settles it), #15 installable app, #5 course decks. Each is cheap; together they give every visit an
    end that points at the next one.

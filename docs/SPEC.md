@@ -39,6 +39,28 @@ next state, with origin/verdict tracking.
     finished) and a **mechanism puzzle week** (one to three surprising literature transformations). Weeks come from
     the frozen calendar like the daily; earlier weeks stay playable in an archive. Content and open details:
     `docs/curriculum.md` "Challenges".
+  - **Master (decided 2026-12-05 from `mockups/weekly-challenge/`, variant B "Route map"; not yet built):** the
+    Challenge tab is called **Master** and sits **after Practice** (Home · Daily · Learn · Practice · Master · Review
+    · Progress).
+    - **The week's page is the route map:** the week's number and dates, title and goal, then the whole scheme as
+      one horizontal strip (scrolls sideways on a phone): structures, "not drawn" arrows (dashed, with their
+      conditions) and the playable steps as buttons on their arrows, with their conditions. Below it, **Your run**:
+      one row per step with its score tiles and the total. The **debrief** opens below once every step is done, with
+      Share and when the next week opens.
+    - **Steps open one after another:** only the next step can be played; later ones show a lock ("opens after
+      step 2").
+    - **No spoilers:** a step's reaction name and product are hidden (the product as "?") until that step is done,
+      on the map, in Your run and on the step screen (as the daily's mystery name). When a step is done, its name
+      appears under its arrow and its product on the map. The address names the week and the step number, never the
+      reaction slug.
+    - **Archive:** a page titled **Archive** (under "Master ›"): one card per earlier week with its number, title, a
+      strip of its steps coloured by result, your best score (or "Not tried") and Open map. Every earlier week stays
+      playable.
+    - **The bank is a queue (variant C's model, reusing the daily calendar's design):** challenges are kept in one
+      ordered list with no dates. Each new week takes the next challenge not yet shown, and the week is then frozen
+      in an append-only calendar, as the daily's is. To change the order, the owner reorders the entries not yet
+      shown; no dates are pinned. The catalogue build warns when fewer than 4 challenges are left unscheduled; if
+      the queue runs out, Master says there is no new challenge this week and points to the Archive.
   - **Review (decided 2026-11-29, issue #24; built 2026-11-29: `learner/spacedReview/`, `pages/ReviewPage.svelte`; terms in `docs/schema-design.md` §0):** a tab that
     brings the learner's **past mistakes** back on a spaced schedule (**spaced review**). Agreed with the owner after
     the prototypes and a grilling session, 2026-11-29.
@@ -473,7 +495,7 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
     outcomes, reading the conditions, kinetic and thermodynamic control, polarity and disconnections), built mostly
     from published reactions with new concept cards, contrast pairs and misconception entries (`docs/curriculum.md`
     "Concepts"). Track files gain the level `concepts` (code letter X, provisional) and Learn gains its level card.
-    The **Challenge** tab (§1) joins the header; its position is settled with its mockup.
+    The **Challenge** tab (§1), named **Master**, joins the header after Practice (2026-12-05).
   - **Pages:** header order Home · Daily · **Learn** · Practice · Progress. `#/learn` (revised 2026-11-26, item 11,
     `mockups/layout.html`): one **level card** per curriculum level (Foundations · First year, Core · Second year,
     Advanced · Third and fourth year, Graduate · Synthesis case studies) holding its tracks in curriculum order
@@ -968,8 +990,9 @@ Publish stage, the review queue, the review screen (only what changed, notes) an
   after the guided first session and keeping progress (§5), conditions shown prominently and then the **Challenge
   tab** come first, with several weeks banked before launch so new syntheses need not be assessed every week; stereo
   questions and the Concepts strand follow.
-- Challenge details (settled when built): the weekday it changes, its file format, whether route-map nodes must be
-  played in order, a weekly streak, where the tab sits in the header.
+- Challenge details (settled when built): the weekday it changes (the mockup shows Monday), whether the week follows
+  the learner's local date or UTC, the challenge file's exact format, a weekly streak. **Settled 2026-12-05** (§1,
+  "Master"): the route map, steps in order, the tab's name and place, the Archive, and the bank as a queue.
 - **Not planned (2026-11-29):** a retrosynthesis interface, drawing chair conformations, multiple-choice reagent
   questions, free drawing of products, energy diagrams.
 - Tracks after "Electrophilic aromatic substitution" (e.g. Zaitsev versus Hofmann, kinetic versus thermodynamic enolates) and their
