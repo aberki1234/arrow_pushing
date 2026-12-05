@@ -9,14 +9,21 @@ const PLAYED = withRun(
   runOf("sn2-hydroxide-bromomethane@1", "2026-12-05T09:00:00Z", [stepOf("firstTry")]),
 );
 
-test("a device with no finished run that has not seen it opens the tutorial", () => {
-  expect(opensStartHereByItself(emptyProgress(), false)).toBe(true);
+const ON_HOME = { openedSharedLink: false, landsOnHome: true };
+
+test("a device with no finished run that has not seen it, landing on Home, opens it", () => {
+  expect(opensStartHereByItself(emptyProgress(), ON_HOME)).toBe(true);
 });
 
 test.each([
-  ["once it has opened", withStartHereShown(emptyProgress()), false],
-  ["after a finished run", PLAYED, false],
-  ["on arrival through a shared link", emptyProgress(), true],
-])("not %s", (unusedName, progress, openedSharedLink) => {
-  expect(opensStartHereByItself(progress, openedSharedLink)).toBe(false);
+  ["once it has opened", withStartHereShown(emptyProgress()), ON_HOME],
+  ["after a finished run", PLAYED, ON_HOME],
+  ["on arrival through a shared link", emptyProgress(), { ...ON_HOME, openedSharedLink: true }],
+  [
+    "on a link to another page (#/daily, a deck)",
+    emptyProgress(),
+    { ...ON_HOME, landsOnHome: false },
+  ],
+])("not %s", (unusedName, progress, arrival) => {
+  expect(opensStartHereByItself(progress, arrival)).toBe(false);
 });

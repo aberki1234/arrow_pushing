@@ -553,7 +553,8 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
 - **Start here, the guided first session (owner, 2026-12-05; pipeline item 1; plan `docs/first-visit.md`, tried
   as the mockup `mockups/start-here/`; revised the same day: no level reactions, the tutorial opens by itself):**
   show a first-time learner how to tap, then point them to a deck for their level.
-  - **Opens by itself** on a device with **no finished run** that has not seen it yet, except on arrival through a
+  - **Opens by itself** on a device with **no finished run** that has not seen it yet, **landing on Home** (owner,
+    2026-12-05: not on a link to another page such as `#/daily` or a deck link), except on arrival through a
     shared link (the learner plays what was sent; its first finished view has a quiet "New here? How to tap" link).
     Progress stores one flag, `startHereShown`, set the first time the tutorial opens (finished or skipped), so it
     never opens by itself again; exported and imported; the weekly ping is unchanged.
