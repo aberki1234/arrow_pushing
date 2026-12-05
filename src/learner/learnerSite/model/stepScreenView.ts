@@ -279,15 +279,27 @@ function samePlace(first: TappedPlace, second: TappedPlace): boolean {
 
 /**
  * The pick targets Start here's tutorial rings (learner/startHere/tutorialGuidance.ts): those
- * whose place is ringed, so a ringed lone pair is every lone pair drawn on its atom.
+ * whose place is ringed, with one ring for a lone pair (owner, 2026-12-05: overlapping rings on
+ * every pair looked awkward): the pair nearest atom `towardMapNumber`, else the first drawn.
  */
 export function ringedTargetsOf(
   drawing: StateDrawing,
   ringedPlaces: readonly TappedPlace[],
+  towardMapNumber: number | null = null,
 ): PickTarget[] {
-  return drawing.pickTargets.filter((target) =>
-    ringedPlaces.some((place) => samePlace(tappedPlaceOf(target), place)),
-  );
+  const toward = drawing.atoms.find((drawn) => drawn.mapNumber === towardMapNumber)?.point;
+  const distance = (target: PickTarget): number =>
+    toward === undefined ? 0 : Math.hypot(target.center.x - toward.x, target.center.y - toward.y);
+  return ringedPlaces.flatMap((place) => {
+    const matching = drawing.pickTargets.filter((target) =>
+      samePlace(tappedPlaceOf(target), place),
+    );
+    if (place.placeKind !== "lonePair") {
+      return matching;
+    }
+    const [nearest] = [...matching].sort((first, second) => distance(first) - distance(second));
+    return nearest === undefined ? [] : [nearest];
+  });
 }
 
 /** Where the picked source's electrons can go (point and snap), or null with no source picked. */

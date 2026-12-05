@@ -41,15 +41,17 @@ export interface TutorialCoach {
   /** null once checked: the step screen's own feedback shows. */
   readonly coachText: string | null;
   readonly isRefusal: boolean;
-  /** Pick targets to ring; a lone pair means every lone pair on its atom. */
+  /** Pick targets to ring; a lone pair means one lone pair on its atom (any is accepted). */
   readonly ringedPlaces: readonly TappedPlace[];
+  /** A ringed lone pair is the one nearest this atom (where the arrow goes); null: none. */
+  readonly ringToward: number | null;
   readonly checkPulses: boolean;
 }
 
 const STAGE_TO_COACH_TEXT: Readonly<Record<Exclude<TutorialStage, "finished">, string>> = {
   guidedSource:
-    "Arrows start where the electrons are. Tap a lone pair on the O⁻: one of the glowing pairs " +
-    "of dots.",
+    "Arrows start where the electrons are. Tap a lone pair on the O⁻: the glowing pair of dots, " +
+    "or any other pair on it.",
   guidedDestination: "Now tap the H it attacks. The electrons go there to make a new O–H bond.",
   ownSource:
     "That's an arrow: from the electrons to where they go. Your turn: H can keep only one bond, " +
@@ -64,8 +66,8 @@ function refusalMessageOf(stage: TutorialStage, tapped: TappedPlace): string {
   switch (stage) {
     case "guidedSource":
       return tapped.placeKind === "atom" || tapped.placeKind === "bond"
-        ? "Not that one: arrows start at electrons. Tap one of the glowing lone pairs on O⁻."
-        : "Not that one: tap a glowing lone pair on the O⁻.";
+        ? "Not that one: arrows start at electrons. Tap the glowing lone pair on the O⁻."
+        : "Not that one: tap the glowing lone pair on the O⁻.";
     case "guidedDestination":
       return "Not that one: tap the glowing H.";
     case "ownSource":
@@ -162,13 +164,17 @@ function sourcePlace(source: ElectronLocus): TappedPlace {
 }
 
 /** The atom to tap for a destination: its atom not among the source's, else its first. */
-function destinationPlace(arrow: CurvedArrow): TappedPlace {
+function destinationMapNumber(arrow: CurvedArrow): number {
   const sourceMapNumbers = new Set(arrow.source.atoms.map((atom) => atom.mapNumber));
   const [firstAtom] = arrow.destination.atoms;
   const atom =
     arrow.destination.atoms.find((candidate) => !sourceMapNumbers.has(candidate.mapNumber)) ??
     firstAtom;
-  return { placeKind: "atom", mapNumber: atom.mapNumber };
+  return atom.mapNumber;
+}
+
+function destinationPlace(arrow: CurvedArrow): TappedPlace {
+  return { placeKind: "atom", mapNumber: destinationMapNumber(arrow) };
 }
 
 function ringedPlacesOf(guidance: TutorialGuidance, stage: TutorialStage): TappedPlace[] {
@@ -186,13 +192,23 @@ function ringedPlacesOf(guidance: TutorialGuidance, stage: TutorialStage): Tappe
 export function tutorialCoach(guidance: TutorialGuidance): TutorialCoach {
   const stage = tutorialStage(guidance);
   if (stage === "finished") {
-    return { coachText: null, isRefusal: false, ringedPlaces: [], checkPulses: false };
+    return {
+      coachText: null,
+      isRefusal: false,
+      ringedPlaces: [],
+      ringToward: null,
+      checkPulses: false,
+    };
   }
   const isRefusal = guidance.refusalMessage !== null;
+  const ringedPlaces = ringedPlacesOf(guidance, stage);
+  const expected = expectedArrow(guidance.session);
+  const ringsLonePair = ringedPlaces.some((place) => place.placeKind === "lonePair");
   return {
     coachText: guidance.refusalMessage ?? STAGE_TO_COACH_TEXT[stage],
     isRefusal,
-    ringedPlaces: ringedPlacesOf(guidance, stage),
+    ringedPlaces,
+    ringToward: ringsLonePair && expected !== undefined ? destinationMapNumber(expected) : null,
     checkPulses: stage === "check",
   };
 }

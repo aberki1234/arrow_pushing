@@ -50,10 +50,11 @@ describe("arrow 1 is guided", () => {
     expect(tutorialStage(guidance)).toBe("guidedSource");
     expect(tutorialCoach(guidance)).toEqual({
       coachText:
-        "Arrows start where the electrons are. Tap a lone pair on the O⁻: one of the glowing " +
-        "pairs of dots.",
+        "Arrows start where the electrons are. Tap a lone pair on the O⁻: the glowing pair of " +
+        "dots, or any other pair on it.",
       isRefusal: false,
       ringedPlaces: [O_MINUS_LONE_PAIR],
+      ringToward: 3,
       checkPulses: false,
     });
   });
@@ -62,8 +63,7 @@ describe("arrow 1 is guided", () => {
     const guidance = tapInTutorial(started(), HYDRONIUM_O);
     expect(guidance.session.pendingSource).toBeNull();
     expect(tutorialCoach(guidance)).toMatchObject({
-      coachText:
-        "Not that one: arrows start at electrons. Tap one of the glowing lone pairs on O⁻.",
+      coachText: "Not that one: arrows start at electrons. Tap the glowing lone pair on the O⁻.",
       isRefusal: true,
       ringedPlaces: [O_MINUS_LONE_PAIR],
     });
@@ -73,7 +73,7 @@ describe("arrow 1 is guided", () => {
     const guidance = tapInTutorial(started(), { placeKind: "lonePair", mapNumber: 4 });
     expect(guidance.session.pendingSource).toBeNull();
     expect(tutorialCoach(guidance).coachText).toBe(
-      "Not that one: tap a glowing lone pair on the O⁻.",
+      "Not that one: tap the glowing lone pair on the O⁻.",
     );
   });
 
@@ -158,6 +158,7 @@ describe("then Check", () => {
         "Hint shows you, free in practice.",
       isRefusal: false,
       ringedPlaces: [],
+      ringToward: null,
       checkPulses: true,
     });
   });
@@ -175,6 +176,7 @@ describe("then Check", () => {
       coachText: null,
       isRefusal: false,
       ringedPlaces: [],
+      ringToward: null,
       checkPulses: false,
     });
   });

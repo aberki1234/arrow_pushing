@@ -248,7 +248,7 @@ test("Start here's coach: its line, its rings, refused taps and the Check pulse"
   });
   const rendered = render(StepPlay, { props: props() });
   expect(document.querySelector(".coach")?.textContent).toContain("Tap a lone pair on the O⁻");
-  expect(document.querySelectorAll(".tutorial-ring").length).toBeGreaterThan(1);
+  expect(document.querySelectorAll(".tutorial-ring")).toHaveLength(1);
   await pressEnterOn("O4");
   expect(document.querySelector(".coach")?.textContent).toContain("Not that one");
   await pressEnterOn("lone pair on O1");

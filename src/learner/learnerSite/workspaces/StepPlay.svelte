@@ -123,7 +123,7 @@
   );
   const destinations = $derived(destinationsOf(session, drawing));
   const ringedTargets = $derived(
-    coach === null ? [] : ringedTargetsOf(stateDrawing, coach.ringedPlaces),
+    coach === null ? [] : ringedTargetsOf(stateDrawing, coach.ringedPlaces, coach.ringToward),
   );
   // Only practice tags a radical reaction; daily and checkpoint leave radical or polar to the
   // learner (revealsReactionClass).
