@@ -1,0 +1,718 @@
+{
+  "steps": [
+    {
+      "stepKey": "fluoride-adds-to-silicon",
+      "stepKind": "polar",
+      "toStateId": "silicate",
+      "fromStateId": "silyl-ether-and-fluoride",
+      "canonicalArrows": [
+        "lp F80 -> σ F80-Si27"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Fluoride adds to silicon. Silicon is large enough to take a fifth ligand, so this is addition, not a one-step substitution: a pentacoordinate silicate forms."
+    },
+    {
+      "stepKey": "alkoxide-leaves",
+      "stepKind": "polar",
+      "toStateId": "alkoxide",
+      "fromStateId": "silicate",
+      "canonicalArrows": [
+        "σ O13-Si27 -> lp O13"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The alkoxide leaves; the Si–F bond (about 580 kJ/mol) is much stronger than the Si–O bond it replaces. Workup protonates the alkoxide to the alcohol, the substrate for the final oxidation."
+    }
+  ],
+  "title": "Removing the TBS group from the bisepoxide",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Still's periplanone B: fluoride frees the C-10 alcohol for the final oxidation",
+  "references": [
+    "W. C. Still, J. Am. Chem. Soc., 1979, 101, 2493 (doi:10.1021/ja00503a048): deprotection (Bu₄N⁺F⁻/THF) and oxidation (CrO₃·2Pyr) gave 16 (81%)",
+    "E. J. Corey and A. Venkateswarlu, J. Am. Chem. Soc., 1972, 94, 6190 (doi:10.1021/ja00772a043)"
+  ],
+  "reactionSlug": "periplanone-b-tbaf-deprotection",
+  "startStateId": "silyl-ether-and-fluoride",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "alkoxide": {
+      "mappedSmiles": "[C@@:1]12([C@H:2]3[C@@H:3]([CH2:4][C:5](/[CH:6]=[CH:7]/[C@@H:8]([CH2:9][CH:10]1[O-:13])[CH:14]([CH3:15])[CH3:16])=[CH2:12])[O:41]3)[O:11][CH2:50]2.[Si:27]([CH3:28])([CH3:29])([C:30]([CH3:31])([CH3:32])[CH3:33])[F:80].[N+:60]([CH2:61][CH2:62][CH2:63][CH3:64])([CH2:65][CH2:66][CH2:67][CH3:68])([CH2:69][CH2:70][CH2:71][CH3:72])[CH2:73][CH2:74][CH2:75][CH3:76]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-50": "dash",
+        "2-41": "wedge",
+        "3-41": "wedge",
+        "8-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.31,
+          0.73
+        ],
+        "3": [
+          -2.64,
+          0
+        ],
+        "4": [
+          -2.64,
+          -1.55
+        ],
+        "5": [
+          -1.31,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.55
+        ],
+        "7": [
+          1.32,
+          -2.29
+        ],
+        "8": [
+          2.65,
+          -1.55
+        ],
+        "9": [
+          2.65,
+          0
+        ],
+        "10": [
+          1.32,
+          0.73
+        ],
+        "11": [
+          -0.43,
+          1.5
+        ],
+        "12": [
+          -1.31,
+          -3.81
+        ],
+        "13": [
+          1.85,
+          1.93
+        ],
+        "14": [
+          3.96,
+          -2.29
+        ],
+        "15": [
+          3.97,
+          -3.79
+        ],
+        "16": [
+          5.25,
+          -1.53
+        ],
+        "27": [
+          9.14,
+          -0.13
+        ],
+        "28": [
+          9.3,
+          -1.62
+        ],
+        "29": [
+          8.98,
+          1.37
+        ],
+        "30": [
+          10.63,
+          0.03
+        ],
+        "31": [
+          10.47,
+          1.52
+        ],
+        "32": [
+          10.79,
+          -1.46
+        ],
+        "33": [
+          12.12,
+          0.19
+        ],
+        "41": [
+          -2.21,
+          1.93
+        ],
+        "50": [
+          0.47,
+          1.5
+        ],
+        "60": [
+          19.72,
+          0.84
+        ],
+        "61": [
+          18.42,
+          1.59
+        ],
+        "62": [
+          17.12,
+          0.84
+        ],
+        "63": [
+          15.82,
+          1.59
+        ],
+        "64": [
+          14.52,
+          0.84
+        ],
+        "65": [
+          21.02,
+          0.09
+        ],
+        "66": [
+          21.02,
+          -1.41
+        ],
+        "67": [
+          22.32,
+          -2.16
+        ],
+        "68": [
+          22.32,
+          -3.66
+        ],
+        "69": [
+          20.47,
+          2.13
+        ],
+        "70": [
+          21.97,
+          2.13
+        ],
+        "71": [
+          22.72,
+          3.43
+        ],
+        "72": [
+          24.22,
+          3.43
+        ],
+        "73": [
+          18.97,
+          -0.46
+        ],
+        "74": [
+          19.72,
+          -1.76
+        ],
+        "75": [
+          18.97,
+          -3.06
+        ],
+        "76": [
+          19.72,
+          -4.36
+        ],
+        "80": [
+          7.65,
+          0.08
+        ]
+      }
+    },
+    "silicate": {
+      "hintTiers": [
+        "Silicon now has five ligands. Which one leaves?",
+        "The Si–O bond breaks, the electrons going to oxygen: an alkoxide, and TBS–F. One arrow.",
+        "Arrow: from the O–Si bond (O13–Si27) onto the oxygen (O13)."
+      ],
+      "mappedSmiles": "[C@@:1]12([C@H:2]3[C@@H:3]([CH2:4][C:5](/[CH:6]=[CH:7]/[C@@H:8]([CH2:9][CH:10]1[O:13][Si-:27]([CH3:28])([CH3:29])([C:30]([CH3:31])([CH3:32])[CH3:33])[F:80])[CH:14]([CH3:15])[CH3:16])=[CH2:12])[O:41]3)[O:11][CH2:50]2.[N+:60]([CH2:61][CH2:62][CH2:63][CH3:64])([CH2:65][CH2:66][CH2:67][CH3:68])([CH2:69][CH2:70][CH2:71][CH3:72])[CH2:73][CH2:74][CH2:75][CH3:76]",
+      "learnerPrompt": "Draw how the silicate breaks down.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-50": "dash",
+        "2-41": "wedge",
+        "3-41": "wedge",
+        "8-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.31,
+          0.73
+        ],
+        "3": [
+          -2.64,
+          0
+        ],
+        "4": [
+          -2.64,
+          -1.55
+        ],
+        "5": [
+          -1.31,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.55
+        ],
+        "7": [
+          1.32,
+          -2.29
+        ],
+        "8": [
+          2.65,
+          -1.55
+        ],
+        "9": [
+          2.65,
+          0
+        ],
+        "10": [
+          1.32,
+          0.73
+        ],
+        "11": [
+          -0.43,
+          1.5
+        ],
+        "12": [
+          -1.31,
+          -3.81
+        ],
+        "13": [
+          1.85,
+          1.93
+        ],
+        "14": [
+          3.96,
+          -2.29
+        ],
+        "15": [
+          3.97,
+          -3.79
+        ],
+        "16": [
+          5.25,
+          -1.53
+        ],
+        "27": [
+          3.34,
+          2.09
+        ],
+        "28": [
+          4.64,
+          1.35
+        ],
+        "29": [
+          3.03,
+          0.62
+        ],
+        "30": [
+          2.73,
+          3.46
+        ],
+        "31": [
+          4.1,
+          4.07
+        ],
+        "32": [
+          1.36,
+          2.85
+        ],
+        "33": [
+          2.11,
+          4.83
+        ],
+        "41": [
+          -2.21,
+          1.93
+        ],
+        "50": [
+          0.47,
+          1.5
+        ],
+        "60": [
+          16.32,
+          0.84
+        ],
+        "61": [
+          15.02,
+          1.59
+        ],
+        "62": [
+          13.72,
+          0.84
+        ],
+        "63": [
+          12.42,
+          1.59
+        ],
+        "64": [
+          11.12,
+          0.84
+        ],
+        "65": [
+          17.62,
+          0.09
+        ],
+        "66": [
+          17.62,
+          -1.41
+        ],
+        "67": [
+          18.92,
+          -2.16
+        ],
+        "68": [
+          18.92,
+          -3.66
+        ],
+        "69": [
+          17.07,
+          2.13
+        ],
+        "70": [
+          18.57,
+          2.13
+        ],
+        "71": [
+          19.32,
+          3.43
+        ],
+        "72": [
+          20.82,
+          3.43
+        ],
+        "73": [
+          15.57,
+          -0.46
+        ],
+        "74": [
+          16.32,
+          -1.76
+        ],
+        "75": [
+          15.57,
+          -3.06
+        ],
+        "76": [
+          16.32,
+          -4.36
+        ],
+        "80": [
+          4.45,
+          3.1
+        ]
+      }
+    },
+    "silyl-ether-and-fluoride": {
+      "caption": "Bisepoxide 15 with tetrabutylammonium fluoride (THF)",
+      "hintTiers": [
+        "Fluoride is the nucleophile. Which atom does it bond to most strongly?",
+        "Fluoride attacks silicon. One arrow.",
+        "Arrow: from a lone pair on fluoride (F80) to silicon (Si27)."
+      ],
+      "mappedSmiles": "[C@@:1]12([C@H:2]3[C@@H:3]([CH2:4][C:5](/[CH:6]=[CH:7]/[C@@H:8]([CH2:9][CH:10]1[O:13][Si:27]([CH3:28])([CH3:29])[C:30]([CH3:31])([CH3:32])[CH3:33])[CH:14]([CH3:15])[CH3:16])=[CH2:12])[O:41]3)[O:11][CH2:50]2.[F-:80].[N+:60]([CH2:61][CH2:62][CH2:63][CH3:64])([CH2:65][CH2:66][CH2:67][CH3:68])([CH2:69][CH2:70][CH2:71][CH3:72])[CH2:73][CH2:74][CH2:75][CH3:76]",
+      "learnerPrompt": "Tetrabutylammonium fluoride is added to the TBS ether. Draw the first step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp F80 -> σ F80-C*",
+          "feedbackMessage": "Fluoride is a poor nucleophile towards carbon, but it bonds to silicon very strongly. Attack the silicon.",
+          "misconceptionId": "fluoride-attacks-carbon",
+          "misconceptionTag": "fluoride-sn2-at-carbon"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "1-50": "dash",
+        "2-41": "wedge",
+        "3-41": "wedge",
+        "8-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.31,
+          0.73
+        ],
+        "3": [
+          -2.64,
+          0
+        ],
+        "4": [
+          -2.64,
+          -1.55
+        ],
+        "5": [
+          -1.31,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.55
+        ],
+        "7": [
+          1.32,
+          -2.29
+        ],
+        "8": [
+          2.65,
+          -1.55
+        ],
+        "9": [
+          2.65,
+          0
+        ],
+        "10": [
+          1.32,
+          0.73
+        ],
+        "11": [
+          -0.43,
+          1.5
+        ],
+        "12": [
+          -1.31,
+          -3.81
+        ],
+        "13": [
+          1.85,
+          1.93
+        ],
+        "14": [
+          3.96,
+          -2.29
+        ],
+        "15": [
+          3.97,
+          -3.79
+        ],
+        "16": [
+          5.25,
+          -1.53
+        ],
+        "27": [
+          3.34,
+          2.09
+        ],
+        "28": [
+          3.18,
+          3.58
+        ],
+        "29": [
+          3.5,
+          0.6
+        ],
+        "30": [
+          4.83,
+          2.25
+        ],
+        "31": [
+          4.67,
+          3.74
+        ],
+        "32": [
+          4.99,
+          0.76
+        ],
+        "33": [
+          6.32,
+          2.41
+        ],
+        "41": [
+          -2.21,
+          1.93
+        ],
+        "50": [
+          0.47,
+          1.5
+        ],
+        "60": [
+          16.32,
+          0.84
+        ],
+        "61": [
+          15.02,
+          1.59
+        ],
+        "62": [
+          13.72,
+          0.84
+        ],
+        "63": [
+          12.42,
+          1.59
+        ],
+        "64": [
+          11.12,
+          0.84
+        ],
+        "65": [
+          17.62,
+          0.09
+        ],
+        "66": [
+          17.62,
+          -1.41
+        ],
+        "67": [
+          18.92,
+          -2.16
+        ],
+        "68": [
+          18.92,
+          -3.66
+        ],
+        "69": [
+          17.07,
+          2.13
+        ],
+        "70": [
+          18.57,
+          2.13
+        ],
+        "71": [
+          19.32,
+          3.43
+        ],
+        "72": [
+          20.82,
+          3.43
+        ],
+        "73": [
+          15.57,
+          -0.46
+        ],
+        "74": [
+          16.32,
+          -1.76
+        ],
+        "75": [
+          15.57,
+          -3.06
+        ],
+        "76": [
+          16.32,
+          -4.36
+        ],
+        "80": [
+          8.72,
+          0
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "Bu₄N⁺F⁻, THF",
+  "reactionClasses": [
+    "substitution"
+  ],
+  "reactionVersion": 2,
+  "mechanismSummary": "Fluoride adds to silicon, which can take a fifth ligand, giving a pentacoordinate silicate; the alkoxide then leaves, driven by the very strong Si–F bond. The alkoxide is protonated on workup to the alcohol that Still oxidised with CrO₃·2pyridine to periplanone B (81% over the two steps).",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "t-Bu",
+      "mapNumbers": [
+        30,
+        31,
+        32,
+        33
+      ],
+      "attachmentMapNumber": 30
+    },
+    {
+      "groupLabel": "iPr",
+      "mapNumbers": [
+        14,
+        15,
+        16
+      ],
+      "attachmentMapNumber": 14
+    },
+    {
+      "groupLabel": "Bu",
+      "mapNumbers": [
+        61,
+        62,
+        63,
+        64
+      ],
+      "attachmentMapNumber": 61
+    },
+    {
+      "groupLabel": "Bu",
+      "mapNumbers": [
+        65,
+        66,
+        67,
+        68
+      ],
+      "attachmentMapNumber": 65
+    },
+    {
+      "groupLabel": "Bu",
+      "mapNumbers": [
+        69,
+        70,
+        71,
+        72
+      ],
+      "attachmentMapNumber": 69
+    },
+    {
+      "groupLabel": "Bu",
+      "mapNumbers": [
+        73,
+        74,
+        75,
+        76
+      ],
+      "attachmentMapNumber": 73
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76
+  ],
+  "atomRoleToMapNumbers": {
+    "silicon": [
+      27
+    ],
+    "fluoride": [
+      80
+    ],
+    "silylEtherOxygen": [
+      13
+    ]
+  },
+  "previousReactionVersion": 1
+}

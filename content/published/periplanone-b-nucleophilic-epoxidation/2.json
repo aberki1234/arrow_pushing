@@ -1,0 +1,824 @@
+{
+  "steps": [
+    {
+      "stepKey": "hydroperoxide-deprotonation",
+      "stepKind": "polar",
+      "toStateId": "peroxide-anion",
+      "fromStateId": "dienone-and-hydroperoxide",
+      "canonicalArrows": [
+        "lp H49 -> σ H49-H47",
+        "σ O41-H47 -> lp O41"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Hydride is a strong base: it takes the O–H proton of t-BuOOH, giving hydrogen gas and the potassium salt of the hydroperoxide."
+    },
+    {
+      "caption": "The hydrogen gas is set aside.",
+      "stepKey": "hydrogen-set-aside",
+      "stepKind": "change",
+      "toStateId": "anion-and-dienone",
+      "fromStateId": "peroxide-anion",
+      "routePreference": "preferred",
+      "removedFragmentMapNumbers": [
+        47
+      ]
+    },
+    {
+      "stepKey": "conjugate-addition",
+      "stepKind": "polar",
+      "toStateId": "enolate",
+      "fromStateId": "anion-and-dienone",
+      "canonicalArrows": [
+        "lp O41 -> σ O41-C3",
+        "π C2-C3 -> π C1-C2",
+        "π C1-O11 -> lp O11"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Conjugate addition gives a potassium enolate with a new stereocentre at the β carbon. The ring's other atoms crowd the inside face of the enone, so the nucleophile comes from the outside."
+    },
+    {
+      "stepKey": "epoxide-closure",
+      "stepKind": "polar",
+      "toStateId": "epoxy-ketone",
+      "fromStateId": "enolate",
+      "canonicalArrows": [
+        "lp O11 -> π O11-C1",
+        "π C1-C2 -> σ C2-O41",
+        "σ O41-O42 -> lp O42"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Intramolecular substitution at oxygen closes the epoxide. The Z ring alkene gives a cis epoxide: in a ten-membered ring the enolate cannot turn round before it closes. This is 14, the major isomer (74%), purified by crystallisation."
+    }
+  ],
+  "title": "Nucleophilic epoxidation of the dienone",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Still's periplanone B: tert-butyl hydroperoxide anion adds to the Z enone from the ring's periphery",
+  "baseLabel": "KH",
+  "references": [
+    "W. C. Still, J. Am. Chem. Soc., 1979, 101, 2493 (doi:10.1021/ja00503a048): t-BuOOH, KH/THF, −20 °C; 4:1, 14 in 74% (mp 113–114 °C); footnote 22 (KH in place of Triton B)",
+    "W. C. Still and I. Galynker, Tetrahedron, 1981, 37, 3981 (doi:10.1016/s0040-4020(01)93273-9): peripheral attack on medium rings"
+  ],
+  "reactionSlug": "periplanone-b-nucleophilic-epoxidation",
+  "startStateId": "dienone-and-hydroperoxide",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "enolate": {
+      "hintTiers": [
+        "The enolate is a carbon nucleophile, and the oxygen just bonded to the β carbon carries a weak O–O bond with a good leaving group beyond it.",
+        "The enolate's α carbon attacks that oxygen and the O–O bond breaks, expelling tert-butoxide: a three-membered ring. Three arrows.",
+        "Arrow 1: from a lone pair on the enolate oxygen (O11) to its bond to the carbonyl carbon (C1=O11). Arrow 2: from the enolate C=C π bond (C1=C2) to the peroxide oxygen (O41), forming the new bond to it (C2–O41). Arrow 3: from the O–O bond (O41–O42) onto tert-butoxide's oxygen (O42)."
+      ],
+      "mappedSmiles": "[C:1]1(=[CH:2][C@@H:3]([CH2:4][C:5](/[CH:6]=[CH:7]/[C@@H:8]([CH2:9][CH:10]1[O:13][Si:27]([CH3:28])([CH3:29])[C:30]([CH3:31])([CH3:32])[CH3:33])[CH:14]([CH3:15])[CH3:16])=[CH2:12])[O:41][O:42][C:43]([CH3:44])([CH3:45])[CH3:46])[O-:11].[K+:48]",
+      "learnerPrompt": "Draw how the enolate closes the epoxide.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "3-41": "wedge",
+        "8-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.31,
+          0.73
+        ],
+        "3": [
+          -2.64,
+          0
+        ],
+        "4": [
+          -2.64,
+          -1.55
+        ],
+        "5": [
+          -1.31,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.55
+        ],
+        "7": [
+          1.32,
+          -2.29
+        ],
+        "8": [
+          2.65,
+          -1.55
+        ],
+        "9": [
+          2.65,
+          0
+        ],
+        "10": [
+          1.32,
+          0.73
+        ],
+        "11": [
+          0,
+          1.41
+        ],
+        "12": [
+          -1.31,
+          -3.81
+        ],
+        "13": [
+          1.32,
+          1.76
+        ],
+        "14": [
+          3.96,
+          -2.29
+        ],
+        "15": [
+          3.97,
+          -3.79
+        ],
+        "16": [
+          5.25,
+          -1.53
+        ],
+        "27": [
+          2.62,
+          2.51
+        ],
+        "28": [
+          1.87,
+          3.81
+        ],
+        "29": [
+          3.37,
+          1.21
+        ],
+        "30": [
+          3.92,
+          3.26
+        ],
+        "31": [
+          4.67,
+          1.96
+        ],
+        "32": [
+          3.17,
+          4.56
+        ],
+        "33": [
+          5.22,
+          4.01
+        ],
+        "41": [
+          -3.75,
+          1.04
+        ],
+        "42": [
+          -5.18,
+          0.61
+        ],
+        "43": [
+          -6.27,
+          1.63
+        ],
+        "44": [
+          -7.3,
+          0.54
+        ],
+        "45": [
+          -5.25,
+          2.73
+        ],
+        "46": [
+          -7.37,
+          2.66
+        ],
+        "48": [
+          12.65,
+          0
+        ]
+      }
+    },
+    "epoxy-ketone": {
+      "mappedSmiles": "[C:1]1([C@H:2]2[C@@H:3]([CH2:4][C:5](/[CH:6]=[CH:7]/[C@@H:8]([CH2:9][CH:10]1[O:13][Si:27]([CH3:28])([CH3:29])[C:30]([CH3:31])([CH3:32])[CH3:33])[CH:14]([CH3:15])[CH3:16])=[CH2:12])[O:41]2)=[O:11].[O-:42][C:43]([CH3:44])([CH3:45])[CH3:46].[K+:48]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "2-41": "wedge",
+        "3-41": "wedge",
+        "8-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.31,
+          0.73
+        ],
+        "3": [
+          -2.64,
+          0
+        ],
+        "4": [
+          -2.64,
+          -1.55
+        ],
+        "5": [
+          -1.31,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.55
+        ],
+        "7": [
+          1.32,
+          -2.29
+        ],
+        "8": [
+          2.65,
+          -1.55
+        ],
+        "9": [
+          2.65,
+          0
+        ],
+        "10": [
+          1.32,
+          0.73
+        ],
+        "11": [
+          0,
+          1.41
+        ],
+        "12": [
+          -1.31,
+          -3.81
+        ],
+        "13": [
+          1.32,
+          1.76
+        ],
+        "14": [
+          3.96,
+          -2.29
+        ],
+        "15": [
+          3.97,
+          -3.79
+        ],
+        "16": [
+          5.25,
+          -1.53
+        ],
+        "27": [
+          2.62,
+          2.51
+        ],
+        "28": [
+          1.87,
+          3.81
+        ],
+        "29": [
+          3.37,
+          1.21
+        ],
+        "30": [
+          3.92,
+          3.26
+        ],
+        "31": [
+          4.67,
+          1.96
+        ],
+        "32": [
+          3.17,
+          4.56
+        ],
+        "33": [
+          5.22,
+          4.01
+        ],
+        "41": [
+          -2.21,
+          1.93
+        ],
+        "42": [
+          8.2,
+          0.37
+        ],
+        "43": [
+          8.95,
+          -0.93
+        ],
+        "44": [
+          7.65,
+          -1.68
+        ],
+        "45": [
+          10.25,
+          -0.18
+        ],
+        "46": [
+          9.7,
+          -2.23
+        ],
+        "48": [
+          12.65,
+          0
+        ]
+      }
+    },
+    "peroxide-anion": {
+      "mappedSmiles": "[C:1]1(/[CH:2]=[CH:3]\\[CH2:4][C:5](/[CH:6]=[CH:7]/[C@@H:8]([CH2:9][CH:10]1[O:13][Si:27]([CH3:28])([CH3:29])[C:30]([CH3:31])([CH3:32])[CH3:33])[CH:14]([CH3:15])[CH3:16])=[CH2:12])=[O:11].[O-:41][O:42][C:43]([CH3:44])([CH3:45])[CH3:46].[H:47][H:49].[K+:48]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "8-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.31,
+          0.73
+        ],
+        "3": [
+          -2.64,
+          0
+        ],
+        "4": [
+          -2.64,
+          -1.55
+        ],
+        "5": [
+          -1.31,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.55
+        ],
+        "7": [
+          1.32,
+          -2.29
+        ],
+        "8": [
+          2.65,
+          -1.55
+        ],
+        "9": [
+          2.65,
+          0
+        ],
+        "10": [
+          1.32,
+          0.73
+        ],
+        "11": [
+          0,
+          1.41
+        ],
+        "12": [
+          -1.31,
+          -3.81
+        ],
+        "13": [
+          1.32,
+          1.76
+        ],
+        "14": [
+          3.96,
+          -2.29
+        ],
+        "15": [
+          3.97,
+          -3.79
+        ],
+        "16": [
+          5.25,
+          -1.53
+        ],
+        "27": [
+          2.62,
+          2.51
+        ],
+        "28": [
+          1.87,
+          3.81
+        ],
+        "29": [
+          3.37,
+          1.21
+        ],
+        "30": [
+          3.92,
+          3.26
+        ],
+        "31": [
+          4.67,
+          1.96
+        ],
+        "32": [
+          3.17,
+          4.56
+        ],
+        "33": [
+          5.22,
+          4.01
+        ],
+        "41": [
+          8.95,
+          1.67
+        ],
+        "42": [
+          8.2,
+          0.37
+        ],
+        "43": [
+          8.95,
+          -0.93
+        ],
+        "44": [
+          7.65,
+          -1.68
+        ],
+        "45": [
+          10.25,
+          -0.18
+        ],
+        "46": [
+          9.7,
+          -2.23
+        ],
+        "47": [
+          15.05,
+          0.75
+        ],
+        "48": [
+          12.65,
+          0
+        ],
+        "49": [
+          15.05,
+          -0.75
+        ]
+      }
+    },
+    "anion-and-dienone": {
+      "hintTiers": [
+        "Which electrophilic carbon does a soft, delocalisable nucleophile choose in an enone?",
+        "Conjugate addition: the peroxide oxygen bonds to the β carbon of the C=C–C=O, and the electrons flow onto the carbonyl oxygen. Three arrows.",
+        "Arrow 1: from a lone pair on the peroxide anion's oxygen (O41) to the β carbon of the enone (C3). Arrow 2: from the C=C π bond (C2=C3) to the bond between the α carbon and the carbonyl carbon (C1–C2). Arrow 3: from the C=O π bond (C1=O11) onto the oxygen (O11)."
+      ],
+      "mappedSmiles": "[C:1]1(/[CH:2]=[CH:3]\\[CH2:4][C:5](/[CH:6]=[CH:7]/[C@@H:8]([CH2:9][CH:10]1[O:13][Si:27]([CH3:28])([CH3:29])[C:30]([CH3:31])([CH3:32])[CH3:33])[CH:14]([CH3:15])[CH3:16])=[CH2:12])=[O:11].[O-:41][O:42][C:43]([CH3:44])([CH3:45])[CH3:46].[K+:48]",
+      "learnerPrompt": "The hydroperoxide anion meets the dienone. Draw the next step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O41 -> σ O41-C1",
+          "feedbackMessage": "Addition to the carbonyl carbon is reversible and leads nowhere here. The productive path is conjugate addition at the β carbon, which can go on to close an epoxide.",
+          "misconceptionId": "peroxide-attacks-carbonyl",
+          "misconceptionTag": "1-2-addition-to-enone"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "8-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.31,
+          0.73
+        ],
+        "3": [
+          -2.64,
+          0
+        ],
+        "4": [
+          -2.64,
+          -1.55
+        ],
+        "5": [
+          -1.31,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.55
+        ],
+        "7": [
+          1.32,
+          -2.29
+        ],
+        "8": [
+          2.65,
+          -1.55
+        ],
+        "9": [
+          2.65,
+          0
+        ],
+        "10": [
+          1.32,
+          0.73
+        ],
+        "11": [
+          0,
+          1.41
+        ],
+        "12": [
+          -1.31,
+          -3.81
+        ],
+        "13": [
+          1.32,
+          1.76
+        ],
+        "14": [
+          3.96,
+          -2.29
+        ],
+        "15": [
+          3.97,
+          -3.79
+        ],
+        "16": [
+          5.25,
+          -1.53
+        ],
+        "27": [
+          2.62,
+          2.51
+        ],
+        "28": [
+          1.87,
+          3.81
+        ],
+        "29": [
+          3.37,
+          1.21
+        ],
+        "30": [
+          3.92,
+          3.26
+        ],
+        "31": [
+          4.67,
+          1.96
+        ],
+        "32": [
+          3.17,
+          4.56
+        ],
+        "33": [
+          5.22,
+          4.01
+        ],
+        "41": [
+          8.95,
+          1.67
+        ],
+        "42": [
+          8.2,
+          0.37
+        ],
+        "43": [
+          8.95,
+          -0.93
+        ],
+        "44": [
+          7.65,
+          -1.68
+        ],
+        "45": [
+          10.25,
+          -0.18
+        ],
+        "46": [
+          9.7,
+          -2.23
+        ],
+        "48": [
+          12.65,
+          0
+        ]
+      }
+    },
+    "dienone-and-hydroperoxide": {
+      "caption": "Dienone 13 with tert-butyl hydroperoxide and potassium hydride (THF, −20 °C)",
+      "hintTiers": [
+        "Hydride is a strong base. Which proton here is the most acidic?",
+        "Hydride takes the O–H proton of t-BuOOH. Two arrows.",
+        "Arrow 1: from the hydride's lone pair (H49) to the hydroperoxide's hydrogen (H47). Arrow 2: from the O–H bond (O41–H47) onto the oxygen (O41)."
+      ],
+      "mappedSmiles": "[C:1]1(/[CH:2]=[CH:3]\\[CH2:4][C:5](/[CH:6]=[CH:7]/[C@@H:8]([CH2:9][CH:10]1[O:13][Si:27]([CH3:28])([CH3:29])[C:30]([CH3:31])([CH3:32])[CH3:33])[CH:14]([CH3:15])[CH3:16])=[CH2:12])=[O:11].[O:41]([O:42][C:43]([CH3:44])([CH3:45])[CH3:46])[H:47].[K+:48].[H-:49]",
+      "learnerPrompt": "Potassium hydride is added to tert-butyl hydroperoxide. Draw the first step.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "8-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.31,
+          0.73
+        ],
+        "3": [
+          -2.64,
+          0
+        ],
+        "4": [
+          -2.64,
+          -1.55
+        ],
+        "5": [
+          -1.31,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.55
+        ],
+        "7": [
+          1.32,
+          -2.29
+        ],
+        "8": [
+          2.65,
+          -1.55
+        ],
+        "9": [
+          2.65,
+          0
+        ],
+        "10": [
+          1.32,
+          0.73
+        ],
+        "11": [
+          0,
+          1.41
+        ],
+        "12": [
+          -1.31,
+          -3.81
+        ],
+        "13": [
+          1.32,
+          1.76
+        ],
+        "14": [
+          3.96,
+          -2.29
+        ],
+        "15": [
+          3.97,
+          -3.79
+        ],
+        "16": [
+          5.25,
+          -1.53
+        ],
+        "27": [
+          2.62,
+          2.51
+        ],
+        "28": [
+          1.87,
+          3.81
+        ],
+        "29": [
+          3.37,
+          1.21
+        ],
+        "30": [
+          3.92,
+          3.26
+        ],
+        "31": [
+          4.67,
+          1.96
+        ],
+        "32": [
+          3.17,
+          4.56
+        ],
+        "33": [
+          5.22,
+          4.01
+        ],
+        "41": [
+          8.95,
+          1.67
+        ],
+        "42": [
+          8.2,
+          0.37
+        ],
+        "43": [
+          8.95,
+          -0.93
+        ],
+        "44": [
+          7.65,
+          -1.68
+        ],
+        "45": [
+          10.25,
+          -0.18
+        ],
+        "46": [
+          9.7,
+          -2.23
+        ],
+        "47": [
+          8.2,
+          2.97
+        ],
+        "48": [
+          12.65,
+          0
+        ],
+        "49": [
+          15.05,
+          0
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "t-BuOOH, KH, THF, −20 °C",
+  "reactionClasses": [
+    "addition",
+    "substitution"
+  ],
+  "reactionVersion": 2,
+  "mechanismSummary": "A Weitz–Scheffer epoxidation. Potassium hydride deprotonates tert-butyl hydroperoxide; the peroxide anion adds to the β carbon of the Z enone, and the enolate closes the epoxide by attacking the near peroxide oxygen, expelling tert-butoxide. The ten-membered ring holds one face of the enone inside the ring, so the nucleophile arrives from the outside (peripheral attack): Still found a 4:1 mixture of epoxy ketones, the major being 14 (74%). Potassium hydride replaces Triton B so that no methanol adds to the dienone.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "TBS",
+      "mapNumbers": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "attachmentMapNumber": 27
+    },
+    {
+      "groupLabel": "iPr",
+      "mapNumbers": [
+        14,
+        15,
+        16
+      ],
+      "attachmentMapNumber": 14
+    },
+    {
+      "groupLabel": "t-Bu",
+      "mapNumbers": [
+        43,
+        44,
+        45,
+        46
+      ],
+      "attachmentMapNumber": 43
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "carbonylOxygen": [
+      11
+    ],
+    "enoneBetaCarbon": [
+      3
+    ],
+    "peroxideOxygens": [
+      41,
+      42
+    ],
+    "enoneAlphaCarbon": [
+      2
+    ]
+  },
+  "previousReactionVersion": 1
+}
