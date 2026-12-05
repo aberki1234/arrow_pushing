@@ -67,7 +67,8 @@ year runs.
 Watch: cohort week 1. Target: cohort week 1 at 30%+ (see Targets).
 
 - [ ] **1. Guided first session** — agreed · value 4 · complexity 1
-  - **Agreed 2026-12-05** (SPEC §5, "Guided first session"); details in a plan before the build.
+  - **Agreed 2026-12-05** (SPEC §5, "Guided first session"). **Plan decided 2026-12-05:** `docs/first-visit.md`
+    (with #19): a tutorial reaction first, then a level and three reactions; tried as a mockup before the build.
   - A "Start here" path for a first visit: three or four short reactions picked by level, ending on a visible result
     and a suggested deck or track to continue with.
   - Value: week-1 return depends on whether the first visit ends with a sense of progress; today a new visitor faces
@@ -75,7 +76,7 @@ Watch: cohort week 1. Target: cohort week 1 at 30%+ (see Targets).
   - Complexity: a page and a choice of reactions; the engine and modes already exist.
   - Depends on: none. Ends on a starter deck (#2, built).
 - [ ] **19. Keeping progress** — agreed · value 3 · complexity 1
-  - **Agreed 2026-12-05** (SPEC §5, "Keeping progress"); details in a plan before the build.
+  - **Agreed 2026-12-05** (SPEC §5, "Keeping progress"). **Plan 2026-12-05:** `docs/first-visit.md` (with #1).
   - A notice in an app's own browser (Reddit, Discord, Instagram and similar: separate storage) suggesting the
     learner open the site in their browser to keep their progress; `navigator.storage.persist()` where it shows no
     prompt; on iPhone and iPad, once there is progress, a suggestion to add the site to the Home Screen (Safari
@@ -129,6 +130,8 @@ Watch: weekly return rate; the plateau at weeks 8–12. Target: weekly return ra
   - Depends on: none; settle it with #8's open details.
 - [ ] **15. Installable app** — new · value 3 · complexity 2
   - A web app manifest and an offline cache so the site can be added to a phone's home screen.
+  - **Gained from #19 (owner, 2026-12-05):** the iPhone "Add to Home Screen" suggestion, with a way to move
+    progress into the Home Screen app; built once someone can test it on an iPhone.
   - Value: raised from 2 on 2026-12-05: on iPhone a Home Screen site keeps its storage (#19), and a home-screen icon
     helps daily and weekly habits.
   - Complexity: a manifest and a service worker for the static site.
@@ -252,6 +255,7 @@ targets while cohorts grow.
   reaction shown only up to its first step and linking to that reaction, keeps the daily out of it entirely.
 - **The arrival field**: the ping's `arrivedThroughSharedLink` (true/false) would become a first-arrival kind
   (`shared_link`, `short`, `other`): which mark the device opened first before its first check.
+  A YouTube channel may follow to go with the weekly challenge (owner, 2026-12-05), so allow a `youtube` kind too.
 - **Small numbers**: any rate with fewer than 20 devices behind it is noise (about ±20 points).
 - **"New" devices that are returning learners** (#19): an app's own browser and Safari's 7-day clearing make a
   returning learner look new, so new cohorts read too large and week-1 return too low until #19 is built.

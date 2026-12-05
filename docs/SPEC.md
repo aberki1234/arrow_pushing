@@ -550,21 +550,47 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
     revises them as content.
   - **No Home card** for decks (owner, 2026-11-30: Home is busy enough).
   - **Later:** Review narrowed to a deck; course and textbook decks (pipeline item 5) as more starter decks.
-- **Guided first session (owner, 2026-12-05; pipeline item 1; details settled in a plan before the build):** a
-  **Start here** path for a first visit: three or four short reactions picked by the learner's level, ending on a
-  visible result (what they did, what they mastered) and a suggested starter deck or track to carry on with. Aim:
-  cohort week-1 return; a new visitor today faces 251 reactions, 29 tracks and the daily at once. The engine and
-  modes are reused; no new run mode is planned.
-- **Keeping progress (owner, 2026-12-05; pipeline item 19; details settled in a plan before the build):** progress
-  lives only in the browser, and two common cases lose it: a link opened in an app's own browser (Reddit, Discord,
-  Instagram and similar keep separate storage, so a learner who comes back in their usual browser starts from zero
-  and counts as a new device), and Safari on iPhone and iPad, which clears a site's storage after 7 days of use
-  without a visit unless the site is on the Home Screen. The site (a) shows a notice in an app's own browser, where
-  it can be recognised, suggesting opening the site in the learner's browser to keep their progress; (b) asks the
-  browser to keep its storage (`navigator.storage.persist()`) only where that shows no prompt; (c) on iPhone and
-  iPad, after a learner has some progress, suggests adding the site to the Home Screen. No cookie, no identifier, no
-  banner on a first visit beyond (a). Whether a Home Screen copy on iOS starts with empty storage is checked on a
-  device before (c) is built; if it does, (c) goes with export and import.
+- **Start here, the guided first session (owner, 2026-12-05; pipeline item 1; plan `docs/first-visit.md`, tried
+  as the mockup `mockups/start-here/`; revised the same day: no level reactions, the tutorial opens by itself):**
+  show a first-time learner how to tap, then point them to a deck for their level.
+  - **Opens by itself** on a device with **no finished run** that has not seen it yet, except on arrival through a
+    shared link (the learner plays what was sent; its first finished view has a quiet "New here? How to tap" link).
+    Progress stores one flag, `startHereShown`, set the first time the tutorial opens (finished or skipped), so it
+    never opens by itself again; exported and imported; the weekly ping is unchanged.
+  - **Tutorial**: `hydroxide-and-hydronium` on the real step screen with a guidance layer. Arrow 1 is guided (a
+    pulsing ring on each expected pick target and a line of text; any O⁻ lone pair will do; a wrong tap is refused
+    with "Not that one: …"). Arrow 2 is the learner's own (the text says what to do; the ring appears only after a
+    wrong tap, refused likewise, or 8 seconds without a tap). Then Check pulses, with "Stuck on a step later? Hint
+    shows you, free in practice." It teaches only the start tap, the destination tap and Check (the ① ② badges and
+    the fish-hook control get one-time tips later, a separate item). An ordinary practice run (mode `practice`). Its
+    finished view carries the progress line (Keeping progress, below).
+  - **A large "Skip tutorial" button** at the bottom goes straight to Home.
+  - **Level**: after Check, "Where are you with organic chemistry?": Starting out, Second year, Final year or beyond,
+    Not sure (the first); a large "Skip to the main site" button at the bottom.
+  - **The suggestion**: a level opens **My decks** with its starter deck outlined, labelled "Suggested for you" and
+    scrolled into view among the others, and a line: "Suggested for second year: Enolates in one week. Prefer a guided
+    path? The Enols and enolates track in Learn →" (Learn then marks the track the same way). It points, it does not
+    choose. The mark comes from the address only (`?suggested=`). Levels, decks and tracks are in
+    `content/startHere.json` (Substitution or elimination? and F1; Enolates in one week and C1; Named reactions for
+    finals and G1), checked and built into the catalogue as `startHere`.
+  - **Afterwards**: Home as before (Today's puzzle first) with a quiet "New here? How to tap" link, also on Learn and
+    Practice; it opens the tutorial, then the level choice.
+  - Routes: `#/start/tutorial`, `#/start/level`; the suggestion is `#/practice/decks?suggested=<starterDeckSlug>`.
+- **Keeping progress (owner, 2026-12-05; pipeline item 19; plan `docs/first-visit.md`):** progress lives only in the
+  browser, and an app's own browser (separate storage) or Safari's 7-day clearing loses it, and the device then counts
+  as new.
+  - **App-browser notice**: in an app browser recognised from the user agent's documented marks (Facebook, Messenger,
+    Instagram, TikTok, Snapchat, LinkedIn, Line; Reddit only if the owner's Android check shows it is recognisable and
+    keeps separate storage), a slim bar from the first page: "You're in Instagram's browser. Progress saved here stays
+    here: open ArrowPush in your own browser to keep it." with Copy link and, on Android, Open in Chrome (`intent://`).
+    Dismissible; it comes back once, on the first finished view.
+  - **Progress line for everyone** on the first finished view (the tutorial's, for most learners): "Your progress is saved in
+    this browser on this device. Bookmark arrowpushing.com to come back to it."
+  - **`navigator.storage.persist()`** once after the first finished run, in Chromium-based browsers only (no prompt
+    there); not in Firefox (it asks) or Safari (untested).
+  - The About page's privacy note says the browser's name is read on the device for these notices and nothing is sent.
+  - **Moved to item 15:** the iPhone "Add to Home Screen" suggestion, built with a manifest and a way to move progress
+    once it can be tested on an iPhone.
 - **Content format:** **one JSON file per reaction version** (schema: `docs/schema-design.md`). Per reaction: metadata, a graph of
   states (atom-mapped SMILES + coordinates, learner prompt, 3 hint tiers, misconceptions) joined by steps (canonical
   arrows, route preference, optional partial arrow sets, explanation), mechanism summary, version, author, licence.
