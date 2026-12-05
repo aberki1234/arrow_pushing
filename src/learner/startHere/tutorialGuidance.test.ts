@@ -54,7 +54,17 @@ describe("arrow 1 is guided", () => {
         "dots, or any other pair on it.",
       isRefusal: false,
       ringedPlaces: [O_MINUS_LONE_PAIR],
-      ringToward: 3,
+      ringedLonePairArrow: {
+        source: { locusKind: "lonePair", atoms: [{ element: "O", mapNumber: 1 }] },
+        destination: {
+          locusKind: "sigmaBond",
+          atoms: [
+            { element: "O", mapNumber: 1 },
+            { element: "H", mapNumber: 3 },
+          ],
+        },
+        electronsMoved: 2,
+      },
       checkPulses: false,
     });
   });
@@ -158,7 +168,7 @@ describe("then Check", () => {
         "Hint shows you, free in practice.",
       isRefusal: false,
       ringedPlaces: [],
-      ringToward: null,
+      ringedLonePairArrow: null,
       checkPulses: true,
     });
   });
@@ -176,7 +186,7 @@ describe("then Check", () => {
       coachText: null,
       isRefusal: false,
       ringedPlaces: [],
-      ringToward: null,
+      ringedLonePairArrow: null,
       checkPulses: false,
     });
   });

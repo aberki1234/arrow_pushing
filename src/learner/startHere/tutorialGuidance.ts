@@ -43,8 +43,11 @@ export interface TutorialCoach {
   readonly isRefusal: boolean;
   /** Pick targets to ring; a lone pair means one lone pair on its atom (any is accepted). */
   readonly ringedPlaces: readonly TappedPlace[];
-  /** A ringed lone pair is the one nearest this atom (where the arrow goes); null: none. */
-  readonly ringToward: number | null;
+  /**
+   * The arrow whose source lone pair is ringed: the ring goes on the pair it is drawn from (owner,
+   * 2026-12-05), so ring and arrow agree; null when no lone pair is ringed.
+   */
+  readonly ringedLonePairArrow: CurvedArrow | null;
   readonly checkPulses: boolean;
 }
 
@@ -164,17 +167,13 @@ function sourcePlace(source: ElectronLocus): TappedPlace {
 }
 
 /** The atom to tap for a destination: its atom not among the source's, else its first. */
-function destinationMapNumber(arrow: CurvedArrow): number {
+function destinationPlace(arrow: CurvedArrow): TappedPlace {
   const sourceMapNumbers = new Set(arrow.source.atoms.map((atom) => atom.mapNumber));
   const [firstAtom] = arrow.destination.atoms;
   const atom =
     arrow.destination.atoms.find((candidate) => !sourceMapNumbers.has(candidate.mapNumber)) ??
     firstAtom;
-  return atom.mapNumber;
-}
-
-function destinationPlace(arrow: CurvedArrow): TappedPlace {
-  return { placeKind: "atom", mapNumber: destinationMapNumber(arrow) };
+  return { placeKind: "atom", mapNumber: atom.mapNumber };
 }
 
 function ringedPlacesOf(guidance: TutorialGuidance, stage: TutorialStage): TappedPlace[] {
@@ -196,7 +195,7 @@ export function tutorialCoach(guidance: TutorialGuidance): TutorialCoach {
       coachText: null,
       isRefusal: false,
       ringedPlaces: [],
-      ringToward: null,
+      ringedLonePairArrow: null,
       checkPulses: false,
     };
   }
@@ -208,7 +207,7 @@ export function tutorialCoach(guidance: TutorialGuidance): TutorialCoach {
     coachText: guidance.refusalMessage ?? STAGE_TO_COACH_TEXT[stage],
     isRefusal,
     ringedPlaces,
-    ringToward: ringsLonePair && expected !== undefined ? destinationMapNumber(expected) : null,
+    ringedLonePairArrow: ringsLonePair ? (expected ?? null) : null,
     checkPulses: stage === "check",
   };
 }

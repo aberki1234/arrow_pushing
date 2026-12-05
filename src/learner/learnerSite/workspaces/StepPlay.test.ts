@@ -248,7 +248,13 @@ test("Start here's coach: its line, its rings, refused taps and the Check pulse"
   });
   const rendered = render(StepPlay, { props: props() });
   expect(document.querySelector(".coach")?.textContent).toContain("Tap a lone pair on the O⁻");
-  expect(document.querySelectorAll(".tutorial-ring")).toHaveLength(1);
+  // One ring, on the O⁻'s top lone pair: the one the arrow is drawn from.
+  const rings = document.querySelectorAll(".tutorial-ring");
+  expect(rings).toHaveLength(1);
+  const lonePairHeights = screen
+    .getAllByRole("button", { name: "lone pair on O1" })
+    .map((target) => Number(target.getAttribute("cy")));
+  expect(Number(rings[0]?.getAttribute("cy"))).toBe(Math.min(...lonePairHeights));
   await pressEnterOn("O4");
   expect(document.querySelector(".coach")?.textContent).toContain("Not that one");
   await pressEnterOn("lone pair on O1");

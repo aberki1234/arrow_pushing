@@ -12,6 +12,7 @@ import {
   drawState,
 } from "../../../drawing/moleculeDrawing/state/stateDrawing.js";
 import type { TappedPlace } from "../../stepSession/arrowPicking.js";
+import type { Point } from "../../../drawing/moleculeDrawing/shared/planeGeometry.js";
 import type { ArrowTurn } from "../../../drawing/moleculeDrawing/state/curvedArrowGeometry.js";
 import { stepArrowTurn } from "../../../drawing/moleculeDrawing/state/stepArrowTurn.js";
 import {
@@ -280,16 +281,15 @@ function samePlace(first: TappedPlace, second: TappedPlace): boolean {
 /**
  * The pick targets Start here's tutorial rings (learner/startHere/tutorialGuidance.ts): those
  * whose place is ringed, with one ring for a lone pair (owner, 2026-12-05: overlapping rings on
- * every pair looked awkward): the pair nearest atom `towardMapNumber`, else the first drawn.
+ * every pair looked awkward): the pair nearest `near` (where the arrow starts), else the first.
  */
 export function ringedTargetsOf(
   drawing: StateDrawing,
   ringedPlaces: readonly TappedPlace[],
-  towardMapNumber: number | null = null,
+  near: Point | null = null,
 ): PickTarget[] {
-  const toward = drawing.atoms.find((drawn) => drawn.mapNumber === towardMapNumber)?.point;
   const distance = (target: PickTarget): number =>
-    toward === undefined ? 0 : Math.hypot(target.center.x - toward.x, target.center.y - toward.y);
+    near === null ? 0 : Math.hypot(target.center.x - near.x, target.center.y - near.y);
   return ringedPlaces.flatMap((place) => {
     const matching = drawing.pickTargets.filter((target) =>
       samePlace(tappedPlaceOf(target), place),

@@ -259,7 +259,7 @@ describe("during a stereo question", () => {
   });
 });
 
-test("ringed targets: a ringed lone pair is one of its atom's, facing the arrow's way", () => {
+test("ringed targets: a ringed lone pair is one of its atom's, the one nearest a point", () => {
   const session = aldolSession();
   const drawing = currentStateDrawing(session, drawingScaleOf(session.reaction));
   const ids = (places: readonly TappedPlace[]): string[] =>
@@ -269,18 +269,12 @@ test("ringed targets: a ringed lone pair is one of its atom's, facing the arrow'
     .map((target) => target.pickTargetId);
   expect(lonePairIds.length).toBeGreaterThan(1);
   expect(ids([lonePair(1)])).toEqual(lonePairIds.slice(0, 1));
-  const towardAtom4 = ringedTargetsOf(drawing, [lonePair(1)], 4);
-  const atom4 = drawing.atoms.find((drawn) => drawn.mapNumber === 4);
-  const distanceTo4 = (target: (typeof drawing.pickTargets)[number]): number =>
-    Math.hypot(target.center.x - (atom4?.point.x ?? 0), target.center.y - (atom4?.point.y ?? 0));
-  const nearest = Math.min(
-    ...drawing.pickTargets
-      .filter((target) => lonePairIds.includes(target.pickTargetId))
-      .map(distanceTo4),
+  const lonePairTargets = drawing.pickTargets.filter((target) =>
+    lonePairIds.includes(target.pickTargetId),
   );
-  expect(towardAtom4).toHaveLength(1);
-  const [ringed] = towardAtom4;
-  expect(ringed === undefined ? -1 : distanceTo4(ringed)).toBe(nearest);
+  for (const target of lonePairTargets) {
+    expect(ringedTargetsOf(drawing, [lonePair(1)], target.center)).toEqual([target]);
+  }
   expect(ids([atom(4)])).toEqual(["atom:4"]);
   expect(ids([bond(4, 3)])).toEqual(["bond:3-4"]);
   expect(ids([])).toEqual([]);
