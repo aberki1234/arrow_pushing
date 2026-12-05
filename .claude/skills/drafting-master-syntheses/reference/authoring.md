@@ -81,6 +81,10 @@ drafts in `content/drafts/master/periplanone-b/`, with their generator scripts i
   atoms on the same d-block metal. When `drawability.ts` reports a destination "not offered", the
   arrow may be chemically fine but untappable: either redraw the step the standard way or treat it
   as a blocker (an app change, with tests).
+- **Accept the common alternative drawing** as a route with `routePreference: "accepted"` that
+  rejoins the preferred one: a Lewis acid binding the carbonyl first, then the nucleophile adding
+  (owner, 2026-12-05: the BF₃ thioketal); a Wittig through a betaine. Its first step's
+  explanation starts "Also correct:". A prompt must not rule out either route.
 - A `stereoQuestion` only where a standard model predicts it (SKILL step 2), with
   `otherArrangements` for each wrong arrangement and a message that teaches the model. Never on a
   double bond in a ring.
