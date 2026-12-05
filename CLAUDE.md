@@ -55,7 +55,8 @@ Do not change agreed decisions without asking; update `docs/SPEC.md` and `docs/s
     text), `learnerStatistics/` (mastery, history, recurring feedback, the practice list), `spacedReview/` (the
     Review tab's schedule from the runs, review sittings and repeats), `learnTracks/` (Learn:
     done and mastered per set item, Next up, Next in set, the concept card's text), `customDecks/` (decks:
-    making and changing them, their progress and Next in deck, deck links), `siteData/` (loading the
+    making and changing them, their progress and Next in deck, deck links), `startHere/` (Start here's tutorial
+    guidance: expected taps, refusals, rings, the coach's text), `siteData/` (loading the
     catalogue and reaction files), `learnerSite/` (Svelte 5 + Vite app; `make site` → `build/site/`, `make dev`).
   - `tooling/`: `chemistryToolkit/` (RDKit.js: atoms, 2D layout and coordinate seeding, a structure as written),
     `reactionLinting/` (the linter, reactions, tracks and mistake families; state atom checks; command line

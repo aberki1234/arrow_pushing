@@ -34,6 +34,7 @@ const tiersLowestFirst = [
       "spacedReview",
       "learnTracks",
       "customDecks",
+      "startHere",
       "siteData",
       "learnerSite",
     ],
