@@ -4,10 +4,11 @@
   const NS = 'http://www.w3.org/2000/svg';
   const q = new URLSearchParams(location.search);
   const mode = q.get('mode') === 'daily' ? 'daily' : 'practice';
-  const rxnKey = SCENES[q.get('r')] ? q.get('r') : 'sn2';
+  // URL values never reach innerHTML: the key comes from SCENES' own keys, results from literals.
+  const rxnKey = Object.keys(SCENES).find((k) => k === q.get('r')) || 'sn2';
   const scene = SCENES[rxnKey];
   let sIdx = Math.min(+(q.get('s') || 0), scene.steps.length - 1);
-  let results = (q.get('res') || '').split('').filter(Boolean);
+  let results = (q.get('res') || '').split('').filter(Boolean).map((r) => (r === 'y' ? 'y' : r === 'r' ? 'r' : 'g'));
   const MAX_ATT = 3;
   let step, arrows, selected, hintLvl, attempts, solved, failed, usedHelp, atype;
 

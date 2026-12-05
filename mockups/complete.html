@@ -37,8 +37,8 @@
 </div>
 <script src="common.js"></script><script src="scenes.js"></script>
 <script>
-  var q = new URLSearchParams(location.search), key = SCENES[q.get('r')] ? q.get('r') : 'aldol', sc = SCENES[key];
-  var res = (q.get('res') || 'gyg').split(''); while (res.length < sc.steps.length) res.push('g');
+  var q = new URLSearchParams(location.search), key = Object.keys(SCENES).find(function (k) { return k === q.get('r'); }) || 'aldol', sc = SCENES[key];
+  var res = (q.get('res') || 'gyg').split('').map(function (r) { return r === 'y' ? 'y' : r === 'r' ? 'r' : 'g'; }); while (res.length < sc.steps.length) res.push('g');
   document.getElementById('title').textContent = sc.title; document.getElementById('sub').textContent = sc.sub + ' · ' + sc.cond;
   var G = { g: '✓', y: '~', r: '✕' }, W = { g: 'First try', y: 'Needed a hint or retry', r: 'Missed — answer revealed' };
   document.getElementById('tiles').innerHTML = res.slice(0, sc.steps.length).map(function (r) { return '<span class="tile ' + r + '">' + G[r] + '</span>'; }).join('');
