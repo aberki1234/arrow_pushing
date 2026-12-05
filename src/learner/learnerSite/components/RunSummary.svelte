@@ -2,8 +2,10 @@
   // The finished view of a run, in both modes (decided 2026-11-25, item 7b): the reaction named,
   // one tile per step taken, step by step, the mechanism summary and the attribution. A daily
   // run adds its points, the streak and the time to the next puzzle (no share text or Copy since
-  // item 11); Share copies a link only (SPEC §5, "Share button").
-  import type { Snippet } from "svelte";
+  // item 11); Share copies a link only (SPEC §5, "Share button"). The device's first finished
+  // run adds the line saying where progress is kept, and brings a closed app-browser bar back
+  // (SPEC §5, "Keeping progress").
+  import { type Snippet, onMount } from "svelte";
   import { timeUntilNextPuzzleText } from "../../dailyPuzzle/dailyPuzzle.js";
   import type { SessionReaction } from "../../stepSession/sessionReaction.js";
   import { maximumPoints, totalPoints } from "../../stepSession/stepScoring.js";
@@ -17,6 +19,7 @@
   } from "../model/runSummaryView.js";
   import { siteRouteHash } from "../model/siteRoutes.js";
   import { shareHashOf } from "../model/shareLink.js";
+  import { FIRST_FINISHED_VIEW_EVENT, PROGRESS_LINE_TEXT } from "../model/keepingProgressView.js";
 
   const {
     reaction,
@@ -45,6 +48,11 @@
   const modeLabel = $derived(
     daily === null ? "Practice" : `Daily puzzle #${String(daily.puzzleNumber)}`,
   );
+  onMount(() => {
+    if (extras?.isFirstFinishedRun === true) {
+      window.dispatchEvent(new Event(FIRST_FINISHED_VIEW_EVENT));
+    }
+  });
   const pointsText = $derived(
     `${String(totalPoints(stepResults))} / ${String(maximumPoints(stepResults))} points`,
   );
@@ -71,6 +79,14 @@
       Mastery {extras.masteryBefore === null
         ? ""
         : `${String(extras.masteryBefore)}% → `}{extras.masteryAfter}%
+    </p>
+  {/if}
+  {#if extras?.isFirstFinishedRun === true}
+    <p class="small mt">{PROGRESS_LINE_TEXT}</p>
+  {/if}
+  {#if extras?.offersHowToTap === true}
+    <p class="small muted">
+      <a href={siteRouteHash({ routeName: "startTutorial" })}>New here? How to tap</a>
     </p>
   {/if}
   <div class="row mt">{@render actions()}<ShareButton {shareHash} /></div>

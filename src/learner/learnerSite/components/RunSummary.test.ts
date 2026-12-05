@@ -64,3 +64,49 @@ test("the finished view's Share copies the reaction's link; a daily's, the daily
   await fireEvent.click(screen.getByRole("button", { name: "Share" }));
   expect(writeText).toHaveBeenLastCalledWith(expect.stringMatching(/#\/daily$/));
 });
+
+test("the first finished run: the progress line, and the app-browser bar told", () => {
+  const told = vi.fn();
+  window.addEventListener("arrowpush:first-finished-view", told);
+  const extras = {
+    watchOutRows: [],
+    relatedCards: [],
+    masteryBefore: null,
+    masteryAfter: 100,
+    isFirstFinishedRun: true,
+    offersHowToTap: true,
+  };
+  render(RunSummary, {
+    props: {
+      reaction: exampleSessionReaction("sn2-hydroxide-bromomethane"),
+      stepResults: [stepOf("firstTry")],
+      daily: null,
+      extras,
+      actions: NO_ACTIONS,
+    },
+  });
+  expect(screen.getByText(/Your progress is saved in this browser on this device/)).toBeTruthy();
+  expect(told).toHaveBeenCalledTimes(1);
+  expect(screen.getByRole("link", { name: "New here? How to tap" })).toBeTruthy();
+  window.removeEventListener("arrowpush:first-finished-view", told);
+});
+
+test("later runs have no progress line", () => {
+  render(RunSummary, {
+    props: {
+      reaction: exampleSessionReaction("sn2-hydroxide-bromomethane"),
+      stepResults: [stepOf("firstTry")],
+      daily: null,
+      extras: {
+        watchOutRows: [],
+        relatedCards: [],
+        masteryBefore: 100,
+        masteryAfter: 100,
+        isFirstFinishedRun: false,
+        offersHowToTap: false,
+      },
+      actions: NO_ACTIONS,
+    },
+  });
+  expect(screen.queryByText(/Your progress is saved/)).toBeNull();
+});

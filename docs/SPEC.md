@@ -555,7 +555,8 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
   show a first-time learner how to tap, then point them to a deck for their level.
   - **Opens by itself** on a device with **no finished run** that has not seen it yet, **landing on Home** (owner,
     2026-12-05: not on a link to another page such as `#/daily` or a deck link), except on arrival through a
-    shared link (the learner plays what was sent; its first finished view has a quiet "New here? How to tap" link).
+    shared link (the learner plays what was sent). A learner's first finished run without the tutorial seen (a shared
+    link, or a link to another page) has a quiet "New here? How to tap" link on its finished view.
     Progress stores one flag, `startHereShown`, set the first time the tutorial opens (finished or skipped), so it
     never opens by itself again; exported and imported; the weekly ping is unchanged.
   - **Tutorial**: `hydroxide-and-hydronium` on the real step screen with a guidance layer. Arrow 1 is guided (a

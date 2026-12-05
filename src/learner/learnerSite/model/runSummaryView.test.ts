@@ -10,7 +10,12 @@ import {
 } from "../../stepSession/stepSession.js";
 import { exampleSessionReaction } from "../../../testSupport/exampleSessions.js";
 import { readCatalogue } from "../../../core/catalogue/catalogueReading.js";
-import { emptyProgress, runRecordOf, withRun } from "../../learnerProgress/learnerProgress.js";
+import {
+  emptyProgress,
+  runRecordOf,
+  withRun,
+  withStartHereShown,
+} from "../../learnerProgress/learnerProgress.js";
 import { isRecord, readFixtureJson } from "../../../testSupport/fixtureFiles.js";
 import { attributionText, finishedViewExtras, summarySteps } from "./runSummaryView.js";
 
@@ -68,4 +73,27 @@ test("the finished view's extras: watch out for, related reactions, mastery chan
   expect(extras.masteryBefore).toBe(0);
   expect(extras.masteryAfter).toBe(67);
   expect(finishedViewExtras(catalogue, reaction, emptyProgress(), after).masteryBefore).toBeNull();
+});
+
+test("the first finished run offers How to tap unless the tutorial was seen (SPEC §5)", () => {
+  const cases = readFixtureJson("catalogue/catalogue_reading_cases.json");
+  const catalogue = readCatalogue(isRecord(cases) ? cases["catalogue"] : undefined);
+  const reaction = exampleSessionReaction("sn2-hydroxide-bromomethane");
+  const run = runRecordOf(startStepSession(reaction), "2026-12-01T09:00:00Z");
+  const extrasFrom = (
+    before: ReturnType<typeof emptyProgress>,
+  ): ReturnType<typeof finishedViewExtras> =>
+    finishedViewExtras(catalogue, reaction, before, withRun(before, run));
+  expect(extrasFrom(emptyProgress())).toMatchObject({
+    isFirstFinishedRun: true,
+    offersHowToTap: true,
+  });
+  expect(extrasFrom(withStartHereShown(emptyProgress()))).toMatchObject({
+    isFirstFinishedRun: true,
+    offersHowToTap: false,
+  });
+  expect(extrasFrom(withRun(emptyProgress(), run))).toMatchObject({
+    isFirstFinishedRun: false,
+    offersHowToTap: false,
+  });
 });

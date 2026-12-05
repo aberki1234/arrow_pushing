@@ -117,7 +117,13 @@ What each subfolder holds:
 - **Start here** (SPEC §5, "Start here"): the content file's schema and types in `core/startHereFiles/`, checked
   against the reactions, starter decks and tracks and copied by `catalogueBuilding/assembly/startHereCompiling.ts`;
   the tutorial's guidance (expected taps, refusals, rings, the coach's text) in `learner/startHere/`; the
-  `startHereShown` flag in `learner/learnerProgress/`.
+  `startHereShown` flag in `learner/learnerProgress/`; the pages `learnerSite/pages/StartTutorialPage.svelte` and
+  `StartLevelPage.svelte`; the coach on `workspaces/StepPlay.svelte`.
+
+- **Keeping progress** (SPEC §5, "Keeping progress"): the browser's kind in `learnerSite/model/browserKind.ts`, the
+  notices' words and the bar's rules in `model/keepingProgressView.ts`, the bar in `components/AppBrowserBar.svelte`,
+  the progress line on `components/RunSummary.svelte` (the first finished run, from `runSummaryView.ts`), and
+  `navigator.storage.persist()` in `io/storageKeeping.ts`, called by `model/learnerRun.ts` after the first run.
 
 - `coordinateSeeding.ts` (laying out a state's 2D coordinates with RDKit.js) lives in `tooling/chemistryToolkit/`:
   both the linter's `seed-coordinates` command and `reactionEditing` use it, so it must sit below both.

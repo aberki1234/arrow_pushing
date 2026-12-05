@@ -92,6 +92,11 @@
       this browser.
     </p>
     <p>
+      The site reads your browser's name on your device, to tell you when you are in an app's own
+      browser (where progress stays apart from your usual browser) and, in Chrome and browsers like
+      it, to ask the browser to keep your progress. It sends nothing about it.
+    </p>
+    <p>
       To count how many learners come back week to week, the site sends one anonymous message once a
       week, on your first check that week. It holds only four things: the week (in UTC), whether you
       also played the week before, the week you first played, and whether you first came through a

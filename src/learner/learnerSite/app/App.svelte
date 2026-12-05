@@ -20,6 +20,7 @@
   import StepScreen from "../workspaces/StepScreen.svelte";
   import TrackPage from "../pages/TrackPage.svelte";
   import AboutPage from "../pages/AboutPage.svelte";
+  import AppBrowserBar from "../components/AppBrowserBar.svelte";
   import StartLevelPage from "../pages/StartLevelPage.svelte";
   import StartTutorialPage from "../pages/StartTutorialPage.svelte";
   import { aboutLink, navigationTabs, type NavigationTabName } from "../model/siteNavigation.js";
@@ -53,6 +54,7 @@
   });
 </script>
 
+<AppBrowserBar />
 <SiteHeader {tabs} about={aboutLink("")} {currentTab} brandHref="#/" />
 <main class="wrap">
   <!-- About needs no catalogue: the source code is offered even if the reactions fail to load. -->
