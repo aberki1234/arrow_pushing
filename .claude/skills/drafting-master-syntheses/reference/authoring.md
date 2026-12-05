@@ -29,7 +29,8 @@ drafts in `content/drafts/master/periplanone-b/`, with their generator scripts i
   names atoms by number (C14), so a number may follow a role in brackets in hint 3.
 - **`hintTiers`**: three, each more specific. 1: the question to ask yourself (which electrophile,
   why). 2: the atoms involved, by role, and how many arrows. 3: every arrow, by role, numbers in
-  brackets.
+  brackets: "from the lone pair on the ylide carbon (C50) to the ketone carbon (C1)", never bare
+  "from C50 to C1".
 - **`misconceptions`**: on the state where the wrong first arrow would be drawn. Each needs an
   `arrowPattern` a learner would really draw (direct SN2 instead of SN2′, 1,2- instead of 1,4-, the
   methyl moving straight from a cuprate), a tag, a severity, and feedback that says what that arrow
