@@ -8,7 +8,8 @@
  *   - Y must be able to take a bond (canTakeBond): electron-poor, positively charged (P⁺ of an
  *     ylide), with a π bond to give up, a radical, an H on O, N, S or a halogen (passed across)
  *     or a hydride on B, Al, Si or Sn (passed across: hydroboration drawn from the π bond),
- *     or bonded to a leaving group (O, S, a halogen, or N⁺≡N leaving as N₂). So a methyl carbon
+ *     or bonded to a leaving group (O, S, a halogen, or N⁺≡N leaving as N₂) or to a d-block metal
+ *     (its M–C bond breaking in a reductive elimination). So a methyl carbon
  *     or water's oxygen is never offered.
  *   - Y in another molecule: kept.
  *   - Y two bonds from B: kept as a 1,2-shift (Y bonded to A, B moving across) onto an
@@ -16,6 +17,8 @@
  *     in this set), or bonded by a single bond to a leaving group: O, S or a halogen, or an N⁺≡N
  *     that leaves as N₂; or as a three-membered ring closing onto a Y bonded by a single bond to a
  *     leaving group outside the ring (the epoxide of a peroxide enolate, Darzens, Favorskii).
+ *   - Y two bonds from B through a d-block metal A (B and Y both bonded to it): kept, the
+ *     reductive elimination of B–Y (docs/transition-metals.md).
  *   - Y three bonds away (a four-membered ring): left out. Four or more: kept (a ring closure).
  *   - Nothing from a hydrogen a drawn arrow is already bonding to something else (a base taking
  *     it), and no bond a drawn arrow already forms. None of this depends on the order the arrows
@@ -29,19 +32,17 @@ import type {
   ElectronLocus,
 } from "../../core/arrowNotation/curvedArrowNotation.js";
 import {
+  ELEMENT_TO_VALENCE_ELECTRONS as VALENCE_ELECTRONS,
   type StateGraph,
   bondKey,
   bondKeyMapNumbers,
   bondedNeighbours,
+  isDBlockMetal,
 } from "../../core/stateGraphs/stateGraph.js";
 
 /** Atoms short of an octet here are electron-poor (a carbocation, a Lewis acid). */
 const OCTET_ELEMENTS = new Set(["B", "Al", "C", "N", "O"]);
-/** Valence electrons of the neutral atom, for formal charges. */
-const VALENCE_ELECTRONS: ReadonlyMap<string, number> = new Map([
-  ["H", 1], ["B", 3], ["C", 4], ["N", 5], ["O", 6], ["F", 7], ["Al", 3], ["Si", 4], ["P", 5],
-  ["S", 6], ["Cl", 7], ["Zn", 2], ["Se", 6], ["Br", 7], ["Sn", 4], ["I", 7], ["Ce", 3], ["Hg", 2],
-]); // prettier-ignore
+
 /** An H bonded to one of these can be passed across to a new bond. */
 const PROTON_DONOR_ELEMENTS = new Set(["N", "O", "S", "F", "Cl", "Br", "I"]);
 /** An H bonded to one of these is a hydride that can be passed across (borane, an alane). */
@@ -166,7 +167,8 @@ function canTakeBond(
     neighboursOf(graph, mapNumber).some(
       (neighbour) =>
         LEAVING_GROUP_ELEMENTS.has(elementOf(graph, neighbour)) ||
-        leavesAsDinitrogen(graph, neighbour),
+        leavesAsDinitrogen(graph, neighbour) ||
+        isDBlockMetal(elementOf(graph, neighbour)),
     )
   );
 }
@@ -234,8 +236,10 @@ function isOffered(
         distancesFromFormer.get(neighbour) !== 1 &&
         isSingleBondToLeavingGroup(graph, target, neighbour),
     );
+    // Reductive elimination: two atoms bonded to one d-block metal bond to each other.
+    const isReductiveElimination = isShiftOfFormer && isDBlockMetal(elementOf(graph, other));
     return isShiftOfFormer
-      ? isElectronPoor(graph, target, drawnArrows) || losesLeavingGroup
+      ? isReductiveElimination || isElectronPoor(graph, target, drawnArrows) || losesLeavingGroup
       : losesLeavingGroup;
   }
   return distance >= SMALLEST_RING_CLOSURE_DISTANCE;

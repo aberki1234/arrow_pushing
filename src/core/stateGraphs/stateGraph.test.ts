@@ -3,12 +3,16 @@
  * not depend on SMILES reading. Expected values are counted from Lewis structures.
  */
 import { expect, test } from "vitest";
+import { stateGraphFromMappedSmiles } from "./mappedSmilesReading.js";
 import {
   bondKey,
   bondKeyMapNumbers,
   bondOrderSum,
   formalCharge,
   lonePairCount,
+  dElectronCount,
+  isDBlockMetal,
+  oxidationState,
   maximumValenceShellElectrons,
   type StateAtom,
   type StateGraph,
@@ -90,6 +94,31 @@ test("zinc, selenium, tin, mercury and cerium have an expanded shell", () => {
   for (const element of ["Zn", "Se", "Sn", "Hg", "Ce"]) {
     expect(maximumValenceShellElectrons(element)).toBe(12);
   }
+});
+
+test("a d-block metal (copper, chromium) has an 18-electron shell", () => {
+  // docs/transition-metals.md: the d electrons count in the valence shell.
+  for (const element of ["Cu", "Cr"]) {
+    expect(isDBlockMetal(element)).toBe(true);
+    expect(maximumValenceShellElectrons(element)).toBe(18);
+  }
+  // Zn and Hg keep their d10 core until item 14.
+  expect(isDBlockMetal("Zn")).toBe(false);
+  expect(isDBlockMetal("C")).toBe(false);
+});
+
+test("a d-block metal's oxidation state is its group number minus its d electrons", () => {
+  const cuprate = stateGraphFromMappedSmiles("[CH3:1][Cu-:2][CH3:3]");
+  expect(dElectronCount(onlyAtom(cuprate, 2))).toBe(10);
+  expect(oxidationState(onlyAtom(cuprate, 2))).toBe(1);
+  const copperThree = stateGraphFromMappedSmiles("[CH3:1][Cu:2]([CH3:3])[CH3:4]");
+  expect(oxidationState(onlyAtom(copperThree, 2))).toBe(3);
+  const chromiumTrioxide = stateGraphFromMappedSmiles("[O:1]=[Cr:2](=[O:3])=[O:4]");
+  expect(dElectronCount(onlyAtom(chromiumTrioxide, 2))).toBe(0);
+  expect(oxidationState(onlyAtom(chromiumTrioxide, 2))).toBe(6);
+  // Only d-block metals have one.
+  expect(dElectronCount(onlyAtom(cuprate, 1))).toBeNull();
+  expect(oxidationState(onlyAtom(cuprate, 1))).toBeNull();
 });
 
 test("stateGraphToJson sorts atoms and bonds", () => {

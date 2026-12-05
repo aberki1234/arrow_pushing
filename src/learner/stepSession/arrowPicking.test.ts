@@ -214,6 +214,36 @@ describe("a three-membered ring closure from a bond source", () => {
   });
 });
 
+describe("a d-block metal (docs/transition-metals.md)", () => {
+  const cuprateAndAcetate = stateGraphFromMappedSmiles(
+    "[CH3:1][Cu-:2][CH3:3].[CH3:5][CH:6]=[CH:7][CH2:8][O:9][C:10](=[O:11])[CH3:12]",
+  );
+  const copperThree = stateGraphFromMappedSmiles(
+    "[CH3:1][Cu:2]([CH3:3])[CH:6]([CH3:5])[CH:7]=[CH2:8]",
+  );
+  const newBonds = (sourceBond: [number, number], drawn: string[] = []): string[] => {
+    const drawnArrows = drawn.map(parseCurvedArrow);
+    const source = sourceOf(
+      tapToSourceLocus(copperThree, bond(...sourceBond), drawnArrows, "pair"),
+    );
+    return newBondDestinations(copperThree, source, drawnArrows).map(formatElectronLocus);
+  };
+
+  test("a tap on the metal starts an arrow from its d electrons", () => {
+    const source = sourceOf(tapToSourceLocus(cuprateAndAcetate, atom(2), [], "pair"));
+    expect(formatElectronLocus(source)).toBe("lp Cu2");
+    // Oxidative addition: the d electrons form a bond to the alkene's far carbon.
+    expect(destinationText(tapToDestinationLocus(cuprateAndAcetate, source, atom(6), "pair"))).toBe(
+      "σ Cu2-C6",
+    );
+  });
+
+  test("reductive elimination: two carbons on the metal can bond, in either order", () => {
+    expect(newBonds([1, 2])).toContain("σ C1-C6");
+    expect(newBonds([1, 2], ["σ Cu2-C6 -> lp Cu2"])).toContain("σ C1-C6");
+  });
+});
+
 describe("possible new bonds, whatever the order", () => {
   const newBonds = (
     graph: ReturnType<typeof stateGraphFromMappedSmiles>,

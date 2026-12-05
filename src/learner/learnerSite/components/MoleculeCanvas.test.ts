@@ -8,7 +8,8 @@
  */
 import { fireEvent, render, screen } from "@testing-library/svelte";
 import { expect, test } from "vitest";
-import type { PickTarget } from "../../../drawing/moleculeDrawing/state/stateDrawing.js";
+import { type PickTarget, drawState } from "../../../drawing/moleculeDrawing/state/stateDrawing.js";
+import { stateGraphFromMappedSmiles } from "../../../core/stateGraphs/mappedSmilesReading.js";
 import type { TappedPlace } from "../../stepSession/arrowPicking.js";
 import {
   checkArrows,
@@ -98,4 +99,22 @@ test("a click on a destination finishes the arrow and never also starts the next
   const h4 = screen.getByRole("button", { name: "H4" });
   await fireEvent.click(h4);
   expect(picked).toEqual(["atom:4"]);
+});
+
+test("a d-block metal shows its d count in a chip in place of dots", () => {
+  const graph = stateGraphFromMappedSmiles("[CH3:1][Cu-:2][CH3:3]");
+  const coordinates = { "1": [-1.5, 0], "2": [0, 0], "3": [1.5, 0] };
+  render(MoleculeCanvas, {
+    props: {
+      drawing: drawState(graph, { mapNumberToCoordinates: coordinates }, 40),
+      arrows: [],
+      interactive: false,
+      selectedTargetId: null,
+      destinations: null,
+      onPick: () => undefined,
+    },
+  });
+  expect(screen.getByText("d¹⁰")).toBeTruthy();
+  // The oxidation state is not written again beside the metal (the owner, 2026-12-05).
+  expect(screen.queryByText("Cu(I)")).toBeNull();
 });

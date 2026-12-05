@@ -113,6 +113,31 @@ test("an unpaired electron is one dot and its own target", () => {
   expect(drawing.electronDots.filter((dot) => dot.mapNumber === 1)).toHaveLength(4);
 });
 
+test("a d-block metal's d electrons are one labelled target, not dots", () => {
+  const graph = stateGraphFromMappedSmiles("[CH3:1][Cu-:2][CH3:3]");
+  const coordinates = { "1": [-1.5, 0], "2": [0, 0], "3": [1.5, 0] };
+  const drawing = drawState(graph, { mapNumberToCoordinates: coordinates }, 40);
+  const copperItems = drawing.electronDots.filter((dot) => dot.mapNumber === 2);
+  expect(copperItems).toHaveLength(1);
+  expect(copperItems[0]?.dotPoints).toEqual([]);
+  // A chip: two dots and the d count, so it reads as electrons to tap.
+  expect(copperItems[0]?.label).toBe("d¹⁰");
+  expect(targetIdsOfKind(drawing, "lonePair")).toEqual(["lonePair:2:0"]);
+  const target = drawing.pickTargets.find((candidate) => candidate.pickTargetId === "lonePair:2:0");
+  expect(target?.accessibleName).toBe("d electrons on Cu2, copper(I), d10");
+  // Bigger than a lone pair's target: it is the only way into the metal's electrons.
+  expect(target?.radius).toBeGreaterThan(
+    drawing.pickTargets.find((candidate) => candidate.targetKind === "atom")?.radius ?? 0,
+  );
+});
+
+test("a d0 metal has no d electrons to draw or tap (no lone pairs, no dots)", () => {
+  const graph = stateGraphFromMappedSmiles("[O:1]=[Cr:2](=[O:3])=[O:4]");
+  const coordinates = { "1": [-1.5, 0], "2": [0, 0], "3": [1.5, 0], "4": [0, 1.5] };
+  const drawing = drawState(graph, { mapNumberToCoordinates: coordinates }, 40);
+  expect(drawing.electronDots.filter((dot) => dot.mapNumber === 2)).toEqual([]);
+});
+
 test("a carbanion's lone pair is drawn", () => {
   const drawing = drawExample("wittig-methylenation-cyclohexanone", "reactants");
   expect(targetIdsOfKind(drawing, "lonePair").filter((id) => id.startsWith("lonePair:2:"))).toEqual(

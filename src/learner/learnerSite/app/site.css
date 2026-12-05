@@ -522,6 +522,20 @@ svg.mol {
 .lpd {
   fill: var(--mol);
 }
+/* A d-block metal's d electrons: a chip of two dots and the d count, tapped like a lone pair. */
+.dchip rect {
+  fill: var(--halo);
+  stroke: var(--mol);
+  stroke-width: 1.4;
+}
+.dlbl {
+  font:
+    700 18px ui-sans-serif,
+    system-ui,
+    sans-serif;
+  fill: var(--mol);
+  dominant-baseline: central;
+}
 .faded {
   opacity: 0.35;
 }

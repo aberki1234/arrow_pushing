@@ -2,6 +2,7 @@
  * Plain words for a curved arrow in the learner's arrow list and in screen-reader messages,
  * e.g. "lone pair on O1 → new bond O1–C2", "π bond C3=C5 → new bond C3–C9".
  */
+import { isDBlockMetal } from "../../core/stateGraphs/stateGraph.js";
 import type { CurvedArrow, ElectronLocus } from "../../core/arrowNotation/curvedArrowNotation.js";
 import type { FormingAtomChoice } from "./arrowPicking.js";
 
@@ -24,6 +25,12 @@ export function formingAtomChoicePrompt(formingAtomChoice: FormingAtomChoice): s
   );
 }
 
+/** "lone pair on O1", or "d electrons on Cu8" for a d-block metal (docs/transition-metals.md). */
+function nonbondingName(locus: ElectronLocus, name: string): string {
+  const element = locus.atoms[0].element;
+  return isDBlockMetal(element) ? `d electrons on ${name}` : `lone pair on ${name}`;
+}
+
 function atomNames(locus: ElectronLocus): string[] {
   return locus.atoms.map((atom) => `${atom.element}${String(atom.mapNumber)}`);
 }
@@ -32,7 +39,7 @@ export function describeSourceLocus(source: ElectronLocus): string {
   const [first = "", second = ""] = atomNames(source);
   switch (source.locusKind) {
     case "lonePair":
-      return `lone pair on ${first}`;
+      return nonbondingName(source, first);
     case "unpairedElectron":
       return `unpaired electron on ${first}`;
     case "sigmaBond":
@@ -46,7 +53,7 @@ export function describeDestinationLocus(destination: ElectronLocus): string {
   const [first = "", second = ""] = atomNames(destination);
   switch (destination.locusKind) {
     case "lonePair":
-      return `lone pair on ${first}`;
+      return nonbondingName(destination, first);
     case "unpairedElectron":
       return `unpaired electron on ${first}`;
     case "sigmaBond":

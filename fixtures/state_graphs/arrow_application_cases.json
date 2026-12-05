@@ -52,7 +52,11 @@
     {"caseName": "stereo: E2 drops the marks of the centres that become the double bond",
      "mappedSmiles": "[CH3:1][C@@H:2]([Br:3])[CH:4]([H:6])[CH3:5].[OH-:7]",
      "curvedArrows": ["lp O7 -> σ O7-H6", "σ C4-H6 -> π C2-C4", "σ C2-Br3 -> lp Br3"],
-     "expectedMappedSmiles": "[CH3:1][CH:2]=[CH:4][CH3:5].[Br-:3].[OH:7][H:6]"}
+     "expectedMappedSmiles": "[CH3:1][CH:2]=[CH:4][CH3:5].[Br-:3].[OH:7][H:6]"},
+    {"caseName": "oxidative addition: a cuprate's d electrons attack an allylic acetate's far carbon (SN2', Cu(I) d10 to Cu(III) d8)", "mappedSmiles": "[CH3:1][Cu-:2][CH3:3].[Li+:4].[CH3:5][CH:6]=[CH:7][CH2:8][O:9][C:10](=[O:11])[CH3:12]", "curvedArrows": ["lp Cu2 -> σ Cu2-C6", "π C6-C7 -> π C7-C8", "σ C8-O9 -> lp O9"], "expectedMappedSmiles": "[CH3:1][Cu:2]([CH3:3])[CH:6]([CH3:5])[CH:7]=[CH2:8].[Li+:4].[O-:9][C:10](=[O:11])[CH3:12]"},
+    {"caseName": "reductive elimination: two Cu–C bonds become a C–C bond (Cu(III) d8 to Cu(I) d10)", "mappedSmiles": "[CH3:1][Cu:2]([CH3:3])[CH:6]([CH3:5])[CH:7]=[CH2:8]", "curvedArrows": ["σ Cu2-C1 -> σ C1-C6", "σ Cu2-C6 -> lp Cu2"], "expectedMappedSmiles": "[CH3:1][CH:6]([CH3:5])[CH:7]=[CH2:8].[CH3:3][Cu:2]"},
+    {"caseName": "an alcohol adds to chromium trioxide (the chromate ester's first step, Cr(VI) d0 kept)", "mappedSmiles": "[CH3:1][CH:2]([CH3:3])[OH:4].[O:5]=[Cr:6](=[O:7])=[O:8]", "curvedArrows": ["lp O4 -> σ O4-Cr6", "π Cr6-O7 -> lp O7"], "expectedMappedSmiles": "[CH3:1][CH:2]([CH3:3])[OH+:4][Cr:6](=[O:5])(=[O:8])[O-:7]"},
+    {"caseName": "a chromate ester's elimination: the O–Cr bond goes to chromium (Cr(VI) d0 to Cr(IV) d2)", "mappedSmiles": "[CH3:1][C:2]([CH3:3])([H:9])[O:4][Cr:6](=[O:5])(=[O:8])[OH:7].[NH3:10]", "curvedArrows": ["lp N10 -> σ N10-H9", "σ C2-H9 -> π C2-O4", "σ O4-Cr6 -> lp Cr6"], "expectedMappedSmiles": "[CH3:1][C:2]([CH3:3])=[O:4].[O:5]=[Cr-:6](=[O:8])[OH:7].[H:9][NH3+:10]"}
   ],
   "invalidCases": [
     {"caseName": "map number not in the state", "mappedSmiles": "[OH-:1].[CH3:2][Br:3].[Na+:4]",
@@ -84,6 +88,7 @@
     {"caseName": "carbon would have ten electrons", "mappedSmiles": "[OH-:1].[CH3:2][Br:3].[Na+:4]",
      "curvedArrows": ["lp O1 -> σ O1-C2"], "expectedRuleId": "octet-exceeded"},
     {"caseName": "hydrogen would have two bonds", "mappedSmiles": "[H:2][O-:1].[H:4][CH2:3][CH:5]=[O:6]",
-     "curvedArrows": ["lp O1 -> σ O1-H4"], "expectedRuleId": "octet-exceeded"}
+     "curvedArrows": ["lp O1 -> σ O1-H4"], "expectedRuleId": "octet-exceeded"},
+    {"caseName": "a d-block metal would have more than eighteen electrons (d10 with four bonds is 18)", "mappedSmiles": "[CH3:1][Cu-3:2]([CH3:3])([CH3:4])[CH3:6].[CH3:7][Br:5]", "curvedArrows": ["lp Br5 -> σ Br5-Cu2"], "expectedRuleId": "octet-exceeded"}
   ]
 }

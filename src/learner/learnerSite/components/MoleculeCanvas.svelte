@@ -263,6 +263,16 @@
       {#each dot.dotPoints as dotPoint, position (position)}
         <circle class="lpd" cx={dotPoint.x} cy={dotPoint.y} r={DOT_RADIUS} />
       {/each}
+      {#if dot.label !== undefined}
+        <g class="dchip">
+          <rect x={dot.center.x - 27} y={dot.center.y - 14} width="54" height="28" rx="14" />
+          <circle class="lpd" cx={dot.center.x - 15} cy={dot.center.y - 4.5} r={DOT_RADIUS * 1.4} />
+          <circle class="lpd" cx={dot.center.x - 15} cy={dot.center.y + 4.5} r={DOT_RADIUS * 1.4} />
+          <text class="dlbl" x={dot.center.x + 6} y={dot.center.y} text-anchor="middle">
+            {dot.label}
+          </text>
+        </g>
+      {/if}
     {/each}
 
     {#each drawing.annotations as annotation, position (position)}

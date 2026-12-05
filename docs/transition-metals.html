@@ -17,11 +17,17 @@ code{background:#efece4;padding:0 3px;border-radius:3px} .li{margin:6px 0 6px 18
 <p class='li'>- No π-complexes (η² binding), hapticity, ligand exchange counting or 16/18-electron cycle rules yet: those are item 14&#x27;s.</p>
 <h2>What changes</h2>
 <p class='li'>1. <code>core/stateGraphs</code>: Cu and Cr in the element tables (valence 11 and 6, period 4) with a d-block flag; the shell limit 18 for d-block atoms; the strict reader accepts them.</p>
-<p class='li'>2. <code>drawing/moleculeDrawing</code>: a metal&#x27;s nonbonding electrons drawn as a &quot;dⁿ&quot; label beside the symbol, not as dots; the oxidation state shown beside it on the step screen.</p>
+<p class='li'>2. <code>drawing/moleculeDrawing</code>: a metal&#x27;s nonbonding electrons drawn as one “dⁿ” chip beside the symbol, not as dots (the oxidation state not drawn: see “As built”).</p>
 <p class='li'>3. Picking: a tap on a d-block atom starts an arrow from its d electrons (as a lone pair does).</p>
 <p class='li'>4. <code>tooling/reactionLinting</code>, <code>chemistryToolkit</code>: RDKit accepts Cu and Cr; the state atom checks use the new limit.</p>
 <p class='li'>5. Tests first throughout (strict TDD), with fixture cases for Me2CuLi + an allylic acetate and for CrO3·2py.</p>
 <h2>Open questions (to settle while building)</h2>
 <p class='li'>- How the oxidation state reads for mixed ligands (pyridine, acetate) beyond these two reactions.</p>
-<p class='li'>- Whether to show Li⁺ as the cuprate&#x27;s counter-ion (as K⁺ is shown in the oxy-Cope).</p>
+<h2>As built</h2>
+<p class='li'>- <b>Built 2026-12-05.</b> Cu and Cr are in the element tables with a d-block flag and an 18-electron shell (<code>stateGraph.ts</code>); RDKit agrees with the strict reader on Me<sub>2</sub>CuLi, the Cu(III) allyl, CrO<sub>3</sub> and the Cr(IV) anion. The arrows above apply (fixture cases in <code>arrow_application_cases.json</code>).</p>
+<p class='li'>- <b>Oxidation state as built:</b> the group number minus dⁿ (<code>oxidationState</code>). For these complexes it is the rule above: a σ bond to C, H, O or N counts +1, a double bond to O +2, and pyridine bonded as N⁺–Cr⁻ counts 0.</p>
+<p class='li'>- <b>The d electrons on screen (owner, 2026-12-05):</b> one rounded <b>chip</b> beside the metal holding two dots and the count (“d¹⁰”), tapped like a lone pair, with a larger target than a lone pair. A tap on the metal itself also starts an arrow from its d electrons. The oxidation state is <b>not drawn</b> beside the metal (a second “Cu(I)” beside “Cu” read as a duplicate); it is in the chip’s screen-reader name and in the step explanations. A d⁰ metal (CrO<sub>3</sub>) has no chip and no target, as an atom with no lone pairs has no dots. Arrow descriptions say “d electrons on Cu8”, not “lone pair”.</p>
+<p class='li'>- <b>Picking:</b> a new bond between two atoms bonded to one d-block metal is offered (reductive elimination), and an atom bonded to a d-block metal can take a bond (its M–C bond breaking).</p>
+<p class='li'>- <b>Teaching (owner, 2026-12-05):</b> learners do not expect the metal itself to attack, so the first step that uses a metal's d electrons says so in its prompt (“copper itself attacks: tap its d¹⁰ chip”), and passing a methyl straight to carbon gets feedback that copper bonds first.</p>
+<p class='li'>- <b>Li⁺:</b> shown as the cuprate's counter-ion, as K⁺ is in the oxy-Cope.</p>
 </body></html>
