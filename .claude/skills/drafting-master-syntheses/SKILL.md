@@ -151,6 +151,11 @@ With the owner's go-ahead, push the files as drafts:
 Drafts render in Create only if Create runs the code the files need (a new element or picking
 rule needs a deploy first).
 
+To fix a reaction that is already published, set `reactionVersion` to n+1 and
+`previousReactionVersion` to n, check the published version is the one you drafted (`pull-draft
+--folder <scratch>` and compare), move the folder's `.draft-sync.json` aside, and push: the push
+opens version n+1 as a draft for the owner to publish.
+
 ## Going live
 
 After the owner has reviewed and **published every step's reaction in Create** (an access token
