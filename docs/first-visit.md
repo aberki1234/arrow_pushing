@@ -1,12 +1,26 @@
 # Guided first session and keeping progress (pipeline items 1 and 19): plan
 
-> **Status: agreed 2026-12-05 after the mockup** (`mockups/start-here/`); written into SPEC §5 ("Start here",
-> "Keeping progress"). Building. Both items are agreed in outline (SPEC §5, "Guided first session" and "Keeping
+> **Status: agreed 2026-12-05 after the mockup, then simplified the same day** (see "Revised" below); written into
+> SPEC §5 ("Start here", "Keeping progress"). Building. Both items are agreed in outline (SPEC §5, "Guided first session" and "Keeping
 > progress"); the owner's answers are in §8 and the sections below are written to them. Human copy:
 > `docs/first-visit.html`. Where this page and the spec differ, the spec wins.
 
 Both items serve one milestone (pipeline M1, "Keep the learners who arrive"): a first visit that ends with a sense of
 progress, and progress that is still there when the learner comes back. Measured by cohort week 1 (see §7).
+
+## Revised 2026-12-05, after the mockup (the spec wins over §1–§3 below)
+
+The owner simplified Start here after trying the mockup; SPEC §5 "Start here" has the result:
+
+- **No level reactions.** Start here only shows how to tap and then points to a deck: tutorial → level → My decks
+  with the suggested starter deck marked (and a line to the level's track in Learn). No end page.
+- **The tutorial opens by itself** on a device with no finished run that has not seen it, not on arrival through a
+  shared link. Progress stores one flag, `startHereShown`, so it opens by itself only once (this replaces "nothing
+  stored").
+- **Large Skip buttons**: "Skip tutorial" at the bottom of the tutorial and "Skip to the main site" on the level
+  choice both go straight to Home.
+- **Afterwards** Home is as before, with a quiet "New here? How to tap" link (also on Learn and Practice).
+- `content/startHere.json` holds the tutorial reaction and, per level, only the suggested starter deck and track.
 
 ## 1. Start here: what it adds (item 1)
 

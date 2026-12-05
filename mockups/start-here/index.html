@@ -100,7 +100,7 @@ const BONDS = { b1:["h1","o1"], bA:["ha","o2"], bB:["o2","hb"], bC:["o2","hc"] }
 const ARROW1 = "M138,104 C160,52 200,52 220,95";
 const ARROW2 = "M257,125 C258,168 292,170 292,138";
 
-const s = { screen:"home", inApp:false, barClosed:false, barBackShown:false, firstFinish:true,
+const s = { screen:"tutorial", played:false, inApp:false, barClosed:false, barBackShown:false, firstFinish:true,
   phase:"a1src", sel:null, arrows:[], msg:null, oops:false, late:false, timer:null, checked:false,
   level:null, idx:0, results:[], copied:false };
 const app = document.getElementById("app");
@@ -118,21 +118,14 @@ function appBar(){
 const keepLine = `<p class="keep">Your progress is saved in this browser on this device. Bookmark arrowpushing.com to come back to it.</p>`;
 
 function home(){
-  if (s.played) return `${mark()}${appBar()}
-  <section class="card"><h1>Mechanisms, one arrow at a time</h1>
-  <p><b>Push the electrons. Get told why.</b> Draw curved arrows on real mechanisms. The arrows are checked, not just the product.</p>
-  <div class="row"><button class="btn primary" data-act="nope">▶ Today's puzzle</button><button class="btn" data-act="nope">Practice mode</button></div></section>
-  <section class="card ghost" aria-hidden="true"><h2>Continue practising</h2><p class="small muted">Wittig reaction · ●●●</p></section>
-  <p class="small">New here? <button class="link" data-act="startlater" style="padding:0;min-height:0">Start here</button> <span class="muted">(the quiet link, as on Learn and Practice)</span></p>
-  <p class="small muted" id="nope" hidden>Not in this mockup: only Start here works.</p>`;
   return `${mark()}${appBar()}
   <section class="card"><h1>Mechanisms, one arrow at a time</h1>
   <p><b>Push the electrons. Get told why.</b> Draw curved arrows on real mechanisms. The arrows are checked, not just the product.</p>
-  <div class="row"><button class="btn primary" data-act="start">▶ Start here</button><button class="btn" data-act="nope">Today's puzzle</button></div>
-  <p class="small muted">New here? 4 short reactions · about 5 minutes · first, how to tap</p></section>
+  <div class="row"><button class="btn primary" data-act="nope">▶ Today's puzzle</button><button class="btn" data-act="nope">Practice mode</button></div>
+  <p class="small">New here? <button class="link" data-act="howto" style="padding:0;min-height:0">How to tap</button></p></section>
   <section class="card ghost" aria-hidden="true"><h2>Daily puzzle #9</h2><p class="small muted">Mystery reaction · 3 steps · ●●○</p></section>
   <section class="card ghost" aria-hidden="true"><h2>Learn</h2><p class="small muted">29 tracks, first year to graduate</p></section>
-  <p class="small muted" id="nope" hidden>Not in this mockup: only Start here works.</p>`;
+  <p class="small muted" id="nope" hidden>Not in this mockup: this is the main site as it is today.</p>`;
 }
 
 // ---- the tutorial ----
@@ -174,14 +167,14 @@ function svgFig(){
 function tutorial(){
   const done = s.phase==="done";
   const cls = done ? "coach done" : s.oops ? "coach oops" : "coach";
-  let out = `${mark()}${appBar()}<p class="crumb">Start here · 1 of 4 · How to tap</p>
+  let out = `${mark()}${appBar()}<p class="crumb">Start here · How to tap</p>
   <section class="card"><h2>Hydroxide and hydronium</h2><p class="small muted">NaOH in water · ●○○ · 1 step</p></section>
   <div class="${cls}" role="status" aria-live="polite">${esc(coachText())}</div>${svgFig()}`;
   if (!done){
     out += `<div class="bar"><button class="btn" data-act="undo" ${s.arrows.length?"":"disabled"}>Undo</button><button class="btn" data-act="clear" ${s.arrows.length?"":"disabled"}>Clear</button>
     <button class="btn" data-act="hint">Hint</button><button class="btn primary ${s.phase==="check"?"pulse-btn":""}" data-act="check" ${s.phase==="check"?"":"disabled"}>Check</button></div>
     <p class="small muted">${s.phase==="check"?"Check marks the step. Stuck on a step later? Hint shows you, free in practice.":""}</p>
-    <button class="link" data-act="skiptut">Skip tutorial</button>`;
+    <button class="btn" data-act="skiptut" style="width:100%;justify-content:center;min-height:52px">Skip tutorial: go to the site</button>`;
   } else {
     out += `<section class="card"><div class="row"><span class="tiles"><span class="tile t-ok">✓</span></span><b>First try</b></div>
     <p class="small">The O⁻ lone pair forms a new O–H bond while the old O–H bond breaks back onto its O. One proton moved; nothing else changed.</p>
@@ -210,36 +203,14 @@ function tap(t){
 }
 function arm(){ clearTimeout(s.timer); s.timer = setTimeout(() => { if (s.screen==="tutorial" && (s.phase==="a2src"||s.phase==="a2dst")) { s.late=true; render(); } }, 8000); }
 
-// ---- level choice, stand-in reactions, the end ----
+// ---- level choice and the suggestion ----
 function level(){
   return `${mark()}${appBar()}<p class="crumb">Start here</p><h1>Where are you with organic chemistry?</h1>
+  <p class="muted small">We'll suggest a deck to carry on with. You can pick any other.</p>
   <div class="levels">${Object.entries(LEVELS).map(([k,v])=>`<button class="level" data-lvl="${k}"><b>${esc(v.name)}</b><span class="small muted">${esc(v.sub)}</span></button>`).join("")}
-  <button class="level" data-lvl="starting"><b>Not sure</b><span class="small muted">Start with the first-year reactions</span></button></div>`;
+  <button class="level" data-lvl="starting"><b>Not sure</b><span class="small muted">Start with the first-year deck</span></button></div>
+  <button class="btn" data-act="tosite" style="width:100%;justify-content:center;min-height:52px">Skip to the main site</button>`;
 }
-function play(){
-  const L = LEVELS[s.level], r = L.reactions[s.idx];
-  return `${mark()}${appBar()}<p class="crumb">Start here · ${s.tutSkipped&&s.played ? `${s.idx+1} of 3` : `${s.idx+2} of 4`}</p>
-  <section class="card"><h2>${esc(r[0])}</h2><p class="small muted">${esc(r[1])} · ${dots(r[2])} · ${r[3]} step${r[3]>1?"s":""}</p>
-  <div class="fig" style="display:grid;place-items:center;aspect-ratio:400/160"><p class="muted small" style="padding:12px;text-align:center">The real step screen goes here.<br>In this mockup, pretend you played it:</p></div>
-  <div class="levels"><button class="btn" data-res="ok">✓ Every step first try</button><button class="btn" data-res="mid">~ Needed a retry or a hint</button><button class="btn" data-res="bad">✕ Missed a step</button></div>
-  <button class="link" data-res="skip">Skip this one</button></section>`;
-}
-function tomorrowName(){const d=new Date();d.setDate(d.getDate()+1);return d.toLocaleDateString("en-GB",{weekday:"long"});}
-function untilMidnight(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const mins=Math.round((m-n)/60000);return `${Math.floor(mins/60)} h ${mins%60} min`;}
-function end(){
-  const L = LEVELS[s.level];
-  const rows = [...(s.played&&s.tutSkipped ? [] : [["Hydroxide and hydronium (tutorial)", s.tutSkipped?"skip":"ok"]]), ...L.reactions.map((r,i)=>[r[0], s.results[i]])];
-  const tile = r => r==="ok"?`<span class="tile t-ok">✓</span>`:r==="mid"?`<span class="tile t-mid">~</span>`:r==="bad"?`<span class="tile t-bad">✕</span>`:`<span class="small muted">skipped</span>`;
-  const played = rows.filter(r=>r[1]!=="skip").length, mastered = rows.filter(r=>r[1]==="ok").length, slips = rows.filter(r=>r[1]==="mid"||r[1]==="bad").length;
-  return `${mark()}${appBar()}<p class="crumb">Start here · done</p><h1>You've done Start here</h1>
-  <section class="card"><div class="results">${rows.map(r=>`<div><span>${esc(r[0])}</span>${tile(r[1])}</div>`).join("")}</div>
-  <p class="small muted">${played} reaction${played===1?"":"s"} played · ${mastered} mastered</p>
-  ${slips?`<p><b>${slips} past mistake${slips>1?"s":""}</b> will come back to you <b>tomorrow</b> (${tomorrowName()}) in Review, so you can try ${slips>1?"them":"it"} again.</p>`:`<p>No mistakes: nothing to review yet.</p>`}</section>
-  <section class="card"><p>Where next? We suggest <b>${esc(L.deck)}</b>, a starter deck of ${L.deckN} reactions, or the <b>${esc(L.track)}</b> track. Or pick your own.</p>
-  <button class="btn primary" data-act="todecks">See your suggested deck</button>
-  <p class="small">or <button class="link" data-act="tolearn" style="padding:0;min-height:0">see the suggested track in Learn</button> · a new daily puzzle in ${untilMidnight()}</p>${keepLine}</section>`;
-}
-
 const STARTER = [["Substitution or elimination?","An exam favourite: when a nucleophile substitutes, when a base eliminates, and which way.",8],
   ["Enolates in one week","A course week on enolates, from enolisation to the Robinson annulation.",12],
   ["Named reactions for finals","Twelve named reactions that turn up in final-year exams, mixed.",12],
@@ -254,12 +225,13 @@ const hl = on => on ? ` style="border:2px solid var(--accent);box-shadow:0 0 0 4
 function decks(){
   const L = LEVELS[s.level];
   return `${mark()}${appBar()}<div class="row"><button class="btn" data-act="nope3">All reactions</button><button class="btn primary">My decks</button></div>
+  <div class="coach">Suggested for ${esc(L.name.toLowerCase())}: <b>${esc(L.deck)}</b>. Prefer a guided path? <button class="link" data-act="tolearn" style="padding:0;min-height:0">The ${esc(L.track)} track in Learn →</button></div>
   <h1>My decks</h1><p class="small muted">Your decks: none yet. One is saved here the first time you play a reaction from it.</p>
   <h2>Starter decks</h2>
   ${STARTER.map(d=>`<section class="card"${hl(d[0]===L.deck)}>${d[0]===L.deck?sugg:""}<h2>${esc(d[0])}</h2><p class="small muted">${esc(d[1])} · ${d[2]} reactions</p>
   <div class="row"><button class="btn ${d[0]===L.deck?"primary":""}" data-act="nope3">Open deck</button></div></section>`).join("")}
   <p class="small muted" id="nope3" hidden>Not in this mockup: in the real site this opens the deck.</p>
-  <button class="link" data-act="toend">← Back to the end of Start here</button>`;
+  <button class="link" data-act="tosite">Home</button>`;
 }
 function learn(){
   const L = LEVELS[s.level];
@@ -267,11 +239,11 @@ function learn(){
   ${TRACKS[s.level].map(([g,ts])=>`<h2>${g}</h2>${ts.map(t=>{const on=t.slice(3)===L.track;return `<section class="card"${hl(on)}>${on?sugg:""}<b>${esc(t)}</b>
   <div class="row"><button class="btn ${on?"primary":""}" data-act="nope3">Open track</button></div></section>`;}).join("")}`).join("")}
   <p class="small muted" id="nope3" hidden>Not in this mockup: in the real site this opens the track.</p>
-  <button class="link" data-act="toend">← Back to the end of Start here</button>`;
+  <button class="link" data-act="todecks">← Back to My decks</button>`;
 }
 
 function render(){
-  app.innerHTML = { home, tutorial, level, play, end, decks, learn }[s.screen]();
+  app.innerHTML = { home, tutorial, level, decks, learn }[s.screen]();
   const sg = document.getElementById("suggested");
   if (sg) sg.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
@@ -281,16 +253,15 @@ function resetTut(){ Object.assign(s,{phase:"a1src",sel:null,arrows:[],msg:null,
 app.addEventListener("click", e => {
   const t = e.target.closest("[data-t]"); if (t && s.screen==="tutorial") { tap(t.dataset.t); return; }
   const b = e.target.closest("[data-act],[data-lvl],[data-res]"); if (!b) return;
-  if (b.dataset.lvl){ s.level=b.dataset.lvl; s.idx=0; s.results=[]; go("play"); return; }
-  if (b.dataset.res){ s.results[s.idx]=b.dataset.res==="skip"?"skip":b.dataset.res; if (s.idx<2){s.idx++;go("play");} else go("end"); return; }
+  if (b.dataset.lvl){ s.level=b.dataset.lvl; go("decks"); return; }
   const a = b.dataset.act;
   if (a==="start"){ resetTut(); s.tutSkipped=false; go("tutorial"); }
   else if (a==="todecks") go("decks");
   else if (a==="tolearn") go("learn");
-  else if (a==="toend") go("end");
+  else if (a==="tosite") go("home");
+  else if (a==="howto"){ resetTut(); go("tutorial"); }
   else if (a==="nope"||a==="nope2"||a==="nope3"){ const n=document.getElementById(a); if(n) n.hidden=false; }
-  else if (a==="startlater"){ s.tutSkipped=true; go("level"); }
-  else if (a==="skiptut"){ clearTimeout(s.timer); s.tutSkipped=true; go("level"); }
+  else if (a==="skiptut"){ clearTimeout(s.timer); go("home"); }
   else if (a==="tolevel"){ s.firstFinish=false; go("level"); }
   else if (a==="undo"){ s.arrows.pop(); s.sel=null; s.msg=null; s.oops=false; s.late=false; s.phase=s.arrows.length?"a2src":"a1src"; if(s.arrows.length) arm(); render(); }
   else if (a==="clear"){ resetTut(); render(); }
@@ -305,10 +276,11 @@ app.addEventListener("keydown", e => { const t=e.target.closest("[data-t]"); if 
 const pN=document.getElementById("pNormal"), pA=document.getElementById("pApp");
 function setApp(v){ s.inApp=v; s.barClosed=false; s.barBackShown=false; pN.setAttribute("aria-pressed",String(!v)); pA.setAttribute("aria-pressed",String(v)); render(); }
 const pP=document.getElementById("pPlayed");
-pP.addEventListener("click",()=>{ s.played=!s.played; pP.setAttribute("aria-pressed",String(s.played)); go("home"); });
+pP.addEventListener("click",()=>{ s.played=!s.played; pP.setAttribute("aria-pressed",String(s.played)); restart(); });
 pN.addEventListener("click",()=>setApp(false)); pA.addEventListener("click",()=>setApp(true));
-document.getElementById("pRestart").addEventListener("click",()=>{ resetTut(); Object.assign(s,{firstFinish:true,barClosed:false,barBackShown:false,level:null,idx:0,results:[]}); go("home"); });
-render();
+function restart(){ resetTut(); Object.assign(s,{firstFinish:true,barClosed:false,barBackShown:false,level:null}); go(s.played ? "home" : "tutorial"); }
+document.getElementById("pRestart").addEventListener("click",restart);
+restart();
 }
 </script>
 </body>

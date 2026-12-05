@@ -551,34 +551,31 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
   - **No Home card** for decks (owner, 2026-11-30: Home is busy enough).
   - **Later:** Review narrowed to a deck; course and textbook decks (pipeline item 5) as more starter decks.
 - **Start here, the guided first session (owner, 2026-12-05; pipeline item 1; plan `docs/first-visit.md`, tried
-  as the mockup `mockups/start-here/`):** a short path for a first visit, ending with a sense of progress.
-  - **Tutorial**, only for a device with **no finished run**: `hydroxide-and-hydronium` on the real step screen with a
-    guidance layer. Arrow 1 is guided (a pulsing ring on each expected pick target and a line of text; any O⁻ lone
-    pair will do; a wrong tap is refused with "Not that one: …"). Arrow 2 is the learner's own (the text says what to
-    do; the ring appears only after a wrong tap, refused likewise, or 8 seconds without a tap). Then Check pulses, with
-    "Stuck on a step later? Hint shows you, free in practice." It teaches only the start tap, the destination tap and
-    Check (the ① ② badges and the fish-hook control get one-time tips later, a separate item). An ordinary practice
-    run (mode `practice`). "Skip tutorial" is always there.
-  - **Level**: "Where are you with organic chemistry?": Starting out (Foundations), Second year (Core), Final year or
-    beyond (Advanced and Graduate), Not sure (Starting out).
-  - **Three reactions per level**, practice rules, the breadcrumb "Start here · 2 of 4" (the tutorial counts as 1;
-    "1 of 3" when Start here began without it), **Next** and "Skip this one" on the finished view: Starting out
-    `sn2-hydroxide-bromomethane`, `e2-2-bromopropane-ethoxide`, `propene-and-hbr`; Second year
-    `butadiene-and-ethene-diels-alder`, `base-catalysed-enolisation-of-acetone`,
-    `methoxide-and-2-4-dinitrochlorobenzene`; Final year or beyond `simmons-smith-cyclopropanation`,
-    `alder-ene-reaction`, `tiffeneau-demjanov-ring-expansion`. Written in `content/startHere.json` with the starter deck
-    and track each level suggests (Substitution or elimination? and F1; Enolates in one week and C1; Named reactions
-    for finals and G1), checked and built into the catalogue like starter decks.
-  - **End page**: each reaction with its tiles, "N played · M mastered", the Review line when a mistake was made ("1
-    past mistake will come back to you tomorrow (Sunday) in Review"), the suggested deck and track, the time to the
-    next daily, and the progress line (below). **It points, it does not choose:** "See your suggested deck" opens My
-    decks with that starter deck outlined, labelled "Suggested for you" and scrolled into view; the track link opens
-    Learn with the track marked the same way. The mark comes from the address only (`?suggested=`), never stored.
-  - **Where it is offered**: Home's main button for a device with no finished run ("▶ Start here", "4 short reactions
-    · about 5 minutes"; Today's puzzle second); afterwards a quiet "New here? Start here" link on Learn and Practice,
-    which starts at the level choice. Not on arrival through a shared link.
-  - **Nothing new is stored** (the address carries the step: `#/start`, `#/start/tutorial`, `#/start/level`,
-    `#/start/<level>/<slug>`, `#/start/<level>/done`); the weekly ping is unchanged.
+  as the mockup `mockups/start-here/`; revised the same day: no level reactions, the tutorial opens by itself):**
+  show a first-time learner how to tap, then point them to a deck for their level.
+  - **Opens by itself** on a device with **no finished run** that has not seen it yet, except on arrival through a
+    shared link (the learner plays what was sent; its first finished view has a quiet "New here? How to tap" link).
+    Progress stores one flag, `startHereShown`, set the first time the tutorial opens (finished or skipped), so it
+    never opens by itself again; exported and imported; the weekly ping is unchanged.
+  - **Tutorial**: `hydroxide-and-hydronium` on the real step screen with a guidance layer. Arrow 1 is guided (a
+    pulsing ring on each expected pick target and a line of text; any O⁻ lone pair will do; a wrong tap is refused
+    with "Not that one: …"). Arrow 2 is the learner's own (the text says what to do; the ring appears only after a
+    wrong tap, refused likewise, or 8 seconds without a tap). Then Check pulses, with "Stuck on a step later? Hint
+    shows you, free in practice." It teaches only the start tap, the destination tap and Check (the ① ② badges and
+    the fish-hook control get one-time tips later, a separate item). An ordinary practice run (mode `practice`). Its
+    finished view carries the progress line (Keeping progress, below).
+  - **A large "Skip tutorial" button** at the bottom goes straight to Home.
+  - **Level**: after Check, "Where are you with organic chemistry?": Starting out, Second year, Final year or beyond,
+    Not sure (the first); a large "Skip to the main site" button at the bottom.
+  - **The suggestion**: a level opens **My decks** with its starter deck outlined, labelled "Suggested for you" and
+    scrolled into view among the others, and a line: "Suggested for second year: Enolates in one week. Prefer a guided
+    path? The Enols and enolates track in Learn →" (Learn then marks the track the same way). It points, it does not
+    choose. The mark comes from the address only (`?suggested=`). Levels, decks and tracks are in
+    `content/startHere.json` (Substitution or elimination? and F1; Enolates in one week and C1; Named reactions for
+    finals and G1), checked and built into the catalogue as `startHere`.
+  - **Afterwards**: Home as before (Today's puzzle first) with a quiet "New here? How to tap" link, also on Learn and
+    Practice; it opens the tutorial, then the level choice.
+  - Routes: `#/start/tutorial`, `#/start/level`; the suggestion is `#/practice/decks?suggested=<starterDeckSlug>`.
 - **Keeping progress (owner, 2026-12-05; pipeline item 19; plan `docs/first-visit.md`):** progress lives only in the
   browser, and an app's own browser (separate storage) or Safari's 7-day clearing loses it, and the device then counts
   as new.
@@ -587,7 +584,7 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
     keeps separate storage), a slim bar from the first page: "You're in Instagram's browser. Progress saved here stays
     here: open ArrowPush in your own browser to keep it." with Copy link and, on Android, Open in Chrome (`intent://`).
     Dismissible; it comes back once, on the first finished view.
-  - **Progress line for everyone** on the first finished view and the end of Start here: "Your progress is saved in
+  - **Progress line for everyone** on the first finished view (the tutorial's, for most learners): "Your progress is saved in
     this browser on this device. Bookmark arrowpushing.com to come back to it."
   - **`navigator.storage.persist()`** once after the first finished run, in Chromium-based browsers only (no prompt
     there); not in Firefox (it asks) or Safari (untested).
