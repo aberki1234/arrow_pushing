@@ -1390,17 +1390,25 @@ details.level > summary::-webkit-details-marker {
   padding: 18px 14px;
   overflow-x: auto;
 }
+/* Every arrow is as tall as the map, with equal halves above and below its line, so all the
+   lines sit level, through the middle of the centred structures. */
 .master-map-in {
   flex-wrap: nowrap;
-  align-items: center;
+  align-items: stretch;
   gap: 0;
   min-width: max-content;
 }
+/* A structure's middle row is centred on the arrows' line; a caption sits in the row below. */
 .master-structure {
   display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  align-items: center;
   justify-items: center;
-  gap: 2px;
+  row-gap: 2px;
   padding: 0 4px;
+}
+.master-structure-caption {
+  align-self: start;
 }
 .master-species {
   display: flex;
@@ -1418,11 +1426,24 @@ details.level > summary::-webkit-details-marker {
 }
 .master-arrow {
   display: grid;
+  grid-template-rows: 1fr auto 1fr;
   justify-items: center;
-  align-content: center;
-  gap: 4px;
+  row-gap: 4px;
   min-width: 120px;
   padding: 0 6px;
+}
+.master-above,
+.master-below {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.master-above {
+  justify-content: flex-end;
+}
+.master-below {
+  justify-content: flex-start;
 }
 .master-line {
   position: relative;
@@ -1430,12 +1451,15 @@ details.level > summary::-webkit-details-marker {
   height: 0;
   border-top: 3px solid var(--accent);
 }
+/* The head: a triangle whose tip is the line's end, centred on the line (offsets are measured
+   from below the line's border). */
 .master-line::after {
   content: "";
   position: absolute;
-  right: -2px;
+  right: -1px;
   top: -8px;
-  border: 6.5px solid transparent;
+  border-top: 6.5px solid transparent;
+  border-bottom: 6.5px solid transparent;
   border-left: 10px solid var(--accent);
 }
 .master-arrow.not-drawn .master-line {

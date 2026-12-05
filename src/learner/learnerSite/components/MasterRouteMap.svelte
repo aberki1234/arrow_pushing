@@ -1,6 +1,7 @@
 <script lang="ts">
   // Master's route map (SPEC §1 "Master", variant B): the route's structures left to right, each
-  // step an arrow with its button and conditions, "not drawn" arrows dashed. masterView.ts decides
+  // step an arrow with its button and conditions, "not drawn" arrows dashed. Every arrow's line
+  // sits at the same height, through the middle of the structures. masterView.ts decides
   // what is shown; a hidden structure is a "?" box. It scrolls sideways on a phone.
   import type { SchemeState } from "../../../core/catalogue/catalogueReading.js";
   import type { CatalogueAbbreviatedGroup } from "../../../core/catalogue/catalogueReading.js";
@@ -46,25 +47,33 @@
       {#if item.itemKind === "structure"}
         <div class="master-structure" class:target={item.isTarget}>
           {#if item.state === null}
+            <span class="master-structure-top"></span>
             <span class="scheme-hidden" role="img" aria-label="Structure hidden">?</span>
-            <span class="tiny muted">after step {item.hiddenUntilStep}</span>
+            <span class="tiny muted master-structure-caption">
+              after step {item.hiddenUntilStep}
+            </span>
           {:else}
+            <span class="master-structure-top"></span>
             <div class="master-species scheme">
               <SchemeSpecies
                 drawing={drawingOf(item.state, item.abbreviatedGroups)}
                 structureScale={MAP_STRUCTURE_SCALE}
               />
             </div>
-            {#if item.isTarget}<span class="tiny master-target-label">Target</span>{/if}
+            <span class="tiny master-structure-caption master-target-label">
+              {item.isTarget ? "Target" : ""}
+            </span>
           {/if}
         </div>
       {:else if item.itemKind === "notDrawn"}
         <div class="master-arrow not-drawn">
-          <span class="tiny muted">not drawn</span>
+          <div class="master-above">
+            {#each item.conditionLines as line, lineNumber (lineNumber)}
+              <span class="master-conditions"><SchemeText text={line} /></span>
+            {/each}
+          </div>
           <span class="master-line"></span>
-          {#each item.conditionLines as line, lineNumber (lineNumber)}
-            <span class="master-conditions"><SchemeText text={line} /></span>
-          {/each}
+          <div class="master-below"><span class="tiny muted">not drawn</span></div>
         </div>
       {:else}
         {@const conditions = conditionsLabelParts(item.conditionsLabel)}
@@ -73,19 +82,27 @@
           class:next={item.status === "open"}
           class:locked={item.status === "locked"}
         >
-          {#if item.status === "locked"}
-            <span class="master-step-button" aria-disabled="true">🔒 Step {item.stepNumber}</span>
-          {:else}
-            <a class="master-step-button" class:done={item.status === "done"} href={item.stepHash}>
-              {item.status === "done" ? "✓" : "▸"} Step {item.stepNumber}
-            </a>
-          {/if}
-          {#if item.reactionTitle !== null}
-            <span class="tiny master-step-name">{item.reactionTitle}</span>
-          {/if}
-          <span class="master-conditions"><SchemeText text={conditions.above} /></span>
+          <div class="master-above">
+            {#if item.status === "locked"}
+              <span class="master-step-button" aria-disabled="true">🔒 Step {item.stepNumber}</span>
+            {:else}
+              <a
+                class="master-step-button"
+                class:done={item.status === "done"}
+                href={item.stepHash}
+              >
+                {item.status === "done" ? "✓" : "▸"} Step {item.stepNumber}
+              </a>
+            {/if}
+            {#if item.reactionTitle !== null}
+              <span class="tiny master-step-name">{item.reactionTitle}</span>
+            {/if}
+            <span class="master-conditions"><SchemeText text={conditions.above} /></span>
+          </div>
           <span class="master-line"></span>
-          <span class="master-conditions"><SchemeText text={conditions.below} /></span>
+          <div class="master-below">
+            <span class="master-conditions"><SchemeText text={conditions.below} /></span>
+          </div>
         </div>
       {/if}
     {/each}
