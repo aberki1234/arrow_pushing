@@ -16,7 +16,12 @@
     masterWeekOpeningText,
   } from "../../masterWeeks/masterWeeks.js";
   import { browserStorage } from "../io/browserStorage.js";
-  import { masterRouteMap, masterTimeLeftText, masterWeekView } from "../model/masterView.js";
+  import {
+    masterArchiveCards,
+    masterRouteMap,
+    masterTimeLeftText,
+    masterWeekView,
+  } from "../model/masterView.js";
   import { siteRouteHash } from "../model/siteRoutes.js";
   import ConceptCard from "../components/ConceptCard.svelte";
   import MasterRouteMap from "../components/MasterRouteMap.svelte";
@@ -33,12 +38,24 @@
   const runs = readProgress(browserStorage).runs;
   const view = $derived(masterWeekView(catalogue, shownWeekStart, currentWeekStart, runs));
   const archiveHash = siteRouteHash({ routeName: "master", masterPage: { pageName: "archive" } });
+  const earlierWeekCount = $derived(masterArchiveCards(catalogue, runs, currentWeekStart).length);
   const nextOpeningText = masterWeekOpeningText(addWeeks(currentWeekStart, 1));
 
   function stepNameOf(reactionSlug: string): string {
     return catalogue.reactions.find((entry) => entry.reactionSlug === reactionSlug)?.title ?? "";
   }
 </script>
+
+<!-- The Archive as a button, so that learners see there is one (owner, 2026-12-05). -->
+{#snippet archiveButton()}
+  {#if earlierWeekCount > 0}
+    <a class="btn sm" href={archiveHash}>
+      <span aria-hidden="true">📚</span>
+      Archive · {earlierWeekCount}
+      {earlierWeekCount === 1 ? "earlier week" : "earlier weeks"}
+    </a>
+  {/if}
+{/snippet}
 
 {#if view.viewKind === "challenge"}
   {@const { challenge, progress } = view}
@@ -47,10 +64,10 @@
       <span class="pill new">Week {view.weekNumber}</span>
       <span class="small muted">{masterWeekDatesText(view.weekStart)}</span>
     </div>
-    <span class="small muted">
-      {#if view.isCurrent}{masterTimeLeftText(now)} ·{/if}
-      <a href={archiveHash}>Archive</a>
-    </span>
+    <div class="row">
+      {#if view.isCurrent}<span class="small muted">{masterTimeLeftText(now)}</span>{/if}
+      {@render archiveButton()}
+    </div>
   </div>
   <h1 style="margin-top:8px">{challenge.title}</h1>
   <p class="muted">{challenge.goal}</p>
@@ -118,7 +135,7 @@
         ? "Its challenge opens on its Sunday (00:00 UTC)."
         : `There is no Master challenge for the week of ${masterWeekDatesText(view.weekStart)}.`}
     </p>
-    <a class="btn" href={archiveHash}>Archive</a>
+    {@render archiveButton()}
   </section>
 {/if}
 <MasterStrip

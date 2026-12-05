@@ -116,3 +116,18 @@ test("a later week has not started, and the Archive lists earlier weeks only", (
     "#/master/week/2026-11-29",
   );
 });
+
+test("the Archive is a button naming the earlier weeks, shown once there are any", () => {
+  render(MasterWeekPage, { props: { catalogue: masterCatalogue() } });
+  expect(screen.queryByRole("link", { name: /Archive/ })).toBeNull();
+  vi.setSystemTime(new Date("2026-12-08T12:00:00Z"));
+  const withNextWeek = readCatalogue({
+    ...masterCatalogue(),
+    masterChallenges: [ROUTE, { ...ROUTE, challengeSlug: "second", title: "Second route" }],
+    unshownMasterChallengeSlugs: ["second"],
+  });
+  render(MasterWeekPage, { props: { catalogue: withNextWeek } });
+  const archive = screen.getByRole("link", { name: /Archive · 1 earlier week$/ });
+  expect(archive.getAttribute("href")).toBe("#/master/archive");
+  expect(archive.classList.contains("btn")).toBe(true);
+});
