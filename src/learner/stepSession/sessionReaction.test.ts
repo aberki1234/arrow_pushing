@@ -23,6 +23,13 @@ test("the reaction's facts, states and steps are read", () => {
   expect(step?.explanationAfterStep).toMatch(/concerted/);
 });
 
+test("the acid and base named for the reaction's proton transfers are read; none is empty", () => {
+  const aldol = exampleSessionReaction("aldol-addition-base");
+  expect([aldol.acidLabel, aldol.baseLabel]).toEqual(["H₂O", "HO⁻"]);
+  const sn2 = exampleSessionReaction("sn2-hydroxide-bromomethane");
+  expect([sn2.acidLabel, sn2.baseLabel]).toEqual(["", ""]);
+});
+
 test("steps leaving a state come preferred first", () => {
   const reaction = exampleSessionReaction("wittig-methylenation-cyclohexanone");
   expect(stepsLeaving(reaction, "reactants").map((step) => step.stepKey)).toEqual([

@@ -32,6 +32,14 @@ test("a new draft keeps what it has and gets placeholders for the rest", () => {
   expect(readSessionReaction(preview).title).toBe("SN2 test");
 });
 
+test("the acid and base the draft names reach the preview, as Play as learner shows them", () => {
+  const preview = previewReactionFile(exampleReaction("aldol-addition-base.json"));
+  expect([preview.acidLabel, preview.baseLabel]).toEqual(["H₂O", "HO⁻"]);
+  expect(
+    "acidLabel" in previewReactionFile(exampleReaction("sn2-hydroxide-bromomethane.json")),
+  ).toBe(false);
+});
+
 test("a draft with its title cleared and fields of the wrong kind still previews", () => {
   const draft = {
     ...exampleReaction("sn2-hydroxide-bromomethane.json"),

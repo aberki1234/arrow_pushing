@@ -27,6 +27,8 @@
     },
     "difficultyTier": { "type": "integer", "minimum": 1, "maximum": 3 },
     "conditionsLabel": { "type": "string", "description": "Text over the reaction arrow; context only, not drawable species." },
+    "acidLabel": { "$ref": "#/$defs/nonEmptyText", "description": "The acid every protonation of the mechanism uses (e.g. Et₃NH⁺), shown under the scheme on every step." },
+    "baseLabel": { "$ref": "#/$defs/nonEmptyText", "description": "The base every deprotonation of the mechanism uses (e.g. NH₃), shown under the scheme on every step." },
     "dailyPuzzleEligible": { "type": "boolean" },
     "atomRoleToMapNumbers": {
       "description": "Named atom sets that misconception patterns can refer to as @roleName.",

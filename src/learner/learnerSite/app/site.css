@@ -1109,6 +1109,19 @@ svg.mol {
   font-size: 15px;
   min-height: 19px;
 }
+/* The acid and base the proton transfers use, under the scheme on every step. */
+.scheme-acid-base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 18px;
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+.scheme-acid-base b {
+  color: var(--ink);
+  font-weight: 700;
+}
 .scheme-hidden {
   flex: none;
   display: grid;
@@ -1675,4 +1688,12 @@ details.level > summary::-webkit-details-marker {
   margin: 8px 0;
   padding: 0;
   list-style: none;
+}
+/* Create's Start stage: the acid and base inputs side by side. */
+.row.acid-base {
+  align-items: flex-start;
+  gap: 12px;
+}
+.row.acid-base > div {
+  flex: 1 1 160px;
 }

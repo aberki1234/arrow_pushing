@@ -342,6 +342,11 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
     screen the structures are drawn 1.35 times the cards' size. **Only the substrate is drawn** (owner, 2026-12-05):
     the largest molecule of the start state; the reagents are named in the conditions and by-products add nothing
     (the cards still draw every species).
+  - **The acid and base are named (owner, 2026-12-05):** when several species could do a proton transfer, the
+    reaction says which acid every protonation uses and which base every deprotonation uses, in the optional
+    `acidLabel` and `baseLabel` (e.g. "Et₃NH⁺", "NH₃"), and the canonical arrows use those. The step screen shows
+    them as one line under the scheme, on every step ("Acid: Et₃NH⁺   Base: NH₃"), so a learner never has to guess
+    which base is wanted. Create edits them on the Start stage, under the conditions.
   - **The whole reaction is always on screen, phones included** (owner): the conditions keep their size and only the
     structures shrink to fit the width. If they would go below 0.75 of the cards' size beside the arrow, the arrow
     with its conditions and the "?" move to a second line (the conditions may wrap there) and the structures take the

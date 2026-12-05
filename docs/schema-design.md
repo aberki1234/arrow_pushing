@@ -218,6 +218,8 @@ named `keyToValue`.
   "reactionClasses": ["substitution"],   // filter facets; controlled list (+ "aromatic substitution", item 10; + "acid-base", "addition", 2026-11-26 for F1/F4)
   "difficultyTier": 1,                   // 1..3, shown as ●○○ … ●●●
   "conditionsLabel": "NaOH · EtOH/H₂O · 25 °C",   // text over the reaction arrow only
+  "acidLabel": "H₂O",                    // optional (2026-12-05): the acid every protonation uses
+  "baseLabel": "HO⁻",                    // optional: the base every deprotonation uses; both shown under the scheme
   "dailyPuzzleEligible": true,
   "atomRoleToMapNumbers": { "nucleophile": [1], "electrophile": [2], "leavingGroup": [3] },  // optional
   "spectatorMapNumbers": [4],            // drawn faded, never validated

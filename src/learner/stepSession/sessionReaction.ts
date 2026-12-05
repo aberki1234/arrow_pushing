@@ -2,7 +2,7 @@
  * The parts of a reaction file a step session uses, read once: its states and steps, typed, plus
  * the mechanism prepared for assessing attempts. The file has passed its schema check
  * (core/reactionFiles/reactionFileReading.ts); only fields the schema leaves optional get a
- * fallback here (no prompt, no subtitle, no explanation, no caption).
+ * fallback here (no prompt, no subtitle, no acid or base, no explanation, no caption).
  */
 import {
   type CurvedArrow,
@@ -60,6 +60,9 @@ export interface SessionReaction {
   readonly reactionClasses: readonly string[];
   readonly difficultyTier: number;
   readonly conditionsLabel: string;
+  /** The acid and base the reaction's proton transfers use; "" when it names none. */
+  readonly acidLabel: string;
+  readonly baseLabel: string;
   readonly mechanismSummary: string;
   readonly authors: readonly { readonly name: string; readonly url: string | null }[];
   readonly licence: string;
@@ -114,6 +117,8 @@ export function readSessionReaction(reactionFile: ReactionFile): SessionReaction
     reactionClasses: reactionFile.reactionClasses,
     difficultyTier: reactionFile.difficultyTier,
     conditionsLabel: reactionFile.conditionsLabel,
+    acidLabel: reactionFile.acidLabel ?? "",
+    baseLabel: reactionFile.baseLabel ?? "",
     mechanismSummary: reactionFile.mechanismSummary,
     authors: reactionFile.authors,
     licence: reactionFile.licence,

@@ -11,6 +11,11 @@
   import StateThumbnail from "../components/StateThumbnail.svelte";
 
   type Edit = ReturnType<typeof setReactionField>;
+  /** The acid and base the proton transfers use: field, label, placeholder. */
+  const ACID_BASE_FIELDS = [
+    ["acidLabel", "Acid", "e.g. Et₃NH⁺"],
+    ["baseLabel", "Base", "e.g. NH₃"],
+  ] as const;
 
   const {
     toolkit,
@@ -119,6 +124,28 @@
         apply(setReactionField(document, "conditionsLabel", event.currentTarget.value));
       }}
     />
+    <div class="row acid-base">
+      {#each ACID_BASE_FIELDS as [field, name, example] (field)}
+        <div>
+          <label class="f" for="start-{field}">
+            {name} for proton transfers <span class="optional">optional</span>
+          </label>
+          <input
+            id="start-{field}"
+            data-field={field}
+            value={textOf(field)}
+            placeholder={example}
+            onchange={(event) => {
+              apply(setReactionField(document, field, event.currentTarget.value));
+            }}
+          />
+        </div>
+      {/each}
+    </div>
+    <p class="small muted">
+      Name them when several species in the flask could do the job; the step screen shows them under
+      the conditions.
+    </p>
     <div class="row spread mt">
       <span></span>
       <button class="btn primary" onclick={onNext}>Push the arrows →</button>

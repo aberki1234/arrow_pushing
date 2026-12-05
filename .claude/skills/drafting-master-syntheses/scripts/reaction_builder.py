@@ -8,7 +8,8 @@ then layout, wedges, lint and the drawability check run. Import it from a per-st
                     templates="content/drafts/master/<synthesis>/templates.json")   # optional
     syn.build(meta, start_id, start_smiles, start_extra, steps)
 
-meta:  slug, title, subtitle?, classes, label (conditionsLabel), roles (atomRoleToMapNumbers),
+meta:  slug, title, subtitle?, classes, label (conditionsLabel), acid?, base? (acidLabel, baseLabel:
+       the acid and base the proton transfers use, shown under the scheme), roles (atomRoleToMapNumbers),
        spectators?, groups? [(label, attachment, [map numbers])], summary, refs [str],
        wedgeBonds? [(centre, neighbour)], difficultyTier? (default 3)
 steps: dicts with key, to (state id), arrows | added (+ removed), and optionally from, override
@@ -99,7 +100,9 @@ class Synthesis:
         if "subtitle" in meta: reaction["subtitle"] = meta["subtitle"]
         reaction.update({
             "reactionClasses": meta["classes"], "difficultyTier": meta.get("difficultyTier", 3),
-            "conditionsLabel": meta["label"], "dailyPuzzleEligible": False,
+            "conditionsLabel": meta["label"],
+            **{k: meta[m] for m, k in (("acid", "acidLabel"), ("base", "baseLabel")) if meta.get(m)},
+            "dailyPuzzleEligible": False,
             "atomRoleToMapNumbers": meta["roles"], "spectatorMapNumbers": meta.get("spectators", [])})
         if "groups" in meta:
             reaction["abbreviatedGroups"] = [{"groupLabel": g, "attachmentMapNumber": a, "mapNumbers": m}

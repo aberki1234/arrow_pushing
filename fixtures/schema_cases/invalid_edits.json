@@ -3,6 +3,8 @@
   "cases": [
     {"caseName": "missing start state id", "baseReactionFile": "sn2-hydroxide-bromomethane.json",
      "pathToDelete": ["startStateId"], "expectedViolationPath": ""},
+    {"caseName": "empty acid label", "baseReactionFile": "aldol-addition-base.json",
+     "pathToSet": ["acidLabel"], "newValue": "", "expectedViolationPath": "/acidLabel"},
     {"caseName": "unknown top-level key", "baseReactionFile": "sn2-hydroxide-bromomethane.json",
      "pathToSet": ["notes"], "newValue": "free text", "expectedViolationPath": ""},
     {"caseName": "wrong format version", "baseReactionFile": "sn2-hydroxide-bromomethane.json",

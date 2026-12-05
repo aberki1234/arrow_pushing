@@ -11,6 +11,7 @@ import {
   loadChemistryToolkit,
 } from "../../../tooling/chemistryToolkit/chemistryToolkit.js";
 import type { DraftStart } from "../model/draftCreation.js";
+import { exampleReaction } from "../../../testSupport/reactionEdits.js";
 import StartStage from "./StartStage.svelte";
 
 let toolkit: ChemistryToolkit;
@@ -97,5 +98,30 @@ describe("StartStage cards and messages", () => {
     expect(screen.getByText("Give the reaction a name first.")).toBeTruthy();
     expect(screen.getByText("Add the molecules that react.")).toBeTruthy();
     expect(created).toEqual([]);
+  });
+});
+
+describe("StartStage on an existing draft", () => {
+  it("edits the acid and base the proton transfers use, under the conditions", async () => {
+    const apply = vi.fn();
+    render(StartStage, {
+      props: {
+        toolkit,
+        document: exampleReaction("aldol-addition-base.json"),
+        apply,
+        onCreate: vi.fn(),
+        onNext: vi.fn(),
+      },
+    });
+    const acid = screen.getByLabelText<HTMLInputElement>(/Acid for proton transfers/);
+    expect(acid.value).toBe("H₂O");
+    expect(screen.getByLabelText<HTMLInputElement>(/Base for proton transfers/).value).toBe("HO⁻");
+    await fireEvent.change(acid, { target: { value: "H₃O⁺" } });
+    expect(apply).toHaveBeenCalledWith(
+      expect.objectContaining({
+        outcome: "edited",
+        document: expect.objectContaining({ acidLabel: "H₃O⁺" }) as unknown,
+      }),
+    );
   });
 });

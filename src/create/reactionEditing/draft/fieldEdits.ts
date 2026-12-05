@@ -45,7 +45,7 @@ export const REACTION_CLASSES = [
   "radical",
 ] as const;
 const REQUIRED_REACTION_TEXTS = new Set(["title", "mechanismSummary", "conditionsLabel"]);
-const OPTIONAL_REACTION_TEXTS = new Set(["subtitle"]);
+const OPTIONAL_REACTION_TEXTS = new Set(["subtitle", "acidLabel", "baseLabel"]);
 
 const edited = (document: ReactionDocument): FieldEdit => ({ outcome: "edited", document });
 const refused = (reason: string): FieldEdit => ({ outcome: "refused", reason });

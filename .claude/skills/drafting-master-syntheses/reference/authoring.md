@@ -88,11 +88,13 @@ drafts in `content/drafts/master/periplanone-b/`, with their generator scripts i
   chromium(VI) oxidation, the elimination is preferred with the base the conditions supply (water,
   pyridine) and accepted with the chromate's own oxygen taking the hydrogen (PCC: that is the
   preferred route). `scripts/add_route.py` adds such a step from a generator.
-- **One acid and one base per flask.** When several could do a proton transfer (Et₃NH⁺ and
-  NH₄⁺; NH₃ and Et₃N), pick one acid and one base, use them for every proton transfer of that
-  flask, and say so in the first prompt ("Throughout, Et₃NH⁺ is the acid and NH₃ the base"). Add a
-  fresh molecule of each where it acts twice; never let one step's product serve as the next
-  step's acid or base unannounced (owner, 2026-12-05).
+- **Name the acid and base** (`acidLabel`, `baseLabel`; builder meta `acid`, `base`) whenever an
+  outside species protonates or deprotonates: the step screen shows them under the scheme on every
+  step. One acid and one base per file, used for every proton transfer (when several could do it,
+  Et₃NH⁺ and NH₄⁺, NH₃ and Et₃N, pick one; "Cl⁻, then Et₃N" when the base changes with an
+  addition). Add a fresh molecule of each where it acts twice; never let one step's product serve
+  as the next step's acid or base. Leave both out when every proton moves within one species
+  (owner, 2026-12-05).
 - A `stereoQuestion` only where a standard model predicts it (SKILL step 2), with
   `otherArrangements` for each wrong arrangement and a message that teaches the model. Never on a
   double bond in a ring.
