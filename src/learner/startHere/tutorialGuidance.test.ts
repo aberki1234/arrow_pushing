@@ -5,6 +5,7 @@ import { asReactionFile } from "../../testSupport/exampleReactionFiles.js";
 import { type SessionReaction, readSessionReaction } from "../stepSession/sessionReaction.js";
 import { checkArrows, startStepSession } from "../stepSession/stepSession.js";
 import type { TappedPlace } from "../stepSession/arrowPicking.js";
+import { parseCurvedArrow } from "../../core/arrowNotation/curvedArrowNotation.js";
 import {
   type TutorialGuidance,
   ringLate,
@@ -32,6 +33,7 @@ const O_MINUS_LONE_PAIR: TappedPlace = { placeKind: "lonePair", mapNumber: 1 };
 const ATTACKED_H: TappedPlace = { placeKind: "atom", mapNumber: 3 };
 const BREAKING_BOND: TappedPlace = { placeKind: "bond", mapNumbers: [3, 4] };
 const HYDRONIUM_O: TappedPlace = { placeKind: "atom", mapNumber: 4 };
+const ARROW_ONE = parseCurvedArrow("lp O1 -> σ O1-H3");
 
 function taps(guidance: TutorialGuidance, places: readonly TappedPlace[]): TutorialGuidance {
   return places.reduce(tapInTutorial, guidance);
@@ -54,17 +56,7 @@ describe("arrow 1 is guided", () => {
         "dots, or any other pair on it.",
       isRefusal: false,
       ringedPlaces: [O_MINUS_LONE_PAIR],
-      ringedLonePairArrow: {
-        source: { locusKind: "lonePair", atoms: [{ element: "O", mapNumber: 1 }] },
-        destination: {
-          locusKind: "sigmaBond",
-          atoms: [
-            { element: "O", mapNumber: 1 },
-            { element: "H", mapNumber: 3 },
-          ],
-        },
-        electronsMoved: 2,
-      },
+      ringedLonePairArrow: ARROW_ONE,
       checkPulses: false,
     });
   });
