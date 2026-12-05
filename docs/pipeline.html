@@ -203,7 +203,7 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--accent-sof
       <div class="stat"><div class="big">3 <small>of 22</small></div><div class="meter"><i style="width:14%"></i></div><div class="lab">Pipeline items built (#2, #3, #4: the sharing loop)</div></div>
       <div class="stat"><div class="big">2</div><div class="lab">Agreed on 5 Dec and next to build: #1 guided first session, #19 keeping progress</div></div>
       <div class="stat"><div class="big">0 <small>of 8–12</small></div><div class="meter"><i style="width:0%"></i></div><div class="lab">Challenge weeks banked (#8), next after M1</div></div>
-      <div class="stat"><div class="big">5</div><div class="lab">Owner decisions waiting: the plan for #1; the challenge’s remaining details and first syntheses; courses for #5; the Short (#7); the daily share line (#10)</div></div>
+      <div class="stat"><div class="big">5</div><div class="lab">Owner decisions waiting: the plan for #1; the challenge’s first syntheses; courses for #5; the Short (#7); the daily share line (#10)</div></div>
     </div>
     <ul class="standing">
       <li><strong>Retention first (owner, 5 Dec).</strong> New devices arrived faster in week 49 than in week 48. The first week-1 return reading (the week 48 cohort into week 49) is in the healthy range, but too few devices to call against the target: see the scoreboard above. Active learners ≈ I × L ÷ (1 − R), and L, the weeks each learner stays, counts twice, so keeping learners pays whatever the inflow. The week 49 cohort’s week-1 return is read in week 50.</li>
@@ -231,7 +231,7 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--accent-sof
         <h3><span>M2</span>The weekly challenge</h3>
         <ul><li>#6 Conditions shown prominently</li><li>#8 Weekly synthesis challenge: bank 8–12 weeks, then the route map, debrief, weekly calendar and archive</li></ul>
         <p>New content every week and a steady reason to come back. Banking can start alongside M1, so the owner need not assess a new synthesis every week for a while.</p>
-        <div class="ask">Owner: the remaining details (weekday, local date or UTC, file format, weekly streak; the route map, step order, the Master tab after Practice, the Archive and the bank as a queue were agreed on 5 Dec), the first syntheses, the launch week.</div>
+        <div class="ask">Owner: the first syntheses (details all agreed on 5 Dec, spec §1 Master), the launch week.</div>
         <div class="metric">Done when: 8+ weeks banked and lint-clean, and the Master tab live. Watch weekly return and weeks 8–12.</div>
       </div>
       <div class="phase">
@@ -513,8 +513,8 @@ const ITEMS = [
   { id: "weekstreak", n: 22, phase: 2, done: false, name: "Weekly streak", short: "Weekly streak", status: "new", v: 3, c: 1,
     what: "A streak of active weeks (a week with any finished run), shown beside the daily streak: gentler than a daily streak, and the same \"active week\" the return metric counts.",
     value: "Rewards exactly the habit the targets measure, without punishing a missed day.",
-    cost: "Worked out from the stored runs, like the daily streak. The challenge’s weekly streak (an open detail) may be this one.",
-    dep: "None; settle it with the challenge’s open details." },
+    cost: "Worked out from the stored runs, like the daily streak. The challenge’s own weekly streak was settled on 5 Dec (weeks whose challenge was finished in time); this item is the broader streak of any active week, and may reuse its strip.",
+    dep: "None." },
   { id: "pwa", n: 15, phase: 2, done: false, name: "Installable app", short: "Install", status: "new", v: 3, c: 2,
     what: "A web app manifest and an offline cache so the site can be added to a phone's home screen. Gained from #19 (5 Dec): the iPhone “Add to Home Screen” suggestion, with a way to move progress into the Home Screen app, built once someone can test it on an iPhone.",
     value: "Raised from 2 on 5 Dec: on iPhone a Home Screen site keeps its storage (#19), and a home-screen icon helps daily and weekly habits.",

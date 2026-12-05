@@ -42,6 +42,16 @@ next state, with origin/verdict tracking.
   - **Master (decided 2026-12-05 from `mockups/weekly-challenge/`, variant B "Route map"; not yet built):** the
     Challenge tab is called **Master** and sits **after Practice** (Home · Daily · Learn · Practice · Master · Review
     · Progress).
+    - **The week (owner, 2026-12-05):** a new challenge every **Sunday at 00:00 UTC**; a week runs Sunday to
+      Saturday in **UTC** for every learner (unlike the daily, which follows the learner's local date).
+    - **Weekly streak (owner, 2026-12-05):** the small strip of weeks from variant D (without seasons), below the
+      route map: a streak indicator and a tile for each of the last 12 weeks showing which syntheses you have done;
+      tapping a tile opens that week in the Archive. A week counts towards the streak when its challenge is finished
+      before the next Sunday 00:00 UTC; finishing an earlier week from the Archive marks its tile done but does not
+      repair the streak.
+    - **Files (owner, 2026-12-05, option 3):** a track-style file per challenge, `content/master/<challengeSlug>.json`,
+      and a starter-decks-style queue, `content/masterQueue.json`; the calendar follows the daily's rule but fixes
+      only weeks that have started. Details: `docs/schema-design.md` §6.3.
     - **The week's page is the route map:** the week's number and dates, title and goal, then the whole scheme as
       one horizontal strip (scrolls sideways on a phone): structures, "not drawn" arrows (dashed, with their
       conditions) and the playable steps as buttons on their arrows, with their conditions. Below it, **Your run**:
@@ -990,9 +1000,8 @@ Publish stage, the review queue, the review screen (only what changed, notes) an
   after the guided first session and keeping progress (§5), conditions shown prominently and then the **Challenge
   tab** come first, with several weeks banked before launch so new syntheses need not be assessed every week; stereo
   questions and the Concepts strand follow.
-- Challenge details (settled when built): the weekday it changes (the mockup shows Monday), whether the week follows
-  the learner's local date or UTC, the challenge file's exact format, a weekly streak. **Settled 2026-12-05** (§1,
-  "Master"): the route map, steps in order, the tab's name and place, the Archive, and the bank as a queue.
+- Challenge details: **all settled 2026-12-05** (§1, "Master"; files in `docs/schema-design.md` §6.3). Left for
+  the build: how a challenge run is stored in progress.
 - **Not planned (2026-11-29):** a retrosynthesis interface, drawing chair conformations, multiple-choice reagent
   questions, free drawing of products, energy diagrams.
 - Tracks after "Electrophilic aromatic substitution" (e.g. Zaitsev versus Hofmann, kinetic versus thermodynamic enolates) and their

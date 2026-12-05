@@ -648,6 +648,47 @@ groups every **misconception tag** into a named **mistake family**, which the Re
   version's misconceptions whose tag is in a family. Both are optional, so older catalogues still read; the learner
   site turns them into the schedule's lookup (`learner/spacedReview/catalogueMistakeFamilies.ts`).
 
+### 6.3 Master challenges and their queue (decided 2026-12-05; SPEC §1 "Master"; not yet built)
+
+Option 3 of the owner's choice: each new file copies an existing pattern. **A file per challenge, track-style**:
+**`content/master/<challengeSlug>.json`** (shape: a new `schema/masterChallenge.schema.json`, modelled on
+`schema/track.schema.json`), with an optional `figures/` folder beside it as tracks have:
+
+```jsonc
+{ "formatVersion": 1,
+  "challengeSlug": "heathcock-proto-daphniphylline",
+  "title": "Heathcock's proto-daphniphylline (1992)",
+  "goal": "Five rings from one open-chain dialdehyde, ammonia and acetic acid.",
+  "steps": [                                   // in route order; each opens after the one before
+    { "reactionSlug": "heathcock-azadiene",    // a published reaction; always its latest version
+      "notDrawnBefore": ["DIBAL-H; Swern [O]"] },
+    { "reactionSlug": "heathcock-diels-alder" },
+    { "reactionSlug": "heathcock-aza-prins",
+      "notDrawnAfter": ["H₂, Pd/C"] } ],
+  "targetState": { "mappedSmiles": "…", "mapNumberToCoordinates": { … } },  // optional: the natural product
+  "debrief": "**What Heathcock did.** …",      // concept-card markdown: shown once every step is done
+  "debriefFigurePaths": ["figures/…svg"] }     // optional
+```
+
+* **The map's structures come from the reactions:** before each step, its reaction's start state; after it, the
+  end of its preferred route (as a track's `showcaseProductState`). The map starts at the first step's starting
+  material. `notDrawnBefore` / `notDrawnAfter` are condition lines drawn as dashed "not drawn" arrows. Only the
+  final natural product, if it is not the last step's product, needs `targetState`, in a reaction file's state
+  format (coordinates from `seed-coordinates`).
+* **The queue, starter-decks style:** **`content/masterQueue.json`** (shape: `schema/masterQueue.schema.json`),
+  `{ "formatVersion": 1, "challengeSlugs": ["…", "…"] }`, in the order the weeks will show them. Reordering is moving
+  a line. No dates anywhere.
+* **The calendar, the daily's rule:** `catalogue.json` gains `weekStartToChallengeSlug` (`"2026-12-06": "…"`, the
+  key a Sunday in UTC), kept with the same memory (`--previous-catalogue`), frozen and append-only. Unlike the daily,
+  the build fixes **only weeks that have started**; the catalogue also carries the queue's remaining slugs in order,
+  and the browser takes the current week's challenge from there when no build has fixed it yet. So no weekly deploy
+  is needed, a week never changes once shown, and every later entry can still be reordered. The build warns when
+  fewer than 4 queued challenges are left unshown; with none left, the week has no challenge.
+* **Lint** (`lint-master`, modelled on `lint-tracks`): the schema; slugs unique; every step's reaction published;
+  every queued slug has a file and appears once; figure paths exist. A challenge file not in the queue is a warning.
+* Left for the build: how a challenge run is stored in progress (a run mode for Master, and the week's result),
+  and the hiding of the reaction slug from the address.
+
 ## 7. Learner progress (`localStorage`, key `arrowpush.progress`)
 
 ```jsonc

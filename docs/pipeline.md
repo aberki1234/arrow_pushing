@@ -38,9 +38,7 @@ devices (`ownDevices`) are taken off each week's counts. Never copy readings int
   or whose iPhone Safari cleared the site after 7 days, comes back as a "new" device. Until #19 is built, some new
   devices are returning learners, and week-1 return reads low.
 - **Owner decisions waiting:** the plan for #1 (the levels offered, the reactions for each, which deck it ends on);
-  the challenge's remaining details (weekday, local date or UTC, file format, a weekly streak; the route map, step
-  order, the Master tab after Practice, the Archive and the bank as a queue were agreed 2026-12-05, SPEC §1) and
-  which syntheses to bank first; the courses for #5; the Short's arrival field and reaction (#7); the
+  which syntheses to bank first (the challenge's details were all agreed 2026-12-05, SPEC §1 "Master"); the courses for #5; the Short's arrival field and reaction (#7); the
   daily share line (#10).
 
 ## Milestones to tackle next (agreed order 2026-12-05)
@@ -128,9 +126,10 @@ Watch: weekly return rate; the plateau at weeks 8–12. Target: weekly return ra
   - A streak of active weeks (a week with any finished run), shown beside the daily streak; gentler than a daily
     streak, and the same "active week" the return metric counts.
   - Value: rewards exactly the habit the targets measure, without punishing a missed day.
-  - Complexity: worked out from the stored runs, like the daily streak. The challenge's "weekly streak" (an open
-    detail) may be this one.
-  - Depends on: none; settle it with #8's open details.
+  - Complexity: worked out from the stored runs, like the daily streak. The challenge's own weekly streak was
+    settled 2026-12-05 (SPEC §1 "Master": weeks whose challenge was finished in time); this item is the broader
+    streak of any active week, and may reuse its strip.
+  - Depends on: none.
 - [ ] **15. Installable app** — new · value 3 · complexity 2
   - A web app manifest and an offline cache so the site can be added to a phone's home screen.
   - **Gained from #19 (owner, 2026-12-05):** the iPhone "Add to Home Screen" suggestion, with a way to move

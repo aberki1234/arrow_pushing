@@ -453,8 +453,8 @@ Modern synthesis is mostly Pd, Ru and Rh, so a fresh weekly stream needs transit
 main-group back catalogue covers the first year of weeks. **Agreed 2026-12-05** (SPEC §1 "Master"): the tab is
 called Master, after Practice; the week is shown as the route map, its steps open in order, a step's name and product
 stay hidden until it is done; earlier weeks are in an Archive; the bank is an ordered queue with no dates, each new
-week taking the next challenge, frozen once shown. Open (settled when built): the weekday it changes, local date or
-UTC, the file format (likely files in `content/challenges/` plus the queue), a weekly streak.
+week taking the next challenge, frozen once shown; a new week starts Sunday 00:00 UTC; the weekly streak is variant
+D's strip of weeks. Files and streak rules: SPEC §1 "Master" and `docs/schema-design.md` §6.3.
 
 ## Capabilities the curriculum needs
 
