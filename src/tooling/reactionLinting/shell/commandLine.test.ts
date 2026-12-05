@@ -230,3 +230,60 @@ it("lint-mistake-families: an error exits 1", async () => {
   ).toBe(1);
   expect(printedLines.join("\n")).toContain("error schema-violation at /mistakeFamilies");
 });
+
+// lint-master
+it("lint-master: the example challenges and queue exit 0 and print nothing", async () => {
+  expect(
+    await run([
+      "lint-master",
+      "fixtures/master",
+      "--queue",
+      "fixtures/master_queue/masterQueue.json",
+      "--published-folder",
+      PUBLISHED_FOLDER,
+    ]),
+  ).toBe(0);
+  expect(printedLines).toEqual([]);
+});
+
+it("lint-master: an unpublished step is a printed warning and still exits 0", async () => {
+  const emptyPublishedFolder = mkdtempSync(join(tmpdir(), "published-"));
+  expect(
+    await run([
+      "lint-master",
+      "fixtures/master",
+      "--queue",
+      "fixtures/master_queue/masterQueue.json",
+      "--published-folder",
+      emptyPublishedFolder,
+    ]),
+  ).toBe(0);
+  expect(printedLines.join("\n")).toContain(
+    "fixtures/master/example-route.json: warning step-not-published at /steps/0/reactionSlug",
+  );
+});
+
+it("lint-master: an error exits 1", async () => {
+  const queuePath = join(folder, "masterQueue.json");
+  writeFileSync(queuePath, JSON.stringify({ formatVersion: 1, challengeSlugs: ["nowhere"] }));
+  expect(
+    await run([
+      "lint-master",
+      "fixtures/master",
+      "--queue",
+      queuePath,
+      "--published-folder",
+      PUBLISHED_FOLDER,
+    ]),
+  ).toBe(1);
+  expect(printedLines.join("\n")).toContain("error queued-challenge-missing at /challengeSlugs/0");
+});
+
+it.each([
+  [["lint-master", "fixtures/master", "--published-folder", "published"]],
+  [["lint-master", "--queue", "q.json", "--published-folder", "published"]],
+  [["lint-master", "a", "b", "--queue", "q.json", "--published-folder", "published"]],
+])("lint-master: a malformed command %j exits 2 with the usage", async (argumentTexts) => {
+  expect(await run(argumentTexts)).toBe(2);
+  expect(printedLines.join("\n")).toContain("usage:");
+});

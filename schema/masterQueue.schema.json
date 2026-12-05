@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mech-training:schema:master-queue:1",
+  "title": "Master queue",
+  "description": "content/masterQueue.json (docs/schema-design.md section 6.3): the Master challenges in the order the weeks will show them. Each new week (Sunday 00:00 UTC) takes the next challenge not yet shown, and the week is then frozen in the catalogue's calendar. Reorder by moving a line; no dates.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["formatVersion", "challengeSlugs"],
+  "properties": {
+    "formatVersion": { "const": 1 },
+    "challengeSlugs": {
+      "description": "Each a file content/master/<challengeSlug>.json.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }
+    }
+  }
+}

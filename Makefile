@@ -25,7 +25,7 @@ LOW_PRIORITY_CAPPED = $(MEMORY_CAP) nice -n 19
 PRETTIER_FILES = "**/*.ts" "**/*.js" "**/*.cjs" "**/*.svelte" "src/**/*.css"
 
 .PHONY: lint
-lint: lint-typescript lint-reactions lint-tracks lint-mistake-families
+lint: lint-typescript lint-reactions lint-tracks lint-mistake-families lint-master
 
 .PHONY: lint-typescript
 lint-typescript:
@@ -57,6 +57,15 @@ lint-mistake-families:
 		--published-folder fixtures/reactions
 	$(REACTION_LINTING) lint-mistake-families content/mistakeFamilies.json \
 		--published-folder content/published
+
+# The Master files (docs/schema-design.md §6.3): the example challenges and queue against the example
+# reactions, and the real ones, once content/masterQueue.json exists, against the published backup.
+.PHONY: lint-master
+lint-master:
+	$(REACTION_LINTING) lint-master fixtures/master --queue fixtures/master_queue/masterQueue.json \
+		--published-folder fixtures/reactions
+	$(if $(wildcard content/masterQueue.json),$(REACTION_LINTING) lint-master content/master \
+		--queue content/masterQueue.json --published-folder content/published)
 
 # Build the learner site's catalogue from the example reactions and track into build/site/, a fresh calendar
 # each time; the real build passes --previous-catalogue instead.
