@@ -30,6 +30,8 @@ export interface ReadMasterFiles {
   readonly challenges: readonly MasterChallengeDocument[];
   /** The queue's slugs, in order ([] without a queue file). */
   readonly queuedChallengeSlugs: readonly string[];
+  /** A queued challenge shown for this many consecutive weeks (absent: one). */
+  readonly challengeSlugToWeekCount?: Readonly<Record<string, number>>;
   /** The folder the challenge files are in, for their debrief figures. */
   readonly masterFolder: string;
 }
@@ -78,6 +80,9 @@ export function readMasterFiles(
   return {
     challenges: lint.challenges,
     queuedChallengeSlugs: lint.queue?.challengeSlugs ?? [],
+    ...(lint.queue?.challengeSlugToWeekCount === undefined
+      ? {}
+      : { challengeSlugToWeekCount: lint.queue.challengeSlugToWeekCount }),
     masterFolder,
   };
 }
@@ -127,6 +132,7 @@ export function masterCatalogueFields(
     previousCatalogue ?? {},
     masterFiles.queuedChallengeSlugs.filter((challengeSlug) => slugToReady.has(challengeSlug)),
     buildDate,
+    masterFiles.challengeSlugToWeekCount,
   );
   const neededSlugs = [
     ...Object.keys(calendar.weekStartToMasterChallengeSlug)

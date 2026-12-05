@@ -70,6 +70,17 @@ describe("masterQueueSchemaViolations", () => {
     expect(masterQueueSchemaViolations(repeated)).not.toEqual([]);
   });
 
+  test("a challenge runs for a whole number of weeks, at least 2 when given", () => {
+    const queue = (weekCount: unknown): unknown => ({
+      formatVersion: 1,
+      challengeSlugs: ["example-route"],
+      challengeSlugToWeekCount: { "example-route": weekCount },
+    });
+    expect(masterQueueSchemaViolations(queue(2))).toEqual([]);
+    expect(masterQueueSchemaViolations(queue(1))).not.toEqual([]);
+    expect(masterQueueSchemaViolations(queue(1.5))).not.toEqual([]);
+  });
+
   test("an empty queue is valid", () => {
     expect(masterQueueSchemaViolations({ formatVersion: 1, challengeSlugs: [] })).toEqual([]);
   });

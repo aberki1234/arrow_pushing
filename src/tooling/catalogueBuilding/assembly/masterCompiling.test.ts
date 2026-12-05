@@ -120,6 +120,12 @@ describe("masterCatalogueFields across builds", () => {
     expect(later.masterChallenges).toEqual(first.masterChallenges);
   });
 
+  test("the queue's week count keeps a challenge for the next week too", () => {
+    const files = { ...exampleFiles(), challengeSlugToWeekCount: { "example-route": 2 } };
+    const fields = masterCatalogueFields(files, PUBLISHED, undefined, "2026-12-12");
+    expect(fields.unshownMasterChallengeSlugs).toEqual(["example-route", "example-cascade"]);
+  });
+
   test("a frozen week whose challenge is nowhere refuses the build", () => {
     const previous = { weekStartToMasterChallengeSlug: { "2026-12-06": "vanished" } };
     const files = { ...exampleFiles(), challenges: [], queuedChallengeSlugs: [] };

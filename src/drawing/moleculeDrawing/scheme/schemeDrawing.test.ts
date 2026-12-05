@@ -343,3 +343,22 @@ it("each species' view box holds its atoms and labels with a little room", () =>
   expect(species.viewBox.minY).toBeLessThan(-10);
   expect(species.viewBox.minY + species.viewBox.height).toBeGreaterThan(0);
 });
+
+it("with mainSpeciesOnly, only the largest molecule is drawn (reagents: conditions)", () => {
+  // Owner, 2026-12-05: the step scheme and the Master map draw the substrate (or product) alone.
+  const state = {
+    mappedSmiles: "[OH-:1].[CH3:2][CH2:3][CH2:4][Br:5].[Na+:6]",
+    mapNumberToCoordinates: {
+      "1": [-3, 0],
+      "2": [0, 0],
+      "3": [1.3, 0.75],
+      "4": [2.6, 0],
+      "5": [3.9, 0.75],
+      "6": [-3, -2],
+    },
+  };
+  expect(drawSchemeState(state).species).toHaveLength(2);
+  const main = drawSchemeState(state, [], { mainSpeciesOnly: true }).species;
+  expect(main).toHaveLength(1);
+  expect(main[0]?.labels.map(labelText)).toContain("Br");
+});

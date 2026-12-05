@@ -74,8 +74,7 @@
   <p class="muted">{challenge.goal}</p>
   <MasterRouteMap items={masterRouteMap(catalogue, challenge, view.weekStart, progress)} />
   <p class="tiny muted">
-    Scroll the map sideways on a phone. The steps open one after another; when a step is done, its
-    name and product appear on the map.
+    The steps open one after another; when a step is done, its name and product appear on the map.
   </p>
 
   <section class="card mt" aria-labelledby="your-run-heading">

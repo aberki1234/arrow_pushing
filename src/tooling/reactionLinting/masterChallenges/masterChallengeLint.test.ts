@@ -60,6 +60,17 @@ describe("lintMasterQueue", () => {
     ]);
   });
 
+  test("a challenge may run for several weeks; the count names a queued challenge", () => {
+    const queue = {
+      formatVersion: 1,
+      challengeSlugs: ["example-route"],
+      challengeSlugToWeekCount: { "example-route": 2, "example-cascade": 2 },
+    };
+    expect(ruleAt(lintMasterQueue(queue, files))).toEqual([
+      "error week-count-not-queued /challengeSlugToWeekCount/example-cascade",
+    ]);
+  });
+
   test("a queue breaking its schema reports only that", () => {
     const queue = { formatVersion: 1, challengeSlugs: ["a", "a"] };
     expect(ruleAt(lintMasterQueue(queue, files))).toEqual([

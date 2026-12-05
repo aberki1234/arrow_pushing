@@ -65,9 +65,15 @@ next state, with origin/verdict tracking.
       repair the streak.
     - **Files (owner, 2026-12-05, option 3):** a track-style file per challenge, `content/master/<challengeSlug>.json`,
       and a starter-decks-style queue, `content/masterQueue.json`; the calendar follows the daily's rule but fixes
-      only weeks that have started. Details: `docs/schema-design.md` §6.3.
-    - **The week's page is the route map:** the week's number and dates, title and goal, then the whole scheme as
-      one horizontal strip (scrolls sideways on a phone): structures, "not drawn" arrows (dashed, with their
+      only weeks that have started. A challenge can be set to run for several weeks in a row
+      (`challengeSlugToWeekCount` in the queue; owner, 2026-12-05: Periplanone B runs two weeks, its first being a
+      day long); each repeated week is a fresh run. Details: `docs/schema-design.md` §6.3.
+    - **The week's page is the route map:** the week's number and dates, title and goal, then the whole scheme
+      **laid out as Synfacts draws a route** (owner, 2026-12-05; no sideways scrolling): structures in 3, 2 or 1
+      columns by the map's width (`masterMapColumnCount`), a snake of rows (left to right, then right to left) joined
+      by a down arrow under each row's last structure, with its conditions beside it; in one column every arrow points
+      down (`masterMapLayout`). Each structure is its substrate or product alone (reagents are in the conditions,
+      by-products are left out). A route ending on its last product shows the target in that place: structures, "not drawn" arrows (dashed, with their
       conditions) and the playable steps as buttons on their arrows, with their conditions. Below it, **Your run**:
       one row per step with its score tiles and the total. The **debrief** opens below once every step is done, with
       Share and when the next week opens.
@@ -109,8 +115,8 @@ next state, with origin/verdict tracking.
       - **Share** copies the week's link (`#/master/week/<weekStart>`), as a daily shares `#/daily`.
       - **The map's structures:** the first step's start state, then each step's product; a step's own start state
         is drawn again only after its "not drawn" arrows (elsewhere the previous product stands for it). A structure
-        after a step is a "?" until that step is done, so no later start state gives an earlier product away. On a
-        phone the map opens scrolled to the open step.
+        after a step is a "?" until that step is done, so no later start state gives an earlier product away. If the
+        open step starts below the fold, the page scrolls to it.
       - A **strip tile** opens its week's route map; an earlier week's page is the same page as this week's, without
         the time left.
       - **The calendar** starts at the first build with a ready challenge (its file clean and every step's reaction
@@ -331,7 +337,9 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
   - **Layout:** the reaction as the cards draw it (`ReactionScheme.svelte`, reused: the start state's structures, the
     conditions above and below the arrow, a dashed "?" box), in a card between the step tiles and the canvas, on every
     step (it always shows the start, while the canvas shows the current state). The conditions are 15 px; on a wide
-    screen the structures are drawn 1.35 times the cards' size.
+    screen the structures are drawn 1.35 times the cards' size. **Only the substrate is drawn** (owner, 2026-12-05):
+    the largest molecule of the start state; the reagents are named in the conditions and by-products add nothing
+    (the cards still draw every species).
   - **The whole reaction is always on screen, phones included** (owner): the conditions keep their size and only the
     structures shrink to fit the width. If they would go below 0.75 of the cards' size beside the arrow, the arrow
     with its conditions and the "?" move to a second line (the conditions may wrap there) and the structures take the

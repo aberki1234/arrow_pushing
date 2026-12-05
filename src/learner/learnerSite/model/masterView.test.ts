@@ -10,6 +10,8 @@ import type { RunRecord } from "../../learnerProgress/learnerProgress.js";
 import { masterWeekProgress } from "../../masterWeeks/masterWeeks.js";
 import {
   masterArchiveCards,
+  masterMapColumnCount,
+  masterMapLayout,
   masterRouteMap,
   masterTimeLeftText,
   masterWeekView,
@@ -127,6 +129,108 @@ describe("masterRouteMap", () => {
       "not drawn: Swern [O]",
       "structure [C:1]third",
     ]);
+  });
+});
+
+test("a step's start is drawn after the previous step's not-drawn arrows, too", () => {
+  // Periplanone B puts its MCPBA workup after the cuprate step (notDrawnAfter), not before the
+  // vinyllithium step; the vinyllithium step's start must still follow the dashed arrow.
+  const afterFirst: CatalogueMasterChallenge = {
+    ...ROUTE,
+    steps: [
+      { ...ROUTE.steps[0], reactionSlug: "first", notDrawnAfter: ["MCPBA"] },
+      ...ROUTE.steps.slice(1),
+    ],
+  };
+  const progress = masterWeekProgress(afterFirst, "2026-12-06", [doneRun("2026-12-06/1")]);
+  const items = masterRouteMap(CATALOGUE, afterFirst, "2026-12-06", progress);
+  const kinds = items.map((item) =>
+    item.itemKind === "structure" ? `structure ${item.state?.mappedSmiles ?? "?"}` : item.itemKind,
+  );
+  expect(kinds.slice(0, 6)).toEqual([
+    "structure [C:1]first",
+    "step",
+    "structure [C:1]first-product",
+    "notDrawn",
+    "structure [C:1]second",
+    "step",
+  ]);
+});
+
+test("a route ending on its last product shows the target there, not in a cell of its own", () => {
+  // Periplanone B: step 12's product is the target. With no arrow after it, a separate target cell
+  // would hang unconnected at the end of the snake.
+  const endsOnProduct: CatalogueMasterChallenge = {
+    ...ROUTE,
+    steps: ROUTE.steps.slice(0, 2),
+  };
+  const progress = masterWeekProgress(endsOnProduct, "2026-12-06", []);
+  const items = masterRouteMap(CATALOGUE, endsOnProduct, "2026-12-06", progress);
+  const last = items[items.length - 1];
+  expect(items.filter((item) => item.itemKind === "structure")).toHaveLength(3);
+  expect(last?.itemKind === "structure" && last.isTarget).toBe(true);
+  expect(items[items.length - 2]?.itemKind).toBe("step");
+});
+
+describe("masterMapLayout", () => {
+  // Synfacts' layout (owner, 2026-12-05): a snake of rows, left to right, then right to left,
+  // joined by a down arrow under the row's last structure; fewer columns on a narrower screen.
+  const progress = masterWeekProgress(ROUTE, "2026-12-06", []);
+  const items = masterRouteMap(CATALOGUE, ROUTE, "2026-12-06", progress);
+  const cells = (columnCount: number): string[] =>
+    masterMapLayout(items, columnCount).map((cell) => {
+      const place = `${String(cell.gridRow)},${String(cell.gridColumn)}`;
+      return cell.cellKind === "structure"
+        ? `structure ${place}`
+        : `${cell.direction} ${place} ${cell.arrows.map((arrow) => arrow.itemKind).join("+")}`;
+    });
+
+  test("three columns: a row to the right, a down arrow, then a row to the left", () => {
+    expect(cells(3)).toEqual([
+      "structure 1,1",
+      "right 1,2 step",
+      "structure 1,3",
+      "right 1,4 step",
+      "structure 1,5",
+      "down 2,5 notDrawn",
+      "structure 3,5",
+      "left 3,4 step",
+      "structure 3,3",
+      "left 3,2 notDrawn",
+      "structure 3,1",
+    ]);
+  });
+
+  test("two columns snake the same way", () => {
+    expect(cells(2).filter((cell) => !cell.startsWith("structure"))).toEqual([
+      "right 1,2 step",
+      "down 2,3 step",
+      "left 3,2 notDrawn",
+      "down 4,1 step",
+      "right 5,2 notDrawn",
+    ]);
+  });
+
+  test("one column: every arrow points down", () => {
+    expect(cells(1).filter((cell) => !cell.startsWith("structure"))).toEqual([
+      "down 2,1 step",
+      "down 4,1 step",
+      "down 6,1 notDrawn",
+      "down 8,1 step",
+      "down 10,1 notDrawn",
+    ]);
+  });
+});
+
+describe("masterMapColumnCount", () => {
+  test.each([
+    [1100, 3],
+    [900, 3],
+    [700, 2],
+    [560, 2],
+    [400, 1],
+  ])("a map %i px wide has %i columns", (width, columnCount) => {
+    expect(masterMapColumnCount(width)).toBe(columnCount);
   });
 });
 

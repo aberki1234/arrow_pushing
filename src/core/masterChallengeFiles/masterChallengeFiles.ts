@@ -49,6 +49,8 @@ export interface MasterChallengeDocument extends MasterChallenge {
 export interface MasterQueueDocument {
   readonly formatVersion: 1;
   readonly challengeSlugs: readonly string[];
+  /** A queued challenge shown for this many consecutive weeks (absent: one). */
+  readonly challengeSlugToWeekCount?: Readonly<Record<string, number>>;
 }
 
 // allErrors: report every violation, not only the first.

@@ -135,9 +135,23 @@ function drawnSpecies(
 }
 
 /** The state as the cards draw it: its species left to right (by their leftmost atom). */
+/** The heavy atoms of a species (its hydrogens drawn as atoms not counted). */
+function heavyAtomCount(structure: Structure, part: readonly number[]): number {
+  return part.filter((mapNumber) => atomOf(structure, mapNumber).element !== "H").length;
+}
+
+export interface SchemeDrawingOptions {
+  /**
+   * Draw only the largest species, the substrate or product (owner, 2026-12-05): the reagents
+   * are in the conditions and the by-products add nothing. The step scheme and the Master map.
+   */
+  readonly mainSpeciesOnly?: boolean;
+}
+
 export function drawSchemeState(
   state: SchemeStateFields,
   abbreviatedGroups: readonly AbbreviatedGroup[] = [],
+  options: SchemeDrawingOptions = {},
 ): SchemeDrawing {
   const structure = structureOf(state, abbreviatedGroups);
   const leftmost = (part: readonly number[]): number =>
@@ -147,5 +161,11 @@ export function drawSchemeState(
   );
   const withoutCounterIons = allParts.filter((part) => !isCounterIon(structure, part));
   const parts = withoutCounterIons.length > 0 ? withoutCounterIons : allParts;
-  return { species: parts.map((part) => drawnSpecies(structure, state, part)) };
+  const largest = parts.reduce<readonly number[]>(
+    (best, part) =>
+      heavyAtomCount(structure, part) > heavyAtomCount(structure, best) ? part : best,
+    parts[0] ?? [],
+  );
+  const shown = options.mainSpeciesOnly === true && parts.length > 0 ? [largest] : parts;
+  return { species: shown.map((part) => drawnSpecies(structure, state, part)) };
 }

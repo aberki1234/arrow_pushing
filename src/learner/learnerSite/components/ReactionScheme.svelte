@@ -23,6 +23,7 @@
     abbreviatedGroups = [],
     structureScale = 1,
     wrapsBeforeArrow = false,
+    mainSpeciesOnly = false,
   }: {
     startState: SchemeState;
     /** null: the product is hidden behind a "?" box. */
@@ -33,12 +34,14 @@
     structureScale?: number;
     /** Break the line between the start state's structures and the arrow. */
     wrapsBeforeArrow?: boolean;
+    /** Draw only the largest species: the reagents are in the conditions (the step scheme). */
+    mainSpeciesOnly?: boolean;
   } = $props();
 
   /** The drawing, or no species when the state cannot be read (the card still shows). */
   function drawingOf(state: SchemeState): SchemeDrawing {
     try {
-      return drawSchemeState(state, abbreviatedGroups);
+      return drawSchemeState(state, abbreviatedGroups, { mainSpeciesOnly });
     } catch {
       return { species: [] };
     }

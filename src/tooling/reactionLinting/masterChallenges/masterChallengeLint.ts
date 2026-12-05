@@ -72,6 +72,22 @@ export function lintMasterQueue(
     return schemaFindings(violations);
   }
   const queue = queueDocument as MasterQueueDocument; // schema-valid just above
+  const weekCountsNotQueued = Object.keys(queue.challengeSlugToWeekCount ?? {})
+    .filter((challengeSlug) => !queue.challengeSlugs.includes(challengeSlug))
+    .map((challengeSlug) =>
+      lintError(
+        "week-count-not-queued",
+        ["challengeSlugToWeekCount", challengeSlug],
+        `${challengeSlug} has a week count but is not in challengeSlugs`,
+      ),
+    );
+  return [...missingChallengeFindings(queue, challengeSlugsWithFiles), ...weekCountsNotQueued];
+}
+
+function missingChallengeFindings(
+  queue: MasterQueueDocument,
+  challengeSlugsWithFiles: ReadonlySet<string>,
+): LintFinding[] {
   return queue.challengeSlugs.flatMap((challengeSlug, position) =>
     challengeSlugsWithFiles.has(challengeSlug)
       ? []

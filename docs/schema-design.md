@@ -680,7 +680,10 @@ Option 3 of the owner's choice: each new file copies an existing pattern. **A fi
   format (coordinates from `seed-coordinates`).
 * **The queue, starter-decks style:** **`content/masterQueue.json`** (shape: `schema/masterQueue.schema.json`),
   `{ "formatVersion": 1, "challengeSlugs": ["…", "…"] }`, in the order the weeks will show them. Reordering is moving
-  a line. No dates anywhere.
+  a line. No dates anywhere. Optional **`challengeSlugToWeekCount`** (`{ "<slug>": 2 }`, owner, 2026-12-05): a queued
+  challenge shown for that many consecutive weeks instead of one (a first challenge that would otherwise be up for a
+  day). Each repeated week is a fresh run (progress is per week); the catalogue's `unshownMasterChallengeSlugs` holds
+  the challenge once per week still to run. Lint `week-count-not-queued`: a count for a challenge not in the queue.
 * **The calendar, the daily's rule:** `catalogue.json` gains `weekStartToMasterChallengeSlug` (`"2026-12-06": "…"`,
   the key a Sunday in UTC; `null` for a week that started with nothing queued), kept with the same memory
   (`--previous-catalogue`), frozen and append-only. Unlike the daily, the build fixes **only weeks that have

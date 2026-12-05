@@ -117,3 +117,16 @@ test("by default the scheme stays on one line", () => {
   expect(container.querySelector(".scheme-break")).toBeNull();
   expect(container.querySelector(".scheme")?.classList.contains("wrapped")).toBe(false);
 });
+
+test("with mainSpeciesOnly, only the substrate is drawn and no '+' (the step scheme)", () => {
+  const { container } = render(ReactionScheme, {
+    props: {
+      startState: SN2_START,
+      conditionsLabel: "NaOH, EtOH/H₂O",
+      productState: null,
+      mainSpeciesOnly: true,
+    },
+  });
+  expect(container.querySelectorAll("svg.scheme-species")).toHaveLength(1);
+  expect(container.textContent).not.toContain("+");
+});

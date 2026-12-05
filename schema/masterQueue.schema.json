@@ -13,6 +13,12 @@
       "type": "array",
       "uniqueItems": true,
       "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }
+    },
+    "challengeSlugToWeekCount": {
+      "description": "Optional: a queued challenge shown for this many consecutive weeks instead of one (owner, 2026-12-05: a first challenge that would otherwise be up for a day). Each repeated week is a fresh run.",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+      "additionalProperties": { "type": "integer", "minimum": 2 }
     }
   }
 }

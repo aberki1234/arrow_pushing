@@ -98,14 +98,18 @@ function stepItems(
   stepNumber: number,
   weekStart: string,
   progress: MasterWeekProgress,
+  previousStep: CatalogueMasterStep | undefined,
 ): MasterMapItem[] {
   const groups = entry?.abbreviatedGroups ?? [];
   const status = progress.steps[stepNumber - 1]?.status ?? "locked";
   const isFirst = stepNumber === 1;
   const start = structureItem(entry?.startState, groups, isFirst ? null : stepNumber - 1, progress);
+  // The start is drawn again after not-drawn arrows, whichever step carries them.
+  const followsNotDrawn =
+    step.notDrawnBefore !== undefined || previousStep?.notDrawnAfter !== undefined;
   return [
     ...notDrawnItems(step.notDrawnBefore),
-    ...(isFirst || step.notDrawnBefore !== undefined ? [start] : []),
+    ...(isFirst || followsNotDrawn ? [start] : []),
     stepArrowItem(entry, stepNumber, weekStart, status),
     structureItem(step.productState, groups, stepNumber, progress),
     ...notDrawnItems(step.notDrawnAfter),
@@ -125,6 +129,7 @@ export function masterRouteMap(
       position + 1,
       weekStart,
       progress,
+      challenge.steps[position - 1],
     ),
   );
   // The map starts at the first step's starting material: arrows before it are not drawn.
@@ -141,8 +146,106 @@ export function masterRouteMap(
             isTarget: true,
           },
         ];
-  return [...items.slice(firstStructure), ...target];
+  const route = items.slice(firstStructure);
+  // A route that ends on its last product (no arrow after it): the target stands in that place,
+  // so it is not left unconnected at the end of the map. It is known from the start: no spoiler.
+  const endsOnProduct = route[route.length - 1]?.itemKind === "structure";
+  return endsOnProduct && target.length > 0
+    ? [...route.slice(0, -1), ...target]
+    : [...route, ...target];
 }
+
+/** Where a cell of the map sits in its grid (1-based), and for an arrow which way it points. */
+export type MasterMapCell =
+  | {
+      readonly cellKind: "structure";
+      readonly item: MasterMapItem;
+      readonly gridRow: number;
+      readonly gridColumn: number;
+    }
+  | {
+      readonly cellKind: "arrows";
+      readonly arrows: readonly MasterMapItem[];
+      readonly direction: "right" | "left" | "down";
+      readonly gridRow: number;
+      readonly gridColumn: number;
+    };
+
+/** Columns of structures for a map this many pixels wide: 3, 2 or 1. */
+export function masterMapColumnCount(width: number): number {
+  if (width >= 900) {
+    return 3;
+  }
+  return width >= 560 ? 2 : 1;
+}
+
+/** Each structure with the arrows leading to it (the first structure has none). */
+function structureGroups(items: readonly MasterMapItem[]): MasterMapItem[][] {
+  const groups: MasterMapItem[][] = [];
+  let current: MasterMapItem[] = [];
+  for (const item of items) {
+    current.push(item);
+    if (item.itemKind === "structure") {
+      groups.push(current);
+      current = [];
+    }
+  }
+  return groups;
+}
+
+/**
+ * The map laid out as Synfacts draws a route (SPEC §1 "Master", owner 2026-12-05): structures in
+ * `columnCount` columns, a snake of rows (left to right, then right to left), the arrows between
+ * them in the gaps, and the arrow joining two rows pointing down under the row's last structure.
+ * Grid rows alternate: structures (odd), down arrows (even); columns too: structures (odd),
+ * across arrows (even).
+ */
+export function masterMapLayout(
+  items: readonly MasterMapItem[],
+  columnCount: number,
+): MasterMapCell[] {
+  const columnOf = (index: number): number => {
+    const row = Math.floor(index / columnCount);
+    const position = index % columnCount;
+    return row % 2 === 0 ? position : columnCount - 1 - position;
+  };
+  return structureGroups(items).flatMap((group, index): MasterMapCell[] => {
+    const row = Math.floor(index / columnCount);
+    const column = columnOf(index);
+    const structure = group[group.length - 1] as MasterMapItem;
+    const cells: MasterMapCell[] = [];
+    const arrows = group.slice(0, -1);
+    if (index > 0 && arrows.length > 0) {
+      const startsRow = index % columnCount === 0;
+      const previousColumn = columnOf(index - 1);
+      cells.push(
+        startsRow
+          ? {
+              cellKind: "arrows",
+              arrows,
+              direction: "down",
+              gridRow: 2 * row,
+              gridColumn: 2 * column + 1,
+            }
+          : {
+              cellKind: "arrows",
+              arrows,
+              direction: row % 2 === 0 ? "right" : "left",
+              gridRow: 2 * row + 1,
+              gridColumn: 2 * Math.min(column, previousColumn) + 2,
+            },
+      );
+    }
+    cells.push({
+      cellKind: "structure",
+      item: structure,
+      gridRow: 2 * row + 1,
+      gridColumn: 2 * column + 1,
+    });
+    return cells;
+  });
+}
+
 export type MasterWeekView =
   | { readonly viewKind: "notStarted" }
   | { readonly viewKind: "noChallenge"; readonly weekStart: string }

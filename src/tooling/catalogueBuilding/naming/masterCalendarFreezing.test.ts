@@ -63,3 +63,24 @@ describe("a calendar that has started", () => {
     });
   });
 });
+
+describe("a challenge run for more than one week (challengeSlugToWeekCount)", () => {
+  // Owner, 2026-12-05: a first challenge shown on a Saturday would otherwise be up for one day.
+  test("a new calendar shows it this week and keeps it next in the unshown order", () => {
+    expect(frozenMasterCalendar({}, ["a", "b"], "2026-12-12", { a: 2 })).toEqual({
+      weekStartToMasterChallengeSlug: { "2026-12-06": "a" },
+      unshownMasterChallengeSlugs: ["a", "b"],
+    });
+  });
+
+  test("once shown for its weeks it leaves the unshown order", () => {
+    const previous = {
+      weekStartToMasterChallengeSlug: { "2026-12-06": "a" },
+      unshownMasterChallengeSlugs: ["a", "b"],
+    };
+    expect(frozenMasterCalendar(previous, ["a", "b"], "2026-12-15", { a: 2 })).toEqual({
+      weekStartToMasterChallengeSlug: { "2026-12-06": "a", "2026-12-13": "a" },
+      unshownMasterChallengeSlugs: ["b"],
+    });
+  });
+});

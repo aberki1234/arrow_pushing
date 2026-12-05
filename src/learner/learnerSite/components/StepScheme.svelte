@@ -96,5 +96,6 @@
     abbreviatedGroups={reaction.abbreviatedGroups}
     structureScale={layout.structureScale}
     wrapsBeforeArrow={layout.wrapsBeforeArrow}
+    mainSpeciesOnly
   />
 </figure>

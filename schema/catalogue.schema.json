@@ -90,9 +90,8 @@
       "additionalProperties": {"anyOf": [{"$ref": "#/$defs/slug"}, {"type": "null"}]}
     },
     "unshownMasterChallengeSlugs": {
-      "description": "The queue's challenges not shown yet, in the order the weeks after the last frozen one show them (content/masterQueue.json).",
+      "description": "The queue's challenges not shown yet, in the order the weeks after the last frozen one show them (content/masterQueue.json); a challenge run for several weeks appears once per week still to run.",
       "type": "array",
-      "uniqueItems": true,
       "items": {"$ref": "#/$defs/slug"}
     },
     "dateToDailyReactionVersionRef": {
