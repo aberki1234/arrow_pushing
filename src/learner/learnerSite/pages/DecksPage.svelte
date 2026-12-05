@@ -2,7 +2,8 @@
   // Practice, My decks (SPEC §5, "Decks"): the learner's decks with their progress and Practise
   // next, New deck (which opens the library in adding mode), and the starter decks, which show
   // what a deck is for. A starter deck is saved to the learner's decks when one of its reactions
-  // is started.
+  // is started. Start here's suggestion (?suggested=, SPEC §5) is marked, with a line naming it
+  // and its track in Learn.
   import type { Catalogue } from "../../../core/catalogue/catalogueReading.js";
   import type { StarterDeck } from "../../../core/starterDeckFiles/starterDeckFiles.js";
   import { deckProgressOf } from "../../customDecks/deckProgress.js";
@@ -10,8 +11,15 @@
   import DeckSummaryCard from "../components/DeckSummaryCard.svelte";
   import PracticeViewSwitch from "../components/PracticeViewSwitch.svelte";
   import { deckRouteHash } from "../model/siteRoutes.js";
+  import { suggestionOf } from "../../startHere/startHereSuggestion.js";
 
-  const { catalogue }: { catalogue: Catalogue } = $props();
+  const {
+    catalogue,
+    suggestedStarterDeckSlug = null,
+  }: { catalogue: Catalogue; suggestedStarterDeckSlug?: string | null } = $props();
+  const suggestion = $derived(
+    suggestedStarterDeckSlug === null ? null : suggestionOf(catalogue, suggestedStarterDeckSlug),
+  );
 
   const progress = storedProgress();
   const mastery = storedMastery();
@@ -38,11 +46,20 @@
     const deckId = saveNewDeck(newName, []);
     window.location.hash = deckRouteHash({ routeName: "deck", deckId, addingQuery: "" });
   }
+  import HowToTapLink from "../components/HowToTapLink.svelte";
 </script>
 
 <h1 class="mt">Practice</h1>
 <p class="muted">Untimed, unlimited attempts, free hints.</p>
 <PracticeViewSwitch current="decks" deckCount={decks.length} />
+{#if suggestion !== null}
+  <div class="card flat mt suggestion-line" role="status">
+    {suggestion.lineText}
+    {#if suggestion.trackHref !== null}
+      <a href={suggestion.trackHref}>{suggestion.trackLinkText}</a>
+    {/if}
+  </div>
+{/if}
 
 <h2>Your decks</h2>
 {#if decks.length === 0}
@@ -118,6 +135,7 @@
               starterDeckSlug: starterDeck.starterDeckSlug,
             })}
         practiseNextTitle={titleOf(nextSlug)}
+        suggested={suggestion !== null && starterDeck.starterDeckSlug === suggestedStarterDeckSlug}
         onPractiseNext={(event: MouseEvent) => {
           if (nextSlug !== null) {
             startStarterDeck(event, starterDeck, nextSlug);
@@ -127,3 +145,12 @@
     {/each}
   </ul>
 {/if}
+
+<HowToTapLink />
+
+<style>
+  .suggestion-line {
+    background: var(--accent-soft);
+    font-weight: 600;
+  }
+</style>

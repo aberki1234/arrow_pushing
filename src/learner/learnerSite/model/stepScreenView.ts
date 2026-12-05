@@ -266,6 +266,30 @@ export function tappedPlaceOf(target: PickTarget): TappedPlace {
     : { placeKind: target.targetKind, mapNumber: first };
 }
 
+function samePlace(first: TappedPlace, second: TappedPlace): boolean {
+  if (first.placeKind === "bond" || second.placeKind === "bond") {
+    const mapNumbersOf = (place: TappedPlace): string =>
+      place.placeKind === "bond"
+        ? [...place.mapNumbers].sort((low, high) => low - high).join("-")
+        : "";
+    return first.placeKind === second.placeKind && mapNumbersOf(first) === mapNumbersOf(second);
+  }
+  return first.placeKind === second.placeKind && first.mapNumber === second.mapNumber;
+}
+
+/**
+ * The pick targets Start here's tutorial rings (learner/startHere/tutorialGuidance.ts): those
+ * whose place is ringed, so a ringed lone pair is every lone pair drawn on its atom.
+ */
+export function ringedTargetsOf(
+  drawing: StateDrawing,
+  ringedPlaces: readonly TappedPlace[],
+): PickTarget[] {
+  return drawing.pickTargets.filter((target) =>
+    ringedPlaces.some((place) => samePlace(tappedPlaceOf(target), place)),
+  );
+}
+
 /** Where the picked source's electrons can go (point and snap), or null with no source picked. */
 export function destinationsOf(
   session: StepSession,

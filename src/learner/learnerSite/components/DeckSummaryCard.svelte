@@ -1,7 +1,9 @@
 <script lang="ts">
   // A deck on My decks (SPEC §5, "Decks"): its name, an optional line on what it is for, the
-  // progress line and bar, and Practise next.
+  // progress line and bar, and Practise next. Start here's suggestion (SPEC §5) is outlined,
+  // labelled "Suggested for you" and scrolled to the middle of the screen.
   import type { DeckProgress } from "../../customDecks/deckProgress.js";
+  import { scrollToSuggestion } from "./scrollToSuggestion.js";
   import { deckProgressText, masteredShare, practiseNextVerb } from "../model/deckView.js";
 
   const {
@@ -12,6 +14,7 @@
     practiseNextHref,
     practiseNextTitle,
     onPractiseNext,
+    suggested = false,
   }: {
     name: string;
     deckHref: string;
@@ -22,10 +25,12 @@
     practiseNextTitle: string;
     /** Called before following Practise next (a starter deck is saved first). */
     onPractiseNext?: (event: MouseEvent) => void;
+    suggested?: boolean;
   } = $props();
 </script>
 
-<li class="card deck-card">
+<li class="card deck-card" class:suggested use:scrollToSuggestion={suggested}>
+  {#if suggested}<span class="suggested-label small">Suggested for you</span>{/if}
   <div class="row spread">
     <h2><a href={deckHref}>{name}</a></h2>
     <span class="small">{deckProgressText(progress)}</span>

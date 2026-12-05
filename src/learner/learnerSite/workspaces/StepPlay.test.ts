@@ -6,6 +6,7 @@
  */
 import { fireEvent, render, screen, within } from "@testing-library/svelte";
 import { beforeAll, expect, test, vi } from "vitest";
+import type { ComponentProps } from "svelte";
 import type { StepSession } from "../../stepSession/stepSession.js";
 import { startStepSession } from "../../stepSession/stepSession.js";
 import { exampleSessionReaction } from "../../../testSupport/exampleSessions.js";
@@ -218,4 +219,42 @@ test("Share during a daily puzzle copies the daily's link, not the hidden reacti
   });
   await fireEvent.click(screen.getByRole("button", { name: "Share" }));
   expect(writeText).toHaveBeenCalledWith(expect.stringMatching(/#\/daily$/));
+});
+
+test("Start here's coach: its line, its rings, refused taps and the Check pulse", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { asReactionFile } = await import("../../../testSupport/exampleReactionFiles.js");
+  const guidanceModule = await import("../../startHere/tutorialGuidance.js");
+  const text = readFileSync("content/published/hydroxide-and-hydronium/2.json", "utf8");
+  let guidance = guidanceModule.startTutorialGuidance(
+    startStepSession(readSessionReaction(asReactionFile(JSON.parse(text)))),
+  );
+  const props = (): ComponentProps<typeof StepPlay> => ({
+    session: guidance.session,
+    update: (next: StepSession): void => {
+      guidance = { ...guidance, session: next };
+      void rendered.rerender(props());
+    },
+    tap: (
+      session: StepSession,
+      tapped: Parameters<typeof guidanceModule.tapInTutorial>[1],
+    ): StepSession => {
+      guidance = guidanceModule.tapInTutorial({ ...guidance, session }, tapped);
+      return guidance.session;
+    },
+    coach: guidanceModule.tutorialCoach(guidance),
+    heading: "Hydroxide and hydronium",
+    subtitle: "",
+  });
+  const rendered = render(StepPlay, { props: props() });
+  expect(document.querySelector(".coach")?.textContent).toContain("Tap a lone pair on the O⁻");
+  expect(document.querySelectorAll(".tutorial-ring").length).toBeGreaterThan(1);
+  await pressEnterOn("O4");
+  expect(document.querySelector(".coach")?.textContent).toContain("Not that one");
+  await pressEnterOn("lone pair on O1");
+  await pressEnterOn("H3");
+  await pressEnterOn("bond H3–O4");
+  await pressEnterOn("O4");
+  expect(guidance.session.drawnArrows).toHaveLength(2);
+  expect(screen.getByRole("button", { name: "Check" }).classList.contains("pulsing")).toBe(true);
 });

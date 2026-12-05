@@ -29,22 +29,31 @@
     destinationsOf,
     drawingScaleOf,
     feedbackPanelText,
+    ringedTargetsOf,
     stateDrawingOf,
     tappedPlaceOf,
   } from "../model/stepScreenView.js";
   import { shareHashOf } from "../model/shareLink.js";
+  import type { TappedPlace } from "../../stepSession/arrowPicking.js";
+  import type { TutorialCoach } from "../../startHere/tutorialGuidance.js";
 
   const {
     session,
     update,
     heading,
     subtitle,
+    tap = tapPlace,
+    coach = null,
   }: {
     session: StepSession;
     update: (next: StepSession) => void;
     /** The reaction's title, or "Daily puzzle #N" while a daily puzzle hides it. */
     heading: string;
     subtitle: string;
+    /** What a tap does: tapPlace, or Start here's guidance (which may refuse it). */
+    tap?: (session: StepSession, tapped: TappedPlace) => StepSession;
+    /** Start here's coach: its line, its rings and the Check pulse (null: none). */
+    coach?: TutorialCoach | null;
   } = $props();
 
   // The cross-fade between states (decided 2026-11-25), off under prefers-reduced-motion.
@@ -113,6 +122,9 @@
         ],
   );
   const destinations = $derived(destinationsOf(session, drawing));
+  const ringedTargets = $derived(
+    coach === null ? [] : ringedTargetsOf(stateDrawing, coach.ringedPlaces),
+  );
   // Only practice tags a radical reaction; daily and checkpoint leave radical or polar to the
   // learner (revealsReactionClass).
   const radical = $derived(
@@ -121,7 +133,7 @@
   let pendingTargetId: string | null = $state(null);
 
   function pickTarget(target: PickTarget): void {
-    const next = tapPlace(session, tappedPlaceOf(target));
+    const next = tap(session, tappedPlaceOf(target));
     if (next.pendingSource === null) {
       pendingTargetId = null;
     } else if (session.pendingSource === null) {
@@ -170,6 +182,11 @@
   {/if}
 </div>
 
+{#if coach?.coachText}
+  <div class="coach mt" class:oops={coach.isRefusal} role="status" aria-live="polite">
+    {coach.coachText}
+  </div>
+{/if}
 <div class="stage mt">
   <section class="card canvas" aria-label="Mechanism canvas">
     {#key `${session.currentStateId}/${String(showsProduct)}`}
@@ -183,6 +200,14 @@
           onPick={pickTarget}
         >
           {#snippet overlay()}
+            {#each ringedTargets as target (target.pickTargetId)}
+              <circle
+                class="tutorial-ring"
+                cx={target.center.x}
+                cy={target.center.y}
+                r={target.radius + 5}
+              />
+            {/each}
             {#if session.phase === "stereoQuestion" && stereo !== null}
               <g class="question-targets">
                 {#each stereo.targets as target (target.targetId)}
@@ -224,7 +249,9 @@
         {/if}
       </div>
     {/key}
-    <div class="hint-line" aria-live="polite">{canvasInstruction(session)}</div>
+    <div class="hint-line" aria-live="polite">
+      {coach?.coachText ? "" : canvasInstruction(session)}
+    </div>
   </section>
   <aside class="grid" style="gap:12px">
     {#if session.phase === "stereoQuestion"}
@@ -267,12 +294,40 @@
       {update}
       onArrowsChanged={() => (pendingTargetId = null)}
       {canCheckProduct}
+      checkPulses={coach?.checkPulses ?? false}
     />
     <FeedbackPanel feedback={feedbackPanelText(session)} />
   </aside>
 </div>
 
 <style>
+  .coach {
+    background: var(--accent-soft);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-weight: 600;
+  }
+  .coach.oops {
+    background: var(--bad-soft);
+  }
+  .tutorial-ring {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3;
+    pointer-events: none;
+    animation: tutorial-ring 1.2s ease-in-out infinite;
+  }
+  @keyframes tutorial-ring {
+    50% {
+      stroke-width: 6;
+      stroke-opacity: 0.45;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tutorial-ring {
+      animation: none;
+    }
+  }
   .question-target circle {
     fill: var(--accent);
     fill-opacity: 0.14;

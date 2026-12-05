@@ -20,6 +20,8 @@
   import StepScreen from "../workspaces/StepScreen.svelte";
   import TrackPage from "../pages/TrackPage.svelte";
   import AboutPage from "../pages/AboutPage.svelte";
+  import StartLevelPage from "../pages/StartLevelPage.svelte";
+  import StartTutorialPage from "../pages/StartTutorialPage.svelte";
   import { aboutLink, navigationTabs, type NavigationTabName } from "../model/siteNavigation.js";
   import { parseSiteRoute } from "../model/siteRoutes.js";
 
@@ -68,7 +70,7 @@
         {/key}
       {:else if route.routeName === "learn"}
         {#if route.trackSlug === null}
-          <LearnPage {catalogue} />
+          <LearnPage {catalogue} suggestedTrackSlug={route.suggestedTrackSlug ?? null} />
         {:else if route.problemSetSlug === null}
           <TrackPage {catalogue} trackSlug={route.trackSlug} />
         {:else if route.reactionSlug === null}
@@ -92,7 +94,7 @@
       {:else if route.routeName === "practice"}
         <PracticePage {catalogue} practiceQuery={route.practiceQuery} />
       {:else if route.routeName === "decks"}
-        <DecksPage {catalogue} />
+        <DecksPage {catalogue} suggestedStarterDeckSlug={route.suggestedStarterDeckSlug ?? null} />
       {:else if route.routeName === "deck"}
         {#key `${route.deckId}?${String(route.addingQuery !== null)}`}
           <DeckPage {catalogue} deckId={route.deckId} addingQuery={route.addingQuery} />
@@ -117,6 +119,10 @@
             description={starterDeck?.description ?? null}
           />
         {/key}
+      {:else if route.routeName === "startTutorial"}
+        <StartTutorialPage {catalogue} />
+      {:else if route.routeName === "startLevel"}
+        <StartLevelPage {catalogue} />
       {:else if route.routeName === "progress"}
         <ProgressPage {catalogue} />
       {:else if route.routeName === "review"}

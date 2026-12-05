@@ -120,3 +120,45 @@ test("a link with no valid reaction is empty or broken", () => {
   render(UnsavedDeckPage, { props: { catalogue: catalogueWithStarterDeck(), unsavedDeck: null } });
   expect(screen.getByText("This deck link is empty or broken")).toBeTruthy();
 });
+
+test("Start here's suggestion is outlined, labelled and scrolled to, with its line", async () => {
+  const scrolled: Element[] = [];
+  Element.prototype.scrollIntoView = function (this: Element): void {
+    scrolled.push(this);
+  };
+  const catalogue: Catalogue = {
+    ...catalogueWithStarterDeck(),
+    startHere: {
+      tutorialReactionSlug: FIRST,
+      levels: [
+        {
+          startHereLevelSlug: "starting-out",
+          name: "Starting out",
+          description: "First year.",
+          suggestedStarterDeckSlug: "first-mechanisms",
+          suggestedTrackSlug: "first-mechanisms",
+        },
+      ],
+    },
+  };
+  render(DecksPage, { props: { catalogue, suggestedStarterDeckSlug: "first-mechanisms" } });
+  const card = screen.getByText("Suggested for you").closest("li");
+  expect(card?.classList.contains("suggested")).toBe(true);
+  expect(within(card as HTMLElement).getByText("First mechanisms")).toBeTruthy();
+  expect(screen.getByText(/Suggested for starting out: First mechanisms/)).toBeTruthy();
+  expect(screen.getByRole("link", { name: /track in Learn/ }).getAttribute("href")).toBe(
+    "#/learn?suggested=first-mechanisms",
+  );
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  expect(scrolled).toContain(card);
+});
+
+test("without a suggestion nothing is marked", () => {
+  render(DecksPage, { props: { catalogue: catalogueWithStarterDeck() } });
+  expect(screen.queryByText("Suggested for you")).toBeNull();
+});
+
+test("My decks has the quiet New here link", () => {
+  render(DecksPage, { props: { catalogue: catalogueWithStarterDeck() } });
+  expect(screen.getByRole("link", { name: "New here? How to tap" })).toBeTruthy();
+});
