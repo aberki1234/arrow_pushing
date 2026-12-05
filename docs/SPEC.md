@@ -590,9 +590,10 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
     are reaction cards like Practice's (item 11), numbered.
   - **Reaction cards (decided 2026-11-26, item 11, `mockups/layout.html`):** Practice, problem sets and the daily
     show a reaction as a horizontal card in the SciFinder layout: the start state's species separated by "+", a
-    reaction arrow with `conditionsLabel` (its first "·" part above, the rest below) and a dashed **"?"** box in
-    place of the product (the product is never shown before a run; only a track's showcase shows it); title, type,
-    difficulty and status on the right. One card per row. The Home daily card shows the mystery reaction this way.
+    reaction arrow with `conditionsLabel` (its part before the first spaced " · " above, the rest below; a "·"
+    inside a formula such as BH₃·THF does not split) and a dashed **"?"** box in place of the product (the
+    product is never shown before a run; only a track's showcase shows it); title, type, difficulty and status on
+    the right. One card per row. The Home daily card shows the mystery reaction this way.
   - **Drawing in the cards (decided 2026-11-26):** RSC / ACS document style, unlike the step screen: one fixed
     bond length (20 px) everywhere, skeletal (carbons unlabelled except a lone or charged carbon or one bonded only
     to heteroatoms in a species of at most two heavy atoms), Arial labels about 0.68 bond lengths high with true sub-
