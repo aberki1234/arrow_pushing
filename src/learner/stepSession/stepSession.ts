@@ -58,7 +58,7 @@ export const STEREO_UNSET_MESSAGE =
  * practice: unlimited attempts, free hints. daily and checkpoint: the daily rules (item 9c).
  * spacedReview: a Review play (SPEC §1 "Review"), played by the practice rules.
  */
-export type SessionMode = "practice" | "daily" | "checkpoint" | "spacedReview";
+export type SessionMode = "practice" | "daily" | "checkpoint" | "spacedReview" | "master";
 export type SessionPhase =
   "drawing" | "stereoQuestion" | "stepCorrect" | "stepMissed" | "changeEvent" | "complete";
 export type StepOutcome = "firstTry" | "afterRetry" | "afterHint" | "missed";
@@ -254,9 +254,9 @@ export function revealsReactionClass(mode: SessionMode): boolean {
   return mode === "practice" || mode === "spacedReview";
 }
 
-/** Whether the mode allows DAILY_ATTEMPTS_PER_STEP checks per step (daily and checkpoint). */
+/** Whether the mode allows DAILY_ATTEMPTS_PER_STEP checks per step (daily, checkpoint, master). */
 export function hasLimitedAttempts(mode: SessionMode): boolean {
-  return mode === "daily" || mode === "checkpoint";
+  return mode === "daily" || mode === "checkpoint" || mode === "master";
 }
 
 /** A check that was not correct; in daily mode the last allowed one misses the step. */

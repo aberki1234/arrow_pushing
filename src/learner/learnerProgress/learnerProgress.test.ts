@@ -227,6 +227,21 @@ test("a retested mistake family that is not a slug makes the progress unreadable
   expect(readProgress(storage)).toEqual(emptyProgress());
 });
 
+test("a Master run and its step are saved and read back; a malformed step ref is not", () => {
+  // docs/schema-design.md §6.3: run mode master, masterStepRef "<weekStart>/<stepNumber>".
+  const run: RunRecord = { ...SN2_RUN, mode: "master", masterStepRef: "2026-12-06/2" };
+  const storage = memoryStorage();
+  writeProgress(storage, withRun(emptyProgress(), run));
+  expect(readProgress(storage).runs).toEqual([run]);
+  const malformed = memoryStorage({
+    [PROGRESS_STORAGE_KEY]: JSON.stringify({
+      ...emptyProgress(),
+      runs: [{ ...run, masterStepRef: "week-2/step-1" }],
+    }),
+  });
+  expect(readProgress(malformed)).toEqual(emptyProgress());
+});
+
 test("a run outside a checkpoint records no problem set", () => {
   const session = startStepSession(exampleSessionReaction("sn2-hydroxide-bromomethane"));
   expect("problemSetRef" in runRecordOf(session, "2026-12-01T09:00:00.000Z")).toBe(false);
