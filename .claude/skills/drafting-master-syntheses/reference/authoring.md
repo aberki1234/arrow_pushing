@@ -22,10 +22,14 @@ drafts in `content/drafts/master/periplanone-b/`, with their generator scripts i
 - **`learnerPrompt`** on every state a learner starts a step from: what to draw, in one or two
   sentences. When the attacking atom or electrons are not the obvious ones, say which and how to
   tap them (owner, 2026-12-05: a learner did not see that copper itself attacks through its d¹⁰
-  chip). Name an unusual tap target explicitly: "tap its d¹⁰ chip (its d electrons)".
+  chip). Name an unusual tap target explicitly: "tap its d¹⁰ chip (its d electrons)". A prompt
+  must not give the answer away (not "draw the E alkene forming").
+- **Name atoms by their role in learner text** ("the aldehyde carbon", "the far end of the
+  alkene", "copper's d electrons"): the canvas draws no atom numbers. Only the list of drawn arrows
+  names atoms by number (C14), so a number may follow a role in brackets in hint 3.
 - **`hintTiers`**: three, each more specific. 1: the question to ask yourself (which electrophile,
-  why). 2: the atoms involved and how many arrows. 3: every arrow, by atom labels as the screen
-  shows them (C14, O17, Cu80).
+  why). 2: the atoms involved, by role, and how many arrows. 3: every arrow, by role, numbers in
+  brackets.
 - **`misconceptions`**: on the state where the wrong first arrow would be drawn. Each needs an
   `arrowPattern` a learner would really draw (direct SN2 instead of SN2′, 1,2- instead of 1,4-, the
   methyl moving straight from a cuprate), a tag, a severity, and feedback that says what that arrow
