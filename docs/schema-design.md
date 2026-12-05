@@ -72,6 +72,7 @@ Each term below means exactly one thing in the docs, the JSON and the code.
 | **deck link** | A link holding a deck's name and slugs: `#/practice/deck?name=…&r=…`. Opening one shows an **unsaved deck** until it is saved. |
 | **starter deck** | A ready-made deck in `content/starterDecks.json`, built into the catalogue as `starterDecks`; it opens like a deck link. |
 | **Start here** | The guided first session (SPEC §5, "Start here"): the tutorial reaction, for a learner with no finished run, then the level choice and the suggested starter deck and track; written in `content/startHere.json`, built into the catalogue as `startHere`. |
+| **app browser** | A browser inside another app (Instagram, Facebook, …) with storage apart from the learner's usual browser, so progress made there stays there (SPEC §5, "Keeping progress"; `learnerSite/model/browserKind.ts`). |
 | **Start here level** | One answer to "Where are you with organic chemistry?" (Starting out, Second year, Final year or beyond), with the starter deck and track it suggests. |
 | **next in deck** | The first reaction after the current one, in deck order and wrapping, that is not mastered. **Practise next** on a deck is the first not mastered from the start. |
 | **access token** | A personal token (`Authorization: Bearer …`) standing for one user, stored hashed, revocable, expiring; it may only read that user's reactions and save drafts (item 10). Not a session, which a browser holds. |
