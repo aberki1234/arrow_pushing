@@ -17,6 +17,9 @@
  *   #/practice/starter/<starterDeckSlug>   a starter deck
  *   #/learn?suggested=<trackSlug>       the Learn tracks with Start here's suggestion marked
  *   #/start/tutorial, #/start/level     Start here's tutorial and level choice
+ *   #/master                            Master: this week's route map (SPEC §1 "Master")
+ *   #/master/week/<weekStart>[/step/<n>]   a week's route map, or its step n played
+ *   #/master/archive                    Master's earlier weeks
  * Anything else is home.
  */
 
@@ -37,8 +40,16 @@ export type DeckRoute =
   | { readonly routeName: "deckLink"; readonly deckLinkQuery: string }
   | { readonly routeName: "starterDeck"; readonly starterDeckSlug: string };
 
+/** A Master page (SPEC §1 "Master"); a week is named by its Sunday (UTC), "YYYY-MM-DD". */
+export type MasterPage =
+  | { readonly pageName: "thisWeek" }
+  | { readonly pageName: "archive" }
+  | { readonly pageName: "week"; readonly weekStart: string }
+  | { readonly pageName: "step"; readonly weekStart: string; readonly stepNumber: number };
+
 export type SiteRoute =
   | DeckRoute
+  | { readonly routeName: "master"; readonly masterPage: MasterPage }
   | { readonly routeName: "home" }
   | { readonly routeName: "daily" }
   | { readonly routeName: "progress" }
@@ -78,12 +89,50 @@ const DECK_HASH_PATTERN = new RegExp(`^#/practice/deck/([a-z0-9]{6,12})(?:/(${SL
 const SUGGESTED_MARK = "?suggested=";
 const SUGGESTED_DECKS_HASH_PATTERN = new RegExp(`^#/practice/decks\\?suggested=(${SLUG})$`);
 const SUGGESTED_LEARN_HASH_PATTERN = new RegExp(`^#/learn\\?suggested=(${SLUG})$`);
-const START_HERE_HASH_TO_ROUTE: Readonly<Record<string, SiteRoute>> = {
+/** The routes with one fixed hash each. */
+const FIXED_HASH_TO_ROUTE: Readonly<Record<string, SiteRoute>> = {
+  [DAILY_HASH]: { routeName: "daily" },
+  [PROGRESS_HASH]: { routeName: "progress" },
+  [REVIEW_HASH]: { routeName: "review" },
+  [ABOUT_HASH]: { routeName: "about" },
   "#/start/tutorial": { routeName: "startTutorial" },
   "#/start/level": { routeName: "startLevel" },
 };
 const STARTER_DECK_HASH_PATTERN = new RegExp(`^#/practice/starter/(${SLUG})$`);
 const ADDING_MARK = "add";
+const MASTER_HASH = "#/master";
+const MASTER_ARCHIVE_HASH = "#/master/archive";
+const MASTER_WEEK_HASH_PATTERN = /^#\/master\/week\/(\d{4}-\d{2}-\d{2})(?:\/step\/([1-9]\d*))?$/;
+
+/** The Master page of a hash, or null if it is not one. */
+function parsedMasterPage(locationHash: string): MasterPage | null {
+  if (locationHash === MASTER_HASH) {
+    return { pageName: "thisWeek" };
+  }
+  if (locationHash === MASTER_ARCHIVE_HASH) {
+    return { pageName: "archive" };
+  }
+  const [, weekStart, stepText] = MASTER_WEEK_HASH_PATTERN.exec(locationHash) ?? [];
+  if (weekStart === undefined) {
+    return null;
+  }
+  return stepText === undefined
+    ? { pageName: "week", weekStart }
+    : { pageName: "step", weekStart, stepNumber: Number(stepText) };
+}
+
+function masterPageHash(masterPage: MasterPage): string {
+  switch (masterPage.pageName) {
+    case "thisWeek":
+      return MASTER_HASH;
+    case "archive":
+      return MASTER_ARCHIVE_HASH;
+    case "week":
+      return `${MASTER_HASH}/week/${masterPage.weekStart}`;
+    case "step":
+      return `${MASTER_HASH}/week/${masterPage.weekStart}/step/${String(masterPage.stepNumber)}`;
+  }
+}
 
 /** The adding query of a deck page's query ("add&type=x" -> "type=x"), or null if not adding. */
 function addingQueryOf(deckQuery: string): string | null {
@@ -163,21 +212,12 @@ function parsedLearnRoute(locationHash: string): SiteRoute | null {
 }
 
 export function parseSiteRoute(locationHash: string): SiteRoute {
-  if (locationHash === DAILY_HASH) {
-    return { routeName: "daily" };
+  if (Object.hasOwn(FIXED_HASH_TO_ROUTE, locationHash)) {
+    return FIXED_HASH_TO_ROUTE[locationHash] ?? { routeName: "home" };
   }
-  if (locationHash === PROGRESS_HASH) {
-    return { routeName: "progress" };
-  }
-  if (locationHash === REVIEW_HASH) {
-    return { routeName: "review" };
-  }
-  if (locationHash === ABOUT_HASH) {
-    return { routeName: "about" };
-  }
-  const startHereRoute = START_HERE_HASH_TO_ROUTE[locationHash];
-  if (startHereRoute !== undefined) {
-    return startHereRoute;
+  const masterPage = parsedMasterPage(locationHash);
+  if (masterPage !== null) {
+    return { routeName: "master", masterPage };
   }
   if (locationHash === PRACTICE_HASH || locationHash.startsWith(`${PRACTICE_HASH}?`)) {
     return { routeName: "practice", practiceQuery: locationHash.slice(PRACTICE_HASH.length + 1) };
@@ -201,29 +241,40 @@ function learnRouteHash(route: Extract<SiteRoute, { routeName: "learn" }>): stri
     .join("/");
 }
 
+const DECK_ROUTE_NAMES: ReadonlySet<string> = new Set([
+  "decks",
+  "deck",
+  "deckPlay",
+  "deckLink",
+  "starterDeck",
+] satisfies DeckRoute["routeName"][]);
+
+function isDeckRoute(route: SiteRoute): route is DeckRoute {
+  return DECK_ROUTE_NAMES.has(route.routeName);
+}
+
+/** The hash of a route with a fixed hash; home's for any other. */
+function fixedRouteHash(routeName: SiteRoute["routeName"]): string {
+  const found = Object.entries(FIXED_HASH_TO_ROUTE).find(
+    ([, fixedRoute]) => fixedRoute.routeName === routeName,
+  );
+  return found?.[0] ?? "#/";
+}
+
 export function siteRouteHash(route: SiteRoute): string {
+  if (isDeckRoute(route)) {
+    return deckRouteHash(route);
+  }
   switch (route.routeName) {
     case "play":
       return `#/play/${route.reactionVersionRef}`;
-    case "daily":
-      return DAILY_HASH;
-    case "progress":
-      return PROGRESS_HASH;
-    case "review":
-      return REVIEW_HASH;
-    case "about":
-      return ABOUT_HASH;
     case "practice":
       return route.practiceQuery === "" ? PRACTICE_HASH : `${PRACTICE_HASH}?${route.practiceQuery}`;
-    case "startTutorial":
-      return "#/start/tutorial";
-    case "startLevel":
-      return "#/start/level";
     case "learn":
       return learnRouteHash(route);
-    case "home":
-      return "#/";
+    case "master":
+      return masterPageHash(route.masterPage);
     default:
-      return deckRouteHash(route);
+      return fixedRouteHash(route.routeName);
   }
 }

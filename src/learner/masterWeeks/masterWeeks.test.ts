@@ -8,6 +8,7 @@ import {
   masterStreak,
   masterStrip,
   masterWeekDatesText,
+  masterWeekOpeningText,
   masterWeekProgress,
 } from "./masterWeeks.js";
 
@@ -160,4 +161,8 @@ test.each([
   ["2026-12-27", "27 Dec – 2 Jan"],
 ])("the week of %s is %s", (weekStart, text) => {
   expect(masterWeekDatesText(weekStart)).toBe(text);
+});
+
+test("a week opens on its Sunday", () => {
+  expect(masterWeekOpeningText("2026-12-13")).toBe("Sunday 13 Dec");
 });

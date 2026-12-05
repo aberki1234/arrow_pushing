@@ -23,6 +23,9 @@
   import AppBrowserBar from "../components/AppBrowserBar.svelte";
   import StartLevelPage from "../pages/StartLevelPage.svelte";
   import StartTutorialPage from "../pages/StartTutorialPage.svelte";
+  import MasterArchivePage from "../pages/MasterArchivePage.svelte";
+  import MasterWeekPage from "../pages/MasterWeekPage.svelte";
+  import MasterStepRun from "../workspaces/MasterStepRun.svelte";
   import { aboutLink, navigationTabs, type NavigationTabName } from "../model/siteNavigation.js";
   import { parseSiteRoute } from "../model/siteRoutes.js";
 
@@ -121,6 +124,26 @@
             description={starterDeck?.description ?? null}
           />
         {/key}
+      {:else if route.routeName === "master"}
+        {@const masterPage = route.masterPage}
+        {#if masterPage.pageName === "archive"}
+          <MasterArchivePage {catalogue} />
+        {:else if masterPage.pageName === "step"}
+          {#key `${masterPage.weekStart}/${String(masterPage.stepNumber)}`}
+            <MasterStepRun
+              {catalogue}
+              weekStart={masterPage.weekStart}
+              stepNumber={masterPage.stepNumber}
+            />
+          {/key}
+        {:else}
+          {#key masterPage.pageName === "week" ? masterPage.weekStart : "thisWeek"}
+            <MasterWeekPage
+              {catalogue}
+              weekStart={masterPage.pageName === "week" ? masterPage.weekStart : null}
+            />
+          {/key}
+        {/if}
       {:else if route.routeName === "startTutorial"}
         <StartTutorialPage {catalogue} />
       {:else if route.routeName === "startLevel"}

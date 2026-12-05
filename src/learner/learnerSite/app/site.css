@@ -1379,3 +1379,158 @@ details.level > summary::-webkit-details-marker {
   padding: 14px;
   font-size: 1.05rem;
 }
+
+/* Master (SPEC §1 "Master", variant B): the route map, scrolled sideways on a phone. */
+.tiny {
+  font-size: 0.75rem;
+}
+.master-map {
+  position: relative;
+  margin-top: 12px;
+  padding: 18px 14px;
+  overflow-x: auto;
+}
+.master-map-in {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0;
+  min-width: max-content;
+}
+.master-structure {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 0 4px;
+}
+.master-species {
+  display: flex;
+  align-items: center;
+}
+.master-structure.target .master-species {
+  outline: 2px solid var(--accent-soft);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+.master-target-label {
+  color: var(--accent);
+  font-weight: 700;
+  font-family: inherit;
+}
+.master-arrow {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  min-width: 120px;
+  padding: 0 6px;
+}
+.master-line {
+  position: relative;
+  width: 100%;
+  height: 0;
+  border-top: 3px solid var(--accent);
+}
+.master-line::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -8px;
+  border: 6.5px solid transparent;
+  border-left: 10px solid var(--accent);
+}
+.master-arrow.not-drawn .master-line {
+  border-top: 2px dashed var(--muted);
+}
+.master-arrow.not-drawn .master-line::after {
+  border-left-color: var(--muted);
+  top: -7.5px;
+}
+.master-conditions {
+  max-width: 160px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+.master-step-button {
+  border: 2px solid var(--accent);
+  border-radius: 99px;
+  padding: 4px 12px;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.master-step-button.done {
+  border-color: var(--good);
+  background: var(--good-soft);
+  color: var(--good);
+}
+.master-arrow.next .master-step-button {
+  background: var(--accent);
+  color: var(--accent-ink);
+  animation: button-pulse 1.4s ease-in-out infinite;
+}
+.master-arrow.locked .master-step-button {
+  border-color: var(--line);
+  color: var(--muted);
+  cursor: default;
+}
+.master-step-name {
+  max-width: 150px;
+  font-weight: 800;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .master-arrow.next .master-step-button {
+    animation: none;
+  }
+}
+.master-run-row {
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+/* The weekly streak strip (variant D's): twelve weeks in a row, wrapping on a phone. */
+.master-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  gap: 6px;
+  margin: 10px 0;
+  padding: 0;
+  list-style: none;
+}
+.master-week {
+  display: grid;
+  justify-items: center;
+  padding: 6px 2px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.master-week b {
+  font-size: 1rem;
+}
+.master-week.finishedInWeek {
+  border-color: var(--good);
+  background: var(--good-soft);
+  color: var(--good);
+}
+.master-week.finishedLater {
+  color: var(--good);
+}
+.master-week.now {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.master-archive {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  margin-top: 12px;
+}
+.master-archive-steps {
+  gap: 6px;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}

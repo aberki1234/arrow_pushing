@@ -194,3 +194,9 @@ export function masterWeekDatesText(weekStart: string): string {
     ? `${String(first.day)}–${String(saturday.day)} ${first.month}`
     : `${String(first.day)} ${first.month} – ${String(saturday.day)} ${saturday.month}`;
 }
+
+/** "2026-12-13" -> "Sunday 13 Dec". */
+export function masterWeekOpeningText(weekStart: string): string {
+  const { day, month } = dayAndMonth(weekStart);
+  return `Sunday ${String(day)} ${month}`;
+}

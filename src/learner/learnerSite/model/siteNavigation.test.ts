@@ -15,6 +15,7 @@ it("links the learner site's own pages by hash, and Create by its address", () =
     "Daily #/daily",
     "Learn #/learn",
     "Practice #/practice",
+    "Master #/master",
     "Review #/review",
     "Progress #/progress",
     "Create https://create.arrowpushing.com/",
@@ -28,6 +29,7 @@ it("leaves Create out when the build does not know its address", () => {
     "daily",
     "learn",
     "practice",
+    "master",
     "review",
     "progress",
   ]);
@@ -43,6 +45,7 @@ it("links Create's tabs to the learner site's pages, and Create to itself", () =
     "Daily https://arrowpushing.com/#/daily",
     "Learn https://arrowpushing.com/#/learn",
     "Practice https://arrowpushing.com/#/practice",
+    "Master https://arrowpushing.com/#/master",
     "Review https://arrowpushing.com/#/review",
     "Progress https://arrowpushing.com/#/progress",
     "Create /",
