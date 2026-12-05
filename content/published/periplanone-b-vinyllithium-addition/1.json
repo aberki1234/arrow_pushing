@@ -1,0 +1,292 @@
+{
+  "steps": [
+    {
+      "stepKey": "vinyl-addition",
+      "stepKind": "polar",
+      "toStateId": "lithium-alkoxide",
+      "fromStateId": "enone-and-vinyllithium",
+      "canonicalArrows": [
+        "lp C10 -> σ C10-C1",
+        "π C1-O11 -> lp O11"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The vinyl carbanion adds to the carbonyl carbon and the C=O electrons move onto oxygen: a tertiary lithium alkoxide. Organolithiums add 1,2 to enones (hard, fast, irreversible addition at C=O); the alkoxide is protonated on workup to the divinylcyclohexenol. Still draws the vinyl group trans to the alkenyl side chain on the neighbouring carbon."
+    }
+  ],
+  "title": "Vinyllithium adds to the enone carbonyl",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Still's periplanone B: 1,2-addition builds the 1,5-diene for the oxy-Cope ring expansion",
+  "references": [
+    "W. C. Still, J. Am. Chem. Soc., 1979, 101, 2493 (doi:10.1021/ja00503a048): addition of ethereal vinyllithium to 5 gave a divinylcyclohexenol; footnote 10 (vinyllithium from tetravinyltin; vinylmagnesium bromide in THF gave largely 1,4-addition)"
+  ],
+  "reactionSlug": "periplanone-b-vinyllithium-addition",
+  "startStateId": "enone-and-vinyllithium",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "lithium-alkoxide": {
+      "mappedSmiles": "[C@:1]1([CH:2]=[CH:3][CH2:4][C@H:5]([C@@H:6]1/[CH:7]=[CH:8]/[CH:14]([CH3:15])[CH3:16])[CH2:12][O:34][CH:35]([CH3:36])[O:37][CH2:38][CH3:39])([CH:10]=[CH2:9])[O-:11].[Li+:41]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "6-7": "wedge",
+        "1-11": "wedge",
+        "5-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.34,
+          0.76
+        ],
+        "3": [
+          -2.65,
+          0.03
+        ],
+        "4": [
+          -2.65,
+          -1.58
+        ],
+        "5": [
+          -1.34,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.58
+        ],
+        "7": [
+          1.34,
+          -2.29
+        ],
+        "8": [
+          2.68,
+          -1.58
+        ],
+        "9": [
+          2.62,
+          -0.1
+        ],
+        "10": [
+          1.34,
+          0.71
+        ],
+        "11": [
+          0,
+          1.5
+        ],
+        "12": [
+          -1.34,
+          -3.87
+        ],
+        "14": [
+          4.03,
+          -2.29
+        ],
+        "15": [
+          4.09,
+          -3.79
+        ],
+        "16": [
+          5.3,
+          -1.49
+        ],
+        "34": [
+          -2.64,
+          -4.62
+        ],
+        "35": [
+          -2.64,
+          -6.12
+        ],
+        "36": [
+          -3.94,
+          -6.87
+        ],
+        "37": [
+          -1.34,
+          -6.87
+        ],
+        "38": [
+          -1.34,
+          -8.37
+        ],
+        "39": [
+          -0.04,
+          -9.12
+        ],
+        "41": [
+          11.4,
+          0
+        ]
+      }
+    },
+    "enone-and-vinyllithium": {
+      "caption": "Enone 5 with vinyllithium (Et₂O)",
+      "hintTiers": [
+        "Vinyllithium is a hard, reactive carbanion. Which carbon of the enone does it attack: the carbonyl carbon or the β carbon?",
+        "1,2-Addition: the vinyl carbon bonds to the carbonyl carbon. Two arrows.",
+        "Arrow 1: from the lone pair on C10 to C1. Arrow 2: from the C1=O11 π bond onto O11."
+      ],
+      "mappedSmiles": "[C:1]1(=[O:11])[CH:2]=[CH:3][CH2:4][C@@H:5]([CH2:12][O:34][CH:35]([CH3:36])[O:37][CH2:38][CH3:39])[C@@H:6]1/[CH:7]=[CH:8]/[CH:14]([CH3:15])[CH3:16].[CH-:10]=[CH2:9].[Li+:41]",
+      "learnerPrompt": "Ethereal vinyllithium is added to enone 5. Draw the step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp C10 -> σ C10-C3",
+          "feedbackMessage": "That is what Still saw with vinylmagnesium bromide in THF: largely 1,4-addition. Vinyllithium in ether adds to the carbonyl carbon instead, which is what the oxy-Cope step needs.",
+          "misconceptionId": "vinyl-conjugate-addition",
+          "misconceptionTag": "1-4-addition-of-organolithium"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "6-7": "wedge",
+        "5-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.34,
+          0.76
+        ],
+        "3": [
+          -2.65,
+          0.03
+        ],
+        "4": [
+          -2.65,
+          -1.58
+        ],
+        "5": [
+          -1.34,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.58
+        ],
+        "7": [
+          1.34,
+          -2.29
+        ],
+        "8": [
+          2.68,
+          -1.58
+        ],
+        "9": [
+          8.39,
+          -1.7
+        ],
+        "10": [
+          7.7,
+          -0.37
+        ],
+        "11": [
+          1.34,
+          0.71
+        ],
+        "12": [
+          -1.34,
+          -3.87
+        ],
+        "14": [
+          4.03,
+          -2.29
+        ],
+        "15": [
+          4.09,
+          -3.79
+        ],
+        "16": [
+          5.3,
+          -1.49
+        ],
+        "34": [
+          -2.64,
+          -4.62
+        ],
+        "35": [
+          -2.64,
+          -6.12
+        ],
+        "36": [
+          -3.94,
+          -6.87
+        ],
+        "37": [
+          -1.34,
+          -6.87
+        ],
+        "38": [
+          -1.34,
+          -8.37
+        ],
+        "39": [
+          -0.04,
+          -9.12
+        ],
+        "41": [
+          11.4,
+          0
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "vinyllithium, Et₂O",
+  "reactionClasses": [
+    "carbonyl",
+    "addition"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Vinyllithium adds directly to the carbonyl carbon of enone 5 (1,2-addition). The product, a divinylcyclohexenol, holds a 1,5-diene in which C1 carries the oxygen: the substrate for the anionic oxy-Cope rearrangement. Still made vinyllithium from tetravinyltin; vinylmagnesium bromide in THF gave mostly 1,4-addition instead. Still draws the new OH on the same face as the neighbouring alkenyl group, the vinyl group having added from the face away from it.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "EE",
+      "mapNumbers": [
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "attachmentMapNumber": 35
+    },
+    {
+      "groupLabel": "iPr",
+      "mapNumbers": [
+        14,
+        15,
+        16
+      ],
+      "attachmentMapNumber": 14
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    41
+  ],
+  "atomRoleToMapNumbers": {
+    "carbanion": [
+      10
+    ],
+    "carbonylCarbon": [
+      1
+    ],
+    "carbonylOxygen": [
+      11
+    ]
+  },
+  "previousReactionVersion": null
+}

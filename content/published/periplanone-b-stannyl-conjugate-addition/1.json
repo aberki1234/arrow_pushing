@@ -1,0 +1,648 @@
+{
+  "steps": [
+    {
+      "stepKey": "conjugate-addition",
+      "stepKind": "polar",
+      "toStateId": "enolate",
+      "fromStateId": "acetate-and-stannyllithium",
+      "canonicalArrows": [
+        "lp Sn60 -> σ Sn60-C3",
+        "π C2-C3 -> π C1-C2",
+        "π C1-O11 -> lp O11"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The stannyl anion adds to C3, the β carbon, and the electrons move onto the carbonyl oxygen: a lithium enolate. Tin is large and soft, so it chooses conjugate addition over attack at C=O."
+    },
+    {
+      "caption": "Chlorotrimethylsilane is added.",
+      "stepKey": "chlorotrimethylsilane-added",
+      "stepKind": "change",
+      "toStateId": "enolate-and-tmscl",
+      "fromStateId": "enolate",
+      "addedSpecies": "[Si:70]([CH3:71])([CH3:72])([CH3:73])[Cl:74]",
+      "routePreference": "preferred"
+    },
+    {
+      "stepKey": "o-silylation",
+      "stepKind": "polar",
+      "toStateId": "silyl-enol-ether",
+      "fromStateId": "enolate-and-tmscl",
+      "canonicalArrows": [
+        "lp O11 -> σ O11-Si70",
+        "σ Si70-Cl74 -> lp Cl74"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "O-Silylation gives the β-stannyl silyl enol ether 4 (with lithium chloride). The enone is now protected; the allylic acetate is the only electrophile left for the cuprate."
+    }
+  ],
+  "title": "Trimethylstannyl conjugate addition and enolate trapping",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Still's periplanone B: protecting the enone as a β-stannyl silyl enol ether before the cuprate step",
+  "references": [
+    "W. C. Still, J. Am. Chem. Soc., 1979, 101, 2493 (doi:10.1021/ja00503a048): further addition of Me₃SnLi (1.1 equiv, −78 °C) and Me₃SiCl to give the β-stannyl enol silyl ether 4",
+    "W. C. Still, J. Am. Chem. Soc., 1977, 99, 4836 (doi:10.1021/ja00456a072)"
+  ],
+  "reactionSlug": "periplanone-b-stannyl-conjugate-addition",
+  "startStateId": "acetate-and-stannyllithium",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "enolate": {
+      "mappedSmiles": "[C:1]1(=[CH:2][CH:3]([CH2:4][C@H:5]([C@@H:6]1[CH:7](/[CH:8]=[CH:14]/[CH3:15])[O:17][C:50]([CH3:51])=[O:52])[CH2:12][O:34][CH:35]([CH3:36])[O:37][CH2:38][CH3:39])[Sn:60]([CH3:61])([CH3:62])[CH3:63])[O-:11].[Li+:64]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "6-7": "wedge",
+        "5-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.34,
+          0.76
+        ],
+        "3": [
+          -2.65,
+          0.03
+        ],
+        "4": [
+          -2.65,
+          -1.58
+        ],
+        "5": [
+          -1.34,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.58
+        ],
+        "7": [
+          1.34,
+          -2.29
+        ],
+        "8": [
+          2.68,
+          -1.58
+        ],
+        "11": [
+          1.34,
+          0.71
+        ],
+        "12": [
+          -1.34,
+          -3.87
+        ],
+        "14": [
+          4.03,
+          -2.29
+        ],
+        "15": [
+          5.3,
+          -1.49
+        ],
+        "17": [
+          1.34,
+          -3.81
+        ],
+        "34": [
+          -2.64,
+          -4.62
+        ],
+        "35": [
+          -2.64,
+          -6.12
+        ],
+        "36": [
+          -3.94,
+          -6.87
+        ],
+        "37": [
+          -1.34,
+          -6.87
+        ],
+        "38": [
+          -1.34,
+          -8.37
+        ],
+        "39": [
+          -0.04,
+          -9.12
+        ],
+        "50": [
+          2.64,
+          -4.56
+        ],
+        "51": [
+          2.64,
+          -6.06
+        ],
+        "52": [
+          3.94,
+          -3.81
+        ],
+        "60": [
+          -3.94,
+          0.8
+        ],
+        "61": [
+          -5.22,
+          1.57
+        ],
+        "62": [
+          -3.17,
+          2.09
+        ],
+        "63": [
+          -4.71,
+          -0.49
+        ],
+        "64": [
+          12.7,
+          0
+        ]
+      }
+    },
+    "silyl-enol-ether": {
+      "mappedSmiles": "[C:1]1(=[CH:2][CH:3]([CH2:4][C@H:5]([C@@H:6]1[CH:7](/[CH:8]=[CH:14]/[CH3:15])[O:17][C:50]([CH3:51])=[O:52])[CH2:12][O:34][CH:35]([CH3:36])[O:37][CH2:38][CH3:39])[Sn:60]([CH3:61])([CH3:62])[CH3:63])[O:11][Si:70]([CH3:71])([CH3:72])[CH3:73].[Li+:64].[Cl-:74]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "6-7": "wedge",
+        "5-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.34,
+          0.76
+        ],
+        "3": [
+          -2.65,
+          0.03
+        ],
+        "4": [
+          -2.65,
+          -1.58
+        ],
+        "5": [
+          -1.34,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.58
+        ],
+        "7": [
+          1.34,
+          -2.29
+        ],
+        "8": [
+          2.68,
+          -1.58
+        ],
+        "11": [
+          1.34,
+          0.71
+        ],
+        "12": [
+          -1.34,
+          -3.87
+        ],
+        "14": [
+          4.03,
+          -2.29
+        ],
+        "15": [
+          5.3,
+          -1.49
+        ],
+        "17": [
+          1.34,
+          -3.81
+        ],
+        "34": [
+          -2.64,
+          -4.62
+        ],
+        "35": [
+          -2.64,
+          -6.12
+        ],
+        "36": [
+          -3.94,
+          -6.87
+        ],
+        "37": [
+          -1.34,
+          -6.87
+        ],
+        "38": [
+          -1.34,
+          -8.37
+        ],
+        "39": [
+          -0.04,
+          -9.12
+        ],
+        "50": [
+          2.64,
+          -4.56
+        ],
+        "51": [
+          2.64,
+          -6.06
+        ],
+        "52": [
+          3.94,
+          -3.81
+        ],
+        "60": [
+          -3.94,
+          0.8
+        ],
+        "61": [
+          -5.22,
+          1.57
+        ],
+        "62": [
+          -3.17,
+          2.09
+        ],
+        "63": [
+          -4.71,
+          -0.49
+        ],
+        "64": [
+          12.7,
+          0
+        ],
+        "70": [
+          2.61,
+          -0.09
+        ],
+        "71": [
+          2.35,
+          1.39
+        ],
+        "72": [
+          3.76,
+          0.87
+        ],
+        "73": [
+          4.02,
+          -0.6
+        ],
+        "74": [
+          15.65,
+          1.3
+        ]
+      }
+    },
+    "enolate-and-tmscl": {
+      "hintTiers": [
+        "Silicon bonds very strongly to oxygen. Which atom of the enolate does it take?",
+        "The enolate oxygen attacks silicon, and chloride leaves. Two arrows.",
+        "Arrow 1: from a lone pair on O11 to Si70. Arrow 2: from the Si70–Cl74 bond onto Cl74."
+      ],
+      "mappedSmiles": "[C:1]1(=[CH:2][CH:3]([CH2:4][C@H:5]([C@@H:6]1[CH:7](/[CH:8]=[CH:14]/[CH3:15])[O:17][C:50]([CH3:51])=[O:52])[CH2:12][O:34][CH:35]([CH3:36])[O:37][CH2:38][CH3:39])[Sn:60]([CH3:61])([CH3:62])[CH3:63])[O-:11].[Li+:64].[Si:70]([CH3:71])([CH3:72])([CH3:73])[Cl:74]",
+      "learnerPrompt": "Chlorotrimethylsilane is added. Draw how the enolate is trapped.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "π C1-C2 -> σ C2-Si70",
+          "feedbackMessage": "Silicon is oxophilic: enolates are silylated on oxygen, the Si–O bond being far stronger than Si–C.",
+          "misconceptionId": "c-silylation",
+          "misconceptionTag": "enolate-c-silylation"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "6-7": "wedge",
+        "5-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.34,
+          0.76
+        ],
+        "3": [
+          -2.65,
+          0.03
+        ],
+        "4": [
+          -2.65,
+          -1.58
+        ],
+        "5": [
+          -1.34,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.58
+        ],
+        "7": [
+          1.34,
+          -2.29
+        ],
+        "8": [
+          2.68,
+          -1.58
+        ],
+        "11": [
+          1.34,
+          0.71
+        ],
+        "12": [
+          -1.34,
+          -3.87
+        ],
+        "14": [
+          4.03,
+          -2.29
+        ],
+        "15": [
+          5.3,
+          -1.49
+        ],
+        "17": [
+          1.34,
+          -3.81
+        ],
+        "34": [
+          -2.64,
+          -4.62
+        ],
+        "35": [
+          -2.64,
+          -6.12
+        ],
+        "36": [
+          -3.94,
+          -6.87
+        ],
+        "37": [
+          -1.34,
+          -6.87
+        ],
+        "38": [
+          -1.34,
+          -8.37
+        ],
+        "39": [
+          -0.04,
+          -9.12
+        ],
+        "50": [
+          2.64,
+          -4.56
+        ],
+        "51": [
+          2.64,
+          -6.06
+        ],
+        "52": [
+          3.94,
+          -3.81
+        ],
+        "60": [
+          -3.94,
+          0.8
+        ],
+        "61": [
+          -5.22,
+          1.57
+        ],
+        "62": [
+          -3.17,
+          2.09
+        ],
+        "63": [
+          -4.71,
+          -0.49
+        ],
+        "64": [
+          12.7,
+          0
+        ],
+        "70": [
+          16.4,
+          0
+        ],
+        "71": [
+          15.1,
+          -0.75
+        ],
+        "72": [
+          17.7,
+          0.75
+        ],
+        "73": [
+          17.15,
+          -1.3
+        ],
+        "74": [
+          15.65,
+          1.3
+        ]
+      }
+    },
+    "acetate-and-stannyllithium": {
+      "caption": "Allylic acetate 3 (not isolated) with trimethylstannyllithium (−78 °C)",
+      "hintTiers": [
+        "The stannyl anion is a large, soft nucleophile. Which electrophilic carbon does a soft nucleophile prefer in an enone?",
+        "Conjugate addition at the β carbon of the ring enone. Three arrows.",
+        "Arrow 1: from the lone pair on Sn60 to C3. Arrow 2: from the C2=C3 π bond to the C1–C2 bond. Arrow 3: from the C1=O11 π bond onto O11."
+      ],
+      "mappedSmiles": "[C:1]1([CH:2]=[CH:3][CH2:4][C@H:5]([C@@H:6]1[CH:7](/[CH:8]=[CH:14]/[CH3:15])[O:17][C:50]([CH3:51])=[O:52])[CH2:12][O:34][CH:35]([CH3:36])[O:37][CH2:38][CH3:39])=[O:11].[Sn-:60]([CH3:61])([CH3:62])[CH3:63].[Li+:64]",
+      "learnerPrompt": "Trimethylstannyllithium is added to the same flask at −78 °C. Draw the first step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp Sn60 -> σ Sn60-C7",
+          "feedbackMessage": "The enone's β carbon reacts first at −78 °C. Displacing the allylic acetate is the next reagent's job: the cuprate.",
+          "misconceptionId": "stannyl-displaces-acetate",
+          "misconceptionTag": "stannyl-sn2-at-acetate"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "6-7": "wedge",
+        "5-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.34,
+          0.76
+        ],
+        "3": [
+          -2.65,
+          0.03
+        ],
+        "4": [
+          -2.65,
+          -1.58
+        ],
+        "5": [
+          -1.34,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.58
+        ],
+        "7": [
+          1.34,
+          -2.29
+        ],
+        "8": [
+          2.68,
+          -1.58
+        ],
+        "11": [
+          1.34,
+          0.71
+        ],
+        "12": [
+          -1.34,
+          -3.87
+        ],
+        "14": [
+          4.03,
+          -2.29
+        ],
+        "15": [
+          5.3,
+          -1.49
+        ],
+        "17": [
+          1.34,
+          -3.81
+        ],
+        "34": [
+          -2.64,
+          -4.62
+        ],
+        "35": [
+          -2.64,
+          -6.12
+        ],
+        "36": [
+          -3.94,
+          -6.87
+        ],
+        "37": [
+          -1.34,
+          -6.87
+        ],
+        "38": [
+          -1.34,
+          -8.37
+        ],
+        "39": [
+          -0.04,
+          -9.12
+        ],
+        "50": [
+          2.64,
+          -4.56
+        ],
+        "51": [
+          2.64,
+          -6.06
+        ],
+        "52": [
+          3.94,
+          -3.81
+        ],
+        "60": [
+          9,
+          0
+        ],
+        "61": [
+          7.7,
+          -0.75
+        ],
+        "62": [
+          10.3,
+          -0.75
+        ],
+        "63": [
+          9,
+          1.5
+        ],
+        "64": [
+          12.7,
+          0
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "Me₃SnLi (1.1 equiv), −78 °C; then Me₃SiCl",
+  "reactionClasses": [
+    "addition",
+    "substitution"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Trimethylstannyllithium, a soft nucleophile, adds to the β carbon of the enone; the lithium enolate is trapped on oxygen by chlorotrimethylsilane. The enone is now masked as a β-stannyl silyl enol ether, so the cuprate that follows can only react at the allylic acetate. An oxidative workup with MCPBA after the cuprate step gives back the enone (Still's 'mild oxidation').",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "EE",
+      "mapNumbers": [
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "attachmentMapNumber": 35
+    },
+    {
+      "groupLabel": "Ac",
+      "mapNumbers": [
+        50,
+        51,
+        52
+      ],
+      "attachmentMapNumber": 50
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    64
+  ],
+  "atomRoleToMapNumbers": {
+    "tin": [
+      60
+    ],
+    "silicon": [
+      70
+    ],
+    "enolateOxygen": [
+      11
+    ],
+    "enoneBetaCarbon": [
+      3
+    ]
+  },
+  "previousReactionVersion": null
+}
