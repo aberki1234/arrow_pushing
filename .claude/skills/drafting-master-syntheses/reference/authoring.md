@@ -33,7 +33,7 @@ drafts in `content/drafts/master/periplanone-b/`, with their generator scripts i
   "from C50 to C1".
 - **`misconceptions`**: on the state where the wrong first arrow would be drawn. Each needs an
   `arrowPattern` a learner would really draw (direct SN2 instead of SN2′, 1,2- instead of 1,4-, the
-  methyl moving straight from a cuprate), a tag, a severity, and feedback that says what that arrow
+  methyl moving straight from a cuprate), a tag, a severity (`wrong` or `plausible`), and feedback that says what that arrow
   would make and why the real reaction differs. Must not match the correct answer (linted). A
   pattern with a wildcard matches before any later, more specific pattern: order the specific
   ones first.
@@ -46,6 +46,8 @@ drafts in `content/drafts/master/periplanone-b/`, with their generator scripts i
 - **`references`**: the paper first, with page and the printed words; then any standard reference
   for a mechanism the paper does not explain, flagged in the review sheet for the owner to check
   (a DOI you are not sure of is said to be unsure).
+- **Not-drawn lines** carry printed conditions. A repeat of a step already played is worded as one:
+  "the other CH₂OH, oxidised the same way". Name only compounds the learner has seen.
 - One label per thing: never show an oxidation state, name or abbreviation twice for one atom.
 
 ## States and SMILES
@@ -86,7 +88,10 @@ drafts in `content/drafts/master/periplanone-b/`, with their generator scripts i
 ## Drawings
 
 - Ring skeletons follow the paper's scheme (a templates file of coordinates read off the scheme,
-  bond length 1.5, y up). Keep one orientation for the whole route.
+  bond length 1.5, y up). Keep templates, notes and scripts in `generators/`: the checking scripts
+  glob `*.json` in the drafts folder. A template keyed on one ring of a fused system can be
+  ignored without warning (`layout.py` finds rings with FastFindRings, which reports the fused
+  envelope): if a template seems not to apply, key it on the envelope. Keep one orientation for the whole route.
 - Each file's start state looks like the previous file's product (`seed`).
 - Reagents sit to the right of the substrate, stacked in a column when there are several
   (`stack.py`); nothing overlaps (`crowd.py` empty).

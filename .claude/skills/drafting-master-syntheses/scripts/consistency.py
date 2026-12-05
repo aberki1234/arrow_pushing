@@ -73,7 +73,7 @@ for k in range(len(files) - 1):
     if same(out, nxt):
         print(f"{label}: same" + (f"  (but a not-drawn arrow sits between: {between})" if between else ""))
     elif protonation_only(out, nxt) and not between:
-        print(f"{label}: protonation only (an unprinted workup, not drawn; the owner agreed this)")
+        print(f"{label}: protonation only (an unprinted workup, left out: the agreed rule for workups the paper does not print)")
     elif between:
         print(f"{label}: DIFFERENT (not-drawn arrow between: check it is exactly {between})\n    {out}\n    {nxt}")
     else:
