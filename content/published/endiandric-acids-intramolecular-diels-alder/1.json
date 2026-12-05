@@ -1,0 +1,322 @@
+{
+  "steps": [
+    {
+      "stepKey": "intramolecular-diels-alder",
+      "stepKind": "polar",
+      "toStateId": "endiandric-a-ester",
+      "fromStateId": "endiandric-e-ester",
+      "canonicalArrows": [
+        "π C7-C8 -> σ C8-C12",
+        "π C12-C13 -> π C13-C14",
+        "π C14-C15 -> σ C15-C7"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "A concerted [π4s + π2s] cycloaddition: the diene and the dienophile each react on one face (suprafacially). So the CH₂ and the phenyl group, the outer groups of the E,E-diene, end up cis on the new cyclohexene, and the two ring hydrogens at the old C=C stay cis. The three-carbon tether reaches only the face of the cyclohexadiene it sits over, so both new bonds form on that face. Which way round the diene lies over the ring (endo or exo) is not something a simple rule settles here; the paper's product, and the only one formed, is endiandric acid A methyl ester."
+    }
+  ],
+  "title": "Intramolecular Diels–Alder reaction to endiandric acid A methyl ester",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Nicolaou's endiandric acids: the phenyl-diene adds across the cyclohexadiene and closes the cage",
+  "references": [
+    "K. C. Nicolaou, N. A. Petasis and R. E. Zipkin, J. Am. Chem. Soc., 1982, 104, 5560–5562 (doi:10.1021/ja00384a080), 'The Endiandric Acid Cascade. 4. Biomimetic Approach to Endiandric Acids A–G. Total Synthesis and Thermal Studies', p 5561 and Scheme I: hydrogenation of 1 'followed by brief heating of the resulting mixture at 100 °C (toluene) … endiandric acid A methyl ester (A) (ca. 30% yield). Thus, in this reaction, the endiandric acid A complex polycyclic framework was formed essentially in a single operation by creating stereospecifically four new rings and eight asymmetric centers from an achiral open-chain precursor.' No heating time is printed",
+    "K. C. Nicolaou, N. A. Petasis and R. E. Zipkin, J. Am. Chem. Soc., 1982, 104, 5560–5562 (doi:10.1021/ja00384a080), 'The Endiandric Acid Cascade. 4. Biomimetic Approach to Endiandric Acids A–G. Total Synthesis and Thermal Studies', p 5562 and Figure 1a: E at 70 °C (toluene-d₈) gives A by 'intramolecular π4s + π2s cycloaddition (intramolecular Diels–Alder reaction)', t½ ca. 1.3 h",
+    "Relative configuration of endiandric acid A checked against PubChem CID 11781740 (database, not the paper)"
+  ],
+  "reactionSlug": "endiandric-acids-intramolecular-diels-alder",
+  "startStateId": "endiandric-e-ester",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "endiandric-a-ester": {
+      "mappedSmiles": "[C:1]([CH2:2][C@@H:3]1[C@H:4]2[CH:5]=[CH:6][C@@H:7]3[C@@H:8]4[C@H:9]2[C@H:10]1[CH2:11][C@H:12]4[CH:13]=[CH:14][C@H:15]3[C:16]1=[CH:17][CH:18]=[CH:19][CH:20]=[CH:21]1)(=[O:22])[O:23][CH3:24]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "3-2": "dash",
+        "4-5": "wedge",
+        "7-6": "wedge",
+        "8-12": "wedge",
+        "9-10": "wedge",
+        "10-11": "wedge",
+        "12-11": "dash",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -3.26,
+          -2.17
+        ],
+        "2": [
+          -1.81,
+          -2.56
+        ],
+        "3": [
+          -0.75,
+          -1.5
+        ],
+        "4": [
+          -0.75,
+          0
+        ],
+        "5": [
+          -1.5,
+          1.3
+        ],
+        "6": [
+          -0.75,
+          2.6
+        ],
+        "7": [
+          0.75,
+          2.6
+        ],
+        "8": [
+          1.5,
+          1.3
+        ],
+        "9": [
+          0.75,
+          0
+        ],
+        "10": [
+          0.75,
+          -1.5
+        ],
+        "11": [
+          2.2,
+          -1.1
+        ],
+        "12": [
+          2.85,
+          0.25
+        ],
+        "13": [
+          4,
+          1
+        ],
+        "14": [
+          3.8,
+          2.7
+        ],
+        "15": [
+          2.4,
+          3.3
+        ],
+        "16": [
+          2.4,
+          4.8
+        ],
+        "17": [
+          3.7,
+          5.55
+        ],
+        "18": [
+          3.7,
+          7.05
+        ],
+        "19": [
+          2.4,
+          7.8
+        ],
+        "20": [
+          1.1,
+          7.05
+        ],
+        "21": [
+          1.1,
+          5.55
+        ],
+        "22": [
+          -4.32,
+          -3.23
+        ],
+        "23": [
+          -3.65,
+          -0.72
+        ],
+        "24": [
+          -5.1,
+          -0.33
+        ]
+      }
+    },
+    "endiandric-e-ester": {
+      "caption": "Endiandric acid E methyl ester, heated briefly in toluene at 100 °C",
+      "hintTiers": [
+        "The side chain carries a diene; the six-membered ring has two C=C bonds. Which ring double bond can the diene reach through the three-carbon tether?",
+        "A Diels–Alder reaction: the side-chain diene adds across the ring C=C nearer the tether. The diene end nearer the tether bonds to the nearer ring carbon, the phenyl-bearing end to the other; a new C=C forms in the middle of the diene. Three arrows.",
+        "Arrow 1: from the ring π bond nearer the tether (C7=C8) to the new bond from the nearer ring carbon to the diene end nearer the tether (C8–C12). Arrow 2: from the diene's first π bond (C12=C13) to its middle single bond (C13–C14). Arrow 3: from the diene's second π bond (C14=C15) to the new bond from the phenyl-bearing end to the far ring carbon (C7–C15)."
+      ],
+      "mappedSmiles": "[C:1]([CH2:2][C@@H:3]1[C@H:4]2[CH:5]=[CH:6][CH:7]=[CH:8][C@H:9]2[C@H:10]1[CH2:11]/[CH:12]=[CH:13]/[CH:14]=[CH:15]/[C:16]1=[CH:17][CH:18]=[CH:19][CH:20]=[CH:21]1)(=[O:22])[O:23][CH3:24]",
+      "learnerPrompt": "On heating, the side chain on the four-membered ring reacts with the six-membered ring. Draw the single concerted step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "* -> σ C5-C*",
+          "feedbackMessage": "That mode is real: it is how endiandric acid C forms, from endiandric acid G methyl ester, a cis-fused bicyclo[4.2.0] compound made from the paper's other precursor, where the cyclohexadiene is the diene and a C=C of a side chain is the dienophile. From E, though, the paper finds only A: the side chain's own E,E-diene adds across the ring C=C nearer the tether. Which mode an isomer takes was found by experiment, not by a simple rule; this route follows what E does.",
+          "misconceptionId": "ring-diene-as-diene",
+          "misconceptionTag": "diene-and-dienophile-swapped"
+        },
+        {
+          "severity": "wrong",
+          "arrowPattern": "* -> σ C7-C12",
+          "feedbackMessage": "The tether fixes the orientation: the diene end nearer the tether bonds to the nearer ring carbon, closing a five-membered ring through the tether. It cannot reach round to the far ring carbon; the phenyl-bearing end bonds there instead.",
+          "misconceptionId": "crossed-orientation",
+          "misconceptionTag": "intramolecular-diels-alder-wrong-orientation"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "3-2": "dash",
+        "4-5": "wedge",
+        "9-8": "wedge",
+        "10-11": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -3.26,
+          -2.17
+        ],
+        "2": [
+          -1.81,
+          -2.56
+        ],
+        "3": [
+          -0.75,
+          -1.5
+        ],
+        "4": [
+          -0.75,
+          0
+        ],
+        "5": [
+          -1.5,
+          1.3
+        ],
+        "6": [
+          -0.75,
+          2.6
+        ],
+        "7": [
+          0.75,
+          2.6
+        ],
+        "8": [
+          1.5,
+          1.3
+        ],
+        "9": [
+          0.75,
+          0
+        ],
+        "10": [
+          0.75,
+          -1.5
+        ],
+        "11": [
+          2.2,
+          -1.1
+        ],
+        "12": [
+          3,
+          0.1
+        ],
+        "13": [
+          4.3,
+          0.85
+        ],
+        "14": [
+          4.3,
+          2.35
+        ],
+        "15": [
+          3,
+          3.1
+        ],
+        "16": [
+          3,
+          4.6
+        ],
+        "17": [
+          4.3,
+          5.35
+        ],
+        "18": [
+          4.3,
+          6.85
+        ],
+        "19": [
+          3,
+          7.6
+        ],
+        "20": [
+          1.7,
+          6.85
+        ],
+        "21": [
+          1.7,
+          5.35
+        ],
+        "22": [
+          -4.32,
+          -3.23
+        ],
+        "23": [
+          -3.65,
+          -0.72
+        ],
+        "24": [
+          -5.1,
+          -0.33
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "toluene, 100 °C, brief heating",
+  "reactionClasses": [
+    "pericyclic",
+    "addition"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "In endiandric acid E methyl ester the phenyl-diene chain on the four-membered ring lies over the cyclohexadiene. On heating, the diene adds across the ring double bond nearer the tether in an intramolecular Diels–Alder reaction, a [π4s + π2s] cycloaddition: two new σ bonds and a new C=C in the middle of the old diene. Two rings form at once, a cyclopentane through the three-carbon tether and a cyclohexene, giving the tetracyclic cage of endiandric acid A methyl ester. Both components react suprafacially, so the cis relationships of the diene's outer groups and of the dienophile carry into the product, and the tether lets the diene reach only the face of the six-membered ring that carries it. In the paper's one-pot run, Lindlar hydrogenation of 1 at 25 °C followed by brief heating at 100 °C in toluene gave A methyl ester in ca. 30% yield from 1, with four new rings and eight stereocentres made from an achiral open chain. D does not survive: at 70 °C it reopens and recloses to E (half-life ca. 3.8 h), which goes on to A.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "Ph",
+      "mapNumbers": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "attachmentMapNumber": 16
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "diene": [
+      12,
+      13,
+      14,
+      15
+    ],
+    "newBonds": [
+      7,
+      8,
+      12,
+      15
+    ],
+    "dienophile": [
+      7,
+      8
+    ]
+  },
+  "previousReactionVersion": null
+}

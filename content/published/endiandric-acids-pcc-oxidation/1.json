@@ -1,0 +1,784 @@
+{
+  "steps": [
+    {
+      "stepKey": "alcohol-adds-to-chromium",
+      "stepKind": "polar",
+      "toStateId": "chromium-adduct",
+      "fromStateId": "alcohol-and-pcc",
+      "canonicalArrows": [
+        "lp O25 -> σ O25-Cr85",
+        "σ Cr85-Cl89 -> lp Cl89"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The alcohol oxygen adds to chromium and chloride leaves: a substitution at chromium. Chromium stays Cr(VI), d⁰; the oxygen that added now carries a positive charge and its H."
+    },
+    {
+      "stepKey": "proton-transfer",
+      "stepKind": "polar",
+      "toStateId": "chromate-ester-and-hcl",
+      "fromStateId": "chromium-adduct",
+      "canonicalArrows": [
+        "lp Cl89 -> σ Cl89-H26",
+        "σ O25-H26 -> lp O25"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Loss of the proton gives the neutral chromate ester, RO–CrO₂–O⁻, and HCl."
+    },
+    {
+      "caption": "The HCl is set aside.",
+      "stepKey": "hcl-set-aside",
+      "stepKind": "change",
+      "toStateId": "chromate-ester",
+      "fromStateId": "chromate-ester-and-hcl",
+      "routePreference": "preferred",
+      "removedFragmentMapNumbers": [
+        89
+      ]
+    },
+    {
+      "stepKey": "elimination",
+      "stepKind": "polar",
+      "toStateId": "aldehyde",
+      "fromStateId": "chromate-ester",
+      "canonicalArrows": [
+        "lp O88 -> σ O88-H27",
+        "σ C12-H27 -> π C12-O25",
+        "σ O25-Cr85 -> lp Cr85"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The C=O bond forms as the O–Cr bond breaks with its electrons going to chromium: Cr(VI), d⁰, is reduced to Cr(IV), d². The aldehyde 8 is a common intermediate for both cascade precursors: the phosphonoacetate gives 9 (for precursor 2), the cinnamyl phosphonate gives 11 (next step)."
+    }
+  ],
+  "title": "PCC oxidation of the primary alcohol to the aldehyde",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Nicolaou's endiandric acids: pyridinium chlorochromate makes aldehyde 8, a common intermediate for both cascade precursors",
+  "baseLabel": "Cl⁻",
+  "references": [
+    "K. C. Nicolaou, R. E. Zipkin and N. A. Petasis, J. Am. Chem. Soc., 1982, 104, 5558–5560 (doi:10.1021/ja00384a079), 'The Endiandric Acid Cascade. 3. \"Biomimetic\" Approach to Endiandric Acids A–G. Synthesis of Precursors', p 5560 and Scheme III: 'the alcohol 5 was mildly oxidized (1.3 equiv of CrO₃·pyr·HCl, CH₂Cl₂, 25 °C, 76% yield or 7.0 equiv of SO₃·pyr, 15.0 equiv of Et₃N, Me₂SO, 25 °C, 80%) to the aldehyde 8'",
+    "E. J. Corey and J. W. Suggs, Tetrahedron Lett., 1975, 16, 2647 (doi:10.1016/S0040-4039(00)75204-X): pyridinium chlorochromate. The paper does not draw the mechanism; the chromate-ester mechanism drawn here is the textbook one (owner to check)"
+  ],
+  "reactionSlug": "endiandric-acids-pcc-oxidation",
+  "startStateId": "alcohol-and-pcc",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "aldehyde": {
+      "mappedSmiles": "[C:7](#[C:8][CH:9]([CH2:10][CH2:11][CH:12]=[O:25])[S:40][C:41]1=[CH:42][CH:43]=[CH:44][CH:45]=[CH:46]1)[Si:50]([CH3:51])([CH3:52])[CH3:53].[H:27][O:88][Cr-:85](=[O:86])=[O:87].[NH+:90]1=[CH:91][CH:92]=[CH:93][CH:94]=[CH:95]1",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "7": [
+          1.24,
+          -0.92
+        ],
+        "8": [
+          1.99,
+          0.38
+        ],
+        "9": [
+          2.74,
+          1.68
+        ],
+        "10": [
+          4.24,
+          1.68
+        ],
+        "11": [
+          4.99,
+          0.38
+        ],
+        "12": [
+          6.49,
+          0.38
+        ],
+        "25": [
+          7.24,
+          -0.92
+        ],
+        "27": [
+          12.24,
+          2.87
+        ],
+        "40": [
+          1.99,
+          2.98
+        ],
+        "41": [
+          2.74,
+          4.28
+        ],
+        "42": [
+          1.99,
+          5.57
+        ],
+        "43": [
+          2.74,
+          6.87
+        ],
+        "44": [
+          4.24,
+          6.87
+        ],
+        "45": [
+          4.99,
+          5.57
+        ],
+        "46": [
+          4.24,
+          4.28
+        ],
+        "50": [
+          0.49,
+          -2.22
+        ],
+        "51": [
+          -0.26,
+          -3.52
+        ],
+        "52": [
+          1.79,
+          -2.97
+        ],
+        "53": [
+          -0.81,
+          -1.47
+        ],
+        "85": [
+          10.94,
+          0.62
+        ],
+        "86": [
+          9.64,
+          -0.13
+        ],
+        "87": [
+          12.24,
+          -0.13
+        ],
+        "88": [
+          10.94,
+          2.12
+        ],
+        "90": [
+          12.64,
+          5.57
+        ],
+        "91": [
+          11.89,
+          6.87
+        ],
+        "92": [
+          10.39,
+          6.87
+        ],
+        "93": [
+          9.64,
+          5.57
+        ],
+        "94": [
+          10.39,
+          4.27
+        ],
+        "95": [
+          11.89,
+          4.27
+        ]
+      }
+    },
+    "chromate-ester": {
+      "hintTiers": [
+        "The carbon bearing the O–Cr group still has a hydrogen. Chromium(VI) is the oxidant: where do the electrons end up?",
+        "The Cr–O⁻ oxygen takes the H on the carbon bearing O–Cr, through a five-membered ring of atoms; the C–H electrons form the C=O bond, and the O–Cr electrons go to chromium. Three arrows.",
+        "Arrow 1: from a lone pair on the Cr–O⁻ oxygen (O88) to the hydrogen on the carbinol carbon (H27). Arrow 2: from that C–H bond (C12–H27) to the C–O bond (C12–O25). Arrow 3: from the O–Cr bond (O25–Cr85) onto chromium (Cr85)."
+      ],
+      "mappedSmiles": "[C:7](#[C:8][CH:9]([CH2:10][CH2:11][CH:12]([O:25][Cr:85](=[O:86])(=[O:87])[O-:88])[H:27])[S:40][C:41]1=[CH:42][CH:43]=[CH:44][CH:45]=[CH:46]1)[Si:50]([CH3:51])([CH3:52])[CH3:53].[NH+:90]1=[CH:91][CH:92]=[CH:93][CH:94]=[CH:95]1",
+      "learnerPrompt": "Draw how the chromate ester gives the aldehyde.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "σ O25-Cr85 -> lp O25",
+          "feedbackMessage": "If the O–Cr electrons went to the alcohol oxygen, the C–H electrons would have nowhere to go: that oxygen cannot also take a new π bond. Chromium is the oxidant, so it takes the electrons and is reduced from Cr(VI), d⁰, to Cr(IV), d².",
+          "misconceptionId": "electrons-to-oxygen",
+          "misconceptionTag": "chromate-electrons-to-oxygen"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "7": [
+          1.24,
+          -0.92
+        ],
+        "8": [
+          1.99,
+          0.38
+        ],
+        "9": [
+          2.74,
+          1.68
+        ],
+        "10": [
+          4.24,
+          1.68
+        ],
+        "11": [
+          4.99,
+          0.38
+        ],
+        "12": [
+          6.49,
+          0.38
+        ],
+        "25": [
+          7.24,
+          -0.92
+        ],
+        "27": [
+          7.24,
+          1.68
+        ],
+        "40": [
+          1.99,
+          2.98
+        ],
+        "41": [
+          2.74,
+          4.28
+        ],
+        "42": [
+          1.99,
+          5.57
+        ],
+        "43": [
+          2.74,
+          6.87
+        ],
+        "44": [
+          4.24,
+          6.87
+        ],
+        "45": [
+          4.99,
+          5.57
+        ],
+        "46": [
+          4.24,
+          4.28
+        ],
+        "50": [
+          0.49,
+          -2.22
+        ],
+        "51": [
+          -0.26,
+          -3.52
+        ],
+        "52": [
+          1.79,
+          -2.97
+        ],
+        "53": [
+          -0.81,
+          -1.47
+        ],
+        "85": [
+          6.49,
+          -2.22
+        ],
+        "86": [
+          5.74,
+          -3.52
+        ],
+        "87": [
+          7.79,
+          -2.97
+        ],
+        "88": [
+          5.19,
+          -1.47
+        ],
+        "90": [
+          13.19,
+          5.57
+        ],
+        "91": [
+          12.44,
+          6.87
+        ],
+        "92": [
+          10.94,
+          6.87
+        ],
+        "93": [
+          10.19,
+          5.57
+        ],
+        "94": [
+          10.94,
+          4.27
+        ],
+        "95": [
+          12.44,
+          4.27
+        ]
+      }
+    },
+    "alcohol-and-pcc": {
+      "caption": "Alcohol 5 with pyridinium chlorochromate (CH₂Cl₂, 25 °C)",
+      "hintTiers": [
+        "Chromium(VI) in ClCrO₃⁻ is very electron-poor and carries a leaving group. What in the alcohol can attack it?",
+        "The alcohol oxygen adds to chromium and chloride leaves. Two arrows.",
+        "Arrow 1: from a lone pair on the alcohol oxygen (O25) to chromium (Cr85). Arrow 2: from the Cr–Cl bond (Cr85–Cl89) onto chlorine (Cl89)."
+      ],
+      "mappedSmiles": "[Si:50]([CH3:51])([CH3:52])([CH3:53])[C:7]#[C:8][CH:9]([CH2:10][CH2:11][CH:12]([H:27])[O:25][H:26])[S:40][C:41]1=[CH:42][CH:43]=[CH:44][CH:45]=[CH:46]1.[O:86]=[Cr:85](=[O:87])([O-:88])[Cl:89].[NH+:90]1=[CH:91][CH:92]=[CH:93][CH:94]=[CH:95]1",
+      "learnerPrompt": "The alcohol is treated with pyridinium chlorochromate. Draw the first step.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "7": [
+          1.24,
+          -0.92
+        ],
+        "8": [
+          1.99,
+          0.38
+        ],
+        "9": [
+          2.74,
+          1.68
+        ],
+        "10": [
+          4.24,
+          1.68
+        ],
+        "11": [
+          4.99,
+          0.38
+        ],
+        "12": [
+          6.49,
+          0.38
+        ],
+        "25": [
+          7.24,
+          -0.92
+        ],
+        "26": [
+          6.49,
+          -2.22
+        ],
+        "27": [
+          7.24,
+          1.68
+        ],
+        "40": [
+          1.99,
+          2.98
+        ],
+        "41": [
+          2.74,
+          4.28
+        ],
+        "42": [
+          1.99,
+          5.57
+        ],
+        "43": [
+          2.74,
+          6.87
+        ],
+        "44": [
+          4.24,
+          6.87
+        ],
+        "45": [
+          4.99,
+          5.57
+        ],
+        "46": [
+          4.24,
+          4.28
+        ],
+        "50": [
+          0.49,
+          -2.22
+        ],
+        "51": [
+          -0.26,
+          -3.52
+        ],
+        "52": [
+          1.79,
+          -2.97
+        ],
+        "53": [
+          -0.81,
+          -1.47
+        ],
+        "85": [
+          10.94,
+          5.57
+        ],
+        "86": [
+          9.64,
+          4.82
+        ],
+        "87": [
+          12.24,
+          6.32
+        ],
+        "88": [
+          11.69,
+          4.27
+        ],
+        "89": [
+          10.19,
+          6.87
+        ],
+        "90": [
+          12.64,
+          1.57
+        ],
+        "91": [
+          11.89,
+          2.87
+        ],
+        "92": [
+          10.39,
+          2.87
+        ],
+        "93": [
+          9.64,
+          1.57
+        ],
+        "94": [
+          10.39,
+          0.27
+        ],
+        "95": [
+          11.89,
+          0.27
+        ]
+      }
+    },
+    "chromium-adduct": {
+      "hintTiers": [
+        "The positively charged oxygen holds an acidic proton.",
+        "Chloride takes the O–H proton. Two arrows.",
+        "Arrow 1: from a lone pair on chloride (Cl89) to the O–H hydrogen (H26). Arrow 2: from the O–H bond (O25–H26) onto the oxygen bonded to chromium (O25)."
+      ],
+      "mappedSmiles": "[C:7](#[C:8][CH:9]([CH2:10][CH2:11][CH:12]([O+:25]([H:26])[Cr:85](=[O:86])(=[O:87])[O-:88])[H:27])[S:40][C:41]1=[CH:42][CH:43]=[CH:44][CH:45]=[CH:46]1)[Si:50]([CH3:51])([CH3:52])[CH3:53].[Cl-:89].[NH+:90]1=[CH:91][CH:92]=[CH:93][CH:94]=[CH:95]1",
+      "learnerPrompt": "Chloride is now free in solution. Draw the next step.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "7": [
+          1.24,
+          -0.92
+        ],
+        "8": [
+          1.99,
+          0.38
+        ],
+        "9": [
+          2.74,
+          1.68
+        ],
+        "10": [
+          4.24,
+          1.68
+        ],
+        "11": [
+          4.99,
+          0.38
+        ],
+        "12": [
+          6.49,
+          0.38
+        ],
+        "25": [
+          7.24,
+          -0.92
+        ],
+        "26": [
+          6.49,
+          -2.22
+        ],
+        "27": [
+          7.24,
+          1.68
+        ],
+        "40": [
+          1.99,
+          2.98
+        ],
+        "41": [
+          2.74,
+          4.28
+        ],
+        "42": [
+          1.99,
+          5.57
+        ],
+        "43": [
+          2.74,
+          6.87
+        ],
+        "44": [
+          4.24,
+          6.87
+        ],
+        "45": [
+          4.99,
+          5.57
+        ],
+        "46": [
+          4.24,
+          4.28
+        ],
+        "50": [
+          0.49,
+          -2.22
+        ],
+        "51": [
+          -0.26,
+          -3.52
+        ],
+        "52": [
+          1.79,
+          -2.97
+        ],
+        "53": [
+          -0.81,
+          -1.47
+        ],
+        "85": [
+          8.74,
+          -0.92
+        ],
+        "86": [
+          10.2,
+          -1.28
+        ],
+        "87": [
+          8.74,
+          -2.42
+        ],
+        "88": [
+          9.1,
+          0.53
+        ],
+        "89": [
+          12.6,
+          6.87
+        ],
+        "90": [
+          15.6,
+          4.17
+        ],
+        "91": [
+          14.85,
+          5.47
+        ],
+        "92": [
+          13.35,
+          5.47
+        ],
+        "93": [
+          12.6,
+          4.17
+        ],
+        "94": [
+          13.35,
+          2.87
+        ],
+        "95": [
+          14.85,
+          2.87
+        ]
+      }
+    },
+    "chromate-ester-and-hcl": {
+      "mappedSmiles": "[C:7](#[C:8][CH:9]([CH2:10][CH2:11][CH:12]([O:25][Cr:85](=[O:86])(=[O:87])[O-:88])[H:27])[S:40][C:41]1=[CH:42][CH:43]=[CH:44][CH:45]=[CH:46]1)[Si:50]([CH3:51])([CH3:52])[CH3:53].[H:26][Cl:89].[NH+:90]1=[CH:91][CH:92]=[CH:93][CH:94]=[CH:95]1",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "7": [
+          1.24,
+          -0.92
+        ],
+        "8": [
+          1.99,
+          0.38
+        ],
+        "9": [
+          2.74,
+          1.68
+        ],
+        "10": [
+          4.24,
+          1.68
+        ],
+        "11": [
+          4.99,
+          0.38
+        ],
+        "12": [
+          6.49,
+          0.38
+        ],
+        "25": [
+          7.24,
+          -0.92
+        ],
+        "26": [
+          11.49,
+          6.87
+        ],
+        "27": [
+          7.24,
+          1.68
+        ],
+        "40": [
+          1.99,
+          2.98
+        ],
+        "41": [
+          2.74,
+          4.28
+        ],
+        "42": [
+          1.99,
+          5.57
+        ],
+        "43": [
+          2.74,
+          6.87
+        ],
+        "44": [
+          4.24,
+          6.87
+        ],
+        "45": [
+          4.99,
+          5.57
+        ],
+        "46": [
+          4.24,
+          4.28
+        ],
+        "50": [
+          0.49,
+          -2.22
+        ],
+        "51": [
+          -0.26,
+          -3.52
+        ],
+        "52": [
+          1.79,
+          -2.97
+        ],
+        "53": [
+          -0.81,
+          -1.47
+        ],
+        "85": [
+          6.49,
+          -2.22
+        ],
+        "86": [
+          5.74,
+          -3.52
+        ],
+        "87": [
+          7.79,
+          -2.97
+        ],
+        "88": [
+          5.19,
+          -1.47
+        ],
+        "89": [
+          10.19,
+          6.12
+        ],
+        "90": [
+          13.19,
+          3.42
+        ],
+        "91": [
+          12.44,
+          4.72
+        ],
+        "92": [
+          10.94,
+          4.72
+        ],
+        "93": [
+          10.19,
+          3.42
+        ],
+        "94": [
+          10.94,
+          2.12
+        ],
+        "95": [
+          12.44,
+          2.12
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "CrO₃⋅pyr⋅HCl (1.3 equiv), CH₂Cl₂, 25 °C",
+  "reactionClasses": [
+    "elimination",
+    "carbonyl"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "CrO₃·pyr·HCl is pyridinium chlorochromate (PCC): the chlorochromate anion ClCrO₃⁻, chromium(VI) with no d electrons, with a pyridinium counter-ion. The alcohol oxygen of 5 adds to chromium and displaces chloride, and chloride takes the O–H proton: a chromate ester. The Cr–O⁻ oxygen of the ester then removes the hydrogen on the carbinol carbon through a five-membered ring of atoms, the C–H electrons form the C=O bond, and the O–Cr electrons go to chromium, which is reduced from Cr(VI), d⁰, to Cr(IV), d². PCC in dichloromethane, with no water, stops at the aldehyde 8 (76%). The paper also gives the Parikh–Doering oxidation (SO₃·pyr, Et₃N, Me₂SO, 80%) as an alternative.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "TMS",
+      "mapNumbers": [
+        50,
+        51,
+        52,
+        53
+      ],
+      "attachmentMapNumber": 50
+    },
+    {
+      "groupLabel": "Ph",
+      "mapNumbers": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "attachmentMapNumber": 41
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    90
+  ],
+  "atomRoleToMapNumbers": {
+    "chromium": [
+      85
+    ],
+    "leavingGroup": [
+      89
+    ],
+    "alcoholOxygen": [
+      25
+    ],
+    "carbinolHydrogen": [
+      27
+    ]
+  },
+  "previousReactionVersion": null
+}

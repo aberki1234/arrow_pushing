@@ -1,0 +1,321 @@
+{
+  "steps": [
+    {
+      "stepKey": "6pi-electrocyclisation",
+      "stepKind": "polar",
+      "toStateId": "endiandric-e-ester",
+      "fromStateId": "cyclooctatriene",
+      "stereoQuestion": {
+        "acceptEnantiomer": false,
+        "otherArrangements": [
+          {
+            "severity": "plausible",
+            "mappedSmiles": "[C:1]([CH2:2][C@@H:3]1[C@@H:4]2[CH:5]=[CH:6][CH:7]=[CH:8][C@@H:9]2[C@H:10]1[CH2:11]/[CH:12]=[CH:13]/[CH:14]=[CH:15]/[C:16]1=[CH:17][CH:18]=[CH:19][CH:20]=[CH:21]1)(=[O:22])[O:23][CH3:24]",
+            "feedbackMessage": "That is endiandric acid D methyl ester: also cis-fused, closed on the other face, and it forms too (12%, E 10%). Which face closes depends on the conformer of the eight-membered ring, not on a rule. The route follows E, the isomer whose phenyl-diene chain lies over the six-membered ring, ready for the Diels–Alder reaction."
+          },
+          {
+            "severity": "wrong",
+            "mappedSmiles": "[C:1]([CH2:2][C@@H:3]1[C@@H:4]2[CH:5]=[CH:6][CH:7]=[CH:8][C@H:9]2[C@H:10]1[CH2:11]/[CH:12]=[CH:13]/[CH:14]=[CH:15]/[C:16]1=[CH:17][CH:18]=[CH:19][CH:20]=[CH:21]1)(=[O:22])[O:23][CH3:24]",
+            "feedbackMessage": "A trans ring fusion would need a conrotatory closure. Six π electrons (4n + 2) close disrotatory on heating, which fuses the four- and six-membered rings cis."
+          },
+          {
+            "severity": "wrong",
+            "mappedSmiles": "[C:1]([CH2:2][C@@H:3]1[C@H:4]2[CH:5]=[CH:6][CH:7]=[CH:8][C@@H:9]2[C@H:10]1[CH2:11]/[CH:12]=[CH:13]/[CH:14]=[CH:15]/[C:16]1=[CH:17][CH:18]=[CH:19][CH:20]=[CH:21]1)(=[O:22])[O:23][CH3:24]",
+            "feedbackMessage": "A trans ring fusion would need a conrotatory closure. Six π electrons (4n + 2) close disrotatory on heating, which fuses the four- and six-membered rings cis."
+          }
+        ],
+        "otherArrangementMessage": "A thermal 6π electrocyclisation is disrotatory: inside a ring that makes the two new ring-fusion hydrogens cis."
+      },
+      "canonicalArrows": [
+        "π C4-C5 -> σ C4-C9",
+        "π C6-C7 -> π C5-C6",
+        "π C8-C9 -> π C7-C8"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "A thermal 6π electrocyclisation is disrotatory (Woodward–Hoffmann: 4n + 2 electrons), so the two new ring-fusion hydrogens are cis: a cis-fused bicyclo[4.2.0]octadiene. Closing on this face gives endiandric acid E methyl ester, with the phenyl-diene chain on the four-membered ring lying over the six-membered ring; the other tub conformer closes on the other face to D (12%; E 10%)."
+    }
+  ],
+  "title": "6π Disrotatory electrocyclisation to the bicyclo[4.2.0]octadiene",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Nicolaou's endiandric acids: the cyclooctatriene closes again, to endiandric acid E methyl ester (and D)",
+  "references": [
+    "K. C. Nicolaou, N. A. Petasis and R. E. Zipkin, J. Am. Chem. Soc., 1982, 104, 5560–5562 (doi:10.1021/ja00384a080), 'The Endiandric Acid Cascade. 4. Biomimetic Approach to Endiandric Acids A–G. Total Synthesis and Thermal Studies', p 5561 and Scheme I: 'careful examination of the hydrogenation mixture prior to thermolysis in the above operation revealed the presence of endiandric acids D and E methyl esters (D and E, Scheme I), which were chromatographically isolated in 12% and 10% yields, respectively'",
+    "K. C. Nicolaou, N. A. Petasis and R. E. Zipkin, J. Am. Chem. Soc., 1982, 104, 5560–5562 (doi:10.1021/ja00384a080), 'The Endiandric Acid Cascade. 4. Biomimetic Approach to Endiandric Acids A–G. Total Synthesis and Thermal Studies', p 5562: E and D interconvert at 70 °C by 'a thermally allowed opening of the bicyclo[4.2.0] system to a cyclooctatriene system, which after undergoing rapid conformational scrambling, reclose to a mixture of the bicyclo[4.2.0] compounds'",
+    "R. B. Woodward and R. Hoffmann, The Conservation of Orbital Symmetry, Verlag Chemie–Academic Press, 1971: thermal (4n + 2)-electron electrocyclisations are disrotatory"
+  ],
+  "reactionSlug": "endiandric-acids-6pi-electrocyclisation",
+  "startStateId": "cyclooctatriene",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "cyclooctatriene": {
+      "caption": "The trans-disubstituted cyclooctatriene (postulated; never observed)",
+      "hintTiers": [
+        "Inside the eight-membered ring is a conjugated triene: three C=C bonds in a row. How many π electrons, and which two carbons are its ends?",
+        "A new σ bond joins the two ends of the triene, across the ring; the other two π bonds each shift one place. Three arrows.",
+        "Arrow 1: from the π bond at one end of the triene (C4=C5) to the new bond between the triene's two ends (C4–C9). Arrow 2: from the middle π bond (C6=C7) to the single bond next to it (C5–C6). Arrow 3: from the π bond at the other end (C8=C9) to the single bond on the other side of the middle (C7–C8)."
+      ],
+      "mappedSmiles": "[C:1]([CH2:2][C@@H:3]1[CH:4]=[CH:5][CH:6]=[CH:7][CH:8]=[CH:9][C@H:10]1[CH2:11]/[CH:12]=[CH:13]/[CH:14]=[CH:15]/[C:16]1=[CH:17][CH:18]=[CH:19][CH:20]=[CH:21]1)(=[O:22])[O:23][CH3:24]",
+      "learnerPrompt": "The cyclooctatriene closes again at 25 °C. Draw the single concerted step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "σ C3-C10 -> *",
+          "feedbackMessage": "Breaking the ring bond between the two CH carbons that carry the side chains would only undo the 8π closure. At 25 °C the cyclooctatriene goes on: the triene inside its ring closes to the bicyclo[4.2.0] system.",
+          "misconceptionId": "eight-ring-reopens",
+          "misconceptionTag": "retro-electrocyclic-opening"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "3-2": "dash",
+        "10-11": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -2.81,
+          -3.4
+        ],
+        "2": [
+          -1.32,
+          -3.2
+        ],
+        "3": [
+          -0.75,
+          -1.81
+        ],
+        "4": [
+          -1.81,
+          -0.75
+        ],
+        "5": [
+          -1.81,
+          0.75
+        ],
+        "6": [
+          -0.75,
+          1.81
+        ],
+        "7": [
+          0.75,
+          1.81
+        ],
+        "8": [
+          1.81,
+          0.75
+        ],
+        "9": [
+          1.81,
+          -0.75
+        ],
+        "10": [
+          0.75,
+          -1.81
+        ],
+        "11": [
+          1.32,
+          -3.2
+        ],
+        "12": [
+          0.4,
+          -4.39
+        ],
+        "13": [
+          0.97,
+          -5.77
+        ],
+        "14": [
+          0.05,
+          -6.96
+        ],
+        "15": [
+          0.62,
+          -8.35
+        ],
+        "16": [
+          -0.29,
+          -9.54
+        ],
+        "17": [
+          -1.78,
+          -9.34
+        ],
+        "18": [
+          -2.7,
+          -10.52
+        ],
+        "19": [
+          -2.13,
+          -11.91
+        ],
+        "20": [
+          -0.64,
+          -12.11
+        ],
+        "21": [
+          0.28,
+          -10.92
+        ],
+        "22": [
+          -3.38,
+          -4.79
+        ],
+        "23": [
+          -3.72,
+          -2.21
+        ],
+        "24": [
+          -5.21,
+          -2.42
+        ]
+      }
+    },
+    "endiandric-e-ester": {
+      "mappedSmiles": "[C:1]([CH2:2][C@@H:3]1[C@H:4]2[CH:5]=[CH:6][CH:7]=[CH:8][C@H:9]2[C@H:10]1[CH2:11]/[CH:12]=[CH:13]/[CH:14]=[CH:15]/[C:16]1=[CH:17][CH:18]=[CH:19][CH:20]=[CH:21]1)(=[O:22])[O:23][CH3:24]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "3-2": "dash",
+        "4-5": "wedge",
+        "9-8": "wedge",
+        "10-11": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -3.26,
+          -2.17
+        ],
+        "2": [
+          -1.81,
+          -2.56
+        ],
+        "3": [
+          -0.75,
+          -1.5
+        ],
+        "4": [
+          -0.75,
+          0
+        ],
+        "5": [
+          -1.5,
+          1.3
+        ],
+        "6": [
+          -0.75,
+          2.6
+        ],
+        "7": [
+          0.75,
+          2.6
+        ],
+        "8": [
+          1.5,
+          1.3
+        ],
+        "9": [
+          0.75,
+          0
+        ],
+        "10": [
+          0.75,
+          -1.5
+        ],
+        "11": [
+          2.2,
+          -1.1
+        ],
+        "12": [
+          3,
+          0.1
+        ],
+        "13": [
+          4.3,
+          0.85
+        ],
+        "14": [
+          4.3,
+          2.35
+        ],
+        "15": [
+          3,
+          3.1
+        ],
+        "16": [
+          3,
+          4.6
+        ],
+        "17": [
+          4.3,
+          5.35
+        ],
+        "18": [
+          4.3,
+          6.85
+        ],
+        "19": [
+          3,
+          7.6
+        ],
+        "20": [
+          1.7,
+          6.85
+        ],
+        "21": [
+          1.7,
+          5.35
+        ],
+        "22": [
+          -4.32,
+          -3.23
+        ],
+        "23": [
+          -3.65,
+          -0.72
+        ],
+        "24": [
+          -5.1,
+          -0.33
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "same pot, 25 °C",
+  "reactionClasses": [
+    "pericyclic"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "The cyclooctatriene holds a cis,cis,cis-hexatriene inside its ring. Six π electrons (4n + 2) close thermally in a disrotatory sense: the ends turn in opposite directions as the new σ bond forms across the ring, and that makes the six- and four-membered rings cis-fused: a bicyclo[4.2.0]octa-2,4-diene. Which face the new bond forms on depends on which tub-shaped conformer of the eight-membered ring closes, and the two conformers interconvert easily, so both diastereomers form: endiandric acid E methyl ester (ring-fusion hydrogens cis to CH₂CO₂Me; the phenyl-diene chain on the face of the six-membered ring), 10%, and endiandric acid D methyl ester (the other face), 12%, both isolated after hydrogenation at 25 °C. Only E can go on to the Diels–Alder reaction, so the route follows E.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "Ph",
+      "mapNumbers": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "attachmentMapNumber": 16
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "newSigmaBond": [
+      4,
+      9
+    ],
+    "trieneTermini": [
+      4,
+      9
+    ]
+  },
+  "previousReactionVersion": null
+}

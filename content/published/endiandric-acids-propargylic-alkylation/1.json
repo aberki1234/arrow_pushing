@@ -1,0 +1,589 @@
+{
+  "steps": [
+    {
+      "stepKey": "deprotonation",
+      "stepKind": "polar",
+      "toStateId": "lithiated-sulfide",
+      "fromStateId": "sulfide-and-lda",
+      "canonicalArrows": [
+        "lp N61 -> σ N61-H39",
+        "σ C9-H39 -> lp C9"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The amide nitrogen of LDA takes a proton from the CH₂ between the alkyne and sulfur. That carbon is propargylic and next to sulfur, so its anion is stabilised twice: into the alkyne and by the polarisable sulfur. Diisopropylamine (pKa about 36) is formed."
+    },
+    {
+      "caption": "Diisopropylamine is set aside; the iodide is added with HMPA at −78 °C.",
+      "stepKey": "iodide-added",
+      "stepKind": "change",
+      "toStateId": "anion-and-iodide",
+      "fromStateId": "lithiated-sulfide",
+      "addedSpecies": "[I:69][CH2:10][CH2:11][CH2:12][O:25][Si:54]([CH3:55])([CH3:56])[C:57]([CH3:58])([CH3:59])[CH3:60]",
+      "routePreference": "preferred",
+      "removedFragmentMapNumbers": [
+        61
+      ]
+    },
+    {
+      "stepKey": "sn2-alkylation",
+      "stepKind": "polar",
+      "toStateId": "alkylated-sulfide",
+      "fromStateId": "anion-and-iodide",
+      "canonicalArrows": [
+        "lp C9 -> σ C9-C10",
+        "σ C10-I69 -> lp I69"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "An SN2 reaction at the unhindered CH₂I carbon: the new C–C bond forms as iodide leaves. The carbon bearing sulfur is now a stereocentre, formed as a racemate; it is lost again later, when the sulfur is removed in the sulfoxide elimination."
+    }
+  ],
+  "title": "Alkylation of a lithiated propargyl sulfide",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Nicolaou's endiandric acids: LDA and a primary iodide build the chain both halves share",
+  "baseLabel": "LDA",
+  "references": [
+    "K. C. Nicolaou, R. E. Zipkin and N. A. Petasis, J. Am. Chem. Soc., 1982, 104, 5558–5560 (doi:10.1021/ja00384a079), 'The Endiandric Acid Cascade. 3. \"Biomimetic\" Approach to Endiandric Acids A–G. Synthesis of Precursors', p 5560 and Scheme III: '3 (1.1 equiv of LDA, THF, −78 °C) with 3-iodo-1-(tert-butyldimethylsiloxy)propane (ICH₂CH₂CH₂OSi-t-BuMe₂) 1.0 equiv, mixed with HMPA, 2.0 equiv) to afford the acetylenic compound 4 (90% yield)'"
+  ],
+  "reactionSlug": "endiandric-acids-propargylic-alkylation",
+  "startStateId": "sulfide-and-lda",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "sulfide-and-lda": {
+      "caption": "The propargyl sulfide 3 with LDA (THF, −78 °C)",
+      "hintTiers": [
+        "LDA is a strong base. Which C–H bond here is the most acidic?",
+        "The nitrogen of LDA takes a proton from the CH₂ between the alkyne and sulfur. Two arrows.",
+        "Arrow 1: from the lone pair on the LDA nitrogen (N61) to a hydrogen of the CH₂ between the alkyne and sulfur (H39). Arrow 2: from that C–H bond (C9–H39) onto the carbon (C9)."
+      ],
+      "mappedSmiles": "[Si:50]([CH3:51])([CH3:52])([CH3:53])[C:7]#[C:8][CH:9]([H:39])[S:40][C:41]1=[CH:42][CH:43]=[CH:44][CH:45]=[CH:46]1.[N-:61]([CH:62]([CH3:63])[CH3:64])[CH:65]([CH3:66])[CH3:67].[Li+:68]",
+      "learnerPrompt": "LDA is added to the propargyl sulfide at −78 °C. Draw the first step.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "7": [
+          1.24,
+          -0.92
+        ],
+        "8": [
+          1.99,
+          0.38
+        ],
+        "9": [
+          2.74,
+          1.68
+        ],
+        "39": [
+          4.24,
+          1.68
+        ],
+        "40": [
+          1.99,
+          2.98
+        ],
+        "41": [
+          2.74,
+          4.28
+        ],
+        "42": [
+          1.99,
+          5.57
+        ],
+        "43": [
+          2.74,
+          6.87
+        ],
+        "44": [
+          4.24,
+          6.87
+        ],
+        "45": [
+          4.99,
+          5.57
+        ],
+        "46": [
+          4.24,
+          4.28
+        ],
+        "50": [
+          0.49,
+          -2.22
+        ],
+        "51": [
+          -0.26,
+          -3.52
+        ],
+        "52": [
+          1.79,
+          -2.97
+        ],
+        "53": [
+          -0.81,
+          -1.47
+        ],
+        "61": [
+          9.99,
+          4.62
+        ],
+        "62": [
+          9.99,
+          3.12
+        ],
+        "63": [
+          11.29,
+          2.37
+        ],
+        "64": [
+          8.69,
+          2.37
+        ],
+        "65": [
+          8.69,
+          5.37
+        ],
+        "66": [
+          8.69,
+          6.87
+        ],
+        "67": [
+          7.39,
+          4.62
+        ],
+        "68": [
+          7.39,
+          0.97
+        ]
+      }
+    },
+    "anion-and-iodide": {
+      "hintTiers": [
+        "Which carbon of the iodide is electrophilic, and what leaves?",
+        "An SN2 reaction: the carbanion attacks the CH₂ that carries iodine, and iodide leaves. Two arrows.",
+        "Arrow 1: from the lone pair on the carbanion carbon (C9) to the CH₂ carbon bearing iodine (C10). Arrow 2: from the C–I bond (C10–I69) onto iodine (I69)."
+      ],
+      "mappedSmiles": "[C:7](#[C:8][CH-:9][S:40][C:41]1=[CH:42][CH:43]=[CH:44][CH:45]=[CH:46]1)[Si:50]([CH3:51])([CH3:52])[CH3:53].[CH2:10]([CH2:11][CH2:12][O:25][Si:54]([CH3:55])([CH3:56])[C:57]([CH3:58])([CH3:59])[CH3:60])[I:69].[Li+:68]",
+      "learnerPrompt": "The primary iodide is added. Draw how the carbanion reacts with it.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "* -> σ C7-C10",
+          "feedbackMessage": "A propargyl anion can react at its far end too, giving an allene. Here the charge sits on the carbon next to sulfur, held there by the sulfur, and the far alkyne carbon carries the bulky TMS group, so the iodide is attacked by the carbon next to sulfur.",
+          "misconceptionId": "allenyl-attack",
+          "misconceptionTag": "propargyl-anion-reacts-at-gamma-carbon"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "7": [
+          1.24,
+          -0.92
+        ],
+        "8": [
+          1.99,
+          0.38
+        ],
+        "9": [
+          2.74,
+          1.68
+        ],
+        "10": [
+          9.44,
+          5.57
+        ],
+        "11": [
+          10.19,
+          4.27
+        ],
+        "12": [
+          9.44,
+          2.98
+        ],
+        "25": [
+          10.19,
+          1.68
+        ],
+        "40": [
+          1.99,
+          2.98
+        ],
+        "41": [
+          2.74,
+          4.28
+        ],
+        "42": [
+          1.99,
+          5.57
+        ],
+        "43": [
+          2.74,
+          6.87
+        ],
+        "44": [
+          4.24,
+          6.87
+        ],
+        "45": [
+          4.99,
+          5.57
+        ],
+        "46": [
+          4.24,
+          4.28
+        ],
+        "50": [
+          0.49,
+          -2.22
+        ],
+        "51": [
+          -0.26,
+          -3.52
+        ],
+        "52": [
+          1.79,
+          -2.97
+        ],
+        "53": [
+          -0.81,
+          -1.47
+        ],
+        "54": [
+          9.44,
+          0.38
+        ],
+        "55": [
+          10.74,
+          -0.37
+        ],
+        "56": [
+          8.14,
+          1.13
+        ],
+        "57": [
+          8.69,
+          -0.92
+        ],
+        "58": [
+          7.39,
+          -0.17
+        ],
+        "59": [
+          9.99,
+          -1.67
+        ],
+        "60": [
+          7.94,
+          -2.22
+        ],
+        "68": [
+          7.39,
+          -3.62
+        ],
+        "69": [
+          10.19,
+          6.87
+        ]
+      }
+    },
+    "alkylated-sulfide": {
+      "mappedSmiles": "[C:7](#[C:8][CH:9]([CH2:10][CH2:11][CH2:12][O:25][Si:54]([CH3:55])([CH3:56])[C:57]([CH3:58])([CH3:59])[CH3:60])[S:40][C:41]1=[CH:42][CH:43]=[CH:44][CH:45]=[CH:46]1)[Si:50]([CH3:51])([CH3:52])[CH3:53].[Li+:68].[I-:69]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "7": [
+          1.24,
+          -0.92
+        ],
+        "8": [
+          1.99,
+          0.38
+        ],
+        "9": [
+          2.74,
+          1.68
+        ],
+        "10": [
+          4.24,
+          1.68
+        ],
+        "11": [
+          4.99,
+          0.38
+        ],
+        "12": [
+          6.49,
+          0.38
+        ],
+        "25": [
+          7.24,
+          -0.92
+        ],
+        "40": [
+          1.99,
+          2.98
+        ],
+        "41": [
+          2.74,
+          4.28
+        ],
+        "42": [
+          1.99,
+          5.57
+        ],
+        "43": [
+          2.74,
+          6.87
+        ],
+        "44": [
+          4.24,
+          6.87
+        ],
+        "45": [
+          4.99,
+          5.57
+        ],
+        "46": [
+          4.24,
+          4.28
+        ],
+        "50": [
+          0.49,
+          -2.22
+        ],
+        "51": [
+          -0.26,
+          -3.52
+        ],
+        "52": [
+          1.79,
+          -2.97
+        ],
+        "53": [
+          -0.81,
+          -1.47
+        ],
+        "54": [
+          8.74,
+          -0.92
+        ],
+        "55": [
+          8.74,
+          -2.42
+        ],
+        "56": [
+          8.74,
+          0.58
+        ],
+        "57": [
+          10.24,
+          -0.92
+        ],
+        "58": [
+          10.24,
+          0.58
+        ],
+        "59": [
+          10.24,
+          -2.42
+        ],
+        "60": [
+          11.74,
+          -0.92
+        ],
+        "68": [
+          14.14,
+          6.87
+        ],
+        "69": [
+          14.14,
+          5.47
+        ]
+      }
+    },
+    "lithiated-sulfide": {
+      "mappedSmiles": "[C:7](#[C:8][CH-:9][S:40][C:41]1=[CH:42][CH:43]=[CH:44][CH:45]=[CH:46]1)[Si:50]([CH3:51])([CH3:52])[CH3:53].[H:39][N:61]([CH:62]([CH3:63])[CH3:64])[CH:65]([CH3:66])[CH3:67].[Li+:68]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "7": [
+          1.24,
+          -0.92
+        ],
+        "8": [
+          1.99,
+          0.38
+        ],
+        "9": [
+          2.74,
+          1.68
+        ],
+        "39": [
+          7.39,
+          5.37
+        ],
+        "40": [
+          1.99,
+          2.98
+        ],
+        "41": [
+          2.74,
+          4.28
+        ],
+        "42": [
+          1.99,
+          5.57
+        ],
+        "43": [
+          2.74,
+          6.87
+        ],
+        "44": [
+          4.24,
+          6.87
+        ],
+        "45": [
+          4.99,
+          5.57
+        ],
+        "46": [
+          4.24,
+          4.28
+        ],
+        "50": [
+          0.49,
+          -2.22
+        ],
+        "51": [
+          -0.26,
+          -3.52
+        ],
+        "52": [
+          1.79,
+          -2.97
+        ],
+        "53": [
+          -0.81,
+          -1.47
+        ],
+        "61": [
+          8.69,
+          4.62
+        ],
+        "62": [
+          8.69,
+          3.12
+        ],
+        "63": [
+          7.39,
+          2.37
+        ],
+        "64": [
+          9.99,
+          2.37
+        ],
+        "65": [
+          9.99,
+          5.37
+        ],
+        "66": [
+          9.99,
+          6.87
+        ],
+        "67": [
+          11.29,
+          4.62
+        ],
+        "68": [
+          7.39,
+          0.97
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "LDA (1.1 equiv), THF, −78 °C; then ICH₂CH₂CH₂OTBS (1.0 equiv), HMPA (2.0 equiv)",
+  "reactionClasses": [
+    "acid-base",
+    "substitution"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Compound 3 is 1-(trimethylsilyl)-3-(phenylthio)propyne: TMS (trimethylsilyl, SiMe₃) caps the alkyne, and the CH₂ between the alkyne and the PhS group is unusually acidic, because the anion is stabilised both by the alkyne and by the large, polarisable sulfur atom. LDA (lithium diisopropylamide, a strong, hindered, non-nucleophilic base) removes one of those protons at −78 °C. The lithiated sulfide then displaces iodide from 3-iodo-1-(tert-butyldimethylsiloxy)propane in an SN2 reaction; HMPA (hexamethylphosphoramide) is added with the iodide to pull the lithium ion away and make the carbanion more reactive. TBS (tert-butyldimethylsilyl) protects the alcohol oxygen. The product 4 (90%) has a new stereocentre at the carbon bearing sulfur, formed as a racemate.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "TMS",
+      "mapNumbers": [
+        50,
+        51,
+        52,
+        53
+      ],
+      "attachmentMapNumber": 50
+    },
+    {
+      "groupLabel": "Ph",
+      "mapNumbers": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "attachmentMapNumber": 41
+    },
+    {
+      "groupLabel": "TBS",
+      "mapNumbers": [
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "attachmentMapNumber": 54
+    },
+    {
+      "groupLabel": "iPr",
+      "mapNumbers": [
+        62,
+        63,
+        64
+      ],
+      "attachmentMapNumber": 62
+    },
+    {
+      "groupLabel": "iPr",
+      "mapNumbers": [
+        65,
+        66,
+        67
+      ],
+      "attachmentMapNumber": 65
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    68
+  ],
+  "atomRoleToMapNumbers": {
+    "base": [
+      61
+    ],
+    "carbanion": [
+      9
+    ],
+    "leavingGroup": [
+      69
+    ],
+    "acidicHydrogen": [
+      39
+    ],
+    "electrophilicCarbon": [
+      10
+    ]
+  },
+  "previousReactionVersion": null
+}

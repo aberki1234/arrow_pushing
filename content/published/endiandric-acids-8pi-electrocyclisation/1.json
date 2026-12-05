@@ -1,0 +1,313 @@
+{
+  "steps": [
+    {
+      "stepKey": "8pi-electrocyclisation",
+      "stepKind": "polar",
+      "toStateId": "cyclooctatriene",
+      "fromStateId": "tetraene",
+      "stereoQuestion": {
+        "acceptEnantiomer": true,
+        "otherArrangements": [
+          {
+            "severity": "wrong",
+            "mappedSmiles": "[C:1]([CH2:2][C@@H:3]1[CH:4]=[CH:5][CH:6]=[CH:7][CH:8]=[CH:9][C@@H:10]1[CH2:11]/[CH:12]=[CH:13]/[CH:14]=[CH:15]/[C:16]1=[CH:17][CH:18]=[CH:19][CH:20]=[CH:21]1)(=[O:22])[O:23][CH3:24]",
+            "feedbackMessage": "Cis is what a disrotatory closure would give. With eight π electrons (4n) the thermal closure is conrotatory, and from the E,Z,Z,E tetraene that puts the two chains trans."
+          }
+        ],
+        "otherArrangementMessage": "A thermal 8π (4n) electrocyclisation is conrotatory. Turn both ends of the tetraene the same way and see where the two chains go."
+      },
+      "canonicalArrows": [
+        "π C3-C4 -> σ C3-C10",
+        "π C5-C6 -> π C4-C5",
+        "π C7-C8 -> π C6-C7",
+        "π C9-C10 -> π C8-C9"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "A thermal 8π electrocyclisation is conrotatory (Woodward–Hoffmann: 4n electrons). Turning both ends of the E,Z,Z,E tetraene the same way brings the two outer hydrogens to opposite faces, so the CH₂CO₂Me and phenyl-diene chains end up trans on the new ring. It runs at 25 °C, too fast for the tetraene to be seen."
+    }
+  ],
+  "title": "8π Conrotatory electrocyclisation of the tetraene",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Nicolaou's endiandric acids: the (E,Z,Z,E)-tetraene curls up into a cyclooctatriene at room temperature",
+  "references": [
+    "K. C. Nicolaou, N. A. Petasis and R. E. Zipkin, J. Am. Chem. Soc., 1982, 104, 5560–5562 (doi:10.1021/ja00384a080), 'The Endiandric Acid Cascade. 4. Biomimetic Approach to Endiandric Acids A–G. Total Synthesis and Thermal Studies', pp 5560–5561 and Scheme I: '1 was mildly hydrogenated (H₂, Lindlar catalyst, quinoline, CH₂Cl [sic], 25 °C) … We were unable to observe under these conditions the cyclooctatrienes or the conjugated tetraenes (Scheme I, paper 3 in this series) presumably due to rapid electrocyclizations leading to the bicyclo[4.2.0] systems'",
+    "K. C. Nicolaou, R. E. Zipkin and N. A. Petasis, J. Am. Chem. Soc., 1982, 104, 5558–5560 (doi:10.1021/ja00384a079), 'The Endiandric Acid Cascade. 3. \"Biomimetic\" Approach to Endiandric Acids A–G. Synthesis of Precursors', Scheme I: the postulated tetraene I and the trans-disubstituted cyclooctatriene",
+    "R. B. Woodward and R. Hoffmann, The Conservation of Orbital Symmetry, Verlag Chemie–Academic Press, 1971 (cited by part III as ref 2a): thermal 4n-electron electrocyclisations are conrotatory"
+  ],
+  "reactionSlug": "endiandric-acids-8pi-electrocyclisation",
+  "startStateId": "tetraene",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "tetraene": {
+      "caption": "The (E,Z,Z,E)-tetraene from Lindlar hydrogenation of 1 (postulated; never observed), drawn curled so its ends meet",
+      "hintTiers": [
+        "Count the conjugated π bonds in the middle of the chain, between the two CH₂ groups. All eight π electrons take part.",
+        "A new σ bond joins the two ends of the tetraene; the other three π bonds each shift one place. Four arrows.",
+        "Arrow 1: from the first π bond of the tetraene (C3=C4) to the new bond between its two ends (C3–C10). Arrow 2: from the second π bond (C5=C6) to the bond between the first two (C4–C5). Arrow 3: from the third π bond (C7=C8) to the next single bond (C6–C7). Arrow 4: from the last π bond (C9=C10) to the single bond before it (C8–C9)."
+      ],
+      "mappedSmiles": "[CH3:24][O:23][C:1](=[O:22])[CH2:2]/[CH:3]=[CH:4]/[CH:5]=[CH:6]\\[CH:7]=[CH:8]/[CH:9]=[CH:10]/[CH2:11]/[CH:12]=[CH:13]/[CH:14]=[CH:15]/[C:16]1=[CH:17][CH:18]=[CH:19][CH:20]=[CH:21]1",
+      "learnerPrompt": "The tetraene closes a ring at 25 °C. Draw the single concerted step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "* -> σ C3-C8",
+          "feedbackMessage": "That makes a six-membered ring and leaves a π bond outside it. In this first step all eight π electrons of the tetraene take part: the ring closes between its two ends.",
+          "misconceptionId": "six-ring-closure",
+          "misconceptionTag": "wrong-ring-size"
+        },
+        {
+          "severity": "wrong",
+          "arrowPattern": "* -> σ C*-C15",
+          "feedbackMessage": "The phenyl-diene is not conjugated with the tetraene: an sp³ CH₂ sits between them. It waits for the last step; here only the tetraene reacts.",
+          "misconceptionId": "diene-joins-in",
+          "misconceptionTag": "wrong-pi-system"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          -2.81,
+          -3.4
+        ],
+        "2": [
+          -1.32,
+          -3.2
+        ],
+        "3": [
+          -0.75,
+          -1.81
+        ],
+        "4": [
+          -1.81,
+          -0.75
+        ],
+        "5": [
+          -1.81,
+          0.75
+        ],
+        "6": [
+          -0.75,
+          1.81
+        ],
+        "7": [
+          0.75,
+          1.81
+        ],
+        "8": [
+          1.81,
+          0.75
+        ],
+        "9": [
+          1.81,
+          -0.75
+        ],
+        "10": [
+          0.75,
+          -1.81
+        ],
+        "11": [
+          1.32,
+          -3.2
+        ],
+        "12": [
+          0.4,
+          -4.39
+        ],
+        "13": [
+          0.97,
+          -5.77
+        ],
+        "14": [
+          0.05,
+          -6.96
+        ],
+        "15": [
+          0.62,
+          -8.35
+        ],
+        "16": [
+          -0.29,
+          -9.54
+        ],
+        "17": [
+          -1.78,
+          -9.34
+        ],
+        "18": [
+          -2.7,
+          -10.52
+        ],
+        "19": [
+          -2.13,
+          -11.91
+        ],
+        "20": [
+          -0.64,
+          -12.11
+        ],
+        "21": [
+          0.28,
+          -10.92
+        ],
+        "22": [
+          -3.38,
+          -4.79
+        ],
+        "23": [
+          -3.72,
+          -2.21
+        ],
+        "24": [
+          -5.21,
+          -2.42
+        ]
+      }
+    },
+    "cyclooctatriene": {
+      "mappedSmiles": "[C:1]([CH2:2][C@@H:3]1[CH:4]=[CH:5][CH:6]=[CH:7][CH:8]=[CH:9][C@H:10]1[CH2:11]/[CH:12]=[CH:13]/[CH:14]=[CH:15]/[C:16]1=[CH:17][CH:18]=[CH:19][CH:20]=[CH:21]1)(=[O:22])[O:23][CH3:24]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "3-2": "dash",
+        "10-11": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -2.81,
+          -3.4
+        ],
+        "2": [
+          -1.32,
+          -3.2
+        ],
+        "3": [
+          -0.75,
+          -1.81
+        ],
+        "4": [
+          -1.81,
+          -0.75
+        ],
+        "5": [
+          -1.81,
+          0.75
+        ],
+        "6": [
+          -0.75,
+          1.81
+        ],
+        "7": [
+          0.75,
+          1.81
+        ],
+        "8": [
+          1.81,
+          0.75
+        ],
+        "9": [
+          1.81,
+          -0.75
+        ],
+        "10": [
+          0.75,
+          -1.81
+        ],
+        "11": [
+          1.32,
+          -3.2
+        ],
+        "12": [
+          0.4,
+          -4.39
+        ],
+        "13": [
+          0.97,
+          -5.77
+        ],
+        "14": [
+          0.05,
+          -6.96
+        ],
+        "15": [
+          0.62,
+          -8.35
+        ],
+        "16": [
+          -0.29,
+          -9.54
+        ],
+        "17": [
+          -1.78,
+          -9.34
+        ],
+        "18": [
+          -2.7,
+          -10.52
+        ],
+        "19": [
+          -2.13,
+          -11.91
+        ],
+        "20": [
+          -0.64,
+          -12.11
+        ],
+        "21": [
+          0.28,
+          -10.92
+        ],
+        "22": [
+          -3.38,
+          -4.79
+        ],
+        "23": [
+          -3.72,
+          -2.21
+        ],
+        "24": [
+          -5.21,
+          -2.42
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "same pot, 25 °C",
+  "reactionClasses": [
+    "pericyclic"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Lindlar hydrogenation of the diyne 1 (not drawn) gives the (E,Z,Z,E)-conjugated tetraene, which Nicolaou never saw: it closes at once. Eight π electrons (a 4n system) close thermally in a conrotatory sense: both ends of the tetraene turn the same way as the new σ bond between them forms, and the three remaining π bonds shift one place along. From the E,Z,Z,E geometry, conrotation puts the two substituents, CH₂CO₂Me and the phenyl-diene chain, trans on the new ring: a trans-7,8-disubstituted cycloocta-1,3,5-triene. This intermediate was not observed either ('presumably due to rapid electrocyclizations'); the paper draws both as postulated intermediates. CO₂Me is a methyl ester.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "Ph",
+      "mapNumbers": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "attachmentMapNumber": 16
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "newSigmaBond": [
+      3,
+      10
+    ],
+    "tetraeneTermini": [
+      3,
+      10
+    ]
+  },
+  "previousReactionVersion": null
+}

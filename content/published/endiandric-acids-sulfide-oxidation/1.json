@@ -1,0 +1,739 @@
+{
+  "steps": [
+    {
+      "stepKey": "oxygen-transfer",
+      "stepKind": "polar",
+      "toStateId": "hydroxysulfonium",
+      "fromStateId": "sulfide-and-mcpba",
+      "canonicalArrows": [
+        "lp S40 -> σ S40-O47",
+        "σ O47-O72 -> lp O72"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Sulfur attacks the terminal oxygen of the peracid and the weak O–O bond breaks, leaving as m-chlorobenzoate. Sulfur now carries an OH and a positive charge."
+    },
+    {
+      "stepKey": "proton-transfer",
+      "stepKind": "polar",
+      "toStateId": "sulfoxide-and-acid",
+      "fromStateId": "hydroxysulfonium",
+      "canonicalArrows": [
+        "lp O72 -> σ O72-H48",
+        "σ O47-H48 -> lp O47"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "A proton transfer gives the sulfoxide, S⁺–O⁻, and m-chlorobenzoic acid."
+    },
+    {
+      "caption": "The m-chlorobenzoic acid is set aside.",
+      "stepKey": "acid-set-aside",
+      "stepKind": "change",
+      "toStateId": "sulfoxide",
+      "fromStateId": "sulfoxide-and-acid",
+      "routePreference": "preferred",
+      "removedFragmentMapNumbers": [
+        70
+      ]
+    }
+  ],
+  "title": "Oxidation of the sulfide to the sulfoxide with m-CPBA",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Nicolaou's endiandric acids: the phenylthio group is readied for its syn elimination",
+  "baseLabel": "m-ClC₆H₄CO₂⁻",
+  "references": [
+    "K. C. Nicolaou, R. E. Zipkin and N. A. Petasis, J. Am. Chem. Soc., 1982, 104, 5558–5560 (doi:10.1021/ja00384a079), 'The Endiandric Acid Cascade. 3. \"Biomimetic\" Approach to Endiandric Acids A–G. Synthesis of Precursors', p 5560 and Scheme III: '11 … which was cleanly oxidized to the sulfoxide 12 (1.1 equiv of m-CPBA, CH₂Cl₂, −78 °C, 98% yield mixture of diastereoisomers ca. 1:1 by ¹H NMR)'",
+    "Clayden, Greeves and Warren, Organic Chemistry, 2nd edition, chapter 27 (oxidation of sulfides by peracids); the paper does not draw the mechanism, and the two-step drawing (oxygen transfer, then proton transfer) follows the approved selenide oxidation of the periplanone B drafts (owner to check)"
+  ],
+  "reactionSlug": "endiandric-acids-sulfide-oxidation",
+  "startStateId": "sulfide-and-mcpba",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "sulfoxide": {
+      "mappedSmiles": "[C:7](#[C:8][CH:9]([CH2:10][CH2:11]/[CH:12]=[CH:13]/[CH:14]=[CH:15]/[C:16]1=[CH:17][CH:18]=[CH:19][CH:20]=[CH:21]1)[S+:40]([C:41]1=[CH:42][CH:43]=[CH:44][CH:45]=[CH:46]1)[O-:47])[Si:50]([CH3:51])([CH3:52])[CH3:53]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "7": [
+          1.24,
+          -0.92
+        ],
+        "8": [
+          1.99,
+          0.38
+        ],
+        "9": [
+          2.74,
+          1.68
+        ],
+        "10": [
+          4.24,
+          1.68
+        ],
+        "11": [
+          4.99,
+          0.38
+        ],
+        "12": [
+          4.24,
+          -0.92
+        ],
+        "13": [
+          4.99,
+          -2.22
+        ],
+        "14": [
+          4.24,
+          -3.52
+        ],
+        "15": [
+          4.99,
+          -4.82
+        ],
+        "16": [
+          4.24,
+          -6.11
+        ],
+        "17": [
+          2.74,
+          -6.11
+        ],
+        "18": [
+          1.99,
+          -7.41
+        ],
+        "19": [
+          2.74,
+          -8.71
+        ],
+        "20": [
+          4.24,
+          -8.71
+        ],
+        "21": [
+          4.99,
+          -7.41
+        ],
+        "40": [
+          1.99,
+          2.98
+        ],
+        "41": [
+          2.74,
+          4.28
+        ],
+        "42": [
+          4.24,
+          4.28
+        ],
+        "43": [
+          4.99,
+          5.58
+        ],
+        "44": [
+          4.24,
+          6.88
+        ],
+        "45": [
+          2.74,
+          6.88
+        ],
+        "46": [
+          1.99,
+          5.58
+        ],
+        "47": [
+          0.69,
+          2.23
+        ],
+        "50": [
+          0.49,
+          -2.22
+        ],
+        "51": [
+          -0.26,
+          -3.52
+        ],
+        "52": [
+          1.79,
+          -2.97
+        ],
+        "53": [
+          -0.81,
+          -1.47
+        ]
+      }
+    },
+    "hydroxysulfonium": {
+      "hintTiers": [
+        "The S⁺–OH proton is acidic, and there is a base right next to it.",
+        "The carboxylate oxygen takes the proton from the S–OH. Two arrows.",
+        "Arrow 1: from a lone pair on the carboxylate oxygen (O72) to the S–OH hydrogen (H48). Arrow 2: from the O–H bond (O47–H48) onto the oxygen on sulfur (O47)."
+      ],
+      "mappedSmiles": "[C:7](#[C:8][CH:9]([CH2:10][CH2:11]/[CH:12]=[CH:13]/[CH:14]=[CH:15]/[C:16]1=[CH:17][CH:18]=[CH:19][CH:20]=[CH:21]1)[S+:40]([C:41]1=[CH:42][CH:43]=[CH:44][CH:45]=[CH:46]1)[O:47][H:48])[Si:50]([CH3:51])([CH3:52])[CH3:53].[C:70](=[O:71])([O-:72])[C:74]1=[CH:75][C:76](=[CH:77][CH:78]=[CH:79]1)[Cl:80]",
+      "learnerPrompt": "The carboxylate is now free. Draw the next step.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "7": [
+          1.24,
+          -0.92
+        ],
+        "8": [
+          1.99,
+          0.38
+        ],
+        "9": [
+          2.74,
+          1.68
+        ],
+        "10": [
+          4.24,
+          1.68
+        ],
+        "11": [
+          4.99,
+          0.38
+        ],
+        "12": [
+          4.24,
+          -0.92
+        ],
+        "13": [
+          4.99,
+          -2.22
+        ],
+        "14": [
+          4.24,
+          -3.52
+        ],
+        "15": [
+          4.99,
+          -4.82
+        ],
+        "16": [
+          4.24,
+          -6.11
+        ],
+        "17": [
+          2.74,
+          -6.11
+        ],
+        "18": [
+          1.99,
+          -7.41
+        ],
+        "19": [
+          2.74,
+          -8.71
+        ],
+        "20": [
+          4.24,
+          -8.71
+        ],
+        "21": [
+          4.99,
+          -7.41
+        ],
+        "40": [
+          1.99,
+          2.98
+        ],
+        "41": [
+          2.74,
+          4.28
+        ],
+        "42": [
+          4.24,
+          4.28
+        ],
+        "43": [
+          4.99,
+          5.58
+        ],
+        "44": [
+          4.24,
+          6.88
+        ],
+        "45": [
+          2.74,
+          6.88
+        ],
+        "46": [
+          1.99,
+          5.58
+        ],
+        "47": [
+          0.49,
+          2.98
+        ],
+        "48": [
+          -0.26,
+          4.28
+        ],
+        "50": [
+          0.49,
+          -2.22
+        ],
+        "51": [
+          -0.26,
+          -3.52
+        ],
+        "52": [
+          1.79,
+          -2.97
+        ],
+        "53": [
+          -0.81,
+          -1.47
+        ],
+        "70": [
+          11.89,
+          4.28
+        ],
+        "71": [
+          12.64,
+          2.98
+        ],
+        "72": [
+          12.64,
+          5.58
+        ],
+        "74": [
+          10.39,
+          4.28
+        ],
+        "75": [
+          9.64,
+          5.58
+        ],
+        "76": [
+          8.14,
+          5.58
+        ],
+        "77": [
+          7.39,
+          4.28
+        ],
+        "78": [
+          8.14,
+          2.98
+        ],
+        "79": [
+          9.64,
+          2.98
+        ],
+        "80": [
+          7.39,
+          6.88
+        ]
+      }
+    },
+    "sulfide-and-mcpba": {
+      "caption": "Sulfide 11 with m-CPBA (1.1 equiv, CH₂Cl₂, −78 °C)",
+      "hintTiers": [
+        "Which atom of 11 is the best nucleophile? Sulfur is large and polarisable. Which oxygen of the peracid is electrophilic?",
+        "Sulfur attacks the terminal OH oxygen of the peracid, and the O–O bond breaks. Two arrows.",
+        "Arrow 1: from a lone pair on sulfur (S40) to the terminal OH oxygen of the peracid (O47). Arrow 2: from the O–O bond (O47–O72) onto the other peroxide oxygen (O72)."
+      ],
+      "mappedSmiles": "[C:7](#[C:8][CH:9]([CH2:10][CH2:11]/[CH:12]=[CH:13]/[CH:14]=[CH:15]/[C:16]1=[CH:17][CH:18]=[CH:19][CH:20]=[CH:21]1)[S:40][C:41]1=[CH:42][CH:43]=[CH:44][CH:45]=[CH:46]1)[Si:50]([CH3:51])([CH3:52])[CH3:53].[O:47]([H:48])[O:72][C:70](=[O:71])[C:74]1=[CH:75][C:76]([Cl:80])=[CH:77][CH:78]=[CH:79]1",
+      "learnerPrompt": "m-CPBA is added to the sulfide at −78 °C. Draw the first step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "* -> σ C*-O47",
+          "feedbackMessage": "m-CPBA does epoxidise alkenes, but a sulfide is far more nucleophilic than a C=C bond. With 1.1 equiv at −78 °C only the sulfur is oxidised; the diene is untouched.",
+          "misconceptionId": "diene-epoxidation",
+          "misconceptionTag": "peracid-epoxidises-alkene-instead-of-sulfide"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "7": [
+          1.24,
+          -0.92
+        ],
+        "8": [
+          1.99,
+          0.38
+        ],
+        "9": [
+          2.74,
+          1.68
+        ],
+        "10": [
+          4.24,
+          1.68
+        ],
+        "11": [
+          4.99,
+          0.38
+        ],
+        "12": [
+          4.24,
+          -0.92
+        ],
+        "13": [
+          4.99,
+          -2.22
+        ],
+        "14": [
+          4.24,
+          -3.52
+        ],
+        "15": [
+          4.99,
+          -4.82
+        ],
+        "16": [
+          4.24,
+          -6.11
+        ],
+        "17": [
+          2.74,
+          -6.11
+        ],
+        "18": [
+          1.99,
+          -7.41
+        ],
+        "19": [
+          2.74,
+          -8.71
+        ],
+        "20": [
+          4.24,
+          -8.71
+        ],
+        "21": [
+          4.99,
+          -7.41
+        ],
+        "40": [
+          1.99,
+          2.98
+        ],
+        "41": [
+          2.74,
+          4.28
+        ],
+        "42": [
+          1.99,
+          5.57
+        ],
+        "43": [
+          2.74,
+          6.87
+        ],
+        "44": [
+          4.24,
+          6.87
+        ],
+        "45": [
+          4.99,
+          5.57
+        ],
+        "46": [
+          4.24,
+          4.28
+        ],
+        "47": [
+          14.14,
+          5.57
+        ],
+        "48": [
+          14.89,
+          6.87
+        ],
+        "50": [
+          0.49,
+          -2.22
+        ],
+        "51": [
+          -0.26,
+          -3.52
+        ],
+        "52": [
+          1.79,
+          -2.97
+        ],
+        "53": [
+          -0.81,
+          -1.47
+        ],
+        "70": [
+          11.89,
+          4.27
+        ],
+        "71": [
+          12.64,
+          2.97
+        ],
+        "72": [
+          12.64,
+          5.57
+        ],
+        "74": [
+          10.39,
+          4.27
+        ],
+        "75": [
+          9.64,
+          5.57
+        ],
+        "76": [
+          8.14,
+          5.57
+        ],
+        "77": [
+          7.39,
+          4.27
+        ],
+        "78": [
+          8.14,
+          2.97
+        ],
+        "79": [
+          9.64,
+          2.97
+        ],
+        "80": [
+          7.39,
+          6.87
+        ]
+      }
+    },
+    "sulfoxide-and-acid": {
+      "mappedSmiles": "[C:7](#[C:8][CH:9]([CH2:10][CH2:11]/[CH:12]=[CH:13]/[CH:14]=[CH:15]/[C:16]1=[CH:17][CH:18]=[CH:19][CH:20]=[CH:21]1)[S+:40]([C:41]1=[CH:42][CH:43]=[CH:44][CH:45]=[CH:46]1)[O-:47])[Si:50]([CH3:51])([CH3:52])[CH3:53].[H:48][O:72][C:70](=[O:71])[C:74]1=[CH:75][C:76](=[CH:77][CH:78]=[CH:79]1)[Cl:80]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "7": [
+          1.24,
+          -0.92
+        ],
+        "8": [
+          1.99,
+          0.38
+        ],
+        "9": [
+          2.74,
+          1.68
+        ],
+        "10": [
+          4.24,
+          1.68
+        ],
+        "11": [
+          4.99,
+          0.38
+        ],
+        "12": [
+          4.24,
+          -0.92
+        ],
+        "13": [
+          4.99,
+          -2.22
+        ],
+        "14": [
+          4.24,
+          -3.52
+        ],
+        "15": [
+          4.99,
+          -4.82
+        ],
+        "16": [
+          4.24,
+          -6.11
+        ],
+        "17": [
+          2.74,
+          -6.11
+        ],
+        "18": [
+          1.99,
+          -7.41
+        ],
+        "19": [
+          2.74,
+          -8.71
+        ],
+        "20": [
+          4.24,
+          -8.71
+        ],
+        "21": [
+          4.99,
+          -7.41
+        ],
+        "40": [
+          1.99,
+          2.98
+        ],
+        "41": [
+          2.74,
+          4.28
+        ],
+        "42": [
+          4.24,
+          4.28
+        ],
+        "43": [
+          4.99,
+          5.58
+        ],
+        "44": [
+          4.24,
+          6.88
+        ],
+        "45": [
+          2.74,
+          6.88
+        ],
+        "46": [
+          1.99,
+          5.58
+        ],
+        "47": [
+          0.69,
+          2.23
+        ],
+        "48": [
+          14.14,
+          5.58
+        ],
+        "50": [
+          0.49,
+          -2.22
+        ],
+        "51": [
+          -0.26,
+          -3.52
+        ],
+        "52": [
+          1.79,
+          -2.97
+        ],
+        "53": [
+          -0.81,
+          -1.47
+        ],
+        "70": [
+          11.89,
+          4.28
+        ],
+        "71": [
+          12.64,
+          2.98
+        ],
+        "72": [
+          12.64,
+          5.58
+        ],
+        "74": [
+          10.39,
+          4.28
+        ],
+        "75": [
+          9.64,
+          5.58
+        ],
+        "76": [
+          8.14,
+          5.58
+        ],
+        "77": [
+          7.39,
+          4.28
+        ],
+        "78": [
+          8.14,
+          2.98
+        ],
+        "79": [
+          9.64,
+          2.98
+        ],
+        "80": [
+          7.39,
+          6.88
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "m-CPBA (1.1 equiv), CH₂Cl₂, −78 °C",
+  "reactionClasses": [
+    "substitution",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "m-CPBA (meta-chloroperoxybenzoic acid, ArCO₃H with Ar = 3-chlorophenyl) is an electrophilic source of oxygen: its O–O bond is weak, and the carboxylate is a good leaving group. The sulfur of 11, soft and nucleophilic, attacks the terminal OH oxygen and the O–O bond breaks; the carboxylate then takes the proton from the S–OH. The product is the sulfoxide 12, written S⁺–O⁻, and m-chlorobenzoic acid. With only 1.1 equiv at −78 °C the sulfur reacts and the diene does not (98%). Sulfur becomes a stereocentre, so 12 is a ca. 1:1 mixture of diastereoisomers, which does not matter: that centre is destroyed in the next step.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "TMS",
+      "mapNumbers": [
+        50,
+        51,
+        52,
+        53
+      ],
+      "attachmentMapNumber": 50
+    },
+    {
+      "groupLabel": "Ph",
+      "mapNumbers": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "attachmentMapNumber": 41
+    },
+    {
+      "groupLabel": "Ph",
+      "mapNumbers": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "attachmentMapNumber": 16
+    },
+    {
+      "groupLabel": "Ar",
+      "mapNumbers": [
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80
+      ],
+      "attachmentMapNumber": 74
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "sulfur": [
+      40
+    ],
+    "peroxideOxygen": [
+      72
+    ],
+    "transferredOxygen": [
+      47
+    ]
+  },
+  "previousReactionVersion": null
+}

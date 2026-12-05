@@ -1,0 +1,589 @@
+{
+  "steps": [
+    {
+      "stepKey": "alkene-attacks-iminium",
+      "stepKind": "polar",
+      "toStateId": "tertiary-cation",
+      "fromStateId": "iminium-28",
+      "canonicalArrows": [
+        "π C36-C37 -> σ C36-C11",
+        "π C11-N40 -> lp N40"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The C=C π bond attacks the iminium carbon and closes a six-membered ring; the C=N π electrons return to nitrogen, which becomes a neutral amine. The positive charge is left on the alkene's CMe₂ carbon, a tertiary carbocation (Markovnikov: the more substituted carbon carries it). The iminium carbon and the alkene CH are new stereocentres: the cage fixes the iminium carbon, and the alkene CH forms as a single isomer (Heathcock does not discuss why)."
+    },
+    {
+      "stepKey": "proton-to-nitrogen",
+      "stepKind": "polar",
+      "toStateId": "ammonium-23",
+      "fromStateId": "tertiary-cation",
+      "canonicalArrows": [
+        "lp N40 -> σ N40-H45",
+        "σ C38-H45 -> π C37-C38"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The amine nitrogen takes a proton from a methyl group next to the cation, and the C–H electrons form the C=C double bond: an isopropenyl group, and the ammonium ion of pentacyclic amine 23. The basic workup (2 M NaOH) gives the free amine."
+    }
+  ],
+  "title": "Aza-Prins cyclisation onto the iminium ion",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Heathcock's methyl homosecodaphniphyllate: the last ring of the pentacycle, an intramolecular ene-type closure",
+  "references": [
+    "C. H. Heathcock, M. M. Hansen, R. B. Ruggeri and J. C. Kath, J. Org. Chem., 1992, 57, 2544 (doi:10.1021/jo00035a008), p 2548: \"If the acetic acid solution is heated at 70 °C for 1.5 h, pentacyclic amine 23 is obtained\"; Scheme V (28-H⁺ → tertiary cation → 23-H⁺, the methyl proton transferred to nitrogen); \"a concerted Diels–Alder reaction to give 28-H⁺ followed by a concerted ene reaction to give 23-H⁺\"; scheme on p 2547 (3. HOAc, NH₄OAc, 70 °C, 1.5 h; 82% from 18a,b); experimental for 23, p 2552 (NH₄OAc, 10 equiv, in AcOH; 30 min, then 70 °C, 1.5 h); footnote 20 (later runs, >95%)",
+    "The paper calls this ring closure an intramolecular ene reaction, or the acid-mediated cyclisation of 28 to 23; the name aza-Prins is the curriculum's (and Synfacts 2019, 15, 0467), for the owner to confirm"
+  ],
+  "reactionSlug": "homosecodaphniphyllate-aza-prins-cyclisation",
+  "startStateId": "iminium-28",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "iminium-28": {
+      "caption": "Iminium 28-H⁺ in acetic acid, heated to 70 °C",
+      "hintTiers": [
+        "Which electrophile is left in 28-H⁺, and which alkene can reach it?",
+        "The far alkene C=C attacks the iminium carbon; the C=N π electrons go to the nitrogen. Two arrows.",
+        "Arrow 1: from the C=C (C36=C37) π bond to the iminium carbon (C11) (forming C36–C11). Arrow 2: from the C=N (C11=N40) π bond onto the nitrogen (N40)."
+      ],
+      "mappedSmiles": "[C@@:1]123[CH2:2][CH2:3][CH2:4][C@@H:5]1[C@:10]1([CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]4=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]4)[CH:11]=[NH+:40][C@H:6]2[C@H:31]([CH2:30][CH2:29]3)[C@@:32]1([CH3:33])[CH2:34][CH2:35][CH:36]=[C:37]([CH2:38][H:45])[CH3:39].[CH3:75][C:71](=[O:72])[O-:73]",
+      "learnerPrompt": "The acetic acid solution of iminium 28-H⁺ is heated to 70 °C. Draw how the last ring closes.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "π C36-C37 -> σ C37-C11",
+          "feedbackMessage": "Bonding the alkene's CMe₂ carbon to the iminium carbon would leave a secondary cation on the alkene CH and close a seven-membered ring. The alkene CH bonds to the iminium carbon, giving a six-membered ring and the more stable tertiary cation on the alkene's CMe₂ carbon.",
+          "misconceptionId": "anti-markovnikov-attack",
+          "misconceptionTag": "carbocation-wrong-end"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "1-2": "wedge",
+        "5-4": "wedge",
+        "6-40": "wedge",
+        "10-18": "dash",
+        "31-30": "dash",
+        "32-33": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.3,
+          -2.25
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.2,
+          1.85
+        ],
+        "18": [
+          0,
+          1.5
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          1.3,
+          3.75
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          6
+        ],
+        "23": [
+          3.9,
+          5.25
+        ],
+        "24": [
+          3.9,
+          3.75
+        ],
+        "25": [
+          5.2,
+          3
+        ],
+        "26": [
+          6.5,
+          3.75
+        ],
+        "27": [
+          6.5,
+          5.25
+        ],
+        "28": [
+          5.2,
+          6
+        ],
+        "29": [
+          -0.4,
+          -3.35
+        ],
+        "30": [
+          -2.2,
+          -3.35
+        ],
+        "31": [
+          -2.6,
+          -1.5
+        ],
+        "32": [
+          -2.6,
+          0
+        ],
+        "33": [
+          -3.9,
+          -0.75
+        ],
+        "34": [
+          -3.9,
+          0.75
+        ],
+        "35": [
+          -3.9,
+          2.25
+        ],
+        "36": [
+          -2.75,
+          3.15
+        ],
+        "37": [
+          -2.75,
+          4.65
+        ],
+        "38": [
+          -4.05,
+          5.4
+        ],
+        "39": [
+          -1.45,
+          5.4
+        ],
+        "40": [
+          -1.3,
+          -0.8
+        ],
+        "45": [
+          -4.05,
+          6.9
+        ],
+        "71": [
+          10.2,
+          0
+        ],
+        "72": [
+          11.5,
+          -0.75
+        ],
+        "73": [
+          10.2,
+          1.5
+        ],
+        "75": [
+          8.9,
+          -0.75
+        ]
+      }
+    },
+    "ammonium-23": {
+      "mappedSmiles": "[C@@:1]123[CH2:2][CH2:3][CH2:4][C@@H:5]1[C@:10]1([CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]4=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]4)[C@H:11]4[C@H:36]([C:37](=[CH2:38])[CH3:39])[CH2:35][CH2:34][C@:32]1([CH3:33])[C@H:31]([C@@H:6]2[NH+:40]4[H:45])[CH2:30][CH2:29]3.[CH3:75][C:71](=[O:72])[O-:73]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-2": "wedge",
+        "5-4": "wedge",
+        "6-40": "wedge",
+        "10-18": "dash",
+        "11-40": "dash",
+        "31-30": "dash",
+        "32-33": "dash",
+        "36-37": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.3,
+          -2.25
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.2,
+          1.85
+        ],
+        "18": [
+          0,
+          1.5
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          1.3,
+          3.75
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          6
+        ],
+        "23": [
+          3.9,
+          5.25
+        ],
+        "24": [
+          3.9,
+          3.75
+        ],
+        "25": [
+          5.2,
+          3
+        ],
+        "26": [
+          6.5,
+          3.75
+        ],
+        "27": [
+          6.5,
+          5.25
+        ],
+        "28": [
+          5.2,
+          6
+        ],
+        "29": [
+          -0.4,
+          -3.35
+        ],
+        "30": [
+          -2.2,
+          -3.35
+        ],
+        "31": [
+          -2.6,
+          -1.5
+        ],
+        "32": [
+          -2.6,
+          0
+        ],
+        "33": [
+          -3.9,
+          -0.75
+        ],
+        "34": [
+          -3.9,
+          0.75
+        ],
+        "35": [
+          -3.9,
+          2.25
+        ],
+        "36": [
+          -2.75,
+          3.15
+        ],
+        "37": [
+          -2.75,
+          4.65
+        ],
+        "38": [
+          -4.05,
+          5.4
+        ],
+        "39": [
+          -1.45,
+          5.4
+        ],
+        "40": [
+          -1.3,
+          -0.8
+        ],
+        "45": [
+          -1.8,
+          0.07
+        ],
+        "71": [
+          10.2,
+          0
+        ],
+        "72": [
+          11.5,
+          -0.75
+        ],
+        "73": [
+          10.2,
+          1.5
+        ],
+        "75": [
+          8.9,
+          -0.75
+        ]
+      }
+    },
+    "tertiary-cation": {
+      "hintTiers": [
+        "The cation carries two methyl groups. Which nearby base can take a proton from one of them?",
+        "The amine nitrogen takes a methyl hydrogen from a methyl carbon; the C–H electrons form the C=C π bond. Two arrows.",
+        "Arrow 1: from the lone pair on the nitrogen (N40) to a methyl hydrogen (H45). Arrow 2: from the C–H (C38–H45) bond to make a new C=C π bond (C37=C38)."
+      ],
+      "mappedSmiles": "[C@@:1]123[CH2:2][CH2:3][CH2:4][C@@H:5]1[C@:10]1([CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]4=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]4)[C@H:11]4[C@H:36]([C+:37]([CH2:38][H:45])[CH3:39])[CH2:35][CH2:34][C@:32]1([CH3:33])[C@H:31]([C@@H:6]2[NH:40]4)[CH2:30][CH2:29]3.[CH3:75][C:71](=[O:72])[O-:73]",
+      "learnerPrompt": "Draw how the tertiary cation loses a proton, as Heathcock draws it.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-2": "wedge",
+        "5-4": "wedge",
+        "6-40": "wedge",
+        "10-18": "dash",
+        "11-40": "dash",
+        "31-30": "dash",
+        "32-33": "dash",
+        "36-37": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.3,
+          -2.25
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.2,
+          1.85
+        ],
+        "18": [
+          0,
+          1.5
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          1.3,
+          3.75
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          6
+        ],
+        "23": [
+          3.9,
+          5.25
+        ],
+        "24": [
+          3.9,
+          3.75
+        ],
+        "25": [
+          5.2,
+          3
+        ],
+        "26": [
+          6.5,
+          3.75
+        ],
+        "27": [
+          6.5,
+          5.25
+        ],
+        "28": [
+          5.2,
+          6
+        ],
+        "29": [
+          -0.4,
+          -3.35
+        ],
+        "30": [
+          -2.2,
+          -3.35
+        ],
+        "31": [
+          -2.6,
+          -1.5
+        ],
+        "32": [
+          -2.6,
+          0
+        ],
+        "33": [
+          -3.9,
+          -0.75
+        ],
+        "34": [
+          -3.9,
+          0.75
+        ],
+        "35": [
+          -3.9,
+          2.25
+        ],
+        "36": [
+          -2.75,
+          3.15
+        ],
+        "37": [
+          -2.75,
+          4.65
+        ],
+        "38": [
+          -4.05,
+          5.4
+        ],
+        "39": [
+          -1.45,
+          5.4
+        ],
+        "40": [
+          -1.3,
+          -0.8
+        ],
+        "45": [
+          -4.05,
+          6.9
+        ],
+        "71": [
+          10.2,
+          0
+        ],
+        "72": [
+          11.5,
+          -0.75
+        ],
+        "73": [
+          10.2,
+          1.5
+        ],
+        "75": [
+          8.9,
+          -0.75
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "NH₄OAc, HOAc, 70 °C, 1.5 h",
+  "reactionClasses": [
+    "addition",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Iminium 28-H⁺ still holds an electrophilic C=N⁺ bond, and the far end of the homogeranyl chain, the trisubstituted C=C double bond, sits right above it. On warming to 70 °C in acetic acid, the alkene attacks the iminium carbon (an aza-Prins cyclisation): the alkene CH bonds to the iminium carbon, closing a six-membered ring, the nitrogen becomes a neutral amine, and the positive charge is left on the alkene's CMe₂ carbon as a tertiary carbocation. The cation then loses a proton from one of its methyl groups, and in Heathcock's Scheme V that proton goes to the nitrogen, giving the isopropenyl group and the ammonium ion of the pentacyclic amine 23. Taken together the two steps are an intramolecular ene reaction, which is what Heathcock calls it. This closure is slower than the Diels–Alder and needs heat (70 °C, 1.5 h). Over the whole one-pot sequence from diols 18 (Swern, ammonia, acetic acid), Heathcock obtained 23 in 82% (later improved to over 95%): three new C–C bonds, two C–N bonds and four new rings.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "Bn",
+      "mapNumbers": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "attachmentMapNumber": 22
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    73
+  ],
+  "atomRoleToMapNumbers": {
+    "alkene": [
+      36,
+      37
+    ],
+    "nitrogen": [
+      40
+    ],
+    "iminiumCarbon": [
+      11
+    ],
+    "transferredProton": [
+      45
+    ]
+  },
+  "previousReactionVersion": null
+}

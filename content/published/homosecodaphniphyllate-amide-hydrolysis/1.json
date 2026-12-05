@@ -1,0 +1,847 @@
+{
+  "steps": [
+    {
+      "stepKey": "hydroxide-addition",
+      "stepKind": "polar",
+      "toStateId": "tetrahedral-intermediate",
+      "fromStateId": "amide-and-hydroxide",
+      "canonicalArrows": [
+        "lp O60 -> σ O60-C11",
+        "π C11-O12 -> lp O12"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Hydroxide adds to the amide carbonyl carbon, giving a tetrahedral intermediate. This is slow: the nitrogen's lone pair makes the amide carbonyl a poor electrophile, hence 95 °C."
+    },
+    {
+      "stepKey": "nitrogen-leaves-protonated",
+      "stepKind": "polar",
+      "toStateId": "acid-and-pyrrolidine",
+      "fromStateId": "tetrahedral-intermediate",
+      "canonicalArrows": [
+        "lp O12 -> π O12-C11",
+        "σ C11-N13 -> σ N13-H64",
+        "σ O63-H64 -> lp O63"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The intermediate collapses as water protonates the nitrogen: neutral pyrrolidine leaves, never as a free amide anion (pKaH about 36), and the carboxylic acid and a hydroxide ion form. Losing hydroxide again would be easier, so most intermediates simply revert; the few that expel pyrrolidine are trapped by the next, irreversible step."
+    },
+    {
+      "stepKey": "proton-transfer",
+      "stepKind": "polar",
+      "toStateId": "carboxylate",
+      "fromStateId": "acid-and-pyrrolidine",
+      "canonicalArrows": [
+        "lp O63 -> σ O63-H61",
+        "σ O60-H61 -> lp O60"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Hydroxide takes the acid's proton: the potassium carboxylate and water. This acid–base step is downhill by about 11 pKa units and makes the hydrolysis irreversible."
+    }
+  ],
+  "title": "Hydrolysis of the tertiary amide with hot hydroxide",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Heathcock's methyl homosecodaphniphyllate: KOH at 95 °C frees the carboxylic acid as its salt",
+  "acidLabel": "H₂O",
+  "baseLabel": "HO⁻",
+  "references": [
+    "C. H. Heathcock, M. M. Hansen, R. B. Ruggeri and J. C. Kath, J. Org. Chem., 1992, 57, 2544 (doi:10.1021/jo00035a008), p 2546: hydroxy amide 16 \"was treated with 5 M KOH at 95 °C for 2 h\"; p 2547: \"Epimerization of the (benzyloxy)propyl center apparently occurs under the harsh alkaline conditions of the saponification\"; Scheme III (i. KOH, EtOH, H₂O, 95 °C); experimental for 17a,b, p 2551 (16 in EtOH; 5 M aqueous KOH; 95 °C, 2 h)",
+    "Mechanism not drawn in the paper; drawn as base hydrolysis of an amide by addition–elimination with the leaving nitrogen protonated by water as the C–N bond breaks (no free amide anion in aqueous base; e.g. R. S. Brown, A. J. Bennet and H. Slebocka-Tilk, Acc. Chem. Res., 1992, 25, 481), then hydroxide deprotonating the acid; Clayden, Greeves and Warren (Organic Chemistry, 2nd edn, 2012, ch. 10) draw the simpler R₂N⁻ version: for the owner to check"
+  ],
+  "reactionSlug": "homosecodaphniphyllate-amide-hydrolysis",
+  "startStateId": "amide-and-hydroxide",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "carboxylate": {
+      "mappedSmiles": "[C@@:1]1([CH2:2][CH2:3][CH2:4][C@@H:5]1[CH:10]([C:11](=[O:12])[O-:60])[CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]1=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]1)([CH2:6][OH:7])[CH2:29][CH2:30]/[CH:31]=[C:32](\\[CH3:33])[CH2:34][CH2:35][CH:36]=[C:37]([CH3:38])[CH3:39].[N:13]1([CH2:14][CH2:15][CH2:16][CH2:17]1)[H:64].[H:61][O:63][H:65].[K+:62]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-6": "wedge",
+        "5-10": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.41,
+          -2.01
+        ],
+        "7": [
+          -2.8,
+          -2.5
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.6,
+          0
+        ],
+        "12": [
+          -2.6,
+          -1.5
+        ],
+        "13": [
+          12.97,
+          -0.46
+        ],
+        "14": [
+          12.81,
+          1.03
+        ],
+        "15": [
+          11.35,
+          1.34
+        ],
+        "16": [
+          10.6,
+          0.04
+        ],
+        "17": [
+          11.6,
+          -1.07
+        ],
+        "18": [
+          -1.3,
+          2.25
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          0,
+          4.5
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          4.5
+        ],
+        "23": [
+          2.86,
+          3.02
+        ],
+        "24": [
+          1.9,
+          1.87
+        ],
+        "25": [
+          2.41,
+          0.46
+        ],
+        "26": [
+          3.89,
+          0.2
+        ],
+        "27": [
+          4.85,
+          1.35
+        ],
+        "28": [
+          4.34,
+          2.76
+        ],
+        "29": [
+          0.39,
+          -2.95
+        ],
+        "30": [
+          1.8,
+          -3.46
+        ],
+        "31": [
+          2.3,
+          -4.85
+        ],
+        "32": [
+          3.71,
+          -5.36
+        ],
+        "33": [
+          4.86,
+          -4.4
+        ],
+        "34": [
+          3.97,
+          -6.84
+        ],
+        "35": [
+          5.38,
+          -7.35
+        ],
+        "36": [
+          5.64,
+          -8.83
+        ],
+        "37": [
+          7.05,
+          -9.34
+        ],
+        "38": [
+          8.2,
+          -8.38
+        ],
+        "39": [
+          7.31,
+          -10.82
+        ],
+        "60": [
+          -4.04,
+          0.41
+        ],
+        "61": [
+          19.21,
+          -1
+        ],
+        "62": [
+          16.81,
+          0
+        ],
+        "63": [
+          20.51,
+          -0.25
+        ],
+        "64": [
+          14.41,
+          -0.87
+        ],
+        "65": [
+          20.51,
+          1.25
+        ]
+      }
+    },
+    "amide-and-hydroxide": {
+      "caption": "Hydroxy amide 16 with KOH (EtOH, water, 95 °C)",
+      "hintTiers": [
+        "Hydroxide is the nucleophile. Which carbon of 16 is electrophilic?",
+        "The hydroxide oxygen adds to the amide carbonyl carbon; the π electrons go to the carbonyl oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on the hydroxide oxygen (O60) to the amide carbonyl carbon (C11) (forming O60–C11). Arrow 2: from the C=O (C11=O12) π bond onto the carbonyl oxygen (O12)."
+      ],
+      "mappedSmiles": "[C@@:1]1([CH2:6][OH:7])([CH2:29][CH2:30]/[CH:31]=[C:32](\\[CH3:33])[CH2:34][CH2:35][CH:36]=[C:37]([CH3:38])[CH3:39])[CH2:2][CH2:3][CH2:4][C@@H:5]1[CH:10]([C:11](=[O:12])[N:13]1[CH2:14][CH2:15][CH2:16][CH2:17]1)[CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]1=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]1.[O-:60][H:61].[K+:62].[O:63]([H:64])[H:65]",
+      "learnerPrompt": "Hydroxy amide 16 is heated with 5 M KOH in ethanol at 95 °C. Draw the first step.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-6": "wedge",
+        "5-10": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.41,
+          -2.01
+        ],
+        "7": [
+          -2.8,
+          -2.5
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.6,
+          0
+        ],
+        "12": [
+          -2.6,
+          -1.5
+        ],
+        "13": [
+          -3.9,
+          0.75
+        ],
+        "14": [
+          -4.06,
+          2.24
+        ],
+        "15": [
+          -5.52,
+          2.55
+        ],
+        "16": [
+          -6.27,
+          1.25
+        ],
+        "17": [
+          -5.27,
+          0.14
+        ],
+        "18": [
+          -1.3,
+          2.25
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          0,
+          4.5
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          4.5
+        ],
+        "23": [
+          2.86,
+          3.02
+        ],
+        "24": [
+          1.9,
+          1.87
+        ],
+        "25": [
+          2.41,
+          0.46
+        ],
+        "26": [
+          3.89,
+          0.2
+        ],
+        "27": [
+          4.85,
+          1.35
+        ],
+        "28": [
+          4.34,
+          2.76
+        ],
+        "29": [
+          0.39,
+          -2.95
+        ],
+        "30": [
+          1.8,
+          -3.46
+        ],
+        "31": [
+          2.3,
+          -4.85
+        ],
+        "32": [
+          3.71,
+          -5.36
+        ],
+        "33": [
+          4.86,
+          -4.4
+        ],
+        "34": [
+          3.97,
+          -6.84
+        ],
+        "35": [
+          5.38,
+          -7.35
+        ],
+        "36": [
+          5.64,
+          -8.83
+        ],
+        "37": [
+          7.05,
+          -9.34
+        ],
+        "38": [
+          8.2,
+          -8.38
+        ],
+        "39": [
+          7.31,
+          -10.82
+        ],
+        "60": [
+          10.6,
+          -0.37
+        ],
+        "61": [
+          11.9,
+          0.37
+        ],
+        "62": [
+          14.3,
+          0
+        ],
+        "63": [
+          18,
+          -0.5
+        ],
+        "64": [
+          19.3,
+          0.25
+        ],
+        "65": [
+          16.7,
+          0.25
+        ]
+      }
+    },
+    "acid-and-pyrrolidine": {
+      "hintTiers": [
+        "A carboxylic acid (pKa about 5) is now in 5 M base.",
+        "Hydroxide takes the acidic O–H proton of the carboxylic acid. Two arrows.",
+        "Arrow 1: from a lone pair on the hydroxide oxygen (O63) to the acid's proton (H61). Arrow 2: from the O–H (O60–H61) bond onto the acid oxygen (O60)."
+      ],
+      "mappedSmiles": "[C@@:1]1([CH2:2][CH2:3][CH2:4][C@@H:5]1[CH:10]([C:11](=[O:12])[O:60][H:61])[CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]1=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]1)([CH2:6][OH:7])[CH2:29][CH2:30]/[CH:31]=[C:32](\\[CH3:33])[CH2:34][CH2:35][CH:36]=[C:37]([CH3:38])[CH3:39].[N:13]1([CH2:14][CH2:15][CH2:16][CH2:17]1)[H:64].[K+:62].[O-:63][H:65]",
+      "learnerPrompt": "Draw what the hydroxide does next.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-6": "wedge",
+        "5-10": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.41,
+          -2.01
+        ],
+        "7": [
+          -2.8,
+          -2.5
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.6,
+          0
+        ],
+        "12": [
+          -2.6,
+          -1.5
+        ],
+        "13": [
+          12.97,
+          -0.46
+        ],
+        "14": [
+          12.81,
+          1.03
+        ],
+        "15": [
+          11.35,
+          1.34
+        ],
+        "16": [
+          10.6,
+          0.04
+        ],
+        "17": [
+          11.6,
+          -1.07
+        ],
+        "18": [
+          -1.3,
+          2.25
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          0,
+          4.5
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          4.5
+        ],
+        "23": [
+          2.86,
+          3.02
+        ],
+        "24": [
+          1.9,
+          1.87
+        ],
+        "25": [
+          2.41,
+          0.46
+        ],
+        "26": [
+          3.89,
+          0.2
+        ],
+        "27": [
+          4.85,
+          1.35
+        ],
+        "28": [
+          4.34,
+          2.76
+        ],
+        "29": [
+          0.39,
+          -2.95
+        ],
+        "30": [
+          1.8,
+          -3.46
+        ],
+        "31": [
+          2.3,
+          -4.85
+        ],
+        "32": [
+          3.71,
+          -5.36
+        ],
+        "33": [
+          4.86,
+          -4.4
+        ],
+        "34": [
+          3.97,
+          -6.84
+        ],
+        "35": [
+          5.38,
+          -7.35
+        ],
+        "36": [
+          5.64,
+          -8.83
+        ],
+        "37": [
+          7.05,
+          -9.34
+        ],
+        "38": [
+          8.2,
+          -8.38
+        ],
+        "39": [
+          7.31,
+          -10.82
+        ],
+        "60": [
+          -3.9,
+          0.75
+        ],
+        "61": [
+          -5.34,
+          0.34
+        ],
+        "62": [
+          16.81,
+          0
+        ],
+        "63": [
+          20.51,
+          -0.38
+        ],
+        "64": [
+          14.41,
+          -0.87
+        ],
+        "65": [
+          19.21,
+          0.38
+        ]
+      }
+    },
+    "tetrahedral-intermediate": {
+      "hintTiers": [
+        "The intermediate re-forms a C=O bond. Pyrrolidide (R₂N⁻) is far too basic to leave on its own in water: what can the nitrogen pick up as it leaves?",
+        "The O⁻ lone pair re-forms the C=O bond, the C–N bond breaks, and its electrons take a proton from a water molecule. Three arrows.",
+        "Arrow 1: from a lone pair on the carbonyl oxygen (O12) to make a new O=C π bond (O12=C11). Arrow 2: from the C–N (C11–N13) bond to a proton of water (H64) (forming N13–H64). Arrow 3: from the O–H (O63–H64) bond onto the water oxygen (O63)."
+      ],
+      "mappedSmiles": "[C@@:1]1([CH2:2][CH2:3][CH2:4][C@@H:5]1[CH:10]([C:11]([O-:12])([N:13]1[CH2:14][CH2:15][CH2:16][CH2:17]1)[O:60][H:61])[CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]1=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]1)([CH2:6][OH:7])[CH2:29][CH2:30]/[CH:31]=[C:32](\\[CH3:33])[CH2:34][CH2:35][CH:36]=[C:37]([CH3:38])[CH3:39].[K+:62].[O:63]([H:64])[H:65]",
+      "learnerPrompt": "Draw the collapse of the tetrahedral intermediate. The solvent water takes part.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-6": "wedge",
+        "5-10": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.41,
+          -2.01
+        ],
+        "7": [
+          -2.8,
+          -2.5
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.6,
+          0
+        ],
+        "12": [
+          -2.6,
+          -1.5
+        ],
+        "13": [
+          -3.9,
+          0.75
+        ],
+        "14": [
+          -4.06,
+          2.24
+        ],
+        "15": [
+          -5.52,
+          2.55
+        ],
+        "16": [
+          -6.27,
+          1.25
+        ],
+        "17": [
+          -5.27,
+          0.14
+        ],
+        "18": [
+          -1.3,
+          2.25
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          0,
+          4.5
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          4.5
+        ],
+        "23": [
+          2.86,
+          3.02
+        ],
+        "24": [
+          1.9,
+          1.87
+        ],
+        "25": [
+          2.41,
+          0.46
+        ],
+        "26": [
+          3.89,
+          0.2
+        ],
+        "27": [
+          4.85,
+          1.35
+        ],
+        "28": [
+          4.34,
+          2.76
+        ],
+        "29": [
+          0.39,
+          -2.95
+        ],
+        "30": [
+          1.8,
+          -3.46
+        ],
+        "31": [
+          2.3,
+          -4.85
+        ],
+        "32": [
+          3.71,
+          -5.36
+        ],
+        "33": [
+          4.86,
+          -4.4
+        ],
+        "34": [
+          3.97,
+          -6.84
+        ],
+        "35": [
+          5.38,
+          -7.35
+        ],
+        "36": [
+          5.64,
+          -8.83
+        ],
+        "37": [
+          7.05,
+          -9.34
+        ],
+        "38": [
+          8.2,
+          -8.38
+        ],
+        "39": [
+          7.31,
+          -10.82
+        ],
+        "60": [
+          -2.6,
+          1.5
+        ],
+        "61": [
+          -2.69,
+          2.5
+        ],
+        "62": [
+          14.3,
+          0
+        ],
+        "63": [
+          18,
+          -0.5
+        ],
+        "64": [
+          19.3,
+          0.25
+        ],
+        "65": [
+          16.7,
+          0.25
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "5 M aq. KOH, EtOH, 95 °C, 2 h",
+  "reactionClasses": [
+    "carbonyl",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Tertiary amides are the least reactive carboxylic acid derivatives, so this needs a large excess of hydroxide (5 M KOH) at 95 °C. Hydroxide adds to the amide carbonyl the amide carbonyl carbon, giving a tetrahedral intermediate (slow: the amide carbonyl is a poor electrophile, which is why the conditions are so harsh); the intermediate collapses as water protonates the departing nitrogen, so neutral pyrrolidine leaves; and hydroxide at once takes the acid's proton, which drives the reaction to the potassium carboxylate. Under these conditions the side-chain carbon α to the carbonyl is also epimerised (through its enolate), so the side-chain stereocentre becomes a 1:1 mixture: Heathcock notes that it does not matter. The primary alcohol (the CH₂OH on the ring) is a spectator; it closes the lactone when the mixture is acidified (next step).",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "Bn",
+      "mapNumbers": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "attachmentMapNumber": 22
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    62
+  ],
+  "atomRoleToMapNumbers": {
+    "nucleophile": [
+      60
+    ],
+    "leavingGroup": [
+      13
+    ],
+    "amideCarbonyl": [
+      11
+    ]
+  },
+  "previousReactionVersion": null
+}

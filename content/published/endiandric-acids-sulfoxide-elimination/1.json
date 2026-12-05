@@ -1,0 +1,349 @@
+{
+  "steps": [
+    {
+      "stepKey": "syn-elimination",
+      "stepKind": "polar",
+      "toStateId": "enyne",
+      "fromStateId": "sulfoxide",
+      "canonicalArrows": [
+        "lp O47 -> σ O47-H38",
+        "σ C10-H38 -> π C9-C10",
+        "σ C9-S40 -> lp S40"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "A concerted syn elimination: the hydrogen and the sulfur leave from the same side, through a five-membered cyclic transition state. The new C=C bond forms conjugated with the alkyne. No standard model favours E here: either hydrogen on the CH₂ can sit syn to the S–O bond, and Nicolaou got E and Z in about 1:1. The E isomer 13, separated by chromatography, is drawn; it is the one taken on."
+    }
+  ],
+  "title": "Sulfoxide syn elimination to the enyne",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Nicolaou's endiandric acids: warming the sulfoxide makes the (E)-enyne 13, half of the tetraene",
+  "references": [
+    "K. C. Nicolaou, R. E. Zipkin and N. A. Petasis, J. Am. Chem. Soc., 1982, 104, 5558–5560 (doi:10.1021/ja00384a079), 'The Endiandric Acid Cascade. 3. \"Biomimetic\" Approach to Endiandric Acids A–G. Synthesis of Precursors', p 5560 and Scheme III: 'Thermolysis of 12 (toluene, 50 °C) caused smooth syn elimination, leading to a mixture of E and Z olefins (13 and isomer, ca. 1:1 by ¹H NMR) in 95% total yield, which were separated either by flash column or preparative layer chromatography (silica, ether–petroleum ether 1:99, Rf(E) 0.31, Rf(Z) 0.36)'",
+    "B. M. Trost and T. N. Salzmann, J. Am. Chem. Soc., 1973, 95, 6840 (doi:10.1021/ja00801a066): sulfoxide syn elimination (owner to check the DOI)"
+  ],
+  "reactionSlug": "endiandric-acids-sulfoxide-elimination",
+  "startStateId": "sulfoxide",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "enyne": {
+      "mappedSmiles": "[C:7](#[C:8]/[CH:9]=[CH:10]/[CH2:11]/[CH:12]=[CH:13]/[CH:14]=[CH:15]/[C:16]1=[CH:17][CH:18]=[CH:19][CH:20]=[CH:21]1)[Si:50]([CH3:51])([CH3:52])[CH3:53].[H:38][O:47][S:40][C:41]1=[CH:42][CH:43]=[CH:44][CH:45]=[CH:46]1",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "7": [
+          1.24,
+          -0.92
+        ],
+        "8": [
+          1.99,
+          0.38
+        ],
+        "9": [
+          2.74,
+          1.68
+        ],
+        "10": [
+          4.24,
+          1.68
+        ],
+        "11": [
+          4.99,
+          2.98
+        ],
+        "12": [
+          6.49,
+          2.98
+        ],
+        "13": [
+          7.24,
+          4.28
+        ],
+        "14": [
+          8.74,
+          4.28
+        ],
+        "15": [
+          9.49,
+          5.58
+        ],
+        "16": [
+          10.99,
+          5.58
+        ],
+        "17": [
+          11.74,
+          4.28
+        ],
+        "18": [
+          13.24,
+          4.28
+        ],
+        "19": [
+          13.99,
+          5.58
+        ],
+        "20": [
+          13.24,
+          6.88
+        ],
+        "21": [
+          11.74,
+          6.88
+        ],
+        "38": [
+          23.14,
+          4.28
+        ],
+        "40": [
+          20.89,
+          5.58
+        ],
+        "41": [
+          19.39,
+          5.58
+        ],
+        "42": [
+          18.64,
+          6.88
+        ],
+        "43": [
+          17.14,
+          6.88
+        ],
+        "44": [
+          16.39,
+          5.58
+        ],
+        "45": [
+          17.14,
+          4.28
+        ],
+        "46": [
+          18.64,
+          4.28
+        ],
+        "47": [
+          21.64,
+          4.28
+        ],
+        "50": [
+          0.49,
+          -2.22
+        ],
+        "51": [
+          -0.26,
+          -3.52
+        ],
+        "52": [
+          1.79,
+          -2.97
+        ],
+        "53": [
+          -0.81,
+          -1.47
+        ]
+      }
+    },
+    "sulfoxide": {
+      "caption": "Sulfoxide 12, warmed in toluene at 50 °C",
+      "hintTiers": [
+        "The sulfoxide oxygen is basic, and it can reach a hydrogen on a carbon next to the one bearing sulfur. Which neighbour has hydrogens?",
+        "A syn elimination through a five-membered ring of atoms: the sulfoxide oxygen takes a hydrogen from the CH₂ of the chain, that C–H bond becomes the new C=C π bond, and the C–S bond goes to sulfur. Three arrows.",
+        "Arrow 1: from a lone pair on the sulfoxide oxygen (O47) to the hydrogen on the chain CH₂ (H38). Arrow 2: from that C–H bond (C10–H38) to the bond between the CH₂ carbon and the carbon bearing sulfur (C9–C10). Arrow 3: from the C–S bond (C9–S40) onto sulfur (S40)."
+      ],
+      "mappedSmiles": "[C:7](#[C:8][CH:9]([CH:10]([H:38])[CH2:11]/[CH:12]=[CH:13]/[CH:14]=[CH:15]/[C:16]1=[CH:17][CH:18]=[CH:19][CH:20]=[CH:21]1)[S+:40]([C:41]1=[CH:42][CH:43]=[CH:44][CH:45]=[CH:46]1)[O-:47])[Si:50]([CH3:51])([CH3:52])[CH3:53]",
+      "learnerPrompt": "The sulfoxide is warmed in toluene at 50 °C. Draw the elimination.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "σ C9-S40 -> lp C9",
+          "feedbackMessage": "The C–S bond breaks with its electrons going to sulfur, not to carbon: sulfur leaves as PhSOH, and the carbon that bore sulfur becomes part of the new C=C bond made from the C–H electrons. No carbanion forms.",
+          "misconceptionId": "c-s-electrons-to-carbon",
+          "misconceptionTag": "sulfoxide-elimination-carbanion"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "7": [
+          1.24,
+          -0.92
+        ],
+        "8": [
+          1.99,
+          0.38
+        ],
+        "9": [
+          2.74,
+          1.68
+        ],
+        "10": [
+          4.24,
+          1.68
+        ],
+        "11": [
+          4.99,
+          0.38
+        ],
+        "12": [
+          4.24,
+          -0.92
+        ],
+        "13": [
+          4.99,
+          -2.22
+        ],
+        "14": [
+          4.24,
+          -3.52
+        ],
+        "15": [
+          4.99,
+          -4.82
+        ],
+        "16": [
+          4.24,
+          -6.11
+        ],
+        "17": [
+          2.74,
+          -6.11
+        ],
+        "18": [
+          1.99,
+          -7.41
+        ],
+        "19": [
+          2.74,
+          -8.71
+        ],
+        "20": [
+          4.24,
+          -8.71
+        ],
+        "21": [
+          4.99,
+          -7.41
+        ],
+        "38": [
+          4.99,
+          2.98
+        ],
+        "40": [
+          1.99,
+          2.98
+        ],
+        "41": [
+          2.74,
+          4.28
+        ],
+        "42": [
+          4.24,
+          4.28
+        ],
+        "43": [
+          4.99,
+          5.58
+        ],
+        "44": [
+          4.24,
+          6.88
+        ],
+        "45": [
+          2.74,
+          6.88
+        ],
+        "46": [
+          1.99,
+          5.58
+        ],
+        "47": [
+          0.69,
+          2.23
+        ],
+        "50": [
+          0.49,
+          -2.22
+        ],
+        "51": [
+          -0.26,
+          -3.52
+        ],
+        "52": [
+          1.79,
+          -2.97
+        ],
+        "53": [
+          -0.81,
+          -1.47
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "toluene, 50 °C",
+  "reactionClasses": [
+    "elimination",
+    "pericyclic"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Sulfoxides with a hydrogen on the β carbon eliminate on gentle heating, in a concerted syn elimination through a five-membered ring of atoms (O, S, C, C, H): the sulfoxide oxygen takes the β hydrogen, the C–H electrons form the new C=C bond and the C–S electrons go to sulfur, which leaves as benzenesulfenic acid, PhSOH. Here the only β hydrogens are on the CH₂ of the chain (the carbon bearing sulfur has an alkyne carbon as its other neighbour), so the new double bond forms there, conjugated with the alkyne: the enyne 13. Both hydrogens on that CH₂ can line up with the S–O bond, so E and Z alkenes form in about equal amounts (95%, E:Z ca. 1:1); Nicolaou separated them by chromatography and took the E isomer on (the Z isomer was kept for the all-Z tetraenes).",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "TMS",
+      "mapNumbers": [
+        50,
+        51,
+        52,
+        53
+      ],
+      "attachmentMapNumber": 50
+    },
+    {
+      "groupLabel": "Ph",
+      "mapNumbers": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "attachmentMapNumber": 41
+    },
+    {
+      "groupLabel": "Ph",
+      "mapNumbers": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "attachmentMapNumber": 16
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "sulfur": [
+      40
+    ],
+    "newAlkene": [
+      9,
+      10
+    ],
+    "betaHydrogen": [
+      38
+    ],
+    "sulfoxideOxygen": [
+      47
+    ]
+  },
+  "previousReactionVersion": null
+}

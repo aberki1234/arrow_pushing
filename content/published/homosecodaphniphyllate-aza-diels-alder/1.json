@@ -1,0 +1,587 @@
+{
+  "steps": [
+    {
+      "stepKey": "nitrogen-protonation",
+      "stepKind": "polar",
+      "toStateId": "azadienium",
+      "fromStateId": "azadiene-and-acetic-acid",
+      "canonicalArrows": [
+        "lp N40 -> σ N40-H49",
+        "σ O73-H49 -> lp O73"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Acetic acid protonates the nitrogen, the most basic atom of the azadiene: a 2-azadienium ion. The carbon next to nitrogen is now an iminium carbon, and the diene has become strongly electron-poor, ready for an electron-rich alkene."
+    },
+    {
+      "stepKey": "aza-diels-alder",
+      "stepKind": "polar",
+      "toStateId": "iminium-28",
+      "fromStateId": "azadienium",
+      "stereoQuestion": {
+        "acceptEnantiomer": false,
+        "otherArrangements": [
+          {
+            "severity": "wrong",
+            "mappedSmiles": "[C@@:1]123[CH2:2][CH2:3][CH2:4][C@@H:5]1[C@:10]1([CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]4=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]4)[CH:11]=[N+:40]([H:49])[C@H:6]2[C@H:31]([CH2:30][CH2:29]3)[C@:32]1([CH3:33])[CH2:34][CH2:35][CH:36]=[C:37]([CH3:38])[CH3:39].[CH3:75][C:71](=[O:72])[O-:73]",
+            "feedbackMessage": "This arrangement at the methyl-bearing alkene carbon (methyl and chain swapped) is what a Z alkene would give. A Diels–Alder reaction is suprafacial on the dienophile: the E alkene keeps the CH₂ on the near alkene carbon and the CH₂ beyond it trans in the product. Heathcock used exactly this retention of the E geometry to argue that the reaction is concerted."
+          }
+        ]
+      },
+      "canonicalArrows": [
+        "π C31-C32 -> σ C31-C6",
+        "π C6-N40 -> π N40-C11",
+        "π C10-C11 -> σ C10-C32"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Two C–C bonds form in one step. Both new bonds form on the same face of the alkene (suprafacial), so the E geometry of C=C becomes the relative configuration of the near alkene carbon and the methyl-bearing alkene carbon: the CH₂ groups that were trans on the alkene are trans in the new ring. The chain can reach the diene from one face only, which fixes the other new centres. The far end of the diene and the methyl-bearing alkene carbon are now adjacent quaternary carbons."
+    }
+  ],
+  "title": "Intramolecular aza-Diels–Alder reaction of the protonated 2-azadiene",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Heathcock's methyl homosecodaphniphyllate: acetic acid sets off the cascade, two C–C bonds and two vicinal quaternary centres",
+  "acidLabel": "HOAc",
+  "references": [
+    "C. H. Heathcock, M. M. Hansen, R. B. Ruggeri and J. C. Kath, J. Org. Chem., 1992, 57, 2544 (doi:10.1021/jo00035a008), p 2548: \"When the reaction was repeated and the residue containing aza diene 27 was dissolved in acetic acid for 10 min, imine 28 was isolated in 90% yield … the Diels–Alder reaction was complete in less than 5 min. The catalysis of this reaction by acid is quite impressive; the corresponding thermal conversion of aza diene 27 to imine 28 in toluene has a half-life of approximately 2 h at 120 °C\"; scheme on p 2548 (NH₄OAc, HOAc, 25 °C → 28); Scheme V; \"we think that 28-H⁺ is formed by a concerted, highly asynchronous, Diels–Alder reaction\"; experimental for 28, p 2552"
+  ],
+  "reactionSlug": "homosecodaphniphyllate-aza-diels-alder",
+  "startStateId": "azadiene-and-acetic-acid",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "azadienium": {
+      "hintTiers": [
+        "The diene is C=N–C=C (four atoms), and the dienophile the nearer C=C double bond. Which ends bond to which?",
+        "The near alkene carbon bonds to the iminium carbon and the methyl-bearing alkene carbon bonds to the far end of the diene; the C=N π bond moves to N=C. Three arrows.",
+        "Arrow 1: from the C=C (C31=C32) π bond to the iminium carbon (C6) (forming C31–C6). Arrow 2: from the C=N (C6=N40) π bond to make a new N=C π bond (N40=C11). Arrow 3: from the C=C (C10=C11) π bond to the methyl-bearing alkene carbon (C32) (forming C10–C32)."
+      ],
+      "mappedSmiles": "[C@:1]12([CH2:2][CH2:3][CH2:4][C@@H:5]1[C:10](=[CH:11][N+:40](=[CH:6]2)[H:49])[CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]1=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]1)[CH2:29][CH2:30]/[CH:31]=[C:32](\\[CH3:33])[CH2:34][CH2:35][CH:36]=[C:37]([CH3:38])[CH3:39].[C:71](=[O:72])([O-:73])[CH3:75]",
+      "learnerPrompt": "Draw the intramolecular Diels–Alder reaction: the trisubstituted alkene of the homogeranyl chain adds across the azadiene.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "π C31-C32 -> σ C32-C6",
+          "feedbackMessage": "This would put the developing positive charge on the secondary alkene CH, the near alkene carbon. Bonding the CH end to the iminium carbon leaves the charge on the tertiary, methyl-bearing carbon (Markovnikov), as Heathcock's stepwise drawing (Scheme V) shows; the methyl-bearing alkene carbon then bonds to the far end of the diene.",
+          "misconceptionId": "alkene-attacks-wrong-terminus",
+          "misconceptionTag": "diels-alder-wrong-regiochemistry"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "5-4": "wedge",
+        "1-29": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.3,
+          -2.25
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.6,
+          0
+        ],
+        "18": [
+          -1.3,
+          2.25
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          0,
+          4.5
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          4.5
+        ],
+        "23": [
+          2.86,
+          3.02
+        ],
+        "24": [
+          1.9,
+          1.87
+        ],
+        "25": [
+          2.41,
+          0.46
+        ],
+        "26": [
+          3.89,
+          0.2
+        ],
+        "27": [
+          4.85,
+          1.35
+        ],
+        "28": [
+          4.34,
+          2.76
+        ],
+        "29": [
+          0.16,
+          -2.99
+        ],
+        "30": [
+          -0.2,
+          -4.45
+        ],
+        "31": [
+          -1.7,
+          -4.75
+        ],
+        "32": [
+          -2.5,
+          -6
+        ],
+        "33": [
+          -1.8,
+          -7.3
+        ],
+        "34": [
+          -4,
+          -5.9
+        ],
+        "35": [
+          -4.9,
+          -7.1
+        ],
+        "36": [
+          -6.4,
+          -7
+        ],
+        "37": [
+          -7.3,
+          -8.2
+        ],
+        "38": [
+          -8.8,
+          -8.1
+        ],
+        "39": [
+          -6.9,
+          -9.65
+        ],
+        "40": [
+          -2.6,
+          -1.5
+        ],
+        "49": [
+          -3.9,
+          -2.25
+        ],
+        "71": [
+          8.55,
+          -0.45
+        ],
+        "72": [
+          9.85,
+          -1.2
+        ],
+        "73": [
+          8.55,
+          1.05
+        ],
+        "75": [
+          7.25,
+          -1.2
+        ]
+      }
+    },
+    "iminium-28": {
+      "mappedSmiles": "[C@@:1]123[CH2:2][CH2:3][CH2:4][C@@H:5]1[C@:10]1([CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]4=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]4)[CH:11]=[N+:40]([H:49])[C@H:6]2[C@H:31]([CH2:30][CH2:29]3)[C@@:32]1([CH3:33])[CH2:34][CH2:35][CH:36]=[C:37]([CH3:38])[CH3:39].[CH3:75][C:71](=[O:72])[O-:73]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-2": "wedge",
+        "5-4": "wedge",
+        "6-40": "wedge",
+        "10-18": "dash",
+        "31-30": "dash",
+        "32-33": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.3,
+          -2.25
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.2,
+          1.85
+        ],
+        "18": [
+          0,
+          1.5
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          1.3,
+          3.75
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          6
+        ],
+        "23": [
+          3.9,
+          5.25
+        ],
+        "24": [
+          3.9,
+          3.75
+        ],
+        "25": [
+          5.2,
+          3
+        ],
+        "26": [
+          6.5,
+          3.75
+        ],
+        "27": [
+          6.5,
+          5.25
+        ],
+        "28": [
+          5.2,
+          6
+        ],
+        "29": [
+          -0.4,
+          -3.35
+        ],
+        "30": [
+          -2.2,
+          -3.35
+        ],
+        "31": [
+          -2.6,
+          -1.5
+        ],
+        "32": [
+          -2.6,
+          0
+        ],
+        "33": [
+          -3.9,
+          -0.75
+        ],
+        "34": [
+          -3.9,
+          0.75
+        ],
+        "35": [
+          -3.9,
+          2.25
+        ],
+        "36": [
+          -2.75,
+          3.15
+        ],
+        "37": [
+          -2.75,
+          4.65
+        ],
+        "38": [
+          -4.05,
+          5.4
+        ],
+        "39": [
+          -1.45,
+          5.4
+        ],
+        "40": [
+          -1.3,
+          -0.8
+        ],
+        "49": [
+          -1.8,
+          0.07
+        ],
+        "71": [
+          8.55,
+          -0.45
+        ],
+        "72": [
+          9.85,
+          -1.2
+        ],
+        "73": [
+          8.55,
+          1.05
+        ],
+        "75": [
+          7.25,
+          -1.2
+        ]
+      }
+    },
+    "azadiene-and-acetic-acid": {
+      "caption": "2-Azadiene 27 in acetic acid with NH₄OAc, 25 °C",
+      "hintTiers": [
+        "Acetic acid is an acid. Which atom of 27 is the most basic?",
+        "The imine nitrogen takes the acidic proton of acetic acid. Two arrows.",
+        "Arrow 1: from the lone pair on the nitrogen (N40) to the acidic proton (H49). Arrow 2: from the O–H (O73–H49) bond onto the acetate oxygen (O73)."
+      ],
+      "mappedSmiles": "[C@@:1]12([CH2:29][CH2:30]/[CH:31]=[C:32](\\[CH3:33])[CH2:34][CH2:35][CH:36]=[C:37]([CH3:38])[CH3:39])[CH2:2][CH2:3][CH2:4][C@@H:5]1[C:10]([CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]1=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]1)=[CH:11][N:40]=[CH:6]2.[CH3:75][C:71](=[O:72])[O:73][H:49]",
+      "learnerPrompt": "The crude azadiene 27 is dissolved in acetic acid containing ammonium acetate. Draw the first step.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-4": "wedge",
+        "1-29": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.3,
+          -2.25
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.6,
+          0
+        ],
+        "18": [
+          -1.3,
+          2.25
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          0,
+          4.5
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          4.5
+        ],
+        "23": [
+          2.86,
+          3.02
+        ],
+        "24": [
+          1.9,
+          1.87
+        ],
+        "25": [
+          2.41,
+          0.46
+        ],
+        "26": [
+          3.89,
+          0.2
+        ],
+        "27": [
+          4.85,
+          1.35
+        ],
+        "28": [
+          4.34,
+          2.76
+        ],
+        "29": [
+          0.16,
+          -2.99
+        ],
+        "30": [
+          -0.2,
+          -4.45
+        ],
+        "31": [
+          -1.7,
+          -4.75
+        ],
+        "32": [
+          -2.5,
+          -6
+        ],
+        "33": [
+          -1.8,
+          -7.3
+        ],
+        "34": [
+          -4,
+          -5.9
+        ],
+        "35": [
+          -4.9,
+          -7.1
+        ],
+        "36": [
+          -6.4,
+          -7
+        ],
+        "37": [
+          -7.3,
+          -8.2
+        ],
+        "38": [
+          -8.8,
+          -8.1
+        ],
+        "39": [
+          -6.9,
+          -9.65
+        ],
+        "40": [
+          -2.6,
+          -1.5
+        ],
+        "49": [
+          9.85,
+          1.8
+        ],
+        "71": [
+          8.55,
+          -0.45
+        ],
+        "72": [
+          9.85,
+          -1.2
+        ],
+        "73": [
+          8.55,
+          1.05
+        ],
+        "75": [
+          7.25,
+          -1.2
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "NH₄OAc, HOAc, 25 °C",
+  "reactionClasses": [
+    "pericyclic",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "The residue from the ammonia step is taken up in acetic acid (HOAc) containing ammonium acetate (NH₄OAc). Acetic acid protonates the nitrogen of the 2-azadiene 27, making a 2-azadienium ion: C=N⁺ is an iminium, a strong electrophile, and the whole diene is electron-poor. The nearer, trisubstituted double bond of the homogeranyl chain then adds across the two ends of the diene in an intramolecular Diels–Alder reaction: the near alkene carbon bonds to the iminium carbon, the methyl-bearing alkene carbon to the far end of the diene, and the π bond moves to N=C. The acid speeds the reaction enormously: it is over in under 5 minutes at room temperature, whereas neutral 27 in toluene has a half-life of about 2 h at 120 °C. Heathcock argues that the reaction is concerted but highly asynchronous (the bond to the iminium carbon forms first), because the E geometry of the alkene is kept in the product. The product, iminium 28-H⁺, has two new rings (a 2-azabicyclo[2.2.2]octane and a cyclopentane) and two adjacent quaternary carbons. Heathcock isolated the neutral imine 28 in 90% after 8–10 min in acid. Ammonium acetate is not necessary, but slightly improves the yield.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "Bn",
+      "mapNumbers": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "attachmentMapNumber": 22
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "acid": [
+      73
+    ],
+    "nitrogen": [
+      40
+    ],
+    "dienophile": [
+      31,
+      32
+    ],
+    "azadieneTermini": [
+      6,
+      10
+    ]
+  },
+  "previousReactionVersion": null
+}
