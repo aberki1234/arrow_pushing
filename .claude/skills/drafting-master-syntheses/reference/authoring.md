@@ -11,7 +11,12 @@ drafts in `content/drafts/master/periplanone-b/`, with their generator scripts i
 - **`conditionsLabel`**: only what the paper prints for this operation (or for a sister series it
   says is run the same way), in the paper's order: reagent (equiv), solvent, temperature, time;
   sequential additions joined with "; then". Real subscripts and symbols (Me₂CuLi, −78 °C,
-  CrO₃·2Pyr, Bu₄N⁺F⁻). Never a value from a patent, review or memory.
+  CrO₃·2Pyr, Bu₄N⁺F⁻). Never a value from a patent, review or memory. A spaced " · " splits the
+  label: the part before it goes above the arrow, the rest below (a "·" inside a formula, as in
+  BH₃·THF, does not split). Commas keep everything above.
+- **`reactionClasses`**: from the schema's enum only (acid-base, substitution, aromatic
+  substitution, addition, elimination, carbonyl, pericyclic, rearrangement, radical); an oxidation
+  is classed by its mechanism (elimination, substitution).
 - **`title`**: the reaction's name as a chemist would say it ("Cuprate SN2′ on the allylic
   acetate"); **`subtitle`**: "<Author>'s <target>: <what this step builds>".
 - **`learnerPrompt`** on every state a learner starts a step from: what to draw, in one or two
@@ -24,7 +29,9 @@ drafts in `content/drafts/master/periplanone-b/`, with their generator scripts i
 - **`misconceptions`**: on the state where the wrong first arrow would be drawn. Each needs an
   `arrowPattern` a learner would really draw (direct SN2 instead of SN2′, 1,2- instead of 1,4-, the
   methyl moving straight from a cuprate), a tag, a severity, and feedback that says what that arrow
-  would make and why the real reaction differs. Must not match the correct answer (linted).
+  would make and why the real reaction differs. Must not match the correct answer (linted). A
+  pattern with a wildcard matches before any later, more specific pattern: order the specific
+  ones first.
 - **`explanationAfterStep`**: what just happened and why, in two or three sentences, naming
   oxidation-state changes for metals and the reason for any selectivity (even when there is no
   stereo question).

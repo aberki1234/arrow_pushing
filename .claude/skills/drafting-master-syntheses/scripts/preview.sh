@@ -12,9 +12,11 @@ DRAFTS=${1%/}; HASH=$2; W=${3:-1300}; H=${4:-1300}; CH=$5
 T=${CLAUDE_JOB_DIR:+$CLAUDE_JOB_DIR/tmp}; T=${T:-/tmp}/preview-$(basename "$DRAFTS"); mkdir -p "$T"
 mkdir -p build; exec 9>build/.preview.lock; flock 9
 MASTER=(); [ -n "$CH" ] && MASTER=(--master-folder "$CH" --master-queue "$CH/masterQueue.json")
+# Only reaction files: a drafts folder may also hold templates.json or review notes.
+FILES=$(grep -l '"reactionSlug"' "$DRAFTS"/*.json 2>/dev/null | tr '\n' ' ')
 EXTRA=$(ls "$T"/variants/*.json 2>/dev/null || true)
 rm -rf "$T/site"
-conda run -n mech_training bash -c "export PATH=\$CONDA_PREFIX/bin:\$PATH; npx tsx src/tooling/catalogueBuilding/shell/runFromShell.ts build fixtures/reactions/*.json $DRAFTS/*.json $EXTRA --out $T/site --start-new-calendar ${MASTER[*]} 2>&1 | grep -iE 'error|refus' | head -5" || true
+conda run -n mech_training bash -c "export PATH=\$CONDA_PREFIX/bin:\$PATH; npx tsx src/tooling/catalogueBuilding/shell/runFromShell.ts build fixtures/reactions/*.json $FILES $EXTRA --out $T/site --start-new-calendar ${MASTER[*]} 2>&1 | grep -iE 'error|refus' | head -5" || true
 rm -rf build/site/r; mkdir -p build/site; cp -r "$T/site/." build/site/
 C=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux/chrome | tail -1); P=$T/preview-profile; rm -rf "$P"
 OUT=$T/shot-$(echo "$HASH" | tr '/@' '--')-$W.png
