@@ -42,6 +42,59 @@ const APP_BROWSERS: readonly (readonly [string, string, boolean])[] = [
   ["LINE", `${ANDROID_WEBVIEW} Line/13.20.0/IAB`, true],
 ];
 
+// Each: its name, its user agent, whether Android, whether the site may ask to keep storage.
+const OTHER_BROWSERS: readonly (readonly [string, string, boolean, boolean])[] = [
+  [
+    "Chrome on Android",
+    "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) " +
+      "Chrome/120.0.0.0 Mobile Safari/537.36",
+    true,
+    true,
+  ],
+  [
+    "Samsung Internet",
+    "Mozilla/5.0 (Linux; Android 13; SM-S901B) AppleWebKit/537.36 (KHTML, like Gecko) " +
+      "SamsungBrowser/23.0 Chrome/115.0.0.0 Mobile Safari/537.36",
+    true,
+    true,
+  ],
+  [
+    "Chrome on Windows",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) " +
+      "Chrome/120.0.0.0 Safari/537.36",
+    false,
+    true,
+  ],
+  [
+    "Edge on Windows",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) " +
+      "Chrome/120.0.0.0 Safari/537.36 Edg/120.0.2210.61",
+    false,
+    true,
+  ],
+  [
+    "Firefox on Android (it would ask the learner)",
+    "Mozilla/5.0 (Android 14; Mobile; rv:121.0) Gecko/121.0 Firefox/121.0",
+    true,
+    false,
+  ],
+  [
+    "Safari on iPhone (not tested)",
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 17_1 like Mac OS X) AppleWebKit/605.1.15 " +
+      "(KHTML, like Gecko) Version/17.1 Mobile/15E148 Safari/604.1",
+    false,
+    false,
+  ],
+  [
+    "Chrome on iPhone (Safari's engine underneath)",
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 17_1 like Mac OS X) AppleWebKit/605.1.15 " +
+      "(KHTML, like Gecko) CriOS/120.0.6099.119 Mobile/15E148 Safari/604.1",
+    false,
+    false,
+  ],
+  ["An Android app's plain web view", ANDROID_WEBVIEW, true, false],
+];
+
 describe("browserKindOf", () => {
   test.each(APP_BROWSERS)("recognises %s's browser", (appBrowserName, userAgent, isAndroid) => {
     expect(browserKindOf(userAgent)).toEqual({
@@ -51,63 +104,16 @@ describe("browserKindOf", () => {
     });
   });
 
-  test.each([
-    [
-      "Chrome on Android",
-      "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) " +
-        "Chrome/120.0.0.0 Mobile Safari/537.36",
-      true,
-      true,
-    ],
-    [
-      "Samsung Internet",
-      "Mozilla/5.0 (Linux; Android 13; SM-S901B) AppleWebKit/537.36 (KHTML, like Gecko) " +
-        "SamsungBrowser/23.0 Chrome/115.0.0.0 Mobile Safari/537.36",
-      true,
-      true,
-    ],
-    [
-      "Chrome on Windows",
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) " +
-        "Chrome/120.0.0.0 Safari/537.36",
-      false,
-      true,
-    ],
-    [
-      "Edge on Windows",
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) " +
-        "Chrome/120.0.0.0 Safari/537.36 Edg/120.0.2210.61",
-      false,
-      true,
-    ],
-    [
-      "Firefox on Android (it would ask the learner)",
-      "Mozilla/5.0 (Android 14; Mobile; rv:121.0) Gecko/121.0 Firefox/121.0",
-      true,
-      false,
-    ],
-    [
-      "Safari on iPhone (not tested)",
-      "Mozilla/5.0 (iPhone; CPU iPhone OS 17_1 like Mac OS X) AppleWebKit/605.1.15 " +
-        "(KHTML, like Gecko) Version/17.1 Mobile/15E148 Safari/604.1",
-      false,
-      false,
-    ],
-    [
-      "Chrome on iPhone (Safari's engine underneath)",
-      "Mozilla/5.0 (iPhone; CPU iPhone OS 17_1 like Mac OS X) AppleWebKit/605.1.15 " +
-        "(KHTML, like Gecko) CriOS/120.0.6099.119 Mobile/15E148 Safari/604.1",
-      false,
-      false,
-    ],
-    ["An Android app's plain web view", ANDROID_WEBVIEW, true, false],
-  ])("%s is no app browser", (_name, userAgent, isAndroid, mayAskToKeepStorage) => {
-    expect(browserKindOf(userAgent)).toEqual({
-      appBrowserName: null,
-      isAndroid,
-      mayAskToKeepStorage,
-    });
-  });
+  test.each(OTHER_BROWSERS)(
+    "%s is no app browser",
+    (...[, userAgent, isAndroid, mayAskToKeepStorage]) => {
+      expect(browserKindOf(userAgent)).toEqual({
+        appBrowserName: null,
+        isAndroid,
+        mayAskToKeepStorage,
+      });
+    },
+  );
 });
 
 describe("openInChromeAddress", () => {
