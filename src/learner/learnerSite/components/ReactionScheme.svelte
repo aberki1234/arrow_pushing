@@ -2,7 +2,8 @@
   // A reaction as the cards show it (decided 2026-11-26, item 11): the start state's species
   // with "+" between them, an arrow with the conditions above and below, then the product or a
   // "?" box. The drawing is worked out in src/drawing/moleculeDrawing/scheme/schemeDrawing.ts (RSC
-  // / ACS document style); this only renders it.
+  // / ACS document style); this only renders it. The step screen (item 6, StepScheme.svelte)
+  // sizes the structures alone (structureScale) and may put the arrow on a second line.
   import type {
     CatalogueAbbreviatedGroup,
     SchemeState,
@@ -24,12 +25,18 @@
     productState,
     conditionsLabel,
     abbreviatedGroups = [],
+    structureScale = 1,
+    wrapsBeforeArrow = false,
   }: {
     startState: SchemeState;
     /** null: the product is hidden behind a "?" box. */
     productState: SchemeState | null;
     conditionsLabel?: string | undefined;
     abbreviatedGroups?: readonly CatalogueAbbreviatedGroup[];
+    /** The structures' drawn size against the cards'; the conditions keep theirs. */
+    structureScale?: number;
+    /** Break the line between the start state's structures and the arrow. */
+    wrapsBeforeArrow?: boolean;
   } = $props();
 
   /** The drawing, or no species when the state cannot be read (the card still shows). */
@@ -65,8 +72,8 @@
     <svg
       class="scheme-species"
       viewBox={`${String(box.minX)} ${String(box.minY)} ${String(box.width)} ${String(box.height)}`}
-      width={box.width}
-      height={box.height}
+      width={box.width * structureScale}
+      height={box.height * structureScale}
       aria-hidden="true"
     >
       <g stroke-width={SCHEME_LINE_WIDTH}>
@@ -103,8 +110,9 @@
   {/each}
 {/snippet}
 
-<div class="scheme">
+<div class="scheme" class:wrapped={wrapsBeforeArrow}>
   {@render speciesRow(startDrawing)}
+  {#if wrapsBeforeArrow}<span class="scheme-break"></span>{/if}
   <div class="scheme-arrow">
     <span class="scheme-above">{@render richText(conditions.above)}</span>
     <span class="scheme-shaft"></span>

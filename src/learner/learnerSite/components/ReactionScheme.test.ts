@@ -83,3 +83,37 @@ test("a state the drawing cannot read leaves the picture out instead of failing"
   expect(container.querySelectorAll("svg.scheme-species")).toHaveLength(0);
   expect(container.querySelector(".scheme-above")?.textContent).toBe("heat");
 });
+
+test("structureScale sizes each structure's drawing without changing what it shows", () => {
+  const props = { startState: SN2_START, conditionsLabel: "EtOH/H₂O", productState: null };
+  const plain = render(ReactionScheme, { props }).container;
+  const scaled = render(ReactionScheme, { props: { ...props, structureScale: 0.5 } }).container;
+  const [plainSvg] = plain.querySelectorAll("svg.scheme-species");
+  const [scaledSvg] = scaled.querySelectorAll("svg.scheme-species");
+  expect(Number(scaledSvg?.getAttribute("width"))).toBeCloseTo(
+    Number(plainSvg?.getAttribute("width")) / 2,
+  );
+  expect(Number(scaledSvg?.getAttribute("height"))).toBeCloseTo(
+    Number(plainSvg?.getAttribute("height")) / 2,
+  );
+  expect(scaledSvg?.getAttribute("viewBox")).toBe(plainSvg?.getAttribute("viewBox"));
+});
+
+test("wrapsBeforeArrow breaks the line between the structures and the arrow", () => {
+  const { container } = render(ReactionScheme, {
+    props: { startState: SN2_START, productState: null, wrapsBeforeArrow: true },
+  });
+  const scheme = container.querySelector(".scheme");
+  expect(scheme?.classList.contains("wrapped")).toBe(true);
+  const lineBreak = scheme?.querySelector(".scheme-break");
+  expect(lineBreak?.nextElementSibling?.classList.contains("scheme-arrow")).toBe(true);
+  expect(lineBreak?.previousElementSibling?.matches("svg.scheme-species")).toBe(true);
+});
+
+test("by default the scheme stays on one line", () => {
+  const { container } = render(ReactionScheme, {
+    props: { startState: SN2_START, productState: null },
+  });
+  expect(container.querySelector(".scheme-break")).toBeNull();
+  expect(container.querySelector(".scheme")?.classList.contains("wrapped")).toBe(false);
+});

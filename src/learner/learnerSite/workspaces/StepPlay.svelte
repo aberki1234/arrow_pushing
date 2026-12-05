@@ -22,6 +22,7 @@
   import MoleculeCanvas from "../components/MoleculeCanvas.svelte";
   import ShareButton from "../components/ShareButton.svelte";
   import StepActionBar from "../components/StepActionBar.svelte";
+  import StepScheme from "../components/StepScheme.svelte";
   import StepTiles from "../components/StepTiles.svelte";
   import {
     arrowTurnOf,
@@ -186,10 +187,14 @@
 </div>
 <div class="row spread mt">
   <StepTiles {session} />
-  {#if reaction.conditionsLabel}
-    <span class="small muted">Conditions: {reaction.conditionsLabel}</span>
-  {/if}
 </div>
+<!-- Item 6: the reaction with its conditions, above the canvas; Start here's tutorial keeps its
+     agreed screen without it. -->
+{#if coach === null}
+  {#key reaction}
+    <div class="mt"><StepScheme {reaction} /></div>
+  {/key}
+{/if}
 
 {#if coach?.coachText}
   <div class="coach mt" class:oops={coach.isRefusal} role="status" aria-live="polite">

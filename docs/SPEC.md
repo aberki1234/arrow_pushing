@@ -275,11 +275,22 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
   **Top bar on a phone (same issue):** at 760 px wide or less the shared top bar (`SiteHeader.svelte`, learner site
   and Create) shows only the brand and a **☰ menu button**; the links, About, Sign out and Theme open in a list under
   it, which closes when a link is chosen, on Escape, or after switching the theme. Wider screens are unchanged.
-- **Conditions shown prominently (decided 2026-11-29, not yet built):** the conditions decide the mechanism (acid or
-  base, which proton, kinetic or thermodynamic), so the step screen shows `conditionsLabel` beside the reaction at
-  reading size, in every mode, instead of the small muted "Conditions: …" text beside the step tiles. Needed before
-  the Concepts track "Reading the conditions" (`docs/curriculum.md` X2). The exact layout is settled with a mockup
-  when built.
+- **Conditions shown prominently (decided 2026-11-29; layout decided 2026-12-05 from a prototype, variant A; built
+  2026-12-05, pipeline item 6):** the conditions decide the mechanism (acid or base, which proton, kinetic or
+  thermodynamic), so the step screen shows `conditionsLabel` beside the reaction at reading size, in every mode,
+  instead of the small muted "Conditions: …" text beside the step tiles. Needed before the Concepts track "Reading
+  the conditions" (`docs/curriculum.md` X2).
+  - **Layout:** the reaction as the cards draw it (`ReactionScheme.svelte`, reused: the start state's structures, the
+    conditions above and below the arrow, a dashed "?" box), in a card between the step tiles and the canvas, on every
+    step (it always shows the start, while the canvas shows the current state). The conditions are 15 px; on a wide
+    screen the structures are drawn 1.35 times the cards' size.
+  - **The whole reaction is always on screen, phones included** (owner): the conditions keep their size and only the
+    structures shrink to fit the width. If they would go below 0.75 of the cards' size beside the arrow, the arrow
+    with its conditions and the "?" move to a second line (the conditions may wrap there) and the structures take the
+    first line alone, never below 0.3 (`learnerSite/model/stepScheme.ts`, `components/StepScheme.svelte`).
+  - **Start here's tutorial** keeps its agreed screen, without the scheme.
+  - Prototype (throwaway, branch `prototype-conditions-shown`): `?variant=now|A|B|C` on the step screen (A the
+    scheme above, B an arrow on the canvas, C a conditions card).
 - **Arrow types in the data model from the start:** full arrow = electron **pair** (2 e⁻); half-headed **fish-hook** = 1 e⁻.
   A step is a list of typed arrows (so concerted steps work).
 - **Accessibility:** touch first-class, keyboard operable, colour-blind-safe palette, shape+colour in share grid, light/dark theme,

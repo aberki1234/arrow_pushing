@@ -90,6 +90,17 @@ test("the step buttons and the result of a check sit together in the step action
   expect(within(actionBar()).getByRole("button", { name: "Next step →" })).toBeTruthy();
 });
 
+test("the reaction is drawn above the canvas: structures, the conditions on the arrow, a ?", () => {
+  // Item 6, conditions shown prominently (variant A of its prototype): no small grey line.
+  renderSn2();
+  const scheme = screen.getByRole("figure", { name: "The reaction" });
+  expect(scheme.querySelectorAll("svg.scheme-species").length).toBeGreaterThan(0);
+  expect(scheme.querySelector(".scheme-above")?.textContent).toBe("NaOH");
+  expect(scheme.querySelector(".scheme-below")?.textContent).toBe("EtOH/H2O, 25 °C");
+  expect(within(scheme).getByLabelText("Product hidden").textContent.trim()).toBe("?");
+  expect(document.body.textContent).not.toContain("Conditions:");
+});
+
 test("Escape drops a picked source", async () => {
   renderSn2();
   await pressEnterOn("lone pair on O1");
@@ -247,6 +258,8 @@ test("Start here's coach: its line, its rings, refused taps and the Check pulse"
     subtitle: "",
   });
   const rendered = render(StepPlay, { props: props() });
+  // The tutorial keeps its screen as agreed: no reaction scheme above the canvas.
+  expect(screen.queryByRole("figure", { name: "The reaction" })).toBeNull();
   expect(document.querySelector(".coach")?.textContent).toContain("Tap a lone pair on the O⁻");
   // One ring, on the O⁻'s top lone pair: the one the arrow is drawn from.
   const rings = document.querySelectorAll(".tutorial-ring");

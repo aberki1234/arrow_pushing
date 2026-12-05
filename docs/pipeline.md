@@ -92,8 +92,9 @@ Watch: cohort week 1. Target: cohort week 1 at 30%+ (see Targets).
 
 Watch: weekly return rate; the plateau at weeks 8–12. Target: weekly return rate at 55%+; weeks 8–12 flat at 10%+.
 
-- [ ] **6. Conditions shown prominently** — agreed · value 3 · complexity 1
-  - The step screen shows the conditions beside the reaction at reading size (SPEC §3).
+- [x] **6. Conditions shown prominently** — agreed · value 3 · complexity 1
+  - The step screen shows the conditions beside the reaction at reading size (SPEC §3). **Built 2026-12-05:** the
+    cards' scheme above the canvas (prototype variant A), fitted so the whole reaction is on a phone's screen.
   - Value: every track gains, and the challenge format (conditions given, outcome hidden) relies on the conditions
     being read first.
   - Complexity: a layout change on the step screen.

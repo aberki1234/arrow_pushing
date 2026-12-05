@@ -1047,6 +1047,42 @@ svg.mol {
   display: block;
   fill: var(--mol);
 }
+/* A scheme broken before its arrow (the step screen on a narrow screen, item 6). */
+.scheme.wrapped {
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 6px;
+}
+/* On its own line the arrow takes the width the "?" box leaves, its conditions wrapping. */
+.scheme.wrapped .scheme-arrow {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 420px;
+}
+.scheme.wrapped .scheme-above,
+.scheme.wrapped .scheme-below {
+  white-space: normal;
+}
+.scheme-break {
+  flex-basis: 100%;
+  height: 0;
+}
+/* The reaction above the step canvas (item 6, StepScheme.svelte): the conditions at reading
+   size; the structures are sized by the component so the whole reaction fits the width. */
+.step-scheme {
+  margin: 0;
+  padding: 12px 14px;
+  overflow: hidden;
+  justify-items: center;
+}
+.step-scheme .scheme {
+  justify-content: center;
+}
+.step-scheme .scheme-above,
+.step-scheme .scheme-below {
+  font-size: 15px;
+  min-height: 19px;
+}
 .scheme-hidden {
   flex: none;
   display: grid;
