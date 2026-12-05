@@ -25,15 +25,15 @@
 
 /**
  * Valence electrons of each element the content may use: the main-group group number; the group
- * number for the d-block metals Cu (11) and Cr (6), whose d electrons are nonbonding electrons
- * (docs/transition-metals.md); the s electrons for Zn and Hg (d10 kept as a core until item 14);
- * 3 for Ce, its usual Ce(III) state (CeCl3, Luche).
+ * number for the d-block metals Cu (11), Cr (6) and Os (8), whose d electrons are nonbonding
+ * electrons (docs/transition-metals.md); the s electrons for Zn and Hg (d10 kept as a core until
+ * item 14); 3 for Ce, its usual Ce(III) state (CeCl3, Luche).
  */
 export const ELEMENT_TO_VALENCE_ELECTRONS: ReadonlyMap<string, number> = new Map([
   ["H", 1], ["Li", 1], ["B", 3], ["C", 4], ["N", 5], ["O", 6], ["F", 7],
   ["Na", 1], ["Mg", 2], ["Al", 3], ["Si", 4], ["P", 5], ["S", 6], ["Cl", 7],
   ["K", 1], ["Cr", 6], ["Cu", 11], ["Zn", 2], ["Se", 6], ["Br", 7], ["Sn", 4], ["I", 7],
-  ["Ce", 3], ["Hg", 2],
+  ["Ce", 3], ["Os", 8], ["Hg", 2],
 ]); // prettier-ignore
 
 /** Periodic-table period of each element: it sets the most valence-shell electrons allowed. */
@@ -41,14 +41,14 @@ export const ELEMENT_TO_PERIOD: ReadonlyMap<string, number> = new Map([
   ["H", 1], ["Li", 2], ["B", 2], ["C", 2], ["N", 2], ["O", 2], ["F", 2],
   ["Na", 3], ["Mg", 3], ["Al", 3], ["Si", 3], ["P", 3], ["S", 3], ["Cl", 3],
   ["K", 4], ["Cr", 4], ["Cu", 4], ["Zn", 4], ["Se", 4], ["Br", 4], ["Sn", 5], ["I", 5],
-  ["Ce", 6], ["Hg", 6],
+  ["Ce", 6], ["Os", 6], ["Hg", 6],
 ]); // prettier-ignore
 
 /**
  * The d-block metals whose d electrons are counted (docs/transition-metals.md): their valence
  * shell holds up to 18 electrons. Zn and Hg are not here yet (item 14).
  */
-const D_BLOCK_METALS: ReadonlySet<string> = new Set(["Cr", "Cu"]);
+const D_BLOCK_METALS: ReadonlySet<string> = new Set(["Cr", "Cu", "Os"]);
 const D_BLOCK_MAXIMUM_ELECTRONS = 18;
 
 export function isDBlockMetal(element: string): boolean {

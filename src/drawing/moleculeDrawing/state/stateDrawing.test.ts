@@ -131,6 +131,23 @@ test("a d-block metal's d electrons are one labelled target, not dots", () => {
   );
 });
 
+test("an osmate(VI) ester's d electrons are named osmium(VI), d2", () => {
+  const graph = stateGraphFromMappedSmiles("[CH2:1]1[CH2:2][O:4][Os:3](=[O:6])(=[O:7])[O:5]1");
+  const coordinates = {
+    "1": [-0.75, 1.3],
+    "2": [0.75, 1.3],
+    "3": [0, -0.6],
+    "4": [1.2, 0],
+    "5": [-1.2, 0],
+    "6": [-0.8, -1.8],
+    "7": [0.8, -1.8],
+  };
+  const drawing = drawState(graph, { mapNumberToCoordinates: coordinates }, 40);
+  expect(drawing.electronDots.find((dot) => dot.mapNumber === 3)?.label).toBe("d²");
+  const target = drawing.pickTargets.find((candidate) => candidate.pickTargetId === "lonePair:3:0");
+  expect(target?.accessibleName).toBe("d electrons on Os3, osmium(VI), d2");
+});
+
 test("a d0 metal has no d electrons to draw or tap (no lone pairs, no dots)", () => {
   const graph = stateGraphFromMappedSmiles("[O:1]=[Cr:2](=[O:3])=[O:4]");
   const coordinates = { "1": [-1.5, 0], "2": [0, 0], "3": [1.5, 0], "4": [0, 1.5] };
