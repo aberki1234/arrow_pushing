@@ -73,7 +73,7 @@ drafts in `content/drafts/master/periplanone-b/`, with their generator scripts i
 
 - One step per elementary step; a concerted step is one step with several arrows.
 - Arrow notation: `docs/schema-design.md` (lone pair `lp O7`, bond `σ C1-C2`, `π C1-C2`; a new bond
-  as its destination `σ O7-C3`). For a d-block metal (Cr, Cu) the d electrons are the metal's
+  as its destination `σ O7-C3`). For a d-block metal (Cr, Cu, Os) the d electrons are the metal's
   `lp`: `lp Cu80 -> σ Cu80-C14`, described as "d electrons on Cu80".
 - The picking rules decide what a learner can tap. Known offers include: a new bond to an
   electron-poor atom or to an atom losing a leaving group; a three-membered ring closure onto an

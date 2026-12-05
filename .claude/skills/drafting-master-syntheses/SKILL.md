@@ -57,12 +57,12 @@ Add a plan table to the sources file. For each operation decide:
   Felkin, Zimmerman–Traxler, suprafacial/antarafacial rules). No model, or the paper's own argument
   or a measured ratio: no question. Never a double bond in a ring (the linter refuses it).
 - **Drawable in the app.** Check every element against `ELEMENT_TO_VALENCE_ELECTRONS` in
-  `src/core/stateGraphs/stateGraph.ts` (only Cr and Cu are d-block metals, their d electrons a
+  `src/core/stateGraphs/stateGraph.ts` (only Cr, Cu and Os are d-block metals, their d electrons a
   tappable "dⁿ" chip) and every arrow against what the picking rules offer (the rules are listed
   at the top of `src/learner/stepSession/newBondDestinations.ts`; step 4 proves each arrow). Known
   refusals: a new bond between atoms three bonds apart (a four-membered ring: a 6π→cyclobutene or
   [2+2] closure); a new bond to an atom that cannot take one (a methyl carbon, water's oxygen);
-  metals other than Cr and Cu as reacting atoms; one-electron (fish-hook) arrows on a metal.
+  metals other than Cr, Cu and Os as reacting atoms; one-electron (fish-hook) arrows on a metal.
   Anything unsupported is a **blocker**: list it with the smallest app change that would fix it,
   or the not-drawn fallback, and ask the owner. App changes follow the repo's strict TDD. A
   blocked step may still be drafted, for when the app catches up: keep it in `blocked/` inside

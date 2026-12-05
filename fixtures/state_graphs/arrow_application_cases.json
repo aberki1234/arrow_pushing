@@ -57,6 +57,8 @@
     {"caseName": "reductive elimination: two Cu–C bonds become a C–C bond (Cu(III) d8 to Cu(I) d10)", "mappedSmiles": "[CH3:1][Cu:2]([CH3:3])[CH:6]([CH3:5])[CH:7]=[CH2:8]", "curvedArrows": ["σ Cu2-C1 -> σ C1-C6", "σ Cu2-C6 -> lp Cu2"], "expectedMappedSmiles": "[CH3:1][CH:6]([CH3:5])[CH:7]=[CH2:8].[CH3:3][Cu:2]"},
     {"caseName": "an alcohol adds to chromium trioxide (the chromate ester's first step, Cr(VI) d0 kept)", "mappedSmiles": "[CH3:1][CH:2]([CH3:3])[OH:4].[O:5]=[Cr:6](=[O:7])=[O:8]", "curvedArrows": ["lp O4 -> σ O4-Cr6", "π Cr6-O7 -> lp O7"], "expectedMappedSmiles": "[CH3:1][CH:2]([CH3:3])[OH+:4][Cr:6](=[O:5])(=[O:8])[O-:7]"},
     {"caseName": "a chromate ester's elimination: the O–Cr bond goes to chromium (Cr(VI) d0 to Cr(IV) d2)", "mappedSmiles": "[CH3:1][C:2]([CH3:3])([H:9])[O:4][Cr:6](=[O:5])(=[O:8])[OH:7].[NH3:10]", "curvedArrows": ["lp N10 -> σ N10-H9", "σ C2-H9 -> π C2-O4", "σ O4-Cr6 -> lp Cr6"], "expectedMappedSmiles": "[CH3:1][C:2]([CH3:3])=[O:4].[O:5]=[Cr-:6](=[O:8])[OH:7].[H:9][NH3+:10]"}
+,
+    {"caseName": "OsO4 adds to an alkene ([3+2], the osmate ester: Os(VIII) d0 to Os(VI) d2)", "mappedSmiles": "[CH2:1]=[CH2:2].[O:4]=[Os:3](=[O:5])(=[O:6])=[O:7]", "curvedArrows": ["π Os3-O5 -> σ C1-O5", "π C1-C2 -> σ C2-O4", "π Os3-O4 -> lp Os3"], "expectedMappedSmiles": "[CH2:1]1[CH2:2][O:4][Os:3](=[O:6])(=[O:7])[O:5]1"}
   ],
   "invalidCases": [
     {"caseName": "map number not in the state", "mappedSmiles": "[OH-:1].[CH3:2][Br:3].[Na+:4]",

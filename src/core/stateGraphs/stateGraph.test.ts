@@ -96,9 +96,9 @@ test("zinc, selenium, tin, mercury and cerium have an expanded shell", () => {
   }
 });
 
-test("a d-block metal (copper, chromium) has an 18-electron shell", () => {
+test("a d-block metal (copper, chromium, osmium) has an 18-electron shell", () => {
   // docs/transition-metals.md: the d electrons count in the valence shell.
-  for (const element of ["Cu", "Cr"]) {
+  for (const element of ["Cu", "Cr", "Os"]) {
     expect(isDBlockMetal(element)).toBe(true);
     expect(maximumValenceShellElectrons(element)).toBe(18);
   }
@@ -116,6 +116,9 @@ test("a d-block metal's oxidation state is its group number minus its d electron
   const chromiumTrioxide = stateGraphFromMappedSmiles("[O:1]=[Cr:2](=[O:3])=[O:4]");
   expect(dElectronCount(onlyAtom(chromiumTrioxide, 2))).toBe(0);
   expect(oxidationState(onlyAtom(chromiumTrioxide, 2))).toBe(6);
+  const osmiumTetroxide = stateGraphFromMappedSmiles("[O:1]=[Os:2](=[O:3])(=[O:4])=[O:5]");
+  expect(dElectronCount(onlyAtom(osmiumTetroxide, 2))).toBe(0);
+  expect(oxidationState(onlyAtom(osmiumTetroxide, 2))).toBe(8);
   // Only d-block metals have one.
   expect(dElectronCount(onlyAtom(cuprate, 1))).toBeNull();
   expect(oxidationState(onlyAtom(cuprate, 1))).toBeNull();

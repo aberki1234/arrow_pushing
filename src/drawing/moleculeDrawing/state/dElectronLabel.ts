@@ -15,6 +15,7 @@ const SUPERSCRIPT_DIGITS = ["⁰", "¹", "²", "³", "⁴", "⁵", "⁶", "⁷",
 const ELEMENT_TO_NAME: ReadonlyMap<string, string> = new Map([
   ["Cr", "chromium"],
   ["Cu", "copper"],
+  ["Os", "osmium"],
 ]);
 
 function romanNumeral(value: number): string {
