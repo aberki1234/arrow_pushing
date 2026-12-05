@@ -127,14 +127,18 @@ function lintChallengeFiles(
   return { pathToFindings, challenges };
 }
 
+/** `queuePath` null: no queue file yet, read as an empty queue. */
 export function lintMasterFolder(
   masterFolder: string,
-  queuePath: string,
+  queuePath: string | null,
   publishedReactionSlugs: ReadonlySet<string>,
 ): MasterFolderLint {
   const { pathToFindings, challenges } = lintChallengeFiles(masterFolder, publishedReactionSlugs);
   const challengeSlugs = new Set(challenges.map((challenge) => challenge.challengeSlug));
-  const read = readJson(queuePath);
+  const read =
+    queuePath === null
+      ? { document: { formatVersion: 1, challengeSlugs: [] } }
+      : readJson(queuePath);
   const queueFindings =
     "document" in read ? lintMasterQueue(read.document, challengeSlugs) : [read];
   const queue =
@@ -147,6 +151,8 @@ export function lintMasterFolder(
         ?.push(lintWarning("challenge-not-queued", [], "the queue does not name this challenge"));
     }
   }
-  pathToFindings.set(queuePath, queueFindings);
+  if (queuePath !== null) {
+    pathToFindings.set(queuePath, queueFindings);
+  }
   return { filePathToFindings: pathToFindings, challenges, queue };
 }

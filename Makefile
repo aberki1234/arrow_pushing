@@ -67,14 +67,15 @@ lint-master:
 	$(if $(wildcard content/masterQueue.json),$(REACTION_LINTING) lint-master content/master \
 		--queue content/masterQueue.json --published-folder content/published)
 
-# Build the learner site's catalogue from the example reactions and track into build/site/, a fresh calendar
+# Build the learner site's catalogue from the example reactions, track and Master files into build/site/, a fresh calendar
 # each time; the real build passes --previous-catalogue instead.
 .PHONY: catalogue
 catalogue:
 	rm -rf build/site
 	$(CATALOGUE_BUILDING) build fixtures/reactions/*.json --out build/site --start-new-calendar \
 		--tracks-folder fixtures/tracks --mistake-families fixtures/mistake_families/mistakeFamilies.json \
-		--starter-decks fixtures/starter_decks/starterDecks.json --start-here fixtures/start_here/startHere.json
+		--starter-decks fixtures/starter_decks/starterDecks.json --start-here fixtures/start_here/startHere.json \
+		--master-folder fixtures/master --master-queue fixtures/master_queue/masterQueue.json
 
 # The learner site (src/learner/learnerSite, Vite): the app built into build/app/, then merged with a
 # fresh catalogue in build/site/ (open it with a static server, e.g. npx vite preview).

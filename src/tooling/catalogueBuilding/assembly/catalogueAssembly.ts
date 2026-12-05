@@ -105,7 +105,7 @@ export function checkAgainstPreviousCatalogue(
 }
 
 /** The latest version of each slug, sorted by slug. */
-function latestVersions(publishedVersions: readonly PublishedVersion[]): PublishedVersion[] {
+export function latestVersions(publishedVersions: readonly PublishedVersion[]): PublishedVersion[] {
   const slugToLatest = new Map<string, PublishedVersion>();
   for (const version of publishedVersions) {
     const latest = slugToLatest.get(version.reactionSlug);
@@ -130,6 +130,11 @@ function schemeStateOf(reactionFile: ReactionFile, stateId: string): SchemeState
     mapNumberToCoordinates,
     ...(bondToWedgeStyle === undefined ? {} : { bondToWedgeStyle }),
   };
+}
+
+/** Where the file's preferred route ends, as a card draws it; null if that state is missing. */
+export function preferredProductStateOf(reactionFile: ReactionFile): SchemeState | null {
+  return schemeStateOf(reactionFile, endOfPreferredRoute(reactionFile));
 }
 
 /** What the reaction's card draws: the conditions, the start state, the abbreviated groups. */
