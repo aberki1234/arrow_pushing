@@ -98,4 +98,11 @@
     wrapsBeforeArrow={layout.wrapsBeforeArrow}
     mainSpeciesOnly
   />
+  {#if reaction.acidLabel !== "" || reaction.baseLabel !== ""}
+    <!-- The acid and base the proton transfers use, so a learner never has to guess. -->
+    <p class="scheme-acid-base small">
+      {#if reaction.acidLabel !== ""}<span><b>Acid:</b> {reaction.acidLabel}</span>{/if}
+      {#if reaction.baseLabel !== ""}<span><b>Base:</b> {reaction.baseLabel}</span>{/if}
+    </p>
+  {/if}
 </figure>

@@ -143,6 +143,10 @@ export interface ReactionFile extends ReactionMechanism {
   readonly difficultyTier: 1 | 2 | 3;
   /** Text over the reaction arrow; context only. */
   readonly conditionsLabel: string;
+  /** The acid every protonation uses, shown under the scheme on every step (e.g. Et₃NH⁺). */
+  readonly acidLabel?: string;
+  /** The base every deprotonation uses, shown under the scheme on every step (e.g. NH₃). */
+  readonly baseLabel?: string;
   readonly dailyPuzzleEligible: boolean;
   readonly atomRoleToMapNumbers: Readonly<Record<string, readonly number[]>>;
   readonly spectatorMapNumbers: readonly number[];

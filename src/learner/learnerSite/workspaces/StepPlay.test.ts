@@ -27,7 +27,11 @@ beforeAll(() => {
 
 /** Render the screen; every update re-renders it with the new session, as StepScreen does. */
 function renderSn2(): void {
-  let session: StepSession = startStepSession(exampleSessionReaction("sn2-hydroxide-bromomethane"));
+  renderReaction("sn2-hydroxide-bromomethane");
+}
+
+function renderReaction(reactionSlug: string): void {
+  let session: StepSession = startStepSession(exampleSessionReaction(reactionSlug));
   const rendered = render(StepPlay, {
     props: {
       session,
@@ -99,6 +103,19 @@ test("the reaction is drawn above the canvas: structures, the conditions on the 
   expect(scheme.querySelector(".scheme-below")?.textContent).toBe("EtOH/H2O, 25 °C");
   expect(within(scheme).getByLabelText("Product hidden").textContent.trim()).toBe("?");
   expect(document.body.textContent).not.toContain("Conditions:");
+});
+
+test("the acid and base a reaction names are shown under its scheme, on every step", () => {
+  renderReaction("aldol-addition-base");
+  const scheme = screen.getByRole("figure", { name: "The reaction" });
+  expect(scheme.querySelector(".scheme-acid-base")?.textContent.replace(/\s+/gu, " ").trim()).toBe(
+    "Acid: H₂O Base: HO⁻",
+  );
+});
+
+test("a reaction naming no acid or base shows no such line", () => {
+  renderSn2();
+  expect(document.querySelector(".scheme-acid-base")).toBeNull();
 });
 
 test("Escape drops a picked source", async () => {

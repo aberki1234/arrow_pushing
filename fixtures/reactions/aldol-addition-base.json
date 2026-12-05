@@ -10,6 +10,8 @@
   ],
   "difficultyTier": 2,
   "conditionsLabel": "NaOH (cat.) · H₂O · 0 °C",
+  "acidLabel": "H₂O",
+  "baseLabel": "HO⁻",
   "dailyPuzzleEligible": true,
   "atomRoleToMapNumbers": {
     "base": [

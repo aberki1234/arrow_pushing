@@ -21,11 +21,12 @@ explains its use at its top.
 | `state_engine.ts` | the app's engine: the state after each arrow set (used by the builder) |
 | `drawability.ts` | every canonical arrow can be tapped as the step screen offers it, and Check passes |
 | `consistency.py` | each step hands the next the same molecule; the last product is the target |
-| `layout.py`, `wedges.py`, `hplace.py`, `stack.py` | drawing: layout (templates, seed), wedges, explicit H, reagent column |
+| `layout.py`, `wedges.py`, `hplace.py`, `stack.py`, `hmove.py` | drawing: layout (templates, seed), wedges, explicit H, reagent column, a proton beside the base that took it |
 | `crowd.py`, `render.py` | crowded atoms; all states of a file in one PNG |
 | `preview.sh`, `preview_state.sh` | the real learner page (step screen, Master map) as a screenshot |
 | `stereo.py`, `mapping.py` | engine-safe SMILES, stereo marks, comparing with a reference SMILES |
 | `review_sheet.py` | the owner's review sheet from the files and a notes file |
+| `add_route.py` | adds an accepted step (an alternative drawing) to a built file |
 
 Run Python with `conda run -n mech_training python`; node tools need the environment's `bin` first
 on `PATH` (see `CLAUDE.md`).

@@ -50,7 +50,12 @@ function authorsOf(value: unknown): ReactionAuthor[] {
 export function previewReactionFile(document: ReactionDocument): ReactionFile {
   const mechanism = draftMechanism(document);
   const previous = document["previousReactionVersion"];
-  const subtitle = document["subtitle"];
+  const optionalTexts = Object.fromEntries(
+    (["subtitle", "acidLabel", "baseLabel"] as const).flatMap((key) => {
+      const value = document[key];
+      return typeof value === "string" && value !== "" ? [[key, value]] : [];
+    }),
+  );
   return {
     ...mechanism,
     formatVersion: 1,
@@ -58,7 +63,7 @@ export function previewReactionFile(document: ReactionDocument): ReactionFile {
     reactionVersion: versionOr(document["reactionVersion"], 1),
     previousReactionVersion: typeof previous === "number" ? previous : null,
     title: textOr(document["title"], PREVIEW_PLACEHOLDERS.title),
-    ...(typeof subtitle === "string" && subtitle !== "" ? { subtitle } : {}),
+    ...optionalTexts,
     // The editor offers only the schema's classes.
     reactionClasses: texts(document["reactionClasses"]) as ReactionClass[],
     difficultyTier: difficultyTierOf(document["difficultyTier"]),

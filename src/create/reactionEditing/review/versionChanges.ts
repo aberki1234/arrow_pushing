@@ -61,6 +61,8 @@ const REACTION_FIELDS: readonly (readonly [string, string, EntryKind])[] = [
   ["title", "Name", "text"],
   ["subtitle", "Subtitle", "text"],
   ["conditionsLabel", "Conditions", "text"],
+  ["acidLabel", "Acid", "text"],
+  ["baseLabel", "Base", "text"],
   ["reactionClasses", "Reaction classes", "details"],
   ["difficultyTier", "Difficulty", "details"],
   ["dailyPuzzleEligible", "Daily puzzle", "details"],

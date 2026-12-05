@@ -33,7 +33,7 @@ drafts in `content/drafts/master/periplanone-b/`, with their generator scripts i
   "from C50 to C1".
 - **`misconceptions`**: on the state where the wrong first arrow would be drawn. Each needs an
   `arrowPattern` a learner would really draw (direct SN2 instead of SN2′, 1,2- instead of 1,4-, the
-  methyl moving straight from a cuprate), a tag, a severity, and feedback that says what that arrow
+  methyl moving straight from a cuprate), a tag, a severity (`wrong` or `plausible`), and feedback that says what that arrow
   would make and why the real reaction differs. Must not match the correct answer (linted). A
   pattern with a wildcard matches before any later, more specific pattern: order the specific
   ones first.
@@ -46,6 +46,8 @@ drafts in `content/drafts/master/periplanone-b/`, with their generator scripts i
 - **`references`**: the paper first, with page and the printed words; then any standard reference
   for a mechanism the paper does not explain, flagged in the review sheet for the owner to check
   (a DOI you are not sure of is said to be unsure).
+- **Not-drawn lines** carry printed conditions. A repeat of a step already played is worded as one:
+  "the other CH₂OH, oxidised the same way". Name only compounds the learner has seen.
 - One label per thing: never show an oxidation state, name or abbreviation twice for one atom.
 
 ## States and SMILES
@@ -79,6 +81,20 @@ drafts in `content/drafts/master/periplanone-b/`, with their generator scripts i
   atoms on the same d-block metal. When `drawability.ts` reports a destination "not offered", the
   arrow may be chemically fine but untappable: either redraw the step the standard way or treat it
   as a blocker (an app change, with tests).
+- **Accept the common alternative drawing** as a route with `routePreference: "accepted"` that
+  rejoins the preferred one: a Lewis acid binding the carbonyl first, then the nucleophile adding
+  (owner, 2026-12-05: the BF₃ thioketal); a Wittig through a betaine. Its first step's
+  explanation starts "Also correct:". A prompt must not rule out either route. In every
+  chromium(VI) oxidation, the elimination is preferred with the base the conditions supply (water,
+  pyridine) and accepted with the chromate's own oxygen taking the hydrogen (PCC: that is the
+  preferred route). `scripts/add_route.py` adds such a step from a generator.
+- **Name the acid and base** (`acidLabel`, `baseLabel`; builder meta `acid`, `base`) whenever an
+  outside species protonates or deprotonates: the step screen shows them under the scheme on every
+  step. One acid and one base per file, used for every proton transfer (when several could do it,
+  Et₃NH⁺ and NH₄⁺, NH₃ and Et₃N, pick one; "Cl⁻, then Et₃N" when the base changes with an
+  addition). Add a fresh molecule of each where it acts twice; never let one step's product serve
+  as the next step's acid or base. Leave both out when every proton moves within one species
+  (owner, 2026-12-05).
 - A `stereoQuestion` only where a standard model predicts it (SKILL step 2), with
   `otherArrangements` for each wrong arrangement and a message that teaches the model. Never on a
   double bond in a ring.
@@ -86,7 +102,10 @@ drafts in `content/drafts/master/periplanone-b/`, with their generator scripts i
 ## Drawings
 
 - Ring skeletons follow the paper's scheme (a templates file of coordinates read off the scheme,
-  bond length 1.5, y up). Keep one orientation for the whole route.
+  bond length 1.5, y up). Keep templates, notes and scripts in `generators/`: the checking scripts
+  glob `*.json` in the drafts folder. A template keyed on one ring of a fused system can be
+  ignored without warning (`layout.py` finds rings with FastFindRings, which reports the fused
+  envelope): if a template seems not to apply, key it on the envelope. Keep one orientation for the whole route.
 - Each file's start state looks like the previous file's product (`seed`).
 - Reagents sit to the right of the substrate, stacked in a column when there are several
   (`stack.py`); nothing overlaps (`crowd.py` empty).

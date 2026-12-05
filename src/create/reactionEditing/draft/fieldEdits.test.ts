@@ -51,6 +51,9 @@ describe("reaction fields", () => {
   it("sets a text, removing an optional one when cleared and keeping a required one empty", () => {
     expect(edited(setReactionField(sn2, "title", " New title ")).title).toBe("New title");
     expect("subtitle" in edited(setReactionField(sn2, "subtitle", "  "))).toBe(false);
+    expect(edited(setReactionField(sn2, "acidLabel", " H₃O⁺ ")).acidLabel).toBe("H₃O⁺");
+    expect(edited(setReactionField(sn2, "baseLabel", "H₂O")).baseLabel).toBe("H₂O");
+    expect("baseLabel" in edited(setReactionField(sn2, "baseLabel", " "))).toBe(false);
     expect(edited(setReactionField(sn2, "mechanismSummary", "")).mechanismSummary).toBe("");
   });
 

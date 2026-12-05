@@ -32,6 +32,11 @@ describe("the change list", () => {
     expect(versionChanges(sn2(), next)).toEqual([]);
   });
 
+  it("lists a changed acid or base label with the reaction's fields", () => {
+    const changes = versionChanges(sn2(), { ...sn2(), acidLabel: "H₂O" });
+    expect(changes.map((change) => change.heading)).toEqual(["Acid"]);
+  });
+
   it("gives a changed hint as a word diff, placed on its state's hints", () => {
     const hints = [...(startState().hintTiers as string[])];
     hints[1] = "The nucleophile attacks the δ+ carbon as the C–Br bond breaks.";
