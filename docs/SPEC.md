@@ -264,7 +264,9 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
     Create draws the same way.
   - **Possible new bonds shown:** between molecules, **however far apart they are drawn** (corrected 2026-11-26:
     molecules are laid out apart, and a 2.1-bond-length limit hid every SEAr attack); within one molecule, two
-    bonds apart only when the receiving atom is electron-poor (the 10f rule: a 1,2-shift), never three bonds apart,
+    bonds apart when the receiving atom is electron-poor (the 10f rule: a 1,2-shift) or when the new bond closes a
+    three-membered ring onto an atom that loses a leaving group outside the ring (added 2026-12-05, from the owner
+    finding the t-BuOOH epoxide closure undrawable: also Darzens, Favorskii), never three bonds apart,
     and four or more apart when drawn near (ring closure). The receiving atom must be able to take a bond (now also
     a positively charged atom, the P⁺ of a Wittig). Two fish-hooks meeting in one new bond each see it offered.
     A test checks that every authored arrow of the example reactions can be picked, **in any order** (decided

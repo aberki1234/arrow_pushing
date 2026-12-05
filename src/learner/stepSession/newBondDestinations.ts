@@ -11,10 +11,11 @@
  *     or bonded to a leaving group (O, S, a halogen, or N⁺≡N leaving as N₂). So a methyl carbon
  *     or water's oxygen is never offered.
  *   - Y in another molecule: kept.
- *   - Y two bonds from B: kept only as a 1,2-shift (Y bonded to A, B moving across) onto an
+ *   - Y two bonds from B: kept as a 1,2-shift (Y bonded to A, B moving across) onto an
  *     electron-poor Y (C, N or O short of an octet, or losing a σ bond to an arrow already drawn
  *     in this set), or bonded by a single bond to a leaving group: O, S or a halogen, or an N⁺≡N
- *     that leaves as N₂.
+ *     that leaves as N₂; or as a three-membered ring closing onto a Y bonded by a single bond to a
+ *     leaving group outside the ring (the epoxide of a peroxide enolate, Darzens, Favorskii).
  *   - Y three bonds away (a four-membered ring): left out. Four or more: kept (a ring closure).
  *   - Nothing from a hydrogen a drawn arrow is already bonding to something else (a base taking
  *     it), and no bond a drawn arrow already forms. None of this depends on the order the arrows
@@ -224,11 +225,18 @@ function isOffered(
   if (distance === 2) {
     // A 1,2-shift onto an atom that is electron-poor, or will be as a leaving group goes (drawn
     // before or after the shift: the order the arrows are drawn in does not matter).
+    // Otherwise a three-membered ring closing onto an atom that loses a leaving group outside the
+    // ring (an epoxide from a peroxide enolate, Darzens, Favorskii).
     const isShiftOfFormer = graph.bondToOrder.has(bondKey(other, target));
     const losesLeavingGroup = neighboursOf(graph, target).some(
-      (neighbour) => neighbour !== other && isSingleBondToLeavingGroup(graph, target, neighbour),
+      (neighbour) =>
+        neighbour !== other &&
+        distancesFromFormer.get(neighbour) !== 1 &&
+        isSingleBondToLeavingGroup(graph, target, neighbour),
     );
-    return isShiftOfFormer && (isElectronPoor(graph, target, drawnArrows) || losesLeavingGroup);
+    return isShiftOfFormer
+      ? isElectronPoor(graph, target, drawnArrows) || losesLeavingGroup
+      : losesLeavingGroup;
   }
   return distance >= SMALLEST_RING_CLOSURE_DISTANCE;
 }

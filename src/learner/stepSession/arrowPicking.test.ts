@@ -191,6 +191,29 @@ describe("possible new bonds from a bond source", () => {
   });
 });
 
+describe("a three-membered ring closure from a bond source", () => {
+  const newBonds = (
+    graph: ReturnType<typeof stateGraphFromMappedSmiles>,
+    sourceBond: [number, number],
+  ): string[] => {
+    const source = sourceOf(tapToSourceLocus(graph, bond(...sourceBond), [], "pair"));
+    return newBondDestinations(graph, source, []).map(formatElectronLocus);
+  };
+
+  test("onto an atom losing a leaving group outside the ring (epoxide, Darzens)", () => {
+    // Weitz–Scheffer: the enolate's π C1–C2 bond closes onto O5 as t-BuO⁻ (O6) leaves.
+    const peroxyEnolate = stateGraphFromMappedSmiles(
+      "[O-:3][C:1]([CH3:9])=[CH:2][CH:4]([CH3:10])[O:5][O:6][CH3:7]",
+    );
+    expect(newBonds(peroxyEnolate, [1, 2])).toContain("σ C2-O5");
+    // Not without the leaving group: an ether oxygen two bonds away is not offered.
+    const etherEnolate = stateGraphFromMappedSmiles(
+      "[O-:3][C:1]([CH3:9])=[CH:2][CH:4]([CH3:10])[O:5][CH3:7]",
+    );
+    expect(newBonds(etherEnolate, [1, 2])).not.toContain("σ C2-O5");
+  });
+});
+
 describe("possible new bonds, whatever the order", () => {
   const newBonds = (
     graph: ReturnType<typeof stateGraphFromMappedSmiles>,
