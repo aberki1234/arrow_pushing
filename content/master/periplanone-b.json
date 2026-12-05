@@ -1,0 +1,135 @@
+{
+  "formatVersion": 1,
+  "challengeSlug": "periplanone-b",
+  "title": "Periplanone B (Still, 1979)",
+  "goal": "Build the sex pheromone of the American cockroach from a cyclohexenone: grow a ten-membered ring, then set its epoxides from the outside in.",
+  "steps": [
+    {
+      "reactionSlug": "periplanone-b-aldol-acetylation"
+    },
+    {
+      "reactionSlug": "periplanone-b-stannyl-conjugate-addition"
+    },
+    {
+      "reactionSlug": "periplanone-b-cuprate-sn2-prime",
+      "notDrawnAfter": [
+        "MCPBA (1.5 equiv)"
+      ]
+    },
+    {
+      "reactionSlug": "periplanone-b-vinyllithium-addition"
+    },
+    {
+      "reactionSlug": "periplanone-b-anionic-oxy-cope"
+    },
+    {
+      "reactionSlug": "periplanone-b-rubottom-oxidation",
+      "notDrawnAfter": [
+        "Me₂-t-BuSiCl",
+        "1:1 H₂O–HOAc, 25 °C, 15 min"
+      ]
+    },
+    {
+      "reactionSlug": "periplanone-b-grieco-selenide"
+    },
+    {
+      "reactionSlug": "periplanone-b-selenoxide-elimination"
+    },
+    {
+      "reactionSlug": "periplanone-b-nucleophilic-epoxidation"
+    },
+    {
+      "reactionSlug": "periplanone-b-corey-chaykovsky"
+    },
+    {
+      "reactionSlug": "periplanone-b-tbaf-deprotection"
+    },
+    {
+      "reactionSlug": "periplanone-b-chromium-oxidation"
+    }
+  ],
+  "targetState": {
+    "mappedSmiles": "[C@@:1]12([C@H:2]3[C@@H:3]([CH2:4][C:5](=[CH2:12])/[CH:6]=[CH:7]/[C@H:8]([CH:14]([CH3:15])[CH3:16])[CH2:9][C:10]1=[O:13])[O:41]3)[O:11][CH2:50]2",
+    "mapNumberToCoordinates": {
+      "1": [
+        0.0,
+        0.0
+      ],
+      "2": [
+        -1.31,
+        0.73
+      ],
+      "3": [
+        -2.64,
+        0.0
+      ],
+      "4": [
+        -2.64,
+        -1.55
+      ],
+      "5": [
+        -1.31,
+        -2.29
+      ],
+      "6": [
+        0.0,
+        -1.55
+      ],
+      "7": [
+        1.32,
+        -2.29
+      ],
+      "8": [
+        2.65,
+        -1.55
+      ],
+      "9": [
+        2.65,
+        0.0
+      ],
+      "10": [
+        1.32,
+        0.73
+      ],
+      "11": [
+        -0.43,
+        1.5
+      ],
+      "12": [
+        -1.31,
+        -3.81
+      ],
+      "13": [
+        1.85,
+        1.93
+      ],
+      "14": [
+        3.96,
+        -2.29
+      ],
+      "15": [
+        3.97,
+        -3.79
+      ],
+      "16": [
+        5.25,
+        -1.53
+      ],
+      "41": [
+        -2.21,
+        1.93
+      ],
+      "50": [
+        0.47,
+        1.5
+      ]
+    },
+    "bondToWedgeStyle": {
+      "8-14": "wedge",
+      "3-41": "wedge",
+      "1-50": "dash",
+      "2-41": "wedge"
+    }
+  },
+  "debrief": "In 1979 Clark Still made racemic periplanone B, the sex excitant of the American cockroach, which had been isolated in amounts too small to settle its structure. His synthesis did both jobs: the synthetic racemate matched the natural pheromone by 300-MHz NMR, IR and mass spectra, was as active in the bioassay (threshold about 10⁻⁷ µg), and fixed the relative stereochemistry, later confirmed by an X-ray structure of the alcohol periplanol B.\n\n**The ring.** Ten-membered rings are hard to close directly. Still built a six-membered ring instead and expanded it: a kinetic aldol, a stannyl conjugate addition that protects the enone, and a cuprate SN2′ substitution put an (E)-alkenyl chain next to the ketone; vinyllithium then makes a 1,5-diene, and an anionic oxy-Cope rearrangement (potassium alkoxide, 18-crown-6, 70 °C) opens it into the cyclodecadienone, as a single stereoisomer set by a chair-like transition state.\n\n**The epoxides: macrocyclic stereocontrol.** A medium ring cannot flip freely: one face of each ring alkene or ketone points into the ring, the other out. Still argued that reagents arrive from the outside (peripheral attack), so the conformation of the ring decides the stereochemistry. The t-BuOOH/KH epoxidation gave the desired epoxy ketone 14 as the 4:1 major isomer, and dimethylsulfonium methylide gave a single bisepoxide. Fluoride removed the silyl group and CrO₃·2pyridine oxidised the alcohol to periplanone B (81%).\n\nReference: W. C. Still, *J. Am. Chem. Soc.* **1979**, *101*, 2493–2495 (doi:10.1021/ja00503a048). Scheme redrawn in *Synfacts* **2020**, *16*, 0631."
+}
