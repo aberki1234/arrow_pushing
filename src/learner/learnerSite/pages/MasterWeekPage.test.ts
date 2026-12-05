@@ -101,6 +101,10 @@ test("a finished week shows Share and the debrief", () => {
   expect(screen.getByRole("button", { name: /Share/ })).toBeTruthy();
   expect(screen.getByText("What happened.").tagName).toBe("STRONG");
   expect(screen.getByText(/Weekly streak 1/)).toBeTruthy();
+  // A tile of the strip opens its week (SPEC §1 "Master").
+  expect(screen.getByRole("link", { name: /now/ }).getAttribute("href")).toBe(
+    "#/master/week/2026-11-29",
+  );
 });
 
 test("a later week has not started, and the Archive lists earlier weeks only", () => {

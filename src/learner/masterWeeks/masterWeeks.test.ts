@@ -66,6 +66,8 @@ describe("masterWeekProgress", () => {
     expect(progress.steps.map((step) => step.status)).toEqual(["done", "open"]);
     expect(progress.steps[0]?.run?.startedAt).toBe("2026-12-07T10:00:00Z");
     expect(progress).toMatchObject({ nextStepNumber: 2, points: 5, maximumPoints: 6 });
+    // The Archive shows the best run of each step (SPEC §1 "Master"): the replay's 6 of 6.
+    expect(progress).toMatchObject({ bestPoints: 6, bestMaximumPoints: 6 });
   });
 
   test("every step done finishes the week, in it or later", () => {

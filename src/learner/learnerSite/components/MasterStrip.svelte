@@ -1,8 +1,9 @@
 <script lang="ts">
   // The weekly streak (SPEC §1 "Master", variant D's strip): the last 12 weeks, each with an
   // indicator, this week marked, and the syntheses finished listed beneath; the streak counts
-  // weeks finished in their own week.
+  // weeks finished in their own week. A week with a challenge opens its route map.
   import type { MasterStripWeek } from "../../masterWeeks/masterWeeks.js";
+  import { siteRouteHash } from "../model/siteRoutes.js";
 
   const { strip, streak }: { strip: readonly MasterStripWeek[]; streak: number } = $props();
 
@@ -36,8 +37,22 @@
         class:now={week.isCurrent}
         title={`Week ${String(week.weekNumber)}: ${indicator.name}`}
       >
-        <b>{week.isCurrent && week.status === "notFinished" ? "●" : indicator.glyph}</b>
-        <span>{week.isCurrent ? "now" : `wk ${String(week.weekNumber)}`}</span>
+        {#snippet tileText()}
+          <b>{week.isCurrent && week.status === "notFinished" ? "●" : indicator.glyph}</b>
+          <span>{week.isCurrent ? "now" : `wk ${String(week.weekNumber)}`}</span>
+        {/snippet}
+        {#if week.status === "noChallenge"}
+          {@render tileText()}
+        {:else}
+          <a
+            href={siteRouteHash({
+              routeName: "master",
+              masterPage: { pageName: "week", weekStart: week.weekStart },
+            })}
+          >
+            {@render tileText()}
+          </a>
+        {/if}
       </li>
     {/each}
   </ol>

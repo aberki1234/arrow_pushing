@@ -20,7 +20,7 @@
 
 <p class="small muted mt"><a href={masterHash}>Master</a> ›</p>
 <h1>Archive</h1>
-<p class="muted">Every earlier week stays playable. The score is your first run of each step.</p>
+<p class="muted">Every earlier week stays playable. The score shown is your best.</p>
 {#if cards.length === 0}
   <p class="card mt muted">No earlier weeks yet.</p>
 {:else}
@@ -47,7 +47,7 @@
         <div class="row spread">
           <span class="small muted">
             {started
-              ? `${String(card.progress.points)} / ${String(card.progress.maximumPoints)}`
+              ? `${String(card.progress.bestPoints)} / ${String(card.progress.bestMaximumPoints)}`
               : "Not tried"}
           </span>
           <a

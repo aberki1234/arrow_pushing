@@ -3,7 +3,8 @@
  *
  * Rules
  *   * A step is done by its first finished master run (mode "master", masterStepRef
- *     "<weekStart>/<stepNumber>"); that run is its score. Steps open one after another.
+ *     "<weekStart>/<stepNumber>"); that run is its score. Steps open one after another. A done
+ *     step can be played again; the Archive shows each step's best run.
  *   * A week is finished when every step is done; it counts for the streak when every step's run
  *     started before the next Sunday 00:00 UTC. Finishing an old week later (from the Archive)
  *     marks it finished but does not count.
@@ -40,9 +41,12 @@ export interface MasterWeekProgress {
   readonly finished: boolean;
   /** Finished with every step's run started within the week. */
   readonly finishedInWeek: boolean;
-  /** Points of the done steps and their maximum. */
+  /** Points of the done steps' first runs and their maximum. */
   readonly points: number;
   readonly maximumPoints: number;
+  /** Points of the done steps' best runs and their maximum (the Archive's score). */
+  readonly bestPoints: number;
+  readonly bestMaximumPoints: number;
 }
 
 export type MasterWeekStatus = "finishedInWeek" | "finishedLater" | "notFinished" | "noChallenge";
@@ -61,12 +65,38 @@ export function masterStepRefOf(weekStart: string, stepNumber: number): string {
   return `${weekStart}/${String(stepNumber)}`;
 }
 
+function isRunOfStep(run: RunRecord, masterStepRef: string): boolean {
+  return run.mode === "master" && run.masterStepRef === masterStepRef;
+}
+
+/** Whether `run` beats `other`: more points, or as many and earlier. */
+function scoresHigher(run: RunRecord, other: RunRecord): boolean {
+  const points = totalPoints(run.stepResults);
+  const otherPoints = totalPoints(other.stepResults);
+  return (
+    points > otherPoints ||
+    (points === otherPoints && Date.parse(run.startedAt) < Date.parse(other.startedAt))
+  );
+}
+
+/** The step's run with the most points (the earliest of equals), or null. */
+function bestRunOfStep(runs: readonly RunRecord[], masterStepRef: string): RunRecord | null {
+  return runs
+    .filter((run) => isRunOfStep(run, masterStepRef))
+    .reduce<RunRecord | null>(
+      (best, run) => (best === null || scoresHigher(run, best) ? run : best),
+      null,
+    );
+}
+
 /** The earliest run of each step ref, by start time. */
 function firstRunOfStep(runs: readonly RunRecord[], masterStepRef: string): RunRecord | null {
   let first: RunRecord | null = null;
   for (const run of runs) {
-    const isStepRun = run.mode === "master" && run.masterStepRef === masterStepRef;
-    if (isStepRun && (first === null || Date.parse(run.startedAt) < Date.parse(first.startedAt))) {
+    if (
+      isRunOfStep(run, masterStepRef) &&
+      (first === null || Date.parse(run.startedAt) < Date.parse(first.startedAt))
+    ) {
       first = run;
     }
   }
@@ -88,6 +118,9 @@ export function masterWeekProgress(
     run,
   }));
   const doneRuns = stepRuns.filter((run): run is RunRecord => run !== null);
+  const bestRuns = [...challenge.steps.keys()]
+    .map((position) => bestRunOfStep(runs, masterStepRefOf(weekStart, position + 1)))
+    .filter((run): run is RunRecord => run !== null);
   const weekEnd = Date.parse(`${addWeeks(weekStart, 1)}T00:00:00Z`);
   const finished = firstNotDone === -1;
   return {
@@ -97,6 +130,8 @@ export function masterWeekProgress(
     finishedInWeek: finished && doneRuns.every((run) => Date.parse(run.startedAt) < weekEnd),
     points: doneRuns.reduce((sum, run) => sum + totalPoints(run.stepResults), 0),
     maximumPoints: doneRuns.reduce((sum, run) => sum + maximumPoints(run.stepResults), 0),
+    bestPoints: bestRuns.reduce((sum, run) => sum + totalPoints(run.stepResults), 0),
+    bestMaximumPoints: bestRuns.reduce((sum, run) => sum + maximumPoints(run.stepResults), 0),
   };
 }
 
