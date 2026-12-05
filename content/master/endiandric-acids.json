@@ -1,0 +1,156 @@
+{
+ "formatVersion": 1,
+ "challengeSlug": "endiandric-acids",
+ "title": "Endiandric acid A (Nicolaou, 1982)",
+ "goal": "Build a flat, achiral chain from a propargyl sulfide, then let it fold itself into the four-ring cage of the target, endiandric acid A methyl ester, eight stereocentres at once.",
+ "steps": [
+  {
+   "reactionSlug": "endiandric-acids-propargylic-alkylation"
+  },
+  {
+   "reactionSlug": "endiandric-acids-pcc-oxidation",
+   "notDrawnBefore": [
+    "AcOH–THF–H₂O (3:2:2), 40 °C"
+   ]
+  },
+  {
+   "reactionSlug": "endiandric-acids-hwe-olefination"
+  },
+  {
+   "reactionSlug": "endiandric-acids-sulfide-oxidation"
+  },
+  {
+   "reactionSlug": "endiandric-acids-sulfoxide-elimination",
+   "notDrawnAfter": [
+    "AgNO₃ (1.3 equiv), KCN (6.0 equiv), EtOH–H₂O, 25 °C",
+    "the ester half, a terminal alkyne (5 equiv), Cu(OAc)₂ (2.0 equiv), pyridine–methanol (1:1), 25 °C"
+   ]
+  },
+  {
+   "reactionSlug": "endiandric-acids-8pi-electrocyclisation",
+   "notDrawnBefore": [
+    "m-CPBA (1.1 equiv), CH₂Cl₂, −78 °C",
+    "toluene, 50 °C; E isomer separated",
+    "H₂, Lindlar catalyst, quinoline, CH₂Cl₂, 25 °C"
+   ]
+  },
+  {
+   "reactionSlug": "endiandric-acids-6pi-electrocyclisation"
+  },
+  {
+   "reactionSlug": "endiandric-acids-intramolecular-diels-alder"
+  }
+ ],
+ "targetState": {
+  "mappedSmiles": "[C:1]([CH2:2][C@@H:3]1[C@H:4]2[CH:5]=[CH:6][C@@H:7]3[C@@H:8]4[C@H:9]2[C@H:10]1[CH2:11][C@H:12]4[CH:13]=[CH:14][C@H:15]3[C:16]1=[CH:17][CH:18]=[CH:19][CH:20]=[CH:21]1)(=[O:22])[O:23][CH3:24]",
+  "mapNumberToCoordinates": {
+   "1": [
+    -3.26,
+    -2.17
+   ],
+   "2": [
+    -1.81,
+    -2.56
+   ],
+   "3": [
+    -0.75,
+    -1.5
+   ],
+   "4": [
+    -0.75,
+    0.0
+   ],
+   "5": [
+    -1.5,
+    1.3
+   ],
+   "6": [
+    -0.75,
+    2.6
+   ],
+   "7": [
+    0.75,
+    2.6
+   ],
+   "8": [
+    1.5,
+    1.3
+   ],
+   "9": [
+    0.75,
+    0.0
+   ],
+   "10": [
+    0.75,
+    -1.5
+   ],
+   "11": [
+    2.2,
+    -1.1
+   ],
+   "12": [
+    2.85,
+    0.25
+   ],
+   "13": [
+    4.0,
+    1.0
+   ],
+   "14": [
+    3.8,
+    2.7
+   ],
+   "15": [
+    2.4,
+    3.3
+   ],
+   "16": [
+    2.4,
+    4.8
+   ],
+   "17": [
+    3.7,
+    5.55
+   ],
+   "18": [
+    3.7,
+    7.05
+   ],
+   "19": [
+    2.4,
+    7.8
+   ],
+   "20": [
+    1.1,
+    7.05
+   ],
+   "21": [
+    1.1,
+    5.55
+   ],
+   "22": [
+    -4.32,
+    -3.23
+   ],
+   "23": [
+    -3.65,
+    -0.72
+   ],
+   "24": [
+    -5.1,
+    -0.33
+   ]
+  },
+  "bondToWedgeStyle": {
+   "3-2": "dash",
+   "4-5": "wedge",
+   "7-6": "wedge",
+   "9-10": "wedge",
+   "10-11": "wedge",
+   "12-11": "dash",
+   "15-16": "dash",
+   "8-12": "wedge"
+  }
+ },
+ "debrief": "In 1980 Black and his co-workers in Australia isolated endiandric acid, a C₂₁ acid with a strained four-ring cage and eight stereocentres, from the tree *Endiandra introrsa*. It was racemic, which is unusual for a natural product made by enzymes. Black proposed that no enzyme was needed for the cage: an achiral, open-chain phenyl polyene acid with a central conjugated tetraene could fold up by itself through three thermal pericyclic reactions, an 8π electrocyclisation, a 6π electrocyclisation and an intramolecular Diels–Alder reaction.\n\n**The test.** In 1982 K. C. Nicolaou and his group at the University of Pennsylvania made Black's postulated precursors and watched what they did. The difficult part is the central Z,Z-diene, which would close too early, so it was carried through the synthesis as a diacetylene. Both halves came from the propargyl sulfide 3: lithiation and alkylation, then removal of the TBS group gave alcohol 5, the branch point. A carefully controlled Jones oxidation of 5, esterification with diazomethane and removal of the TMS group with KF gave the ester half, a terminal alkyne that still carries its phenylthio group. Oxidation of 5 to the aldehyde 8 and a Horner–Wadsworth–Emmons olefination with the lithiated cinnamyl phosphonate gave the phenyl-diene half. The phenylthio groups did two jobs: they made the propargylic proton acidic for the alkylation, and after oxidation to sulfoxides they eliminated on gentle warming to give enynes (as 1:1 E/Z mixtures, separated by chromatography). The phenyl-diene half lost its sulfur before the coupling; the ester half kept it until after. An Eglinton coupling joined the halves, and a second sulfoxide oxidation and elimination gave the diyne 1.\n\n**The cascade.** Lindlar hydrogenation of 1 at room temperature turns the diyne into the (E,Z,Z,E)-tetraene, and it never survives long enough to be seen: it closes conrotatory (8π) to a trans-disubstituted cyclooctatriene, which closes again disrotatory (6π) to the cis-fused bicyclo[4.2.0]octadienes. At 25 °C Nicolaou isolated endiandric acids D (12%) and E (10%) methyl esters, the two faces of that second closure. Brief heating at 100 °C in toluene took the mixture on: E's phenyl-diene chain lies over its cyclohexadiene and adds across it in an intramolecular Diels–Alder reaction, giving endiandric acid A methyl ester (ca. 30% from 1): four new rings and eight stereocentres from an achiral chain in one operation. The same treatment of the longer precursor 2 gave endiandric acids B and C methyl esters (28%, 4.5:1), and at 25 °C F and G; in C the cyclohexadiene is the diene of the final Diels–Alder.\n\n**D is not a dead end.** Followed by ¹H NMR at 70 °C, E went on to A (half-life ca. 1.3 h), and D isomerised to E, by reopening to the cyclooctatriene, flipping its conformation and closing on the other face, and then on to A (half-life ca. 3.8 h). That is why no D survives the heated run, and it showed that the whole family could form in nature without enzymes, as Black had proposed (Nicolaou adds that enzymes cannot be rigorously excluded). Nicolaou made the methyl esters rather than the acids for stability, chromatography and NMR.\n\n**Not drawn on this map.** The removal of the TBS group (routine protecting-group chemistry), the silver-mediated removal of the TMS group and the Lindlar hydrogenation (metal chemistry the app cannot draw), the Eglinton coupling (a copper-mediated oxidative coupling with no agreed curved-arrow mechanism), the repeated sulfoxide oxidation and elimination, and the ester half's preparation from alcohol 5 (Jones oxidation, acetone, −10 °C; diazomethane, ether, 0 °C; KF (1.1 equiv), 18-crown-6 (0.05 equiv), DMF, 25 °C), which branches off the single line of this map.\n\nReferences: K. C. Nicolaou, R. E. Zipkin and N. A. Petasis, *J. Am. Chem. Soc.* **1982**, *104*, 5558–5560 (doi:10.1021/ja00384a079; precursors); K. C. Nicolaou, N. A. Petasis and R. E. Zipkin, *J. Am. Chem. Soc.* **1982**, *104*, 5560–5562 (doi:10.1021/ja00384a080; cascade and thermal studies); W. M. Bandaranayake, J. E. Banfield and D. St. C. Black, *J. Chem. Soc., Chem. Commun.* **1980**, 902–903 (doi:10.1039/C39800000902; the proposal)."
+}
