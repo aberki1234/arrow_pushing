@@ -40,7 +40,7 @@ Do not change agreed decisions without asking; update `docs/SPEC.md` and `docs/s
   its lint cases are `lint_cases/track_edits.json`), `mistake_families/` (an example mistake-families file placing
   the example reactions' tags), `starter_decks/` (an example starter-decks file for `make catalogue`), `start_here/` (an example Start here
   file for `make catalogue`), `master/` and `master_queue/` (example Master challenges and queue for `make
-  catalogue` and `make lint-master`),
+  catalogue` and `make lint-master`; never deployed, a test guards the deploy workflow),
   `performance_reactions/` (the slowest published reactions,
   copied as published: the responsiveness budgets in `learner/stepSession/largeReactionResponsiveness.test.ts`,
   issue #1; not linted as examples).
@@ -72,7 +72,7 @@ Do not change agreed decisions without asking; update `docs/SPEC.md` and `docs/s
     lint|seed-coordinates|lint-tracks|lint-mistake-families|lint-master`),
     `catalogueBuilding/`
     (the static catalogue, daily calendar and Master weeks: `npx tsx src/tooling/catalogueBuilding/shell/runFromShell.ts build`;
-    `make catalogue`), `draftSync/` (item 10c: pushing lint-clean reaction files to Create as drafts with an access
+    `make catalogue` on the examples; `make catalogue-content` on the real content, a local preview), `draftSync/` (item 10c: pushing lint-clean reaction files to Create as drafts with an access
     token and pulling them back: `npx tsx src/tooling/draftSync/runFromShell.ts check|push-draft|pull-draft`,
     settings `ARROWPUSH_ACCESS_TOKEN`, `ARROWPUSH_SERVER_URL`; hashes in `.draft-sync.json`, not in git),
     `buildTools/` (`make ketcher`: the pinned Ketcher release, Create's structure editor, into

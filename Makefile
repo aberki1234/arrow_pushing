@@ -67,15 +67,29 @@ lint-master:
 	$(if $(wildcard content/masterQueue.json),$(REACTION_LINTING) lint-master content/master \
 		--queue content/masterQueue.json --published-folder content/published)
 
+# Empty build/site/ but keep the folder, so a running `make dev` keeps serving it.
+EMPTY_SITE = mkdir -p build/site && find build/site -mindepth 1 -delete
+
 # Build the learner site's catalogue from the example reactions, track and Master files into build/site/, a fresh calendar
 # each time; the real build passes --previous-catalogue instead.
 .PHONY: catalogue
 catalogue:
-	rm -rf build/site
+	$(EMPTY_SITE)
 	$(CATALOGUE_BUILDING) build fixtures/reactions/*.json --out build/site --start-new-calendar \
 		--tracks-folder fixtures/tracks --mistake-families fixtures/mistake_families/mistakeFamilies.json \
 		--starter-decks fixtures/starter_decks/starterDecks.json --start-here fixtures/start_here/startHere.json \
 		--master-folder fixtures/master --master-queue fixtures/master_queue/masterQueue.json
+
+# The same catalogue from the real content, as the deploy builds it (content/published, the tracks, the Master files
+# in content/master/ and content/masterQueue.json), into build/site/ for `make dev`: to preview challenges and tracks
+# before they are merged. Local only, with a fresh calendar; nothing is deployed.
+.PHONY: catalogue-content
+catalogue-content:
+	$(EMPTY_SITE)
+	$(CATALOGUE_BUILDING) build content/published/*/*.json --out build/site --start-new-calendar \
+		--tracks-folder content/tracks --mistake-families content/mistakeFamilies.json \
+		--starter-decks content/starterDecks.json --start-here content/startHere.json \
+		--master-folder content/master --master-queue content/masterQueue.json
 
 # The learner site (src/learner/learnerSite, Vite): the app built into build/app/, then merged with a
 # fresh catalogue in build/site/ (open it with a static server, e.g. npx vite preview).
@@ -84,7 +98,8 @@ site: catalogue
 	npx vite build
 	cp -r build/app/. build/site/
 
-# The development server, reading the catalogue from build/site/ (run make catalogue first).
+# The development server, reading the catalogue from build/site/ (run make catalogue or make catalogue-content
+# first).
 .PHONY: dev
 dev:
 	npx vite
