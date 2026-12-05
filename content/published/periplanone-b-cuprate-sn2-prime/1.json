@@ -1,0 +1,562 @@
+{
+  "steps": [
+    {
+      "stepKey": "oxidative-addition",
+      "stepKind": "polar",
+      "toStateId": "allyl-copper",
+      "fromStateId": "ether-and-cuprate",
+      "canonicalArrows": [
+        "lp Cu80 -> σ Cu80-C14",
+        "π C8-C14 -> π C7-C8",
+        "σ C7-O17 -> lp O17"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Copper's d electrons attack C14, the far end of the alkene, from the face anti to the acetate; the C8=C14 π bond moves to C7=C8 and acetate leaves. This is an oxidative addition: copper gains a bond to carbon and goes from Cu(I), d10, to Cu(III), d8."
+    },
+    {
+      "stepKey": "reductive-elimination",
+      "stepKind": "polar",
+      "toStateId": "isopropyl-alkene",
+      "fromStateId": "allyl-copper",
+      "canonicalArrows": [
+        "σ Cu80-C16 -> σ C16-C14",
+        "σ Cu80-C14 -> lp Cu80"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Reductive elimination joins the methyl to C14 and gives copper back its electron pair: Cu(III), d8, returns to Cu(I), d10, as methylcopper. The new methyl and C15 make the isopropyl group, and the new C7=C8 bond is E, as in periplanone B."
+    }
+  ],
+  "title": "Cuprate SN2′ on the allylic acetate",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Still's periplanone B: lithium dimethylcuprate builds the isopropyl group and the E alkene",
+  "references": [
+    "W. C. Still, J. Am. Chem. Soc., 1979, 101, 2493 (doi:10.1021/ja00503a048), p 2494: coupling of the allylic acetate 4 with lithium dimethylcuprate (Et₂O, 30 min, 0 °C) followed by an oxidative workup (1.5 equiv of MCPBA)",
+    "E. J. Corey and J. A. Katzenellenbogen, J. Am. Chem. Soc., 1969, 91, 1851 (doi:10.1021/ja01035a045), and later work: cuprate SN2′ on allylic esters, through a σ-allyl copper(III) that reductively eliminates"
+  ],
+  "reactionSlug": "periplanone-b-cuprate-sn2-prime",
+  "startStateId": "ether-and-cuprate",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "allyl-copper": {
+      "hintTiers": [
+        "Copper(III) with three carbon groups is unstable. Which two groups join?",
+        "A methyl and C14 bond to each other, and copper takes back the electrons of its bond to C14. Two arrows.",
+        "Arrow 1: from the Cu80–C16 bond to C14 (forming C16–C14). Arrow 2: from the Cu80–C14 bond onto Cu80."
+      ],
+      "mappedSmiles": "[C:1]1(=[CH:2][CH:3]([CH2:4][C@H:5]([C@@H:6]1/[CH:7]=[CH:8]/[CH:14]([CH3:15])[Cu:80]([CH3:16])[CH3:81])[CH2:12][O:34][CH:35]([CH3:36])[O:37][CH2:38][CH3:39])[Sn:60]([CH3:61])([CH3:62])[CH3:63])[O:11][Si:70]([CH3:71])([CH3:72])[CH3:73].[O-:17][C:50]([CH3:51])=[O:52].[Li+:82]",
+      "learnerPrompt": "Draw how the copper(III) intermediate gives the product.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "6-7": "wedge",
+        "5-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.34,
+          0.76
+        ],
+        "3": [
+          -2.65,
+          0.03
+        ],
+        "4": [
+          -2.65,
+          -1.58
+        ],
+        "5": [
+          -1.34,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.58
+        ],
+        "7": [
+          1.34,
+          -2.29
+        ],
+        "8": [
+          2.68,
+          -1.58
+        ],
+        "11": [
+          1.34,
+          0.71
+        ],
+        "12": [
+          -1.34,
+          -3.87
+        ],
+        "14": [
+          4.03,
+          -2.29
+        ],
+        "15": [
+          5.3,
+          -1.49
+        ],
+        "16": [
+          5.42,
+          -4.49
+        ],
+        "17": [
+          7.82,
+          0.75
+        ],
+        "34": [
+          -2.64,
+          -4.62
+        ],
+        "35": [
+          -2.64,
+          -6.12
+        ],
+        "36": [
+          -3.94,
+          -6.87
+        ],
+        "37": [
+          -1.34,
+          -6.87
+        ],
+        "38": [
+          -1.34,
+          -8.37
+        ],
+        "39": [
+          -0.04,
+          -9.12
+        ],
+        "50": [
+          9.12,
+          0
+        ],
+        "51": [
+          9.12,
+          -1.5
+        ],
+        "52": [
+          10.42,
+          0.75
+        ],
+        "60": [
+          -3.94,
+          0.8
+        ],
+        "61": [
+          -5.22,
+          1.57
+        ],
+        "62": [
+          -3.17,
+          2.09
+        ],
+        "63": [
+          -4.71,
+          -0.49
+        ],
+        "70": [
+          2.61,
+          -0.09
+        ],
+        "71": [
+          2.35,
+          1.39
+        ],
+        "72": [
+          3.76,
+          0.87
+        ],
+        "73": [
+          4.02,
+          -0.6
+        ],
+        "80": [
+          4.09,
+          -3.79
+        ],
+        "81": [
+          3.05,
+          -4.87
+        ],
+        "82": [
+          12.7,
+          0
+        ]
+      }
+    },
+    "isopropyl-alkene": {
+      "mappedSmiles": "[C:1]1(=[CH:2][CH:3]([CH2:4][C@H:5]([C@@H:6]1/[CH:7]=[CH:8]/[CH:14]([CH3:15])[CH3:16])[CH2:12][O:34][CH:35]([CH3:36])[O:37][CH2:38][CH3:39])[Sn:60]([CH3:61])([CH3:62])[CH3:63])[O:11][Si:70]([CH3:71])([CH3:72])[CH3:73].[O-:17][C:50]([CH3:51])=[O:52].[Cu:80][CH3:81].[Li+:82]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "6-7": "wedge",
+        "5-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.34,
+          0.76
+        ],
+        "3": [
+          -2.65,
+          0.03
+        ],
+        "4": [
+          -2.65,
+          -1.58
+        ],
+        "5": [
+          -1.34,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.58
+        ],
+        "7": [
+          1.34,
+          -2.29
+        ],
+        "8": [
+          2.68,
+          -1.58
+        ],
+        "11": [
+          1.34,
+          0.71
+        ],
+        "12": [
+          -1.34,
+          -3.87
+        ],
+        "14": [
+          4.03,
+          -2.29
+        ],
+        "15": [
+          5.3,
+          -1.49
+        ],
+        "16": [
+          4.45,
+          -3.73
+        ],
+        "17": [
+          7.7,
+          0.75
+        ],
+        "34": [
+          -2.64,
+          -4.62
+        ],
+        "35": [
+          -2.64,
+          -6.12
+        ],
+        "36": [
+          -3.94,
+          -6.87
+        ],
+        "37": [
+          -1.34,
+          -6.87
+        ],
+        "38": [
+          -1.34,
+          -8.37
+        ],
+        "39": [
+          -0.04,
+          -9.12
+        ],
+        "50": [
+          9,
+          0
+        ],
+        "51": [
+          9,
+          -1.5
+        ],
+        "52": [
+          10.3,
+          0.75
+        ],
+        "60": [
+          -3.94,
+          0.8
+        ],
+        "61": [
+          -5.22,
+          1.57
+        ],
+        "62": [
+          -3.17,
+          2.09
+        ],
+        "63": [
+          -4.71,
+          -0.49
+        ],
+        "70": [
+          2.61,
+          -0.09
+        ],
+        "71": [
+          2.35,
+          1.39
+        ],
+        "72": [
+          3.76,
+          0.87
+        ],
+        "73": [
+          4.02,
+          -0.6
+        ],
+        "80": [
+          12.7,
+          0.38
+        ],
+        "81": [
+          14,
+          -0.38
+        ],
+        "82": [
+          16.4,
+          0
+        ]
+      }
+    },
+    "ether-and-cuprate": {
+      "caption": "β-Stannyl silyl enol ether 4 with lithium dimethylcuprate (Et₂O, 0 °C)",
+      "hintTiers": [
+        "The enone is masked, so the electrophile left is the allylic acetate. Which atom of the cuprate attacks it? Not a methyl group: the copper atom, through its d electrons.",
+        "Copper's d electrons (the d¹⁰ chip) attack C14, the far end of the alkene, as the π bond moves to C7=C8 and acetate leaves (SN2′). Three arrows.",
+        "Arrow 1: from the d¹⁰ chip on Cu80 to C14. Arrow 2: from the C8=C14 π bond to the C7–C8 bond. Arrow 3: from the C7–O17 bond onto O17."
+      ],
+      "mappedSmiles": "[C:1]1(=[CH:2][CH:3]([CH2:4][C@H:5]([C@@H:6]1[CH:7](/[CH:8]=[CH:14]/[CH3:15])[O:17][C:50]([CH3:51])=[O:52])[CH2:12][O:34][CH:35]([CH3:36])[O:37][CH2:38][CH3:39])[Sn:60]([CH3:61])([CH3:62])[CH3:63])[O:11][Si:70]([CH3:71])([CH3:72])[CH3:73].[CH3:16][Cu-:80][CH3:81].[Li+:82]",
+      "learnerPrompt": "Lithium dimethylcuprate is added at 0 °C. Copper itself attacks: tap its d¹⁰ chip (its d electrons) to start an arrow. Draw the first step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp Cu80 -> σ Cu80-C7",
+          "feedbackMessage": "Attack at C7, the carbon carrying the acetate (SN2), would put the methyl on C7 and leave the alkene at C8=C14. Cuprates attack allylic esters at the far end of the alkene (SN2′), here C14, which builds the isopropyl group periplanone B needs.",
+          "misconceptionId": "cuprate-direct-sn2",
+          "misconceptionTag": "cuprate-sn2-not-sn2-prime"
+        },
+        {
+          "severity": "plausible",
+          "arrowPattern": "σ Cu80-C16 -> σ C16-C14",
+          "feedbackMessage": "Right carbon, but a cuprate does not hand over a methyl like a carbanion. Copper attacks first with its d electrons (tap the d¹⁰ chip beside Cu), bonding to C14 as Cu(III); the methyl moves to C14 in the next step, a reductive elimination.",
+          "misconceptionId": "methyl-transferred-directly",
+          "misconceptionTag": "cuprate-methyl-as-carbanion"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "6-7": "wedge",
+        "5-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.34,
+          0.76
+        ],
+        "3": [
+          -2.65,
+          0.03
+        ],
+        "4": [
+          -2.65,
+          -1.58
+        ],
+        "5": [
+          -1.34,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.58
+        ],
+        "7": [
+          1.34,
+          -2.29
+        ],
+        "8": [
+          2.68,
+          -1.58
+        ],
+        "11": [
+          1.34,
+          0.71
+        ],
+        "12": [
+          -1.34,
+          -3.87
+        ],
+        "14": [
+          4.03,
+          -2.29
+        ],
+        "15": [
+          5.3,
+          -1.49
+        ],
+        "16": [
+          7.7,
+          -0.25
+        ],
+        "17": [
+          1.34,
+          -3.81
+        ],
+        "34": [
+          -2.64,
+          -4.62
+        ],
+        "35": [
+          -2.64,
+          -6.12
+        ],
+        "36": [
+          -3.94,
+          -6.87
+        ],
+        "37": [
+          -1.34,
+          -6.87
+        ],
+        "38": [
+          -1.34,
+          -8.37
+        ],
+        "39": [
+          -0.04,
+          -9.12
+        ],
+        "50": [
+          2.64,
+          -4.56
+        ],
+        "51": [
+          2.64,
+          -6.06
+        ],
+        "52": [
+          3.94,
+          -3.81
+        ],
+        "60": [
+          -3.94,
+          0.8
+        ],
+        "61": [
+          -5.22,
+          1.57
+        ],
+        "62": [
+          -3.17,
+          2.09
+        ],
+        "63": [
+          -4.71,
+          -0.49
+        ],
+        "70": [
+          2.61,
+          -0.09
+        ],
+        "71": [
+          2.35,
+          1.39
+        ],
+        "72": [
+          3.76,
+          0.87
+        ],
+        "73": [
+          4.02,
+          -0.6
+        ],
+        "80": [
+          9,
+          0.5
+        ],
+        "81": [
+          10.3,
+          -0.25
+        ],
+        "82": [
+          12.7,
+          0
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "Me₂CuLi, Et₂O, 30 min, 0 °C",
+  "reactionClasses": [
+    "substitution"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Lithium dimethylcuprate attacks the allylic acetate at the far end of the alkene (SN2′). Copper's d electrons form a Cu–C bond to C14, anti to the leaving acetate, as the C8=C14 π bond moves to C7=C8: a σ-allyl copper(III), d8. Reductive elimination then joins one methyl to C14 and returns copper to copper(I), d10. The new methyl and C15 make the isopropyl group, and the new C7=C8 bond is E. The enone, masked as the β-stannyl silyl enol ether, does not react; the MCPBA workup that follows unmasks it.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "EE",
+      "mapNumbers": [
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "attachmentMapNumber": 35
+    },
+    {
+      "groupLabel": "Ac",
+      "mapNumbers": [
+        50,
+        51,
+        52
+      ],
+      "attachmentMapNumber": 50
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    82
+  ],
+  "atomRoleToMapNumbers": {
+    "copper": [
+      80
+    ],
+    "gammaCarbon": [
+      14
+    ],
+    "leavingGroup": [
+      17
+    ],
+    "allylicCarbon": [
+      7
+    ]
+  },
+  "previousReactionVersion": null
+}

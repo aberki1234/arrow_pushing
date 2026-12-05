@@ -1,0 +1,930 @@
+{
+  "steps": [
+    {
+      "stepKey": "enolate-formation",
+      "stepKind": "polar",
+      "toStateId": "enolate",
+      "fromStateId": "enone-and-lda",
+      "canonicalArrows": [
+        "lp N41 -> σ N41-H40",
+        "σ C6-H40 -> π C1-C6",
+        "π C1-O11 -> lp O11"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "LDA, a strong hindered base, takes a proton from C6, the α′ carbon on the far side of the carbonyl from the alkene: the kinetic, cross-conjugated lithium enolate."
+    },
+    {
+      "caption": "The diisopropylamine is set aside; crotonaldehyde is added at −78 °C.",
+      "stepKey": "crotonaldehyde-added",
+      "stepKind": "change",
+      "toStateId": "enolate-and-crotonaldehyde",
+      "fromStateId": "enolate",
+      "addedSpecies": "[CH:7](=[O:17])/[CH:8]=[CH:14]/[CH3:15]",
+      "routePreference": "preferred",
+      "removedFragmentMapNumbers": [
+        41
+      ]
+    },
+    {
+      "stepKey": "aldol-addition",
+      "stepKind": "polar",
+      "toStateId": "aldolate",
+      "fromStateId": "enolate-and-crotonaldehyde",
+      "stereoQuestion": {
+        "acceptEnantiomer": false,
+        "otherArrangements": [
+          {
+            "severity": "wrong",
+            "mappedSmiles": "[C:1]1([CH:2]=[CH:3][CH2:4][C@H:5]([C@H:6]1[CH:7](/[CH:8]=[CH:14]/[CH3:15])[O-:17])[CH2:12][O:34][CH:35]([CH3:36])[O:37][CH2:38][CH3:39])=[O:11].[Li+:48]",
+            "feedbackMessage": "This puts the new bond cis to the CH₂OEE group on the neighbouring carbon. The aldehyde approaches the enolate from the face away from that group."
+          }
+        ]
+      },
+      "canonicalArrows": [
+        "lp O11 -> π O11-C1",
+        "π C1-C6 -> σ C6-C7",
+        "π C7-O17 -> lp O17"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The enolate adds to the aldehyde. The CH₂OEE group on C5 covers one face of the enolate, so the new C6–C7 bond forms on the other face: trans to CH₂OEE. (Still's coupling constants confirm the trans pair in 5: J = 10 Hz between the diaxial H-5 and H-6.) The new carbinol centre at C7 is left undefined: it disappears in the cuprate step."
+    },
+    {
+      "caption": "Acetic anhydride is added at −78 °C.",
+      "stepKey": "anhydride-added",
+      "stepKind": "change",
+      "toStateId": "aldolate-and-anhydride",
+      "fromStateId": "aldolate",
+      "addedSpecies": "[CH3:51][C:50](=[O:52])[O:53][C:54](=[O:55])[CH3:56]",
+      "routePreference": "preferred"
+    },
+    {
+      "stepKey": "acyl-addition",
+      "stepKind": "polar",
+      "toStateId": "tetrahedral-intermediate",
+      "fromStateId": "aldolate-and-anhydride",
+      "canonicalArrows": [
+        "lp O17 -> σ O17-C50",
+        "π C50-O52 -> lp O52"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Addition to the anhydride carbonyl gives a tetrahedral intermediate."
+    },
+    {
+      "stepKey": "acetate-leaves",
+      "stepKind": "polar",
+      "toStateId": "allylic-acetate",
+      "fromStateId": "tetrahedral-intermediate",
+      "canonicalArrows": [
+        "lp O52 -> π O52-C50",
+        "σ C50-O53 -> lp O53"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Acetate leaves and the allylic acetate 3 is formed. It was not isolated: trimethylstannyllithium went into the same flask next."
+    }
+  ],
+  "title": "Kinetic aldol and acetylation on the cyclohexenone",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Still's periplanone B: the cross-conjugated enolate meets crotonaldehyde, trans to the CH₂OEE group",
+  "references": [
+    "W. C. Still, J. Am. Chem. Soc., 1979, 101, 2493 (doi:10.1021/ja00503a048): kinetic aldolization (a, LDA/THF, 0 °C; b, CH₃CH=CHCHO, −78 °C) and in situ acetylation (Ac₂O, −78 °C); 3 not isolated",
+    "G. Stork, G. A. Kraus and G. A. Garcia, J. Org. Chem., 1974, 39, 3459 (doi:10.1021/jo00937a050)"
+  ],
+  "reactionSlug": "periplanone-b-aldol-acetylation",
+  "startStateId": "enone-and-lda",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "enolate": {
+      "mappedSmiles": "[C:1]1([CH:2]=[CH:3][CH2:4][C@H:5]([CH:6]=1)[CH2:12][O:34][CH:35]([CH3:36])[O:37][CH2:38][CH3:39])[O-:11].[H:40][N:41]([CH:42]([CH3:43])[CH3:44])[CH:45]([CH3:46])[CH3:47].[Li+:48]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.34,
+          0.76
+        ],
+        "3": [
+          -2.65,
+          0.03
+        ],
+        "4": [
+          -2.65,
+          -1.58
+        ],
+        "5": [
+          -1.34,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.58
+        ],
+        "11": [
+          1.34,
+          0.71
+        ],
+        "12": [
+          -1.34,
+          -3.87
+        ],
+        "34": [
+          -2.64,
+          -4.62
+        ],
+        "35": [
+          -2.64,
+          -6.12
+        ],
+        "36": [
+          -3.94,
+          -6.87
+        ],
+        "37": [
+          -1.34,
+          -6.87
+        ],
+        "38": [
+          -1.34,
+          -8.37
+        ],
+        "39": [
+          -0.04,
+          -9.12
+        ],
+        "40": [
+          7.64,
+          1.03
+        ],
+        "41": [
+          6.34,
+          0.28
+        ],
+        "42": [
+          6.34,
+          -1.22
+        ],
+        "43": [
+          5.04,
+          -1.97
+        ],
+        "44": [
+          7.64,
+          -1.97
+        ],
+        "45": [
+          5.04,
+          1.03
+        ],
+        "46": [
+          5.04,
+          2.53
+        ],
+        "47": [
+          3.74,
+          0.28
+        ],
+        "48": [
+          10.04,
+          0
+        ]
+      }
+    },
+    "aldolate": {
+      "mappedSmiles": "[C:1]1([CH:2]=[CH:3][CH2:4][C@H:5]([C@@H:6]1[CH:7](/[CH:8]=[CH:14]/[CH3:15])[O-:17])[CH2:12][O:34][CH:35]([CH3:36])[O:37][CH2:38][CH3:39])=[O:11].[Li+:48]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "6-7": "wedge",
+        "5-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.34,
+          0.76
+        ],
+        "3": [
+          -2.65,
+          0.03
+        ],
+        "4": [
+          -2.65,
+          -1.58
+        ],
+        "5": [
+          -1.34,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.58
+        ],
+        "7": [
+          1.34,
+          -2.29
+        ],
+        "8": [
+          2.68,
+          -1.58
+        ],
+        "11": [
+          1.34,
+          0.71
+        ],
+        "12": [
+          -1.34,
+          -3.87
+        ],
+        "14": [
+          4.03,
+          -2.29
+        ],
+        "15": [
+          5.3,
+          -1.49
+        ],
+        "17": [
+          1.34,
+          -3.81
+        ],
+        "34": [
+          -2.64,
+          -4.62
+        ],
+        "35": [
+          -2.64,
+          -6.12
+        ],
+        "36": [
+          -3.94,
+          -6.87
+        ],
+        "37": [
+          -1.34,
+          -6.87
+        ],
+        "38": [
+          -1.34,
+          -8.37
+        ],
+        "39": [
+          -0.04,
+          -9.12
+        ],
+        "48": [
+          10.04,
+          0
+        ]
+      }
+    },
+    "enone-and-lda": {
+      "caption": "Enone 2 (the EE ether) with LDA (THF, 0 °C)",
+      "hintTiers": [
+        "LDA is a strong, hindered base, not a nucleophile. Which C–H is acidic?",
+        "LDA removes a proton α to the carbonyl, on the side away from the C=C (C6), forming the enolate. Three arrows.",
+        "Arrow 1: from the lone pair on N41 to H40. Arrow 2: from the C6–H40 bond to the C1–C6 bond. Arrow 3: from the C1=O11 π bond onto O11."
+      ],
+      "mappedSmiles": "[C:1]1(=[O:11])[CH:2]=[CH:3][CH2:4][C@@H:5]([CH2:12][O:34][CH:35]([CH3:36])[O:37][CH2:38][CH3:39])[CH:6]1[H:40].[N-:41]([CH:42]([CH3:43])[CH3:44])[CH:45]([CH3:46])[CH3:47].[Li+:48]",
+      "learnerPrompt": "LDA is added to enone 2 at 0 °C. Draw the first step. (EE is a 1-ethoxyethyl group, CH₃CH(OEt)–: O–EE is an acetal that protects the primary alcohol and is removed later with aqueous acid.)",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.34,
+          0.76
+        ],
+        "3": [
+          -2.65,
+          0.03
+        ],
+        "4": [
+          -2.65,
+          -1.58
+        ],
+        "5": [
+          -1.34,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.58
+        ],
+        "11": [
+          1.34,
+          0.71
+        ],
+        "12": [
+          -1.34,
+          -3.87
+        ],
+        "34": [
+          -2.64,
+          -4.62
+        ],
+        "35": [
+          -2.64,
+          -6.12
+        ],
+        "36": [
+          -3.94,
+          -6.87
+        ],
+        "37": [
+          -1.34,
+          -6.87
+        ],
+        "38": [
+          -1.34,
+          -8.37
+        ],
+        "39": [
+          -0.04,
+          -9.12
+        ],
+        "40": [
+          1.28,
+          -2.39
+        ],
+        "41": [
+          5.04,
+          0.43
+        ],
+        "42": [
+          5.04,
+          -1.07
+        ],
+        "43": [
+          3.74,
+          -1.82
+        ],
+        "44": [
+          6.34,
+          -1.82
+        ],
+        "45": [
+          6.34,
+          1.18
+        ],
+        "46": [
+          6.34,
+          2.68
+        ],
+        "47": [
+          7.64,
+          0.43
+        ],
+        "48": [
+          10.04,
+          0
+        ]
+      }
+    },
+    "allylic-acetate": {
+      "mappedSmiles": "[C:1]1([CH:2]=[CH:3][CH2:4][C@H:5]([C@@H:6]1[CH:7](/[CH:8]=[CH:14]/[CH3:15])[O:17][C:50]([CH3:51])=[O:52])[CH2:12][O:34][CH:35]([CH3:36])[O:37][CH2:38][CH3:39])=[O:11].[Li+:48].[O-:53][C:54](=[O:55])[CH3:56]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "6-7": "wedge",
+        "5-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.34,
+          0.76
+        ],
+        "3": [
+          -2.65,
+          0.03
+        ],
+        "4": [
+          -2.65,
+          -1.58
+        ],
+        "5": [
+          -1.34,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.58
+        ],
+        "7": [
+          1.34,
+          -2.29
+        ],
+        "8": [
+          2.68,
+          -1.58
+        ],
+        "11": [
+          1.34,
+          0.71
+        ],
+        "12": [
+          -1.34,
+          -3.87
+        ],
+        "14": [
+          4.03,
+          -2.29
+        ],
+        "15": [
+          5.3,
+          -1.49
+        ],
+        "17": [
+          1.34,
+          -3.81
+        ],
+        "34": [
+          -2.64,
+          -4.62
+        ],
+        "35": [
+          -2.64,
+          -6.12
+        ],
+        "36": [
+          -3.94,
+          -6.87
+        ],
+        "37": [
+          -1.34,
+          -6.87
+        ],
+        "38": [
+          -1.34,
+          -8.37
+        ],
+        "39": [
+          -0.04,
+          -9.12
+        ],
+        "48": [
+          10.04,
+          0
+        ],
+        "50": [
+          2.64,
+          -4.56
+        ],
+        "51": [
+          2.64,
+          -6.06
+        ],
+        "52": [
+          3.94,
+          -3.81
+        ],
+        "53": [
+          13.74,
+          0.43
+        ],
+        "54": [
+          15.04,
+          1.18
+        ],
+        "55": [
+          16.34,
+          0.43
+        ],
+        "56": [
+          15.04,
+          2.68
+        ]
+      }
+    },
+    "aldolate-and-anhydride": {
+      "hintTiers": [
+        "The lithium alkoxide is the nucleophile.",
+        "The alkoxide oxygen adds to a carbonyl carbon of the anhydride. Two arrows.",
+        "Arrow 1: from a lone pair on O17 to C50. Arrow 2: from the C50=O52 π bond onto O52."
+      ],
+      "mappedSmiles": "[C:1]1([CH:2]=[CH:3][CH2:4][C@H:5]([C@@H:6]1[CH:7](/[CH:8]=[CH:14]/[CH3:15])[O-:17])[CH2:12][O:34][CH:35]([CH3:36])[O:37][CH2:38][CH3:39])=[O:11].[Li+:48].[C:50]([CH3:51])(=[O:52])[O:53][C:54](=[O:55])[CH3:56]",
+      "learnerPrompt": "Acetic anhydride is added. Draw the first step of the acetylation.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "6-7": "wedge",
+        "5-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.34,
+          0.76
+        ],
+        "3": [
+          -2.65,
+          0.03
+        ],
+        "4": [
+          -2.65,
+          -1.58
+        ],
+        "5": [
+          -1.34,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.58
+        ],
+        "7": [
+          1.34,
+          -2.29
+        ],
+        "8": [
+          2.68,
+          -1.58
+        ],
+        "11": [
+          1.34,
+          0.71
+        ],
+        "12": [
+          -1.34,
+          -3.87
+        ],
+        "14": [
+          4.03,
+          -2.29
+        ],
+        "15": [
+          5.3,
+          -1.49
+        ],
+        "17": [
+          1.34,
+          -3.81
+        ],
+        "34": [
+          -2.64,
+          -4.62
+        ],
+        "35": [
+          -2.64,
+          -6.12
+        ],
+        "36": [
+          -3.94,
+          -6.87
+        ],
+        "37": [
+          -1.34,
+          -6.87
+        ],
+        "38": [
+          -1.34,
+          -8.37
+        ],
+        "39": [
+          -0.04,
+          -9.12
+        ],
+        "48": [
+          10.04,
+          0
+        ],
+        "50": [
+          13.74,
+          -1.07
+        ],
+        "51": [
+          12.44,
+          -1.82
+        ],
+        "52": [
+          15.04,
+          -1.82
+        ],
+        "53": [
+          13.74,
+          0.43
+        ],
+        "54": [
+          15.04,
+          1.18
+        ],
+        "55": [
+          16.34,
+          0.43
+        ],
+        "56": [
+          15.04,
+          2.68
+        ]
+      }
+    },
+    "tetrahedral-intermediate": {
+      "hintTiers": [
+        "Reform the C=O. Which group on C50 is the best leaving group?",
+        "The carbonyl reforms and acetate leaves. Two arrows.",
+        "Arrow 1: from a lone pair on O52 to the C50–O52 bond. Arrow 2: from the C50–O53 bond onto O53."
+      ],
+      "mappedSmiles": "[C:1]1([CH:2]=[CH:3][CH2:4][C@H:5]([C@@H:6]1[CH:7](/[CH:8]=[CH:14]/[CH3:15])[O:17][C:50]([CH3:51])([O-:52])[O:53][C:54](=[O:55])[CH3:56])[CH2:12][O:34][CH:35]([CH3:36])[O:37][CH2:38][CH3:39])=[O:11].[Li+:48]",
+      "learnerPrompt": "Draw how the tetrahedral intermediate collapses.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "6-7": "wedge",
+        "5-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.34,
+          0.76
+        ],
+        "3": [
+          -2.65,
+          0.03
+        ],
+        "4": [
+          -2.65,
+          -1.58
+        ],
+        "5": [
+          -1.34,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.58
+        ],
+        "7": [
+          1.34,
+          -2.29
+        ],
+        "8": [
+          2.68,
+          -1.58
+        ],
+        "11": [
+          1.34,
+          0.71
+        ],
+        "12": [
+          -1.34,
+          -3.87
+        ],
+        "14": [
+          4.03,
+          -2.29
+        ],
+        "15": [
+          5.3,
+          -1.49
+        ],
+        "17": [
+          1.34,
+          -3.81
+        ],
+        "34": [
+          -2.64,
+          -4.62
+        ],
+        "35": [
+          -2.64,
+          -6.12
+        ],
+        "36": [
+          -3.94,
+          -6.87
+        ],
+        "37": [
+          -1.34,
+          -6.87
+        ],
+        "38": [
+          -1.34,
+          -8.37
+        ],
+        "39": [
+          -0.04,
+          -9.12
+        ],
+        "48": [
+          10.04,
+          0
+        ],
+        "50": [
+          2.64,
+          -4.56
+        ],
+        "51": [
+          3.94,
+          -5.31
+        ],
+        "52": [
+          3.39,
+          -3.26
+        ],
+        "53": [
+          1.89,
+          -5.86
+        ],
+        "54": [
+          2.64,
+          -7.15
+        ],
+        "55": [
+          4.14,
+          -7.15
+        ],
+        "56": [
+          1.89,
+          -8.45
+        ]
+      }
+    },
+    "enolate-and-crotonaldehyde": {
+      "hintTiers": [
+        "The enolate carbon C6 is the nucleophile. Which carbon of crotonaldehyde is the most electrophilic at −78 °C?",
+        "The enolate adds to the aldehyde carbonyl carbon (1,2-addition). Three arrows.",
+        "Arrow 1: from a lone pair on O11 to the C1–O11 bond. Arrow 2: from the C1=C6 π bond to C7. Arrow 3: from the C7=O17 π bond onto O17."
+      ],
+      "mappedSmiles": "[C:1]1([CH:2]=[CH:3][CH2:4][C@H:5]([CH:6]=1)[CH2:12][O:34][CH:35]([CH3:36])[O:37][CH2:38][CH3:39])[O-:11].[CH:7](/[CH:8]=[CH:14]/[CH3:15])=[O:17].[Li+:48]",
+      "learnerPrompt": "Crotonaldehyde is added at −78 °C. Draw the aldol step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "π C1-C6 -> σ C6-C14",
+          "feedbackMessage": "A lithium enolate adds to the aldehyde carbon of an enal, not the far end: the C=O carbon is more electrophilic, and lithium holds the two oxygens together.",
+          "misconceptionId": "enolate-conjugate-addition",
+          "misconceptionTag": "1-4-addition-to-enal"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "5-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.34,
+          0.76
+        ],
+        "3": [
+          -2.65,
+          0.03
+        ],
+        "4": [
+          -2.65,
+          -1.58
+        ],
+        "5": [
+          -1.34,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.58
+        ],
+        "7": [
+          13.94,
+          -1.04
+        ],
+        "8": [
+          14.69,
+          0.26
+        ],
+        "11": [
+          1.34,
+          0.71
+        ],
+        "12": [
+          -1.34,
+          -3.87
+        ],
+        "14": [
+          16.19,
+          0.26
+        ],
+        "15": [
+          16.94,
+          1.56
+        ],
+        "17": [
+          12.44,
+          -1.04
+        ],
+        "34": [
+          -2.64,
+          -4.62
+        ],
+        "35": [
+          -2.64,
+          -6.12
+        ],
+        "36": [
+          -3.94,
+          -6.87
+        ],
+        "37": [
+          -1.34,
+          -6.87
+        ],
+        "38": [
+          -1.34,
+          -8.37
+        ],
+        "39": [
+          -0.04,
+          -9.12
+        ],
+        "48": [
+          10.04,
+          0
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "LDA, THF, 0 °C; then CH₃CH=CHCHO, −78 °C; then Ac₂O, −78 °C",
+  "reactionClasses": [
+    "carbonyl",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "LDA removes a proton from C6, the α′ carbon of the enone (the γ protons at C4 are less acidic and less accessible to the hindered base at low temperature), giving the kinetic lithium enolate. It adds to crotonaldehyde from the face away from the CH₂OEE group on C5, so the new bond at C6 is trans to it. The lithium alkoxide is acetylated in the same flask with acetic anhydride; Still did not isolate the allylic acetate 3 but carried it straight on (74% over the three operations to 5).",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "EE",
+      "mapNumbers": [
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "attachmentMapNumber": 35
+    },
+    {
+      "groupLabel": "iPr",
+      "mapNumbers": [
+        42,
+        43,
+        44
+      ],
+      "attachmentMapNumber": 42
+    },
+    {
+      "groupLabel": "iPr",
+      "mapNumbers": [
+        45,
+        46,
+        47
+      ],
+      "attachmentMapNumber": 45
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    48
+  ],
+  "atomRoleToMapNumbers": {
+    "aldehydeCarbon": [
+      7
+    ],
+    "alkoxideOxygen": [
+      17
+    ],
+    "alphaPrimeCarbon": [
+      6
+    ],
+    "anhydrideCarbonyl": [
+      50
+    ]
+  },
+  "previousReactionVersion": null
+}

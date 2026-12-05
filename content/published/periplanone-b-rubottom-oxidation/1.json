@@ -1,0 +1,780 @@
+{
+  "steps": [
+    {
+      "stepKey": "epoxidation",
+      "stepKind": "polar",
+      "toStateId": "siloxy-epoxide",
+      "fromStateId": "silyl-enol-ether-and-mcpba",
+      "canonicalArrows": [
+        "π C1-C10 -> σ C10-O83",
+        "σ O83-O82 -> π O82-C80",
+        "π C80-O81 -> σ O81-H84",
+        "σ O83-H84 -> σ O83-C1"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "A concerted epoxidation: the electron-rich C=C of the silyl enol ether takes the outer oxygen of the peracid, whose O–O bond breaks while its proton moves to the carbonyl oxygen. Out comes m-chlorobenzoic acid and a siloxy epoxide."
+    },
+    {
+      "stepKey": "epoxide-opening",
+      "stepKind": "polar",
+      "toStateId": "oxocarbenium",
+      "fromStateId": "siloxy-epoxide",
+      "canonicalArrows": [
+        "lp O11 -> π O11-C1",
+        "σ C1-O83 -> lp O83"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The siloxy group opens the strained epoxide: an oxocarbenium ion (silylated ketone) next to an alkoxide."
+    },
+    {
+      "stepKey": "silyl-transfer",
+      "stepKind": "polar",
+      "toStateId": "silyloxy-ketone",
+      "fromStateId": "oxocarbenium",
+      "canonicalArrows": [
+        "lp O83 -> σ O83-Si70",
+        "σ O11-Si70 -> lp O11"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The silyl group moves from the carbonyl oxygen to the new alkoxide, through a five-membered ring of atoms. The product is the α-trimethylsilyloxy ketone; the labile TMS ether is cleaved on workup to the α-hydroxy ketone 1, Still's key intermediate."
+    }
+  ],
+  "title": "Rubottom oxidation of the silyl enol ether",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Still's periplanone B: MCPBA puts an oxygen on C10, next to the ketone of the ten-membered ring",
+  "references": [
+    "W. C. Still, J. Am. Chem. Soc., 1979, 101, 2493 (doi:10.1021/ja00503a048): the reaction mixture was chilled to −78 °C, treated with Me₃SiCl, and finally worked up with m-chloroperbenzoic acid; 1 in 57% from 5",
+    "G. M. Rubottom, M. A. Vazquez and D. R. Pelegrina, Tetrahedron Lett., 1974, 15, 4319 (doi:10.1016/S0040-4039(01)92153-7)"
+  ],
+  "reactionSlug": "periplanone-b-rubottom-oxidation",
+  "startStateId": "silyl-enol-ether-and-mcpba",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "oxocarbenium": {
+      "hintTiers": [
+        "The alkoxide on C10 and the positive silylated oxygen on C1 are close together.",
+        "The alkoxide attacks silicon, and the Si–O11 bond breaks, leaving a neutral ketone. Two arrows.",
+        "Arrow 1: from a lone pair on O83 to Si70. Arrow 2: from the O11–Si70 bond onto O11."
+      ],
+      "mappedSmiles": "[C:1]1([CH:2]=[CH:3][CH2:4][C@H:5]([CH:6]=[CH:7][C@@H:8]([CH2:9][CH:10]1[O-:83])[CH:14]([CH3:15])[CH3:16])[CH2:12][O:34][CH:35]([CH3:36])[O:37][CH2:38][CH3:39])=[O+:11][Si:70]([CH3:71])([CH3:72])[CH3:73].[C:80]([O:81][H:84])(=[O:82])[C:85]1=[CH:86][C:87](=[CH:88][CH:89]=[CH:90]1)[Cl:91]",
+      "learnerPrompt": "Draw the silyl transfer.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-12": "dash",
+        "8-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.31,
+          0.73
+        ],
+        "3": [
+          -2.64,
+          0
+        ],
+        "4": [
+          -2.64,
+          -1.55
+        ],
+        "5": [
+          -1.31,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.55
+        ],
+        "7": [
+          1.32,
+          -2.29
+        ],
+        "8": [
+          2.65,
+          -1.55
+        ],
+        "9": [
+          2.65,
+          0
+        ],
+        "10": [
+          1.32,
+          0.73
+        ],
+        "11": [
+          0,
+          1.41
+        ],
+        "12": [
+          -1.31,
+          -3.81
+        ],
+        "14": [
+          3.96,
+          -2.29
+        ],
+        "15": [
+          3.97,
+          -3.79
+        ],
+        "16": [
+          5.25,
+          -1.53
+        ],
+        "34": [
+          -2.6,
+          -4.57
+        ],
+        "35": [
+          -3.91,
+          -3.83
+        ],
+        "36": [
+          -5.2,
+          -4.59
+        ],
+        "37": [
+          -3.92,
+          -2.33
+        ],
+        "38": [
+          -5.22,
+          -1.59
+        ],
+        "39": [
+          -5.24,
+          -0.09
+        ],
+        "70": [
+          0,
+          2.64
+        ],
+        "71": [
+          1.5,
+          2.64
+        ],
+        "72": [
+          -1.5,
+          2.64
+        ],
+        "73": [
+          0,
+          4.14
+        ],
+        "80": [
+          12.15,
+          -0.11
+        ],
+        "81": [
+          12.9,
+          -1.41
+        ],
+        "82": [
+          12.9,
+          1.19
+        ],
+        "83": [
+          1.32,
+          1.76
+        ],
+        "84": [
+          14.4,
+          -1.41
+        ],
+        "85": [
+          10.65,
+          -0.11
+        ],
+        "86": [
+          9.9,
+          -1.41
+        ],
+        "87": [
+          8.4,
+          -1.41
+        ],
+        "88": [
+          7.65,
+          -0.11
+        ],
+        "89": [
+          8.4,
+          1.19
+        ],
+        "90": [
+          9.9,
+          1.19
+        ],
+        "91": [
+          7.65,
+          -2.71
+        ]
+      }
+    },
+    "siloxy-epoxide": {
+      "hintTiers": [
+        "The oxygen on C1 carries a silyl group and lone pairs. What can it push into?",
+        "A lone pair on O11 forms a C1=O11 π bond, and the C1–O83 epoxide bond breaks. Two arrows.",
+        "Arrow 1: from a lone pair on O11 to the C1–O11 bond. Arrow 2: from the C1–O83 bond onto O83."
+      ],
+      "mappedSmiles": "[C:1]12([CH:2]=[CH:3][CH2:4][C@H:5]([CH:6]=[CH:7][C@@H:8]([CH2:9][CH:10]1[O:83]2)[CH:14]([CH3:15])[CH3:16])[CH2:12][O:34][CH:35]([CH3:36])[O:37][CH2:38][CH3:39])[O:11][Si:70]([CH3:71])([CH3:72])[CH3:73].[C:80]([O:81][H:84])(=[O:82])[C:85]1=[CH:86][C:87](=[CH:88][CH:89]=[CH:90]1)[Cl:91]",
+      "learnerPrompt": "Draw how the siloxy epoxide opens.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-12": "dash",
+        "8-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.31,
+          0.73
+        ],
+        "3": [
+          -2.64,
+          0
+        ],
+        "4": [
+          -2.64,
+          -1.55
+        ],
+        "5": [
+          -1.31,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.55
+        ],
+        "7": [
+          1.32,
+          -2.29
+        ],
+        "8": [
+          2.65,
+          -1.55
+        ],
+        "9": [
+          2.65,
+          0
+        ],
+        "10": [
+          1.32,
+          0.73
+        ],
+        "11": [
+          0,
+          1.41
+        ],
+        "12": [
+          -1.31,
+          -3.81
+        ],
+        "14": [
+          3.96,
+          -2.29
+        ],
+        "15": [
+          3.97,
+          -3.79
+        ],
+        "16": [
+          5.25,
+          -1.53
+        ],
+        "34": [
+          -2.6,
+          -4.57
+        ],
+        "35": [
+          -3.91,
+          -3.83
+        ],
+        "36": [
+          -5.2,
+          -4.59
+        ],
+        "37": [
+          -3.92,
+          -2.33
+        ],
+        "38": [
+          -5.22,
+          -1.59
+        ],
+        "39": [
+          -5.24,
+          -0.09
+        ],
+        "70": [
+          0,
+          2.64
+        ],
+        "71": [
+          1.5,
+          2.64
+        ],
+        "72": [
+          -1.5,
+          2.64
+        ],
+        "73": [
+          0,
+          4.14
+        ],
+        "80": [
+          12.15,
+          -0.11
+        ],
+        "81": [
+          12.9,
+          -1.41
+        ],
+        "82": [
+          12.9,
+          1.19
+        ],
+        "83": [
+          0.86,
+          -0.26
+        ],
+        "84": [
+          14.4,
+          -1.41
+        ],
+        "85": [
+          10.65,
+          -0.11
+        ],
+        "86": [
+          9.9,
+          -1.41
+        ],
+        "87": [
+          8.4,
+          -1.41
+        ],
+        "88": [
+          7.65,
+          -0.11
+        ],
+        "89": [
+          8.4,
+          1.19
+        ],
+        "90": [
+          9.9,
+          1.19
+        ],
+        "91": [
+          7.65,
+          -2.71
+        ]
+      }
+    },
+    "silyloxy-ketone": {
+      "mappedSmiles": "[C:1]1([CH:2]=[CH:3][CH2:4][C@H:5]([CH:6]=[CH:7][C@@H:8]([CH2:9][CH:10]1[O:83][Si:70]([CH3:71])([CH3:72])[CH3:73])[CH:14]([CH3:15])[CH3:16])[CH2:12][O:34][CH:35]([CH3:36])[O:37][CH2:38][CH3:39])=[O:11].[C:80]([O:81][H:84])(=[O:82])[C:85]1=[CH:86][C:87](=[CH:88][CH:89]=[CH:90]1)[Cl:91]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-12": "dash",
+        "8-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.31,
+          0.73
+        ],
+        "3": [
+          -2.64,
+          0
+        ],
+        "4": [
+          -2.64,
+          -1.55
+        ],
+        "5": [
+          -1.31,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.55
+        ],
+        "7": [
+          1.32,
+          -2.29
+        ],
+        "8": [
+          2.65,
+          -1.55
+        ],
+        "9": [
+          2.65,
+          0
+        ],
+        "10": [
+          1.32,
+          0.73
+        ],
+        "11": [
+          0,
+          1.41
+        ],
+        "12": [
+          -1.31,
+          -3.81
+        ],
+        "14": [
+          3.96,
+          -2.29
+        ],
+        "15": [
+          3.97,
+          -3.79
+        ],
+        "16": [
+          5.25,
+          -1.53
+        ],
+        "34": [
+          -2.6,
+          -4.57
+        ],
+        "35": [
+          -3.91,
+          -3.83
+        ],
+        "36": [
+          -5.2,
+          -4.59
+        ],
+        "37": [
+          -3.92,
+          -2.33
+        ],
+        "38": [
+          -5.22,
+          -1.59
+        ],
+        "39": [
+          -5.24,
+          -0.09
+        ],
+        "70": [
+          2.44,
+          2.34
+        ],
+        "71": [
+          3.13,
+          1.01
+        ],
+        "72": [
+          1.75,
+          3.67
+        ],
+        "73": [
+          3.77,
+          3.03
+        ],
+        "80": [
+          12.15,
+          -0.11
+        ],
+        "81": [
+          12.9,
+          -1.41
+        ],
+        "82": [
+          12.9,
+          1.19
+        ],
+        "83": [
+          1.32,
+          1.76
+        ],
+        "84": [
+          14.4,
+          -1.41
+        ],
+        "85": [
+          10.65,
+          -0.11
+        ],
+        "86": [
+          9.9,
+          -1.41
+        ],
+        "87": [
+          8.4,
+          -1.41
+        ],
+        "88": [
+          7.65,
+          -0.11
+        ],
+        "89": [
+          8.4,
+          1.19
+        ],
+        "90": [
+          9.9,
+          1.19
+        ],
+        "91": [
+          7.65,
+          -2.71
+        ]
+      }
+    },
+    "silyl-enol-ether-and-mcpba": {
+      "caption": "The trimethylsilyl enol ether of the cyclodecadienone, worked up with MCPBA",
+      "hintTiers": [
+        "The silyl enol ether C=C is electron-rich. Which peracid oxygen is the electrophile?",
+        "A concerted epoxidation: the C1=C10 π bond attacks the terminal O83, the O83–O82 bond breaks, and the proton moves to the carbonyl oxygen while O83 bonds to C1. Four arrows.",
+        "Arrow 1: from the C1=C10 π bond to O83 (the C10–O83 bond). Arrow 2: from the O83–O82 bond to the O82–C80 bond. Arrow 3: from the C80=O81 π bond to H84 (the O81–H84 bond). Arrow 4: from the O83–H84 bond to the O83–C1 bond."
+      ],
+      "mappedSmiles": "[C:1]1([CH:2]=[CH:3][CH2:4][C@H:5]([CH:6]=[CH:7][C@@H:8]([CH2:9][CH:10]=1)[CH:14]([CH3:15])[CH3:16])[CH2:12][O:34][CH:35]([CH3:36])[O:37][CH2:38][CH3:39])[O:11][Si:70]([CH3:71])([CH3:72])[CH3:73].[O:81]=[C:80]([O:82][O:83][H:84])[C:85]1=[CH:86][C:87]([Cl:91])=[CH:88][CH:89]=[CH:90]1",
+      "learnerPrompt": "The silyl enol ether is treated with MCPBA. Draw the epoxidation in one step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp O83 -> σ O83-C1",
+          "feedbackMessage": "There is no ketone yet: C1 is part of an electron-rich silyl enol ether, a nucleophile. The peracid oxygen is the electrophile, and the C=C π bond attacks it.",
+          "misconceptionId": "baeyer-villiger",
+          "misconceptionTag": "peracid-attacks-ketone"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "5-12": "dash",
+        "8-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.31,
+          0.73
+        ],
+        "3": [
+          -2.64,
+          0
+        ],
+        "4": [
+          -2.64,
+          -1.55
+        ],
+        "5": [
+          -1.31,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.55
+        ],
+        "7": [
+          1.32,
+          -2.29
+        ],
+        "8": [
+          2.65,
+          -1.55
+        ],
+        "9": [
+          2.65,
+          0
+        ],
+        "10": [
+          1.32,
+          0.73
+        ],
+        "11": [
+          0,
+          1.41
+        ],
+        "12": [
+          -1.31,
+          -3.81
+        ],
+        "14": [
+          3.96,
+          -2.29
+        ],
+        "15": [
+          3.97,
+          -3.79
+        ],
+        "16": [
+          5.25,
+          -1.53
+        ],
+        "34": [
+          -2.6,
+          -4.57
+        ],
+        "35": [
+          -3.91,
+          -3.83
+        ],
+        "36": [
+          -5.2,
+          -4.59
+        ],
+        "37": [
+          -3.92,
+          -2.33
+        ],
+        "38": [
+          -5.22,
+          -1.59
+        ],
+        "39": [
+          -5.24,
+          -0.09
+        ],
+        "70": [
+          0,
+          2.64
+        ],
+        "71": [
+          1.5,
+          2.64
+        ],
+        "72": [
+          -1.5,
+          2.64
+        ],
+        "73": [
+          0,
+          4.14
+        ],
+        "80": [
+          12.15,
+          -0.11
+        ],
+        "81": [
+          12.9,
+          -1.41
+        ],
+        "82": [
+          12.9,
+          1.19
+        ],
+        "83": [
+          14.4,
+          1.19
+        ],
+        "84": [
+          15.15,
+          2.49
+        ],
+        "85": [
+          10.65,
+          -0.11
+        ],
+        "86": [
+          9.9,
+          -1.41
+        ],
+        "87": [
+          8.4,
+          -1.41
+        ],
+        "88": [
+          7.65,
+          -0.11
+        ],
+        "89": [
+          8.4,
+          1.19
+        ],
+        "90": [
+          9.9,
+          1.19
+        ],
+        "91": [
+          7.65,
+          -2.71
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "MCPBA",
+  "reactionClasses": [
+    "addition",
+    "rearrangement"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "The electron-rich silyl enol ether is epoxidised by MCPBA in one concerted step. The siloxy oxygen then pushes the epoxide open to an oxocarbenium ion, and the silyl group moves to the alkoxide (a 1,4 O→O shift), giving the α-trimethylsilyloxy ketone. The silyl ether is lost on workup, leaving the α-hydroxy ketone 1 (57% from 5, a single stereoisomer apart from the C10 carbinol, which Still draws without a configuration).",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "EE",
+      "mapNumbers": [
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "attachmentMapNumber": 35
+    },
+    {
+      "groupLabel": "iPr",
+      "mapNumbers": [
+        14,
+        15,
+        16
+      ],
+      "attachmentMapNumber": 14
+    },
+    {
+      "groupLabel": "Ar",
+      "mapNumbers": [
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91
+      ],
+      "attachmentMapNumber": 85
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "silicon": [
+      70
+    ],
+    "enolCarbon": [
+      10
+    ],
+    "peracidOxygen": [
+      83
+    ],
+    "silylEtherOxygen": [
+      11
+    ]
+  },
+  "previousReactionVersion": null
+}
