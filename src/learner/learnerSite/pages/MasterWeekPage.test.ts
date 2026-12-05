@@ -117,7 +117,7 @@ test("a later week has not started, and the Archive lists earlier weeks only", (
   );
 });
 
-test("the Archive is a button naming the earlier weeks, shown once there are any", () => {
+test("the Archive is a button, shown once there is an earlier week", () => {
   render(MasterWeekPage, { props: { catalogue: masterCatalogue() } });
   expect(screen.queryByRole("link", { name: /Archive/ })).toBeNull();
   vi.setSystemTime(new Date("2026-12-08T12:00:00Z"));
@@ -127,7 +127,7 @@ test("the Archive is a button naming the earlier weeks, shown once there are any
     unshownMasterChallengeSlugs: ["second"],
   });
   render(MasterWeekPage, { props: { catalogue: withNextWeek } });
-  const archive = screen.getByRole("link", { name: /Archive · 1 earlier week$/ });
+  const archive = screen.getByRole("link", { name: "Archive" });
   expect(archive.getAttribute("href")).toBe("#/master/archive");
   expect(archive.classList.contains("btn")).toBe(true);
 });

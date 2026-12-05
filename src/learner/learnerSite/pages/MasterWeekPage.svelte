@@ -38,7 +38,9 @@
   const runs = readProgress(browserStorage).runs;
   const view = $derived(masterWeekView(catalogue, shownWeekStart, currentWeekStart, runs));
   const archiveHash = siteRouteHash({ routeName: "master", masterPage: { pageName: "archive" } });
-  const earlierWeekCount = $derived(masterArchiveCards(catalogue, runs, currentWeekStart).length);
+  const hasEarlierWeeks = $derived(
+    masterArchiveCards(catalogue, runs, currentWeekStart).length > 0,
+  );
   const nextOpeningText = masterWeekOpeningText(addWeeks(currentWeekStart, 1));
 
   function stepNameOf(reactionSlug: string): string {
@@ -48,11 +50,10 @@
 
 <!-- The Archive as a button, so that learners see there is one (owner, 2026-12-05). -->
 {#snippet archiveButton()}
-  {#if earlierWeekCount > 0}
+  {#if hasEarlierWeeks}
     <a class="btn sm" href={archiveHash}>
       <span aria-hidden="true">📚</span>
-      Archive · {earlierWeekCount}
-      {earlierWeekCount === 1 ? "earlier week" : "earlier weeks"}
+      Archive
     </a>
   {/if}
 {/snippet}

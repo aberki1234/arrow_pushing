@@ -67,9 +67,9 @@ next state, with origin/verdict tracking.
       reaction slug.
     - **Archive:** a page titled **Archive** (under "Master ›"): one card per earlier week with its number, title, a
       strip of its steps coloured by result, your best score (or "Not tried") and Open map. Every earlier week stays
-      playable. **The week page links it with a button** naming the earlier weeks ("📚 Archive · 3 earlier weeks"),
-      beside the time left, so learners see it is there; no button before there is an earlier week (owner,
-      2026-12-05).
+      playable. **The week page links it with a button**, "📚 Archive", beside the time left, so learners see it is
+      there; no button before there is an earlier week. No count of weeks: it only grows, and a number on a button
+      reads as things to catch up on (owner, 2026-12-05).
     - **The bank is a queue (variant C's model, reusing the daily calendar's design):** challenges are kept in one
       ordered list with no dates. Each new week takes the next challenge not yet shown, and the week is then frozen
       in an append-only calendar, as the daily's is. To change the order, the owner reorders the entries not yet
