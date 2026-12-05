@@ -46,7 +46,11 @@ next state, with origin/verdict tracking.
     routine, are "not drawn". (This replaces "the 3–5 mechanistically interesting steps".) **Conditions shown are only
     those the primary paper prints**, including those it prints for a sister series run the same way; a value found
     only in a patent or review is not shown. A step whose mechanism the paper does not explain is drawn by its
-    standard mechanism, checked by the owner.
+    standard mechanism, checked by the owner. **A stereo question is asked only where a standard model predicts the
+    answer** (owner, 2026-12-05): attack anti to a ring substituent, a chair transition state, and the like. Where the
+    selectivity rests on the paper's own argument or a measured ratio (Still's peripheral attack on a medium ring, a
+    facial selectivity the paper does not explain), the step has no stereo question; its explanation still says what
+    formed and why.
   - **Master (decided 2026-12-05 from `mockups/weekly-challenge/`, variant B "Route map"; built 2026-12-05:
     `core/masterChallengeFiles/`, `core/catalogue/masterCalendar.ts`, `learner/masterWeeks/`,
     `pages/MasterWeekPage.svelte`; terms in `docs/schema-design.md` §0):** the

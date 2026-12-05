@@ -35,6 +35,13 @@ describe("masterChallengeSchemaViolations", () => {
     expect(violationPaths({ ...ROUTE, steps: [] })).toContain("/steps");
   });
 
+  test("a challenge has as many steps as its route has distinct mechanisms (SPEC §1)", () => {
+    const steps = Array.from({ length: 12 }, () => ({
+      reactionSlug: "sn2-hydroxide-bromomethane",
+    }));
+    expect(masterChallengeSchemaViolations({ ...ROUTE, steps })).toEqual([]);
+  });
+
   test("a not-drawn line is a non-empty text in a non-empty list", () => {
     const steps = [{ reactionSlug: "sn2-hydroxide-bromomethane", notDrawnBefore: [""] }];
     expect(violationPaths({ ...ROUTE, steps })).toContain("/steps/0/notDrawnBefore/0");
