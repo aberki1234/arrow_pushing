@@ -39,7 +39,9 @@ next state, with origin/verdict tracking.
     finished) and a **mechanism puzzle week** (one to three surprising literature transformations). Weeks come from
     the frozen calendar like the daily; earlier weeks stay playable in an archive. Content and open details:
     `docs/curriculum.md` "Challenges".
-  - **Master (decided 2026-12-05 from `mockups/weekly-challenge/`, variant B "Route map"; not yet built):** the
+  - **Master (decided 2026-12-05 from `mockups/weekly-challenge/`, variant B "Route map"; built 2026-12-05:
+    `core/masterChallengeFiles/`, `core/catalogue/masterCalendar.ts`, `learner/masterWeeks/`,
+    `pages/MasterWeekPage.svelte`; terms in `docs/schema-design.md` §0):** the
     Challenge tab is called **Master** and sits **after Practice** (Home · Daily · Learn · Practice · Master · Review
     · Progress).
     - **The week (owner, 2026-12-05):** a new challenge every **Sunday at 00:00 UTC**; a week runs Sunday to
@@ -71,6 +73,26 @@ next state, with origin/verdict tracking.
       in an append-only calendar, as the daily's is. To change the order, the owner reorders the entries not yet
       shown; no dates are pinned. The catalogue build warns when fewer than 4 challenges are left unscheduled; if
       the queue runs out, Master says there is no new challenge this week and points to the Archive.
+    - **As built (2026-12-05; the assistant's choices where the above left it open, for the owner to confirm):**
+      - A step is done by its **first finished run** (run mode `master`, recorded with `masterStepRef`
+        `<weekStart>/<stepNumber>`, `docs/schema-design.md` §7); that run is the step's score in Your run and for the
+        streak. A done step can be **played again**; the Archive's card shows each step's **best** run. A step being
+        played is **not saved part-way** (unlike the daily): leaving it starts the step again.
+      - A week **without a challenge** (the queue ran out) neither counts towards nor breaks the weekly streak.
+      - A step is played by the **daily's rules** (3 checks a step; each wrong check and hint costs a point;
+        fish-hooks not preselected). Its screen is headed "Route step 2 of 3", with the mystery line, so that it is
+        not confused with the reaction's own steps.
+      - **Share** copies the week's link (`#/master/week/<weekStart>`), as a daily shares `#/daily`.
+      - **The map's structures:** the first step's start state, then each step's product; a step's own start state
+        is drawn again only after its "not drawn" arrows (elsewhere the previous product stands for it). A structure
+        after a step is a "?" until that step is done, so no later start state gives an earlier product away. On a
+        phone the map opens scrolled to the open step.
+      - A **strip tile** opens its week's route map; an earlier week's page is the same page as this week's, without
+        the time left.
+      - **The calendar** starts at the first build with a ready challenge (its file clean and every step's reaction
+        published; a challenge with an unpublished step stays out of the queue, with a warning). A shown challenge
+        whose file is later removed is carried over from the previous catalogue. The tab is always shown; with no
+        challenge this week, Master says so and points to the Archive.
   - **Review (decided 2026-11-29, issue #24; built 2026-11-29: `learner/spacedReview/`, `pages/ReviewPage.svelte`; terms in `docs/schema-design.md` §0):** a tab that
     brings the learner's **past mistakes** back on a spaced schedule (**spaced review**). Agreed with the owner after
     the prototypes and a grilling session, 2026-11-29.
@@ -1011,8 +1033,9 @@ Publish stage, the review queue, the review screen (only what changed, notes) an
   after the guided first session and keeping progress (§5), conditions shown prominently and then the **Challenge
   tab** come first, with several weeks banked before launch so new syntheses need not be assessed every week; stereo
   questions and the Concepts strand follow.
-- Challenge details: **all settled 2026-12-05** (§1, "Master"; files in `docs/schema-design.md` §6.3). Left for
-  the build: how a challenge run is stored in progress.
+- Challenge details: **all settled 2026-12-05** (§1, "Master"; files in `docs/schema-design.md` §6.3); built the
+  same day, with the choices in §1 "As built" for the owner to confirm. Launch needs 8+ weeks banked in
+  `content/master/` and `content/masterQueue.json`.
 - **Not planned (2026-11-29):** a retrosynthesis interface, drawing chair conformations, multiple-choice reagent
   questions, free drawing of products, energy diagrams.
 - Tracks after "Electrophilic aromatic substitution" (e.g. Zaitsev versus Hofmann, kinetic versus thermodynamic enolates) and their

@@ -59,7 +59,9 @@ Each term below means exactly one thing in the docs, the JSON and the code.
 | **checkpoint** | A problem set marked `checkpoint: true` that ends a track: earlier reactions shuffled, names hidden, played in the `checkpoint` run mode with the daily rules. |
 | **mechanism** | A reaction file's start state, states, steps, atom roles and abbreviated groups (`ReactionMechanism`, `core/reactionFiles/reactionFile.ts`): what assessing, drawing and Create's checks read. An unfinished draft always has a valid mechanism even while its Publish fields are empty; a **reaction file** (`ReactionFile`) is the mechanism plus everything else, valid against the whole schema. |
 | **run** | One play-through of a reaction version in one run mode, from its start time to completion. It is recorded in learner progress once, when complete; an unfinished daily run is saved and can be resumed (`learnerSite/model/learnerRun.ts`). |
-| **run mode** | How a run is played and scored: `practice`, `daily` or `checkpoint` (§7); `spacedReview` is decided (2026-11-29) but not built. |
+| **run mode** | How a run is played and scored: `practice`, `daily`, `checkpoint`, `spacedReview` or `master` (§7). |
+| **Master week** | A week from Sunday 00:00 UTC, the same for every learner; named by its **weekStart**, that Sunday as `YYYY-MM-DD` (`core/catalogue/masterCalendar.ts`). A week is **frozen** once it has started; weeks after the last frozen one take the **unshown** challenges in order. |
+| **Master step** | One reaction of a Master challenge, in route order (the challenge file's `steps`); never a **step** of a mechanism, which is one arrow set from state to state. A run of it records its **master step ref** `<weekStart>/<stepNumber>` (from 1). It is **done** by its first finished run, which is its score; it is **open** when every step before it is done, otherwise **locked** (`learner/masterWeeks/`). |
 | **spaced review** | The Review tab's feature (SPEC §1 "Review", not built): past mistakes brought back on a schedule worked out from the stored runs. Never bare "review", which means moderation (review queue, review screen, **review decision**). |
 | **spaced-review item** | One scheduled thing in spaced review: a **reaction redo** or a **mistake retest**. Derived from runs, never stored. Not a **reaction card**, which is the drawn card of a reaction on a page. |
 | **reaction redo** | A spaced-review item made when a step of a reaction is not first try; the same reaction (its slug, latest version) comes back. |
@@ -648,7 +650,7 @@ groups every **misconception tag** into a named **mistake family**, which the Re
   version's misconceptions whose tag is in a family. Both are optional, so older catalogues still read; the learner
   site turns them into the schedule's lookup (`learner/spacedReview/catalogueMistakeFamilies.ts`).
 
-### 6.3 Master challenges and their queue (decided 2026-12-05; SPEC §1 "Master"; not yet built)
+### 6.3 Master challenges and their queue (decided 2026-12-05; SPEC §1 "Master"; built 2026-12-05)
 
 Option 3 of the owner's choice: each new file copies an existing pattern. **A file per challenge, track-style**:
 **`content/master/<challengeSlug>.json`** (shape: a new `schema/masterChallenge.schema.json`, modelled on
@@ -678,16 +680,28 @@ Option 3 of the owner's choice: each new file copies an existing pattern. **A fi
 * **The queue, starter-decks style:** **`content/masterQueue.json`** (shape: `schema/masterQueue.schema.json`),
   `{ "formatVersion": 1, "challengeSlugs": ["…", "…"] }`, in the order the weeks will show them. Reordering is moving
   a line. No dates anywhere.
-* **The calendar, the daily's rule:** `catalogue.json` gains `weekStartToChallengeSlug` (`"2026-12-06": "…"`, the
-  key a Sunday in UTC), kept with the same memory (`--previous-catalogue`), frozen and append-only. Unlike the daily,
-  the build fixes **only weeks that have started**; the catalogue also carries the queue's remaining slugs in order,
-  and the browser takes the current week's challenge from there when no build has fixed it yet. So no weekly deploy
-  is needed, a week never changes once shown, and every later entry can still be reordered. The build warns when
-  fewer than 4 queued challenges are left unshown; with none left, the week has no challenge.
+* **The calendar, the daily's rule:** `catalogue.json` gains `weekStartToMasterChallengeSlug` (`"2026-12-06": "…"`,
+  the key a Sunday in UTC; `null` for a week that started with nothing queued), kept with the same memory
+  (`--previous-catalogue`), frozen and append-only. Unlike the daily, the build fixes **only weeks that have
+  started**; the catalogue also carries the queue's remaining slugs in order, **`unshownMasterChallengeSlugs`**, and
+  the browser takes a week after the last frozen one from there (the first unshown slug the week after, and so on)
+  when no build has fixed it yet. So no weekly deploy is needed, a week never changes once shown, and every later
+  entry can still be reordered. The build warns when fewer than 4 queued challenges are left unshown; with none
+  left, the week has no challenge.
+* **As built (2026-12-05):** `make catalogue` and the deploy workflow pass `--master-folder content/master
+  --master-queue content/masterQueue.json` (`tooling/catalogueBuilding/assembly/masterCompiling.ts`). A week that
+  started since the previous build is frozen with the challenge that catalogue showed for it, so a reorder never
+  rewrites a week a learner saw; the build date's own week, if it showed nothing, takes the first ready challenge.
+  The calendar starts at the first build with a ready challenge ("ready": a clean file whose every step's reaction is
+  published; a challenge with an unpublished step stays out of the unshown order). The catalogue's
+  **`masterChallenges`** holds every challenge of a frozen week or of the unshown order: the file without
+  `formatVersion`, each step with **`productState`**, the end of its reaction's preferred route. A shown challenge
+  whose file has gone is carried over from the previous catalogue; one that is in neither refuses the build
+  (`master-challenge-missing`), as do lint errors (`master-files-not-valid`). Debrief figures are served under
+  `m/<challengeSlug>/figures/`. A run of a step is stored as run mode `master` with `masterStepRef` (§7); the address
+  is `#/master/week/<weekStart>/step/<n>`, never the reaction slug.
 * **Lint** (`lint-master`, modelled on `lint-tracks`): the schema; slugs unique; every step's reaction published;
   every queued slug has a file and appears once; figure paths exist. A challenge file not in the queue is a warning.
-* Left for the build: how a challenge run is stored in progress (a run mode for Master, and the week's result),
-  and the hiding of the reaction slug from the address.
 
 ## 7. Learner progress (`localStorage`, key `arrowpush.progress`)
 
@@ -718,6 +732,11 @@ daily puzzle is kept under **`arrowpush.dailyInProgress`** (`$defs/dailyInProgre
 date it was started on, its number, ref, `startedAt`, and a snapshot of the session (state, steps taken, and at the
 current state the wrong checks, hints and feedback shown; not the arrows being drawn), saved after every check and step.
 
+* A **Master** run (SPEC §1 "Master", built 2026-12-05) has mode `master` and **`masterStepRef`**
+  `"<weekStart>/<stepNumber>"` (`"2026-12-06/2"`): the week's Sunday and the step's place in the challenge, from 1.
+  The week's result is worked out from these runs, never stored: a step's first finished run is its score, a week is
+  finished when every step is, and counts for the weekly streak when every step's run started before the next Sunday
+  00:00 UTC (`learner/masterWeeks/`). Master steps follow the daily rules below; they are not saved part-way.
 * A run's `stepResults` are the steps the learner actually took, in order, so a run records its route. A failed or
   revealed state is recorded under its preferred step's key. Runs are saved when they complete, in both modes.
 * **Daily rules (decided 2026-11-25):** 3 attempts per step (every check that is not correct counts; a check with no

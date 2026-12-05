@@ -110,6 +110,9 @@ Watch: weekly return rate; the plateau at weeks 8–12. Target: weekly return ra
   - Complexity: route map, debrief, weekly calendar and archive; a problem authored every week, with accepted
     alternative routes (with only the conditions shown, graduate learners draw more reasonable alternatives).
   - Depends on: conditions shown prominently. Transition metals by year two.
+  - **Code built 2026-12-05** (the Master tab: files, `lint-master`, the catalogue's frozen weeks, the route map, Your
+    run, debrief, streak strip, Archive; SPEC §1 "Master"). Ticked once 8+ weeks are banked in `content/master/` and
+    the tab is live.
 - [ ] **20. The next visit named** — new · value 4 · complexity 1
   - Every finished view, and Home, says what is next and when: "2 reviews due Tuesday", the track's Next up, the next
     daily, the challenge's next week.
