@@ -34,11 +34,19 @@ next state, with origin/verdict tracking.
     the same engine. A Learn graduate track teaches; a challenge tests: no warm-ups, the daily scoring rules (3
     attempts per step, −1 per wrong check or hint), and a **debrief** after finishing (what the authors did, why, the
     history, the reference) in place of a concept card before. Two formats: a **synthesis week** (one natural-product
-    synthesis as a **route map**: its scheme with the 3–5 mechanistically interesting steps as playable nodes, each an
+    synthesis as a **route map**: its scheme with **every mechanistically distinct step** as a playable node, each an
     ordinary reaction; routine steps shown as "not drawn" arrows with conditions; a node's product appears once it is
     finished) and a **mechanism puzzle week** (one to three surprising literature transformations). Weeks come from
     the frozen calendar like the daily; earlier weeks stay playable in an archive. Content and open details:
     `docs/curriculum.md` "Challenges".
+    **What Master is (owner, 2026-12-05):** a proper synthetic and mechanistic challenge, like *Chemistry by Design*
+    but with more weight on stereochemistry and on understanding the chemistry of the route, at the level of an IChO
+    problem. A synthesis week makes playable every step whose mechanism differs from the others and can be drawn (or in
+    principle drawn), however many that is; only steps that repeat a mechanism already played, or protecting-group
+    routine, are "not drawn". (This replaces "the 3–5 mechanistically interesting steps".) **Conditions shown are only
+    those the primary paper prints**, including those it prints for a sister series run the same way; a value found
+    only in a patent or review is not shown. A step whose mechanism the paper does not explain is drawn by its
+    standard mechanism, checked by the owner.
   - **Master (decided 2026-12-05 from `mockups/weekly-challenge/`, variant B "Route map"; built 2026-12-05:
     `core/masterChallengeFiles/`, `core/catalogue/masterCalendar.ts`, `learner/masterWeeks/`,
     `pages/MasterWeekPage.svelte`; terms in `docs/schema-design.md` §0):** the

@@ -225,6 +225,10 @@ targets while cohorts grow.
   - Complexity: a new chemistry model (oxidation state, d-electron count, 16/18 electrons, hapticity, ligand
     exchange); what counts as correct is itself design work. Start while the challenge's main-group year runs.
   - Depends on: single-electron transfer first, per the curriculum.
+  - **First piece agreed 2026-12-05 ("option B")**, ahead of single-electron transfer because Master's
+    periplanone-B week needs it: d electrons kept as nonbonding electrons, an 18-electron limit for the d-block, Cu
+    and Cr, oxidative addition and reductive elimination drawn with curved arrows, a dⁿ label and the oxidation
+    state on the metal. Plan: `docs/transition-metals.md`.
 
 ## Later — not scheduled
 
