@@ -8,6 +8,7 @@ import {
   PROGRESS_STORAGE_KEY,
   type ProgressStorage,
   emptyProgress,
+  withMasterOpened,
   withStartHereShown,
   withAttemptedWeeks,
   withDailyResult,
@@ -174,4 +175,15 @@ describe("Start here's flag", () => {
       merged,
     );
   });
+});
+
+test.each([
+  [false, false, undefined],
+  [true, false, true],
+  [false, true, true],
+])("Master opened in the browser %s, in the file %s: merged %s", (inBrowser, inFile, merged) => {
+  const withFlag = (opened: boolean): LearnerProgress =>
+    opened ? withMasterOpened(emptyProgress()) : emptyProgress();
+  const outcome = importProgress(withFlag(inBrowser), exportText(withFlag(inFile)));
+  expect(outcome.importOutcome === "merged" && outcome.mergedProgress.masterOpened).toBe(merged);
 });

@@ -119,6 +119,7 @@
           }}
         >
           {tab.label}
+          {#if tab.newLabel === true}<span class="tab-new">New</span>{/if}
         </a>
       {/each}
       <span class="spacer"></span>

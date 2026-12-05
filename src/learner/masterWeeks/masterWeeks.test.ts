@@ -4,6 +4,7 @@ import type { CatalogueMasterChallenge } from "../../core/catalogue/catalogueRea
 import type { RunRecord } from "../learnerProgress/learnerProgress.js";
 import type { StepResult } from "../stepSession/stepSession.js";
 import {
+  masterNewLabelShown,
   masterStepRefOf,
   masterStreak,
   masterStrip,
@@ -167,4 +168,25 @@ test.each([
 
 test("a week opens on its Sunday", () => {
   expect(masterWeekOpeningText("2026-12-13")).toBe("Sunday 13 Dec");
+});
+
+describe("masterNewLabelShown", () => {
+  const calendar = {
+    weekStartToMasterChallengeSlug: { "2026-11-22": null, "2026-11-29": "first" },
+    unshownMasterChallengeSlugs: [],
+  };
+  const returning = { runs: [{ startedAt: "2026-11-01T10:00:00Z" }] };
+  test("a returning learner sees it for four weeks from Master's first challenge", () => {
+    expect(masterNewLabelShown(calendar, returning, new Date("2026-11-29T00:00:00Z"))).toBe(true);
+    expect(masterNewLabelShown(calendar, returning, new Date("2026-12-26T23:59:00Z"))).toBe(true);
+    expect(masterNewLabelShown(calendar, returning, new Date("2026-12-27T00:00:00Z"))).toBe(false);
+  });
+
+  test("not before Master opens, not for a first visit, not once Master was opened", () => {
+    const moment = new Date("2026-12-01T10:00:00Z");
+    expect(masterNewLabelShown(calendar, returning, new Date("2026-11-28T10:00:00Z"))).toBe(false);
+    expect(masterNewLabelShown({}, returning, moment)).toBe(false);
+    expect(masterNewLabelShown(calendar, { runs: [] }, moment)).toBe(false);
+    expect(masterNewLabelShown(calendar, { ...returning, masterOpened: true }, moment)).toBe(false);
+  });
 });

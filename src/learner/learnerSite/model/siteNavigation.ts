@@ -26,6 +26,8 @@ export interface NavigationTab {
   readonly tabName: NavigationTabName;
   readonly label: string;
   readonly href: string;
+  /** A small New label after the name (Master's, for returning learners: masterNewLabelShown). */
+  readonly newLabel?: boolean;
 }
 
 const LEARNER_TABS: readonly { tabName: NavigationTabName; label: string; hash: string }[] = [

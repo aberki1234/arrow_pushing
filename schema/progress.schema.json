@@ -43,6 +43,10 @@
       "description": "Start here (docs/SPEC.md section 5): true once the tutorial has opened on this device, finished or skipped, so it never opens by itself again; absent before. Import keeps it if either side has it.",
       "const": true
     },
+    "masterOpened": {
+      "description": "Master (docs/SPEC.md section 1): true once the Master tab has been opened on this device, so its tab's New label goes; absent before. Import keeps it if either side has it.",
+      "const": true
+    },
     "decks": {
       "description": "The learner's decks (docs/SPEC.md section 5, Decks), in the order they were made.",
       "type": "array",

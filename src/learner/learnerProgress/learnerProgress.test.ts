@@ -25,6 +25,7 @@ import {
   withDailyResult,
   withLastProblemSetRef,
   withRun,
+  withMasterOpened,
   withStartHereShown,
   withTheme,
   writeDailyInProgress,
@@ -183,6 +184,13 @@ test("Start here's tutorial, once opened, is remembered (SPEC §5, Start here)",
   expect(emptyProgress().startHereShown).toBeUndefined();
   writeProgress(storage, withStartHereShown(emptyProgress()));
   expect(readProgress(storage).startHereShown).toBe(true);
+});
+
+test("Master, once opened, is remembered (its tab's New label goes)", () => {
+  const storage = memoryStorage();
+  expect(emptyProgress().masterOpened).toBeUndefined();
+  writeProgress(storage, withMasterOpened(emptyProgress()));
+  expect(readProgress(storage).masterOpened).toBe(true);
 });
 
 test("a startHereShown other than true is unreadable", () => {

@@ -17,6 +17,7 @@ import {
   type MasterCalendarWeek,
   addWeeks,
   masterCalendarWeeks,
+  masterWeekStartOf,
 } from "../../core/catalogue/masterCalendar.js";
 import { dateBefore } from "../dailyPuzzle/dailyPuzzle.js";
 import { maximumPoints, totalPoints } from "../stepSession/stepScoring.js";
@@ -234,4 +235,29 @@ export function masterWeekDatesText(weekStart: string): string {
 export function masterWeekOpeningText(weekStart: string): string {
   const { day, month } = dayAndMonth(weekStart);
   return `Sunday ${String(day)} ${month}`;
+}
+
+/** How long Master's tab says New, from the week of its first challenge (owner, 2026-12-05). */
+export const MASTER_NEW_LABEL_WEEK_COUNT = 4;
+
+/**
+ * Whether Master's tab shows New: to a returning learner (one with a run), from the week of
+ * Master's first challenge for MASTER_NEW_LABEL_WEEK_COUNT weeks, until Master is first opened.
+ */
+export function masterNewLabelShown(
+  calendar: MasterCalendar,
+  progress: { readonly runs: readonly unknown[]; readonly masterOpened?: true },
+  now: Date,
+): boolean {
+  if (progress.runs.length === 0 || progress.masterOpened === true) {
+    return false;
+  }
+  const currentWeekStart = masterWeekStartOf(now);
+  const firstWeek = masterCalendarWeeks(calendar, currentWeekStart).find(
+    (week) => week.challengeSlug !== null,
+  );
+  return (
+    firstWeek !== undefined &&
+    currentWeekStart < addWeeks(firstWeek.weekStart, MASTER_NEW_LABEL_WEEK_COUNT)
+  );
 }

@@ -7,7 +7,8 @@
  * is added for a date that has none (the browser's own result wins); settings are kept; the weekly
  * return ping's attempted weeks merge as one learner's (attemptedWeeks.mergedAttemptedWeeks);
  * decks merge by deckId, the later updatedAt winning (SPEC §5, "Decks"); Start here's
- * startHereShown is kept if either side has it. A file that is not valid progress changes nothing.
+ * startHereShown and masterOpened are kept if either side has them. A file that is not valid
+ * progress changes nothing.
  */
 import {
   DAILY_IN_PROGRESS_STORAGE_KEY,
@@ -85,6 +86,7 @@ export function importProgress(current: LearnerProgress, fileText: string): Impo
     dateToDailyResult: { ...current.dateToDailyResult, ...Object.fromEntries(newDates) },
     ...(decks === undefined ? {} : { decks }),
     ...(imported.startHereShown === true ? { startHereShown: true } : {}),
+    ...(imported.masterOpened === true ? { masterOpened: true } : {}),
   };
   return {
     importOutcome: "merged",

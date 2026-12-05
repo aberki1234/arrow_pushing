@@ -92,6 +92,8 @@ export interface LearnerProgress extends AttemptedWeeks {
   readonly decks?: readonly Deck[];
   /** Start here's tutorial has opened on this device (SPEC §5, "Start here"); absent before. */
   readonly startHereShown?: true;
+  /** Master has been opened on this device, so its tab's New label goes (SPEC §1). */
+  readonly masterOpened?: true;
 }
 
 export interface DailyInProgress {
@@ -238,6 +240,11 @@ export function withLastProblemSetRef(
   lastProblemSetRef: string,
 ): LearnerProgress {
   return { ...progress, lastProblemSetRef };
+}
+
+/** The progress with Master marked as opened, so its tab's New label goes. */
+export function withMasterOpened(progress: LearnerProgress): LearnerProgress {
+  return { ...progress, masterOpened: true };
 }
 
 /** The progress with Start here's tutorial marked as opened, so it never opens by itself again. */

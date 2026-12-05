@@ -193,6 +193,18 @@ a {
   background: var(--accent-soft);
   color: var(--accent);
 }
+/* A tab's New label (SiteHeader.svelte): Master's, for a few weeks after it opens. */
+.tab-new {
+  margin-left: 5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  vertical-align: 1px;
+}
 /* The ☰ menu (SiteHeader.svelte): on a wide screen the links sit in the bar as if the group
    were not there; at 760 px or less the bar holds the brand and ☰, and the links open below. */
 .nav-links {

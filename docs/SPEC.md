@@ -70,6 +70,10 @@ next state, with origin/verdict tracking.
       playable. **The week page links it with a button**, "📚 Archive", beside the time left, so learners see it is
       there; no button before there is an earlier week. No count of weeks: it only grows, and a number on a button
       reads as things to catch up on (owner, 2026-12-05).
+    - **A New label on the tab (owner, 2026-12-05):** the Master tab shows a small "New" to a returning learner (one
+      with a run on this device) from the week of Master's first challenge for 4 weeks, until they first open Master
+      (progress `masterOpened`). Not to a first-time visitor (every tab is new to them, and Start here comes first),
+      and not before there is a challenge.
     - **A challenge's reactions stay hidden until its week (owner, 2026-12-05):** a reaction used by a challenge whose
       week has not started is not in Practice, search, decks or related reactions, and is not picked for a new daily,
       so its name is not seen early. It joins the library when its week starts (the site checks the week itself, no
