@@ -9,17 +9,24 @@
  *   #/play/<slug>@<version>             play a reaction version in practice mode
  *   #/learn[/<track>[/<problem set>[/<reaction slug>]]]   the Learn tracks, a track, a problem
  *                                       set, and its latest version played from that problem set
- *   #/practice/decks                    My decks (SPEC §5, "Decks")
+ *   #/practice/decks[?suggested=<starterDeckSlug>]   My decks (SPEC §5, "Decks"), with Start
+ *                                       here's suggestion marked (SPEC §5, "Start here")
  *   #/practice/deck/<deckId>[?add[&<filters>]]   a deck; with ?add, the library in adding mode
  *   #/practice/deck/<deckId>/<slug>     a reaction's latest version played from a deck
  *   #/practice/deck?name=…&r=…          a deck link
  *   #/practice/starter/<starterDeckSlug>   a starter deck
+ *   #/learn?suggested=<trackSlug>       the Learn tracks with Start here's suggestion marked
+ *   #/start/tutorial, #/start/level     Start here's tutorial and level choice
  * Anything else is home.
  */
 
 /** The deck routes (SPEC §5, "Decks"), all under Practice. */
 export type DeckRoute =
-  | { readonly routeName: "decks" }
+  | {
+      readonly routeName: "decks";
+      /** Start here's suggestion, outlined and scrolled to (absent: none). */
+      readonly suggestedStarterDeckSlug?: string;
+    }
   | {
       readonly routeName: "deck";
       readonly deckId: string;
@@ -37,6 +44,8 @@ export type SiteRoute =
   | { readonly routeName: "progress" }
   | { readonly routeName: "review" }
   | { readonly routeName: "about" }
+  | { readonly routeName: "startTutorial" }
+  | { readonly routeName: "startLevel" }
   | { readonly routeName: "practice"; readonly practiceQuery: string }
   | { readonly routeName: "play"; readonly reactionVersionRef: string }
   | {
@@ -47,6 +56,8 @@ export type SiteRoute =
       readonly problemSetSlug: string | null;
       /** null: the problem set's page; otherwise its latest version is played. */
       readonly reactionSlug: string | null;
+      /** On the list of tracks only: Start here's suggestion, marked (absent: none). */
+      readonly suggestedTrackSlug?: string;
     };
 
 const DAILY_HASH = "#/daily";
@@ -64,6 +75,13 @@ const DECK_HASH = "#/practice/deck";
 const STARTER_DECK_HASH = "#/practice/starter";
 const SLUG = "[a-z0-9]+(?:-[a-z0-9]+)*";
 const DECK_HASH_PATTERN = new RegExp(`^#/practice/deck/([a-z0-9]{6,12})(?:/(${SLUG})|\\?(.*))?$`);
+const SUGGESTED_MARK = "?suggested=";
+const SUGGESTED_DECKS_HASH_PATTERN = new RegExp(`^#/practice/decks\\?suggested=(${SLUG})$`);
+const SUGGESTED_LEARN_HASH_PATTERN = new RegExp(`^#/learn\\?suggested=(${SLUG})$`);
+const START_HERE_HASH_TO_ROUTE: Readonly<Record<string, SiteRoute>> = {
+  "#/start/tutorial": { routeName: "startTutorial" },
+  "#/start/level": { routeName: "startLevel" },
+};
 const STARTER_DECK_HASH_PATTERN = new RegExp(`^#/practice/starter/(${SLUG})$`);
 const ADDING_MARK = "add";
 
@@ -77,6 +95,10 @@ function addingQueryOf(deckQuery: string): string | null {
 function parsedDeckRoute(locationHash: string): DeckRoute | null {
   if (locationHash === DECKS_HASH) {
     return { routeName: "decks" };
+  }
+  const suggestedMatch = SUGGESTED_DECKS_HASH_PATTERN.exec(locationHash);
+  if (suggestedMatch?.[1] !== undefined) {
+    return { routeName: "decks", suggestedStarterDeckSlug: suggestedMatch[1] };
   }
   if (locationHash.startsWith(`${DECK_HASH}?`)) {
     return { routeName: "deckLink", deckLinkQuery: locationHash.slice(DECK_HASH.length + 1) };
@@ -99,7 +121,9 @@ function parsedDeckRoute(locationHash: string): DeckRoute | null {
 export function deckRouteHash(route: DeckRoute): string {
   switch (route.routeName) {
     case "decks":
-      return DECKS_HASH;
+      return route.suggestedStarterDeckSlug === undefined
+        ? DECKS_HASH
+        : `${DECKS_HASH}${SUGGESTED_MARK}${route.suggestedStarterDeckSlug}`;
     case "deck":
       if (route.addingQuery === null) {
         return `${DECK_HASH}/${route.deckId}`;
@@ -118,6 +142,16 @@ export function deckRouteHash(route: DeckRoute): string {
 
 /** The Learn route of a hash, or null if it is not one. */
 function parsedLearnRoute(locationHash: string): SiteRoute | null {
+  const suggestedMatch = SUGGESTED_LEARN_HASH_PATTERN.exec(locationHash);
+  if (suggestedMatch?.[1] !== undefined) {
+    return {
+      routeName: "learn",
+      trackSlug: null,
+      problemSetSlug: null,
+      reactionSlug: null,
+      suggestedTrackSlug: suggestedMatch[1],
+    };
+  }
   const learnMatch = LEARN_HASH_PATTERN.exec(locationHash);
   if (learnMatch === null) {
     return null;
@@ -141,6 +175,10 @@ export function parseSiteRoute(locationHash: string): SiteRoute {
   if (locationHash === ABOUT_HASH) {
     return { routeName: "about" };
   }
+  const startHereRoute = START_HERE_HASH_TO_ROUTE[locationHash];
+  if (startHereRoute !== undefined) {
+    return startHereRoute;
+  }
   if (locationHash === PRACTICE_HASH || locationHash.startsWith(`${PRACTICE_HASH}?`)) {
     return { routeName: "practice", practiceQuery: locationHash.slice(PRACTICE_HASH.length + 1) };
   }
@@ -152,6 +190,15 @@ export function parseSiteRoute(locationHash: string): SiteRoute {
   return playMatch?.[1] === undefined
     ? { routeName: "home" }
     : { routeName: "play", reactionVersionRef: playMatch[1] };
+}
+
+function learnRouteHash(route: Extract<SiteRoute, { routeName: "learn" }>): string {
+  if (route.suggestedTrackSlug !== undefined) {
+    return `${LEARN_HASH}${SUGGESTED_MARK}${route.suggestedTrackSlug}`;
+  }
+  return [LEARN_HASH, route.trackSlug, route.problemSetSlug, route.reactionSlug]
+    .filter((part) => part !== null)
+    .join("/");
 }
 
 export function siteRouteHash(route: SiteRoute): string {
@@ -168,10 +215,12 @@ export function siteRouteHash(route: SiteRoute): string {
       return ABOUT_HASH;
     case "practice":
       return route.practiceQuery === "" ? PRACTICE_HASH : `${PRACTICE_HASH}?${route.practiceQuery}`;
+    case "startTutorial":
+      return "#/start/tutorial";
+    case "startLevel":
+      return "#/start/level";
     case "learn":
-      return [LEARN_HASH, route.trackSlug, route.problemSetSlug, route.reactionSlug]
-        .filter((part) => part !== null)
-        .join("/");
+      return learnRouteHash(route);
     case "home":
       return "#/";
     default:
