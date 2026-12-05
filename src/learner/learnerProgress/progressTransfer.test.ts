@@ -8,6 +8,7 @@ import {
   PROGRESS_STORAGE_KEY,
   type ProgressStorage,
   emptyProgress,
+  withStartHereShown,
   withAttemptedWeeks,
   withDailyResult,
   withRun,
@@ -156,5 +157,21 @@ describe("import: decks (SPEC §5, Decks)", () => {
   test("a deck breaking the schema refuses the file", () => {
     const broken = { ...emptyProgress(), decks: [{ deckId: "X", name: "", reactionSlugs: [] }] };
     expect(importProgress(inBrowser(), JSON.stringify(broken)).importOutcome).toBe("refused");
+  });
+});
+
+describe("Start here's flag", () => {
+  test.each([
+    [false, false, undefined],
+    [true, false, true],
+    [false, true, true],
+    [true, true, true],
+  ])("in the browser %s, in the file %s: merged %s", (inBrowserShown, inFileShown, merged) => {
+    const withFlag = (shown: boolean): LearnerProgress =>
+      shown ? withStartHereShown(emptyProgress()) : emptyProgress();
+    const outcome = importProgress(withFlag(inBrowserShown), exportText(withFlag(inFileShown)));
+    expect(outcome.importOutcome === "merged" && outcome.mergedProgress.startHereShown).toBe(
+      merged,
+    );
   });
 });

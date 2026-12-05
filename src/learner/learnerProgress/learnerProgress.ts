@@ -88,6 +88,8 @@ export interface LearnerProgress extends AttemptedWeeks {
   readonly lastProblemSetRef?: string;
   /** The learner's decks, in the order they were made (absent: none yet). */
   readonly decks?: readonly Deck[];
+  /** Start here's tutorial has opened on this device (SPEC §5, "Start here"); absent before. */
+  readonly startHereShown?: true;
 }
 
 export interface DailyInProgress {
@@ -234,6 +236,11 @@ export function withLastProblemSetRef(
   lastProblemSetRef: string,
 ): LearnerProgress {
   return { ...progress, lastProblemSetRef };
+}
+
+/** The progress with Start here's tutorial marked as opened, so it never opens by itself again. */
+export function withStartHereShown(progress: LearnerProgress): LearnerProgress {
+  return { ...progress, startHereShown: true };
 }
 
 /** The run a daily result was saved from, if it is among the runs. */

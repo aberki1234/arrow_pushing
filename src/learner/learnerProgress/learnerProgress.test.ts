@@ -25,6 +25,7 @@ import {
   withDailyResult,
   withLastProblemSetRef,
   withRun,
+  withStartHereShown,
   withTheme,
   writeDailyInProgress,
   writeProgress,
@@ -173,6 +174,20 @@ test("a last problem set ref that is not <track>/<problem set> is unreadable", (
       ...emptyProgress(),
       lastProblemSetRef: "polar steps",
     }),
+  });
+  expect(readProgress(storage)).toEqual(emptyProgress());
+});
+
+test("Start here's tutorial, once opened, is remembered (SPEC §5, Start here)", () => {
+  const storage = memoryStorage();
+  expect(emptyProgress().startHereShown).toBeUndefined();
+  writeProgress(storage, withStartHereShown(emptyProgress()));
+  expect(readProgress(storage).startHereShown).toBe(true);
+});
+
+test("a startHereShown other than true is unreadable", () => {
+  const storage = memoryStorage({
+    [PROGRESS_STORAGE_KEY]: JSON.stringify({ ...emptyProgress(), startHereShown: false }),
   });
   expect(readProgress(storage)).toEqual(emptyProgress());
 });

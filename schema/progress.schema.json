@@ -39,6 +39,10 @@
       "description": "Weekly return ping: true when the device opened a shared link (the Share button's, marked ?via=share) before its first check; sent on every ping.",
       "type": "boolean"
     },
+    "startHereShown": {
+      "description": "Start here (docs/SPEC.md section 5): true once the tutorial has opened on this device, finished or skipped, so it never opens by itself again; absent before. Import keeps it if either side has it.",
+      "const": true
+    },
     "decks": {
       "description": "The learner's decks (docs/SPEC.md section 5, Decks), in the order they were made.",
       "type": "array",
