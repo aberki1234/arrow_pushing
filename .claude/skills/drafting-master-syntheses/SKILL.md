@@ -26,6 +26,7 @@ explains its use at its top.
 | `preview.sh`, `preview_state.sh` | the real learner page (step screen, Master map) as a screenshot |
 | `stereo.py`, `mapping.py` | engine-safe SMILES, stereo marks, comparing with a reference SMILES |
 | `review_sheet.py` | the owner's review sheet from the files and a notes file |
+| `add_route.py` | adds an accepted step (an alternative drawing) to a built file |
 
 Run Python with `conda run -n mech_training python`; node tools need the environment's `bin` first
 on `PATH` (see `CLAUDE.md`).

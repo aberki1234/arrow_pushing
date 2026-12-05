@@ -84,7 +84,10 @@ drafts in `content/drafts/master/periplanone-b/`, with their generator scripts i
 - **Accept the common alternative drawing** as a route with `routePreference: "accepted"` that
   rejoins the preferred one: a Lewis acid binding the carbonyl first, then the nucleophile adding
   (owner, 2026-12-05: the BF₃ thioketal); a Wittig through a betaine. Its first step's
-  explanation starts "Also correct:". A prompt must not rule out either route.
+  explanation starts "Also correct:". A prompt must not rule out either route. In every
+  chromium(VI) oxidation, the elimination is preferred with the base the conditions supply (water,
+  pyridine) and accepted with the chromate's own oxygen taking the hydrogen (PCC: that is the
+  preferred route). `scripts/add_route.py` adds such a step from a generator.
 - A `stereoQuestion` only where a standard model predicts it (SKILL step 2), with
   `otherArrangements` for each wrong arrangement and a message that teaches the model. Never on a
   double bond in a ring.
