@@ -66,7 +66,7 @@ year runs.
 
 Watch: cohort week 1. Target: cohort week 1 at 30%+ (see Targets).
 
-- [ ] **1. Guided first session** — agreed · value 4 · complexity 1
+- [x] **1. Guided first session** — agreed · value 4 · complexity 1
   - **Agreed 2026-12-05** (SPEC §5, "Guided first session"). **Plan decided 2026-12-05:** `docs/first-visit.md`
     (with #19): a tutorial reaction first, then a level and three reactions; tried as a mockup before the build.
   - A "Start here" path for a first visit: three or four short reactions picked by level, ending on a visible result
@@ -75,8 +75,10 @@ Watch: cohort week 1. Target: cohort week 1 at 30%+ (see Targets).
     251 reactions, 29 tracks and the daily at once.
   - Complexity: a page and a choice of reactions; the engine and modes already exist.
   - Depends on: none. Ends on a starter deck (#2, built).
-- [ ] **19. Keeping progress** — agreed · value 3 · complexity 1
+- [x] **19. Keeping progress** — agreed · value 3 · complexity 1
   - **Agreed 2026-12-05** (SPEC §5, "Keeping progress"). **Plan 2026-12-05:** `docs/first-visit.md` (with #1).
+  - **Built 2026-12-05.** Open: Reddit joins the app-browser list only if the owner's Android check shows it is
+    recognisable and keeps separate storage.
   - A notice in an app's own browser (Reddit, Discord, Instagram and similar: separate storage) suggesting the
     learner open the site in their browser to keep their progress; `navigator.storage.persist()` where it shows no
     prompt; on iPhone and iPad, once there is progress, a suggestion to add the site to the Home Screen (Safari

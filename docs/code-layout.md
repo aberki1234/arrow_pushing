@@ -20,9 +20,9 @@ the same subfolder, or in a folder without subfolders, may import each other fre
 
 | Tier | Folders, lowest first | What it holds |
 | --- | --- | --- |
-| **core** | jsonValues, arrowNotation, stateGraphs, reactionFiles, attemptAssessment, stereoQuestions, trackFiles, mistakeFamilyFiles, starterDeckFiles, catalogue, weeklyReturn | The domain model and the reaction, track and mistake-families file formats. Pure, shared by everything. |
+| **core** | jsonValues, arrowNotation, stateGraphs, reactionFiles, attemptAssessment, stereoQuestions, trackFiles, mistakeFamilyFiles, starterDeckFiles, startHereFiles, catalogue, weeklyReturn | The domain model and the reaction, track and mistake-families file formats. Pure, shared by everything. |
 | **drawing** | moleculeDrawing | Turning states into SVG drawings. Pure. |
-| **learner** | stepSession, weeklyReturnPing, learnerProgress, dailyPuzzle, learnerStatistics, spacedReview, learnTracks, customDecks, siteData, learnerSite | Everything the learner site needs, from a step session to the Svelte app. Never reaches RDKit.js or Node. |
+| **learner** | stepSession, weeklyReturnPing, learnerProgress, dailyPuzzle, learnerStatistics, spacedReview, learnTracks, customDecks, startHere, siteData, learnerSite | Everything the learner site needs, from a step session to the Svelte app. Never reaches RDKit.js or Node. |
 | **tooling** | chemistryToolkit, reactionLinting, catalogueBuilding, draftSync, buildTools | RDKit.js and the Node tools that check, build and push content. |
 | **create** | reactionEditing, reactionEditor, editorFileServer | The authoring decisions and the Create app. |
 | **server** | reactionDatabase, weeklyReturnCounters, backendServer | Postgres and the HTTP server. |
@@ -113,6 +113,17 @@ What each subfolder holds:
   stores them); making and changing decks, their progress and deck links in `learner/customDecks/`; the starter
   decks file in `core/starterDeckFiles/`, checked and copied by `catalogueBuilding/assembly/starterDeckCompiling.ts`;
   the pages in `learnerSite/` (the library itself moved to `workspaces/PracticeLibrary.svelte`).
+
+- **Start here** (SPEC §5, "Start here"): the content file's schema and types in `core/startHereFiles/`, checked
+  against the reactions, starter decks and tracks and copied by `catalogueBuilding/assembly/startHereCompiling.ts`;
+  the tutorial's guidance (expected taps, refusals, rings, the coach's text) in `learner/startHere/`; the
+  `startHereShown` flag in `learner/learnerProgress/`; the pages `learnerSite/pages/StartTutorialPage.svelte` and
+  `StartLevelPage.svelte`; the coach on `workspaces/StepPlay.svelte`.
+
+- **Keeping progress** (SPEC §5, "Keeping progress"): the browser's kind in `learnerSite/model/browserKind.ts`, the
+  notices' words and the bar's rules in `model/keepingProgressView.ts`, the bar in `components/AppBrowserBar.svelte`,
+  the progress line on `components/RunSummary.svelte` (the first finished run, from `runSummaryView.ts`), and
+  `navigator.storage.persist()` in `io/storageKeeping.ts`, called by `model/learnerRun.ts` after the first run.
 
 - `coordinateSeeding.ts` (laying out a state's 2D coordinates with RDKit.js) lives in `tooling/chemistryToolkit/`:
   both the linter's `seed-coordinates` command and `reactionEditing` use it, so it must sit below both.

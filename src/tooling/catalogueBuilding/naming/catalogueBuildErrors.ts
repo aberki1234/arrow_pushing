@@ -23,6 +23,9 @@
  *                                      (docs/schema-design.md §6.2)
  *   starter-decks-not-valid            --starter-decks cannot be read, breaks its schema or names
  *                                      a reaction that is not published (SPEC §5, "Decks")
+ *   start-here-not-valid               --start-here cannot be read, breaks its schema or names a
+ *                                      reaction, starter deck or track that does not exist
+ *                                      (SPEC §5, "Start here")
  */
 
 /** `errorCode` is one of the codes above; the message says where and why, for people. */

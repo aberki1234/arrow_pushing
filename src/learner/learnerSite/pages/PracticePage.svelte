@@ -37,6 +37,7 @@
       }),
     );
   }
+  import HowToTapLink from "../components/HowToTapLink.svelte";
 </script>
 
 <h1 class="mt">Practice</h1>
@@ -64,3 +65,5 @@
     </div>
   {/snippet}
 </PracticeLibrary>
+
+<HowToTapLink />

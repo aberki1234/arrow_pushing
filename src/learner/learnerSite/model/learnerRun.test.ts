@@ -464,3 +464,32 @@ describe("the weekly return ping when nothing may be sent (docs/SPEC.md §5)", (
     expect(sentPings).toEqual([]);
   });
 });
+
+describe("keeping progress (SPEC §5, item 19)", () => {
+  const practice = {
+    runMode: "practice",
+    reactionVersionRef: SN2_REF,
+    inProblemSet: false,
+  } as const;
+
+  test("the first finished run is marked, and asks once to keep the storage", async () => {
+    let asks = 0;
+    const deps = {
+      ...dependencies(),
+      askToKeepStorage: (): void => {
+        asks += 1;
+      },
+    };
+    const first = await finishedSn2(practice, deps);
+    expect(first.runPhase === "finished" && first.extras.isFirstFinishedRun).toBe(true);
+    expect(asks).toBe(1);
+    const second = await finishedSn2(practice, deps);
+    expect(second.runPhase === "finished" && second.extras.isFirstFinishedRun).toBe(false);
+    expect(asks).toBe(1);
+  });
+
+  test("without a way to ask, the run finishes as before", async () => {
+    const finished = await finishedSn2(practice, dependencies());
+    expect(finished.runPhase).toBe("finished");
+  });
+});

@@ -553,12 +553,15 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
 - **Start here, the guided first session (owner, 2026-12-05; pipeline item 1; plan `docs/first-visit.md`, tried
   as the mockup `mockups/start-here/`; revised the same day: no level reactions, the tutorial opens by itself):**
   show a first-time learner how to tap, then point them to a deck for their level.
-  - **Opens by itself** on a device with **no finished run** that has not seen it yet, except on arrival through a
-    shared link (the learner plays what was sent; its first finished view has a quiet "New here? How to tap" link).
+  - **Opens by itself** on a device with **no finished run** that has not seen it yet, **landing on Home** (owner,
+    2026-12-05: not on a link to another page such as `#/daily` or a deck link), except on arrival through a
+    shared link (the learner plays what was sent). A learner's first finished run without the tutorial seen (a shared
+    link, or a link to another page) has a quiet "New here? How to tap" link on its finished view.
     Progress stores one flag, `startHereShown`, set the first time the tutorial opens (finished or skipped), so it
     never opens by itself again; exported and imported; the weekly ping is unchanged.
   - **Tutorial**: `hydroxide-and-hydronium` on the real step screen with a guidance layer. Arrow 1 is guided (a
-    pulsing ring on each expected pick target and a line of text; any O⁻ lone pair will do; a wrong tap is refused
+    pulsing ring on the expected pick target, one O⁻ lone pair (the one the arrow is drawn from, the top one;
+    owner, 2026-12-05, after trying it: rings on every pair overlapped), and a line of text; any O⁻ lone pair will do; a wrong tap is refused
     with "Not that one: …"). Arrow 2 is the learner's own (the text says what to do; the ring appears only after a
     wrong tap, refused likewise, or 8 seconds without a tap). Then Check pulses, with "Stuck on a step later? Hint
     shows you, free in practice." It teaches only the start tap, the destination tap and Check (the ① ② badges and

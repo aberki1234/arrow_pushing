@@ -581,9 +581,22 @@ svg.mol {
 .chipend {
   cursor: pointer;
 }
+/* Start here's tutorial: Check pulses once both arrows are drawn. */
+.btn.pulsing {
+  animation: button-pulse 1.2s ease-in-out infinite;
+}
+@keyframes button-pulse {
+  50% {
+    box-shadow: 0 0 0 6px var(--accent-soft);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .hit.sel {
     animation: none;
+  }
+  .btn.pulsing {
+    animation: none;
+    box-shadow: 0 0 0 4px var(--accent-soft);
   }
   * {
     scroll-behavior: auto !important;
@@ -1309,4 +1322,24 @@ details.level > summary::-webkit-details-marker {
 }
 .deck-reactions {
   margin-top: 18px;
+}
+
+/* Start here's suggestion (SPEC §5): a deck on My decks or a track in Learn. */
+.suggested {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.suggested-label {
+  display: inline-block;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+/* Start here's large way out: Skip tutorial, Skip to the main site. */
+.btn.big-skip {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 14px;
+  font-size: 1.05rem;
 }

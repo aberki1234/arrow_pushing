@@ -70,3 +70,25 @@ test("a level without a live track is folded and lists its planned tracks", () =
   expect(core.textContent).toContain("Enols and enolates");
   expect(levelCard("Foundations").tagName).toBe("SECTION");
 });
+
+test("Start here's suggested track is outlined, labelled and scrolled to (SPEC §5)", async () => {
+  const scrolled: Element[] = [];
+  Element.prototype.scrollIntoView = function (this: Element): void {
+    scrolled.push(this);
+  };
+  render(LearnPage, {
+    props: { catalogue: exampleLearnCatalogue(), suggestedTrackSlug: "first-mechanisms" },
+  });
+  const card = screen.getByText("Suggested for you").closest("li");
+  expect(card?.classList.contains("suggested")).toBe(true);
+  expect(within(card as HTMLElement).getByRole("link", { name: /First mechanisms/ })).toBeTruthy();
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  expect(scrolled).toContain(card);
+});
+
+test("a quiet New here link opens Start here's tutorial", () => {
+  render(LearnPage, { props: { catalogue: exampleLearnCatalogue() } });
+  expect(screen.getByRole("link", { name: "New here? How to tap" }).getAttribute("href")).toBe(
+    "#/start/tutorial",
+  );
+});

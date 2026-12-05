@@ -53,6 +53,31 @@
         }
       }
     },
+    "startHere": {
+      "description": "The guided first session of content/startHere.json (docs/SPEC.md section 5, Start here; schema/startHere.schema.json without formatVersion); its tutorial is published and every level names a starter deck and a track of the build. Absent in catalogues built without --start-here.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tutorialReactionSlug", "levels"],
+      "properties": {
+        "tutorialReactionSlug": {"$ref": "#/$defs/slug"},
+        "levels": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["startHereLevelSlug", "name", "description", "suggestedStarterDeckSlug", "suggestedTrackSlug"],
+            "properties": {
+              "startHereLevelSlug": {"$ref": "#/$defs/slug"},
+              "name": {"type": "string", "minLength": 1},
+              "description": {"type": "string", "minLength": 1},
+              "suggestedStarterDeckSlug": {"$ref": "#/$defs/slug"},
+              "suggestedTrackSlug": {"$ref": "#/$defs/slug"}
+            }
+          }
+        }
+      }
+    },
     "dateToDailyReactionVersionRef": {
       "description": "The daily calendar: a learner's local date to the reaction version played that day. Dates are never removed or changed by a later build.",
       "type": "object",

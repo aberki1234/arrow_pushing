@@ -325,3 +325,50 @@ it("a mistake-families file with a lint error refuses the build", async () => {
   ]);
   expect(lastLine).toMatch(/^error mistake-families-not-valid: /);
 });
+
+describe("start here", () => {
+  const startHereOptions = (startHerePath: string): string[] => [
+    "--start-new-calendar",
+    ...FIXED_TIMES,
+    "--tracks-folder",
+    exampleTracksFolder(),
+    "--starter-decks",
+    join(fixturesFolderPath(), "starter_decks", "starterDecks.json"),
+    "--start-here",
+    startHerePath,
+  ];
+
+  it("--start-here puts the tutorial and the levels in the catalogue", async () => {
+    const outputFolder = join(folder, "site");
+    const exitStatus = await build(
+      exampleReactionPaths(),
+      outputFolder,
+      ...startHereOptions(join(fixturesFolderPath(), "start_here", "startHere.json")),
+    );
+    expect(printedLines).toEqual([]);
+    expect(exitStatus).toBe(0);
+    const catalogue = readJsonFile(join(outputFolder, "catalogue.json"));
+    expect(catalogueSchemaViolationPaths(catalogue)).toEqual([]);
+    expect(catalogue.startHere).toEqual(
+      expect.objectContaining({ tutorialReactionSlug: SN2_SLUG }),
+    );
+  });
+
+  it("a start-here file naming an unknown starter deck refuses the build", async () => {
+    const startHerePath = join(folder, "startHere.json");
+    const document = readJsonFile(join(fixturesFolderPath(), "start_here", "startHere.json"));
+    const [level] = document.levels as Record<string, unknown>[];
+    writeFileSync(
+      startHerePath,
+      JSON.stringify({ ...document, levels: [{ ...level, suggestedStarterDeckSlug: "nope" }] }),
+    );
+    const exitStatus = await build(
+      exampleReactionPaths(),
+      join(folder, "site"),
+      ...startHereOptions(startHerePath),
+    );
+    expect(exitStatus).toBe(1);
+    expect(printedLines.at(-1)).toMatch(/^error start-here-not-valid: /);
+    expect(existsSync(join(folder, "site", "catalogue.json"))).toBe(false);
+  });
+});

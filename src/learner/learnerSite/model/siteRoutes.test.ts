@@ -119,3 +119,39 @@ test("a malformed deck hash is home", () => {
     expect(parseSiteRoute(hash)).toEqual({ routeName: "home" });
   }
 });
+
+test("Start here's routes, and the suggestion marked on My decks and Learn (SPEC §5)", () => {
+  const routes: readonly SiteRoute[] = [
+    { routeName: "startTutorial" },
+    { routeName: "startLevel" },
+    { routeName: "decks", suggestedStarterDeckSlug: "enolates-in-one-week" },
+    {
+      routeName: "learn",
+      trackSlug: null,
+      problemSetSlug: null,
+      reactionSlug: null,
+      suggestedTrackSlug: "enols-and-enolates",
+    },
+  ];
+  const hashes = [
+    "#/start/tutorial",
+    "#/start/level",
+    "#/practice/decks?suggested=enolates-in-one-week",
+    "#/learn?suggested=enols-and-enolates",
+  ];
+  expect(routes.map(siteRouteHash)).toEqual(hashes);
+  expect(hashes.map(parseSiteRoute)).toEqual(routes);
+});
+
+test("a malformed suggestion or Start here hash is home", () => {
+  for (const hash of [
+    "#/start",
+    "#/start/other",
+    "#/practice/decks?suggested=",
+    "#/practice/decks?suggested=Not a slug",
+    "#/learn?suggested=x y",
+    "#/learn/enols-and-enolates?suggested=enols-and-enolates",
+  ]) {
+    expect(parseSiteRoute(hash)).toEqual({ routeName: "home" });
+  }
+});

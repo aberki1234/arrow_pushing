@@ -14,7 +14,8 @@ The owner simplified Start here after trying the mockup; SPEC §5 "Start here" h
 
 - **No level reactions.** Start here only shows how to tap and then points to a deck: tutorial → level → My decks
   with the suggested starter deck marked (and a line to the level's track in Learn). No end page.
-- **The tutorial opens by itself** on a device with no finished run that has not seen it, not on arrival through a
+- **The tutorial opens by itself** on a device with no finished run that has not seen it, landing on Home (not on a
+  link to another page, such as `#/daily` or a deck link; owner, 2026-12-05), not on arrival through a
   shared link. Progress stores one flag, `startHereShown`, so it opens by itself only once (this replaces "nothing
   stored").
 - **Large Skip buttons**: "Skip tutorial" at the bottom of the tutorial and "Skip to the main site" on the level

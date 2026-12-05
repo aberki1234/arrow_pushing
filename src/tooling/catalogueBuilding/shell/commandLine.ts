@@ -5,7 +5,7 @@
  * Command
  *   build FILE... --out FOLDER (--previous-catalogue FILE | --start-new-calendar)
  *         [--tracks-folder FOLDER] [--mistake-families FILE] [--starter-decks FILE]
- *         [--build-date YYYY-MM-DD]
+ *         [--start-here FILE] [--build-date YYYY-MM-DD]
  *         [--built-at YYYY-MM-DDTHH:MM:SSZ]
  *     Read and lint the published reaction files, check them against the previous catalogue,
  *     extend the daily calendar and write catalogue.json plus r/<slug>/<version>.<hash>.json into
@@ -20,6 +20,9 @@
  *     --starter-decks: content/starterDecks.json (SPEC §5, "Decks"), checked against its schema
  *     and the given reactions (a problem refuses the build) and copied into the catalogue as
  *     starterDecks. Without it, the catalogue has none.
+ *     --start-here: content/startHere.json (SPEC §5, "Start here"), checked against its schema,
+ *     the given reactions, the starter decks and the tracks (a problem refuses the build) and
+ *     copied into the catalogue as startHere. Without it, the catalogue has none.
  *     --build-date and --built-at default to the current UTC date and time.
  * A malformed command prints the usage and exits with 2.
  */
@@ -38,6 +41,9 @@ import { checkOutputFolderUsable, writeSite } from "../output/siteWriting.js";
 import { compileTracks, readTrackFolder } from "../assembly/trackCompiling.js";
 import { readMistakeFamiliesFile } from "../assembly/mistakeFamilyCompiling.js";
 import { readStarterDecksFile } from "../assembly/starterDeckCompiling.js";
+import { readStartHereFile } from "../assembly/startHereCompiling.js";
+import type { StarterDeck } from "../../../core/starterDeckFiles/starterDeckFiles.js";
+import type { StartHere } from "../../../core/startHereFiles/startHereFiles.js";
 
 const EXIT_SUCCESS = 0;
 const EXIT_FAILURE = 1; // the build refused
@@ -46,7 +52,7 @@ const USAGE =
   "usage: catalogue-building build FILE... --out FOLDER " +
   "(--previous-catalogue FILE | --start-new-calendar)\n" +
   "       [--tracks-folder FOLDER] [--mistake-families FILE] [--starter-decks FILE]\n" +
-  "       [--build-date YYYY-MM-DD]" +
+  "       [--start-here FILE] [--build-date YYYY-MM-DD]" +
   " [--built-at YYYY-MM-DDTHH:MM:SSZ]";
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const MOMENT_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
@@ -64,6 +70,8 @@ interface BuildCommand {
   readonly mistakeFamiliesPath: string | undefined;
   /** undefined: no starter decks. */
   readonly starterDecksPath: string | undefined;
+  /** undefined: no Start here. */
+  readonly startHerePath: string | undefined;
   readonly buildDate: string | undefined;
   readonly builtAt: string | undefined;
 }
@@ -111,6 +119,7 @@ function parsedBuildCommand(argumentTexts: readonly string[]): BuildCommand | un
         "tracks-folder": { type: "string" },
         "mistake-families": { type: "string" },
         "starter-decks": { type: "string" },
+        "start-here": { type: "string" },
         "build-date": { type: "string" },
         "built-at": { type: "string" },
       },
@@ -138,6 +147,7 @@ function parsedBuildCommand(argumentTexts: readonly string[]): BuildCommand | un
     tracksFolder: values["tracks-folder"],
     mistakeFamiliesPath: values["mistake-families"],
     starterDecksPath: values["starter-decks"],
+    startHerePath: values["start-here"],
     buildDate: values["build-date"],
     builtAt: values["built-at"],
   };
@@ -178,6 +188,33 @@ async function readPublishedVersions(
   return publishedVersions;
 }
 
+/**
+ * The starter decks and Start here (SPEC §5), each only when its file is given; Start here may
+ * name only the starter decks and tracks of this build.
+ */
+function readReadyMadeContent(
+  command: BuildCommand,
+  publishedReactionSlugs: ReadonlySet<string>,
+  tracks: readonly { readonly trackSlug: string }[],
+): { starterDecks?: readonly StarterDeck[]; startHere?: StartHere } {
+  const starterDecks =
+    command.starterDecksPath === undefined
+      ? undefined
+      : readStarterDecksFile(command.starterDecksPath, publishedReactionSlugs);
+  const startHere =
+    command.startHerePath === undefined
+      ? undefined
+      : readStartHereFile(command.startHerePath, {
+          publishedReactionSlugs,
+          starterDeckSlugs: new Set((starterDecks ?? []).map((deck) => deck.starterDeckSlug)),
+          trackSlugs: new Set(tracks.map((track) => track.trackSlug)),
+        });
+  return {
+    ...(starterDecks === undefined ? {} : { starterDecks }),
+    ...(startHere === undefined ? {} : { startHere }),
+  };
+}
+
 /** Every check runs before the first file is written, so a refused build writes nothing. */
 async function runBuild(command: BuildCommand, printLine: PrintLine): Promise<void> {
   checkOutputFolderUsable(command.outputFolder);
@@ -211,13 +248,10 @@ async function runBuild(command: BuildCommand, printLine: PrintLine): Promise<vo
     tracks,
     mistakeFamilies,
   );
-  const starterDecks =
-    command.starterDecksPath === undefined
-      ? undefined
-      : readStarterDecksFile(command.starterDecksPath, publishedReactionSlugs);
+  const readyMadeContent = readReadyMadeContent(command, publishedReactionSlugs, tracks);
   writeSite(
     command.outputFolder,
-    starterDecks === undefined ? catalogue : { ...catalogue, starterDecks },
+    { ...catalogue, ...readyMadeContent },
     publishedVersions,
     conceptFigureCopies,
   );

@@ -21,6 +21,7 @@
     update,
     onArrowsChanged,
     canCheckProduct,
+    checkPulses = false,
   }: {
     session: StepSession;
     update: (next: StepSession) => void;
@@ -28,6 +29,8 @@
     onArrowsChanged: () => void;
     /** During a stereo question: every centre is set, or the racemic answer is ticked. */
     canCheckProduct: boolean;
+    /** Start here's tutorial: both arrows drawn, Check pulses. */
+    checkPulses?: boolean;
   } = $props();
 
   const resultLine = $derived(stepActionBarResultLineOf(session));
@@ -78,6 +81,7 @@
       <span class="spacer"></span>
       <button
         class="btn primary"
+        class:pulsing={checkPulses}
         type="button"
         onclick={() => {
           change(checkArrows(session));

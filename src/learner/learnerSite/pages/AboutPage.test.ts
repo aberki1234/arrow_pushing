@@ -81,3 +81,11 @@ test("the privacy note says a Create account can be deleted, and what stays", ()
     expect(privacyText).toContain(statement);
   }
 });
+
+test("the privacy note says the browser's name is read on the device only (SPEC §5)", () => {
+  render(AboutPage, { props: { createAddress: null } });
+  const privacy = screen.getByRole("heading", { name: "Privacy" }).closest("section");
+  const privacyText = (privacy?.textContent ?? "").replace(/\s+/g, " ");
+  expect(privacyText).toContain("reads your browser's name on your device");
+  expect(privacyText).toContain("sends nothing about it");
+});

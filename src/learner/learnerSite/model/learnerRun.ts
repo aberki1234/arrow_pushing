@@ -79,6 +79,11 @@ export interface RunDependencies {
   readonly now: () => Date;
   /** Sends the weekly return ping (docs/SPEC.md §5); null when the site has no server address. */
   readonly pingWeeklyReturn: WeeklyReturnPinger | null;
+  /**
+   * Asks the browser to keep the site's storage (navigator.storage.persist(); SPEC §5, "Keeping
+   * progress"), called once, when the device's first run finishes; absent where it may not ask.
+   */
+  readonly askToKeepStorage?: () => void;
 }
 
 export type LearnerRun = {
@@ -252,6 +257,9 @@ export function runAfterStep(
     clearDailyInProgress(dependencies.storage);
   }
   writeProgress(dependencies.storage, after);
+  if (before.runs.length === 0) {
+    dependencies.askToKeepStorage?.();
+  }
   return {
     setting: run.setting,
     runPhase: "finished",

@@ -3,7 +3,8 @@
   // holding its tracks in code order as horizontal cards (code, the showcase reaction drawn
   // whole, goal, progress, Start / Continue to Next up), with the planned tracks as "Coming soon".
   // A level without a live track is folded and lists its planned tracks. Practice is the library
-  // by reaction; Learn is the path.
+  // by reaction; Learn is the path. Start here's suggestion (?suggested=, SPEC §5) is outlined,
+  // labelled and scrolled to.
   import type { Catalogue, CatalogueTrack } from "../../../core/catalogue/catalogueReading.js";
   import { readProgress } from "../../learnerProgress/learnerProgress.js";
   import { type TrackLevel, trackLevels } from "../../learnTracks/trackLevels.js";
@@ -11,8 +12,12 @@
   import { browserStorage } from "../io/browserStorage.js";
   import { learnHash, nextUpHash } from "../model/learnView.js";
   import ReactionScheme from "../components/ReactionScheme.svelte";
+  import { scrollToSuggestion } from "../components/scrollToSuggestion.js";
 
-  const { catalogue }: { catalogue: Catalogue } = $props();
+  const {
+    catalogue,
+    suggestedTrackSlug = null,
+  }: { catalogue: Catalogue; suggestedTrackSlug?: string | null } = $props();
 
   const progress = readProgress(browserStorage);
   const levels = $derived(trackLevels(catalogue));
@@ -27,6 +32,7 @@
   function showcaseOf(track: CatalogueTrack): Catalogue["reactions"][number] | undefined {
     return catalogue.reactions.find((entry) => entry.reactionSlug === track.showcaseReactionSlug);
   }
+  import HowToTapLink from "../components/HowToTapLink.svelte";
 </script>
 
 {#snippet levelHeader(level: TrackLevel)}
@@ -43,7 +49,13 @@
   {@const progressOfTrack = trackProgress(track, progress)}
   {@const nextUp = nextUpInTrack(track, progress)}
   {@const showcase = showcaseOf(track)}
-  <li class="track-card" class:next={track.trackSlug === nextTrackSlug}>
+  {@const suggested = track.trackSlug === suggestedTrackSlug}
+  <li
+    class="track-card"
+    class:next={track.trackSlug === nextTrackSlug}
+    class:suggested
+    use:scrollToSuggestion={suggested}
+  >
     <span class="track-code">{code}</span>
     <div class="track-figure">
       {#if showcase?.startState && track.showcaseProductState}
@@ -56,6 +68,7 @@
       {/if}
     </div>
     <div class="track-info">
+      {#if suggested}<span class="suggested-label small">Suggested for you</span>{/if}
       <h3>
         <a href={learnHash(track.trackSlug)}>{track.title}</a>
         {#if track.trackSlug === nextTrackSlug && progressOfTrack.doneCount > 0}
@@ -131,3 +144,5 @@
     </details>
   {/if}
 {/each}
+
+<HowToTapLink />

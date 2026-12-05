@@ -74,6 +74,13 @@ export interface FinishedViewExtras {
   /** null when the reaction had never been finished before this run. */
   readonly masteryBefore: number | null;
   readonly masteryAfter: number;
+  /** The device's first finished run: the progress line, and the app-browser bar back once. */
+  readonly isFirstFinishedRun: boolean;
+  /**
+   * The first finished run of a learner who never saw Start here's tutorial (arrived through a
+   * shared link or a link to another page): a quiet "New here? How to tap" link.
+   */
+  readonly offersHowToTap: boolean;
 }
 
 /** What the finished view adds from the learner's history (item 7c). */
@@ -94,5 +101,7 @@ export function finishedViewExtras(
     relatedCards: relatedCards(practiceCards(catalogue, masteryAfter), slug),
     masteryBefore: masteryBySlug(progressBefore).get(slug)?.masteryPercent ?? null,
     masteryAfter: masteryAfter.get(slug)?.masteryPercent ?? 0,
+    isFirstFinishedRun: progressBefore.runs.length === 0,
+    offersHowToTap: progressBefore.runs.length === 0 && progressBefore.startHereShown !== true,
   };
 }

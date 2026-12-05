@@ -100,6 +100,7 @@
   function capitalised(text: string): string {
     return text.charAt(0).toUpperCase() + text.slice(1);
   }
+  import HowToTapLink from "../components/HowToTapLink.svelte";
 </script>
 
 <section class="card hero mt">
@@ -275,3 +276,5 @@
     </div>
   </section>
 </div>
+
+<HowToTapLink />

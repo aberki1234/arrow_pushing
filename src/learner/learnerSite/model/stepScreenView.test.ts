@@ -26,6 +26,7 @@ import {
   currentStateDrawing,
   drawingScaleOf,
   feedbackPanelText,
+  ringedTargetsOf,
   stepActionBarResultLineOf,
   stepCounterText,
   stepTiles,
@@ -256,4 +257,25 @@ describe("during a stereo question", () => {
     const right = checkStereo(setQuestionCentreMark(wrong, 2, productMark ?? "@"));
     expect(feedbackPanelText(right)).toMatchObject({ feedbackTone: "good", heading: "Correct" });
   });
+});
+
+test("ringed targets: a ringed lone pair is one of its atom's, the one nearest a point", () => {
+  const session = aldolSession();
+  const drawing = currentStateDrawing(session, drawingScaleOf(session.reaction));
+  const ids = (places: readonly TappedPlace[]): string[] =>
+    ringedTargetsOf(drawing, places).map((target) => target.pickTargetId);
+  const lonePairIds = drawing.pickTargets
+    .filter((target) => target.targetKind === "lonePair" && target.mapNumbers[0] === 1)
+    .map((target) => target.pickTargetId);
+  expect(lonePairIds.length).toBeGreaterThan(1);
+  expect(ids([lonePair(1)])).toEqual(lonePairIds.slice(0, 1));
+  const lonePairTargets = drawing.pickTargets.filter((target) =>
+    lonePairIds.includes(target.pickTargetId),
+  );
+  for (const target of lonePairTargets) {
+    expect(ringedTargetsOf(drawing, [lonePair(1)], target.center)).toEqual([target]);
+  }
+  expect(ids([atom(4)])).toEqual(["atom:4"]);
+  expect(ids([bond(4, 3)])).toEqual(["bond:3-4"]);
+  expect(ids([])).toEqual([]);
 });
