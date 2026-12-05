@@ -71,7 +71,10 @@ export function textRunShifts(runs: readonly TextRun[]): number[] {
   });
 }
 
-/** The conditions over the arrow (up to the first spaced " · ") and under it (the rest, comma-joined). */
+/**
+ * The conditions over the arrow (up to the first spaced " · ") and under it (the rest,
+ * comma-joined).
+ */
 export function conditionsLabelParts(conditionsLabel: string | undefined): {
   above: string;
   below: string;
