@@ -21,3 +21,6 @@ content/drafts/
 
 # The pipeline scoreboard's real readings (docs/pipeline.html): kept off the public repository
 docs/*.local.js
+
+# Python bytecode (the drafting skill's scripts)
+__pycache__/
