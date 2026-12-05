@@ -269,6 +269,26 @@ describe("questions with nothing to ask", () => {
   });
 });
 
+describe("a question double bond in a ring", () => {
+  // E2 forms C1=C2: in a ten-membered ring the stereo question cannot draw cis and trans apart
+  // (the drawing leaves ring bonds as they are), so the linter refuses it; in a chain it is fine.
+  const eliminationArrows = ["lp O10 -> σ O10-H11", "σ C1-H11 -> π C1-C2", "σ C2-Br9 -> lp Br9"];
+  const step = arrowStep(eliminationArrows, { acceptEnantiomer: false, otherArrangements: [] });
+  const problemIds = (from: string, to: string): string[] =>
+    stereoQuestionProblems(step, read(from), read(to), false).map((found) => found.problemId);
+  it("is refused when the double bond is in a ring", () => {
+    const chain = "[CH2:5][CH2:6][CH2:7][CH2:12][CH2:13][CH2:8]";
+    const ringFrom = `[OH-:10].[CH:1]1([H:11])[CH:2]([Br:9])[CH2:3][CH2:4]${chain}1`;
+    const ringTo = `[OH:10][H:11].[Br-:9].[CH2:4]1${chain}/[CH:1]=[CH:2]/[CH2:3]1`;
+    expect(problemIds(ringFrom, ringTo)).toContain("question-double-bond-in-ring");
+  });
+  it("is allowed when the double bond is in a chain", () => {
+    const chainFrom = "[OH-:10].[CH3:3][CH:1]([H:11])[CH:2]([Br:9])[CH3:4]";
+    const chainTo = "[OH:10][H:11].[Br-:9].[CH3:3]/[CH:1]=[CH:2]/[CH3:4]";
+    expect(problemIds(chainFrom, chainTo)).not.toContain("question-double-bond-in-ring");
+  });
+});
+
 describe("the drawn arrangement", () => {
   // Reference: the SN2 product's own mark at C2 (the right answer read from the file).
   const question = prepareStereoQuestion(sn2Step, sn2From, sn2To);

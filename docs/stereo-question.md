@@ -121,6 +121,7 @@ Run after the existing stereo rules. Each points at `/steps/<i>/stereoQuestionâ€
 | `enantiomer-accepted-for-single-enantiomer` | warning | `acceptEnantiomer` is true but the to-state is not marked racemic. | Usually the racemic label is missing; fine when only the relative configuration is asked. |
 | `racemic-mixture-right-for-single-enantiomer` | error | `racemicMixture.isRight` is true but the to-state is not marked racemic. | The drawing and the answer would say different things. |
 | `racemic-mixture-right-with-fixed-centres` | error | `racemicMixture.isRight` is true but the product molecule has stereocentres the step does not set. | "Both enantiomers" is then not what the learner can mean by the tick box (it would be two diastereomers). |
+| `question-double-bond-in-ring` | error | A double bond the step sets (a question double bond) lies in a ring (owner, 2026-12-05). | The question shows cis or trans by reflecting one end of the bond across it, and a ring bond is left as drawn, so both choices look the same. Leave the ring bond's geometry unmarked in the to-state and give it in the explanation. |
 
 Non-empty messages and the enums are the JSON Schema's job (`nonEmptyText`), not lint rules.
 

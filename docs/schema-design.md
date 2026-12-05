@@ -362,6 +362,7 @@ lint when the rest could not run):
 | `enantiomer-accepted-for-single-enantiomer` | warning | stereo question (docs/stereo-question.md): `acceptEnantiomer` is true but the to-state is not marked racemic |
 | `racemic-mixture-right-for-single-enantiomer` | error | stereo question (docs/stereo-question.md): `racemicMixture.isRight` is true but the to-state is not marked racemic |
 | `racemic-mixture-right-with-fixed-centres` | error | stereo question (docs/stereo-question.md): `racemicMixture.isRight` is true but the product has a stereocentre the step does not set |
+| `question-double-bond-in-ring` | error | stereo question (docs/stereo-question.md): a double bond the step sets lies in a ring, where the question cannot draw cis and trans apart |
 
 **Abbreviated groups** (decided 2026-11-25): listed explicitly by the author (no automatic detection), `groupLabel`
 at most 6 characters. A group is drawn as its label wherever it is intact (all its atoms present, one bond from the

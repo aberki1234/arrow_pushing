@@ -311,6 +311,7 @@
       <tr><td><code>enantiomer-accepted-for-single-enantiomer</code></td><td>warning</td><td>stereo question: <code>acceptEnantiomer</code> is true but the to-state is not marked racemic</td></tr>
       <tr><td><code>racemic-mixture-right-for-single-enantiomer</code></td><td>error</td><td>stereo question: <code>racemicMixture.isRight</code> is true but the to-state is not marked racemic</td></tr>
       <tr><td><code>racemic-mixture-right-with-fixed-centres</code></td><td>error</td><td>stereo question: <code>racemicMixture.isRight</code> is true but the product has a stereocentre the step does not set</td></tr>
+      <tr><td><code>question-double-bond-in-ring</code></td><td>error</td><td>stereo question: a double bond the step sets lies in a ring, where the question cannot draw cis and trans apart</td></tr>
     </table>
     <p>Arrow sets are checked by the validator itself, with the step being checked as the only one leaving its state, so the linter accepts exactly what the browser accepts.</p>
 

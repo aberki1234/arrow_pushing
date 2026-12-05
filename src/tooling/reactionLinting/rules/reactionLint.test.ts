@@ -103,6 +103,7 @@ it("every rule except the symmetry cap is broken by at least one case", () => {
       "enantiomer-accepted-for-single-enantiomer",
       "racemic-mixture-right-for-single-enantiomer",
       "racemic-mixture-right-with-fixed-centres",
+      "question-double-bond-in-ring",
     ].sort(),
   );
 });
