@@ -1,0 +1,645 @@
+{
+  "steps": [
+    {
+      "stepKey": "alcohol-adds-to-chromium",
+      "stepKind": "polar",
+      "toStateId": "chromium-adduct",
+      "fromStateId": "alcohol-and-chromium-trioxide",
+      "canonicalArrows": [
+        "lp O16 -> σ O16-Cr85",
+        "π Cr85-O86 -> lp O86"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The alcohol oxygen adds to chromium and a Cr=O π bond goes onto its oxygen. Chromium stays Cr(VI), d⁰: it has gained one bond and lost one π bond."
+    },
+    {
+      "stepKey": "proton-transfer",
+      "stepKind": "polar",
+      "toStateId": "chromate-ester",
+      "fromStateId": "chromium-adduct",
+      "canonicalArrows": [
+        "lp O90 -> σ O90-H73",
+        "σ O16-H73 -> lp O16"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Water takes the proton: a neutral chromate ester and a hydronium ion."
+    },
+    {
+      "stepKey": "elimination",
+      "stepKind": "polar",
+      "toStateId": "longicamphenylone",
+      "fromStateId": "chromate-ester",
+      "canonicalArrows": [
+        "lp O91 -> σ O91-H71",
+        "σ C8-H71 -> π C8-O16",
+        "σ O16-Cr85 -> lp Cr85"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The C=O bond forms as the O–Cr bond breaks with its electrons going to chromium: Cr(VI), d⁰, is reduced to Cr(IV), d². The ketone is d,l-longicamphenylone XIX, the bridging ketone back in place, now with a CH₂ where the thioketal was."
+    },
+    {
+      "stepKey": "intramolecular-elimination",
+      "stepKind": "polar",
+      "toStateId": "intramolecular-elimination-product",
+      "fromStateId": "chromate-ester",
+      "canonicalArrows": [
+        "lp O86 -> σ O86-H71",
+        "σ C8-H71 -> π C8-O16",
+        "σ O16-Cr85 -> lp Cr85"
+      ],
+      "routePreference": "accepted",
+      "explanationAfterStep": "Also correct: the chromate's own negative oxygen takes the hydrogen, through a cyclic arrangement, as the C=O bond forms and chromium takes the O–Cr electrons. Both pictures appear in textbooks; in aqueous acetic acid, water is the base usually drawn."
+    }
+  ],
+  "title": "Chromic acid oxidation back to the ketone",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Corey's longifolene: CrO₃ in acetic acid turns longicamphenylol XVIII into longicamphenylone XIX",
+  "baseLabel": "H₂O",
+  "references": [
+    "E. J. Corey, M. Ohno, R. B. Mitra and P. A. Vatakencherry, J. Am. Chem. Soc., 1964, 86, 478–485 (doi:10.1021/ja01057a039), p 484 R: XVIII (96 mg) in acetic acid (3 cc) with chromium trioxide (ca. 80 mg) in acetic acid (0.5 ml) and water (0.5 ml), room temperature 1 hr; then manganous sulfate (80 mg) in water (0.5 cc), 55° for 0.5 hr; excess chromium trioxide destroyed with methanol; 78 mg (82%) of d,l-longicamphenylone, m.p. 17–18°",
+    "E. J. Corey, M. Ohno, R. B. Mitra and P. A. Vatakencherry, J. Am. Chem. Soc., 1964, 86, 478–485 (doi:10.1021/ja01057a039), p 484 R, second paragraph: the hydroxy thioketal (137 mg), hydrazine (95+%, 1.2 cc) and sodium (225 mg) in dry ethylene glycol (6 cc), 190–195° for 16 hr under nitrogen, gave 96 mg (100%) of d,l-longicamphenylol (printed \"(XVII)\", meaning XVIII); p 481 R: \"Oxidation of XVIII with chromic acid afforded d,l-longicamphenylone (XIX)\"",
+    "Standard chromate-ester mechanism of chromic acid oxidation (F. H. Westheimer, Chem. Rev., 1949, 45, 419; doi:10.1021/cr60142a003, DOI to be checked): not given in the paper"
+  ],
+  "reactionSlug": "longifolene-chromic-acid-oxidation",
+  "startStateId": "alcohol-and-chromium-trioxide",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "chromate-ester": {
+      "hintTiers": [
+        "A base removes the H on the carbon that carries the O–Cr group. Where do the electrons of the O–Cr bond go?",
+        "Water takes the H on the carbinol carbon; the C–H electrons form the C=O bond, and the O–Cr bond's electrons go to chromium. Three arrows.",
+        "Arrow 1: from a lone pair on the other water (O91) to the carbinol H (H71). Arrow 2: from the C–H bond (C8–H71) to the C–O bond (C8–O16). Arrow 3: from the O–Cr bond (O16–Cr85) onto chromium."
+      ],
+      "mappedSmiles": "[C@H:1]12[C@@H:2]3[C:3]([CH2:4][CH2:5][CH2:6][C@:7]1([C:8]([C@@H:9]3[CH2:10][CH2:11]2)([O:16][Cr:85]([O-:86])(=[O:87])=[O:88])[H:71])[CH3:14])([CH3:12])[CH3:13].[H:73][OH2+:90].[OH2:91]",
+      "learnerPrompt": "Draw how the chromate ester gives the ketone.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "σ O16-Cr85 -> lp O16",
+          "feedbackMessage": "If the O–Cr electrons went to the oxygen, the C–H electrons would have nowhere to go: that oxygen cannot take a second π bond. Chromium is the oxidant, so it takes the electrons and is reduced from Cr(VI), d⁰, to Cr(IV), d².",
+          "misconceptionId": "electrons-to-oxygen",
+          "misconceptionTag": "chromate-electrons-to-oxygen"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "2-3": "wedge",
+        "1-11": "wedge",
+        "7-14": "wedge",
+        "9-10": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0.19,
+          0.24
+        ],
+        "2": [
+          0.7,
+          2
+        ],
+        "3": [
+          2.54,
+          2.67
+        ],
+        "4": [
+          3.88,
+          1.97
+        ],
+        "5": [
+          4.26,
+          0.52
+        ],
+        "6": [
+          3.38,
+          -0.7
+        ],
+        "7": [
+          1.44,
+          -0.61
+        ],
+        "8": [
+          1.31,
+          0.87
+        ],
+        "9": [
+          -0.42,
+          1.37
+        ],
+        "10": [
+          -1.87,
+          1
+        ],
+        "11": [
+          -1.22,
+          -0.35
+        ],
+        "12": [
+          1.74,
+          3.94
+        ],
+        "13": [
+          3.33,
+          3.94
+        ],
+        "14": [
+          1.38,
+          -2.11
+        ],
+        "16": [
+          2.49,
+          1.42
+        ],
+        "71": [
+          2.24,
+          0.29
+        ],
+        "73": [
+          17.44,
+          -0.55
+        ],
+        "85": [
+          4.89,
+          1.32
+        ],
+        "86": [
+          6.21,
+          1.8
+        ],
+        "87": [
+          5.83,
+          0.28
+        ],
+        "88": [
+          5.13,
+          2.7
+        ],
+        "90": [
+          16.46,
+          -0.38
+        ],
+        "91": [
+          2.77,
+          -1.84
+        ]
+      }
+    },
+    "chromium-adduct": {
+      "hintTiers": [
+        "The alcohol oxygen now has three bonds, one of them to H, and a positive charge. What can water do?",
+        "A water molecule takes that proton. Two arrows.",
+        "Arrow 1: from a lone pair on a water oxygen (O90) to the proton (H73). Arrow 2: from the O–H bond (O16–H73) onto the alcohol oxygen."
+      ],
+      "mappedSmiles": "[C@H:1]12[C@@H:2]3[C:3]([CH2:4][CH2:5][CH2:6][C@:7]1([C:8]([C@@H:9]3[CH2:10][CH2:11]2)([O+:16]([H:73])[Cr:85]([O-:86])(=[O:87])=[O:88])[H:71])[CH3:14])([CH3:12])[CH3:13].[OH2:90].[OH2:91]",
+      "learnerPrompt": "Water is present. Draw the next step.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "2-3": "wedge",
+        "1-11": "wedge",
+        "7-14": "wedge",
+        "9-10": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0.19,
+          0.24
+        ],
+        "2": [
+          0.7,
+          2
+        ],
+        "3": [
+          2.54,
+          2.67
+        ],
+        "4": [
+          3.88,
+          1.97
+        ],
+        "5": [
+          4.26,
+          0.52
+        ],
+        "6": [
+          3.38,
+          -0.7
+        ],
+        "7": [
+          1.44,
+          -0.61
+        ],
+        "8": [
+          1.31,
+          0.87
+        ],
+        "9": [
+          -0.42,
+          1.37
+        ],
+        "10": [
+          -1.87,
+          1
+        ],
+        "11": [
+          -1.22,
+          -0.35
+        ],
+        "12": [
+          1.74,
+          3.94
+        ],
+        "13": [
+          3.33,
+          3.94
+        ],
+        "14": [
+          1.38,
+          -2.11
+        ],
+        "16": [
+          2.49,
+          1.42
+        ],
+        "71": [
+          1.65,
+          1.92
+        ],
+        "73": [
+          2.59,
+          0.43
+        ],
+        "85": [
+          4.89,
+          1.32
+        ],
+        "86": [
+          6.21,
+          1.8
+        ],
+        "87": [
+          5.83,
+          0.28
+        ],
+        "88": [
+          5.13,
+          2.7
+        ],
+        "90": [
+          2.67,
+          -1.77
+        ],
+        "91": [
+          0.18,
+          3.55
+        ]
+      }
+    },
+    "longicamphenylone": {
+      "mappedSmiles": "[C@H:1]12[C@@H:2]3[C:3]([CH2:4][CH2:5][CH2:6][C@:7]1([C:8]([C@@H:9]3[CH2:10][CH2:11]2)=[O:16])[CH3:14])([CH3:12])[CH3:13].[H:71][OH2+:91].[H:73][OH2+:90].[Cr-:85]([O-:86])(=[O:87])=[O:88]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "2-3": "wedge",
+        "1-11": "wedge",
+        "7-14": "wedge",
+        "9-10": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0.19,
+          0.24
+        ],
+        "2": [
+          0.7,
+          2
+        ],
+        "3": [
+          2.54,
+          2.67
+        ],
+        "4": [
+          3.88,
+          1.97
+        ],
+        "5": [
+          4.26,
+          0.52
+        ],
+        "6": [
+          3.38,
+          -0.7
+        ],
+        "7": [
+          1.44,
+          -0.61
+        ],
+        "8": [
+          1.31,
+          0.87
+        ],
+        "9": [
+          -0.42,
+          1.37
+        ],
+        "10": [
+          -1.87,
+          1
+        ],
+        "11": [
+          -1.22,
+          -0.35
+        ],
+        "12": [
+          1.74,
+          3.94
+        ],
+        "13": [
+          3.33,
+          3.94
+        ],
+        "14": [
+          1.38,
+          -2.11
+        ],
+        "16": [
+          2.49,
+          1.42
+        ],
+        "71": [
+          12.96,
+          0.38
+        ],
+        "73": [
+          16.66,
+          0.38
+        ],
+        "85": [
+          7.96,
+          0
+        ],
+        "86": [
+          6.66,
+          -0.75
+        ],
+        "87": [
+          9.26,
+          -0.75
+        ],
+        "88": [
+          7.96,
+          1.5
+        ],
+        "90": [
+          15.36,
+          -0.38
+        ],
+        "91": [
+          11.66,
+          -0.38
+        ]
+      }
+    },
+    "alcohol-and-chromium-trioxide": {
+      "caption": "d,l-Longicamphenylol XVIII with CrO₃ in aqueous acetic acid",
+      "hintTiers": [
+        "Chromium(VI) in CrO₃ is very electron-poor. Which atom of the alcohol can attack it?",
+        "The alcohol oxygen adds to chromium; a Cr=O π bond goes onto its oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on the alcohol oxygen (O16) to chromium (Cr85). Arrow 2: from a Cr=O π bond (Cr85=O86) onto that oxygen."
+      ],
+      "mappedSmiles": "[C@H:1]12[C@@H:2]3[C:3]([CH3:12])([CH3:13])[CH2:4][CH2:5][CH2:6][C@@:7]1([CH3:14])[C:8]([O:16][H:73])([H:71])[C@@H:9]3[CH2:10][CH2:11]2.[O:86]=[Cr:85](=[O:87])=[O:88].[OH2:90].[OH2:91]",
+      "learnerPrompt": "Longicamphenylol XVIII is treated with chromium trioxide in aqueous acetic acid. Draw the first step.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "2-3": "wedge",
+        "1-11": "wedge",
+        "7-14": "wedge",
+        "9-10": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0.19,
+          0.24
+        ],
+        "2": [
+          0.7,
+          2
+        ],
+        "3": [
+          2.54,
+          2.67
+        ],
+        "4": [
+          3.88,
+          1.97
+        ],
+        "5": [
+          4.26,
+          0.52
+        ],
+        "6": [
+          3.38,
+          -0.7
+        ],
+        "7": [
+          1.44,
+          -0.61
+        ],
+        "8": [
+          1.31,
+          0.87
+        ],
+        "9": [
+          -0.42,
+          1.37
+        ],
+        "10": [
+          -1.87,
+          1
+        ],
+        "11": [
+          -1.22,
+          -0.35
+        ],
+        "12": [
+          1.74,
+          3.94
+        ],
+        "13": [
+          3.33,
+          3.94
+        ],
+        "14": [
+          1.38,
+          -2.11
+        ],
+        "16": [
+          2.49,
+          1.42
+        ],
+        "71": [
+          1.65,
+          1.92
+        ],
+        "73": [
+          2.59,
+          0.43
+        ],
+        "85": [
+          5.49,
+          1.32
+        ],
+        "86": [
+          5.34,
+          2.71
+        ],
+        "87": [
+          6.01,
+          0.02
+        ],
+        "88": [
+          6.86,
+          1.61
+        ],
+        "90": [
+          2.67,
+          -1.77
+        ],
+        "91": [
+          0.18,
+          3.55
+        ]
+      }
+    },
+    "intramolecular-elimination-product": {
+      "caption": "The same ketone XIX; the chromate's own oxygen took the hydrogen",
+      "mappedSmiles": "[C@H:1]12[C@@H:2]3[C:3]([CH2:4][CH2:5][CH2:6][C@:7]1([C:8]([C@@H:9]3[CH2:10][CH2:11]2)=[O:16])[CH3:14])([CH3:12])[CH3:13].[H:71][O:86][Cr-:85](=[O:87])=[O:88].[H:73][OH2+:90].[OH2:91]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "2-3": "wedge",
+        "1-11": "wedge",
+        "7-14": "wedge",
+        "9-10": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0.19,
+          0.24
+        ],
+        "2": [
+          0.7,
+          2
+        ],
+        "3": [
+          2.54,
+          2.67
+        ],
+        "4": [
+          3.88,
+          1.97
+        ],
+        "5": [
+          4.26,
+          0.52
+        ],
+        "6": [
+          3.38,
+          -0.7
+        ],
+        "7": [
+          1.44,
+          -0.61
+        ],
+        "8": [
+          1.31,
+          0.87
+        ],
+        "9": [
+          -0.42,
+          1.37
+        ],
+        "10": [
+          -1.87,
+          1
+        ],
+        "11": [
+          -1.22,
+          -0.35
+        ],
+        "12": [
+          1.74,
+          3.94
+        ],
+        "13": [
+          3.33,
+          3.94
+        ],
+        "14": [
+          1.38,
+          -2.11
+        ],
+        "16": [
+          2.49,
+          1.42
+        ],
+        "71": [
+          7.149793423488437,
+          2.1417430630867043
+        ],
+        "73": [
+          17.44,
+          -0.55
+        ],
+        "85": [
+          4.89,
+          1.32
+        ],
+        "86": [
+          6.21,
+          1.8
+        ],
+        "87": [
+          5.83,
+          0.28
+        ],
+        "88": [
+          5.13,
+          2.7
+        ],
+        "90": [
+          16.46,
+          -0.38
+        ],
+        "91": [
+          2.77,
+          -1.84
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "CrO₃, AcOH–H₂O, rt, 1 h · then MnSO₄, 55 °C, 0.5 h",
+  "reactionClasses": [
+    "elimination",
+    "carbonyl"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "With the thioketal gone (now a CH₂), the bridging alcohol is oxidised back to the ketone. Its oxygen adds to chromium(VI), which has no d electrons (d⁰), and water takes the O–H proton: a chromate ester. Water then removes the hydrogen on the carbinol carbon while the C–H electrons form the C=O bond and the O–Cr bond's electrons go to chromium, which is reduced from Cr(VI), d⁰, to Cr(IV), d². The ketone is d,l-longicamphenylone XIX (82%), identical by IR, NMR and gas chromatography with the ketone made from natural longifolene: a relay point that confirmed the synthesis had the right skeleton. The manganese(II) sulfate added afterwards is printed in the paper without a reason.",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "chromium": [
+      85
+    ],
+    "alcoholOxygen": [
+      16
+    ],
+    "carbinolHydrogen": [
+      71
+    ]
+  },
+  "previousReactionVersion": null
+}

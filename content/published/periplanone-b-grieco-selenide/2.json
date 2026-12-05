@@ -1,0 +1,1237 @@
+{
+  "steps": [
+    {
+      "stepKey": "phosphine-attacks-selenium",
+      "stepKind": "polar",
+      "toStateId": "selenophosphonium",
+      "fromStateId": "alcohol-and-reagents",
+      "canonicalArrows": [
+        "lp P38 -> σ P38-Se17",
+        "σ Se17-C36 -> lp C36"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Phosphorus attacks selenium and cyanide leaves: a selenophosphonium ion, ArSe–P⁺Bu₃, and cyanide."
+    },
+    {
+      "stepKey": "alcohol-attacks-phosphorus",
+      "stepKind": "polar",
+      "toStateId": "oxonium",
+      "fromStateId": "selenophosphonium",
+      "canonicalArrows": [
+        "lp O34 -> σ O34-P38",
+        "σ P38-Se17 -> lp Se17"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The alcohol bonds to phosphorus, which prefers oxygen to selenium; the arylselenolate leaves. The oxygen still carries its proton."
+    },
+    {
+      "stepKey": "deprotonation",
+      "stepKind": "polar",
+      "toStateId": "alkoxyphosphonium",
+      "fromStateId": "oxonium",
+      "canonicalArrows": [
+        "lp C36 -> σ C36-H35",
+        "σ O34-H35 -> lp O34"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Cyanide takes the proton (HCN is the weak acid formed). The alkoxyphosphonium ion is the activated alcohol: R–O–P⁺Bu₃ is an excellent leaving group."
+    },
+    {
+      "stepKey": "selenolate-substitution",
+      "stepKind": "polar",
+      "toStateId": "selenide",
+      "fromStateId": "alkoxyphosphonium",
+      "canonicalArrows": [
+        "lp Se17 -> σ Se17-C12",
+        "σ C12-O34 -> lp O34"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The selenolate displaces tributylphosphine oxide at the primary carbon; forming the strong P=O bond drives the reaction. This is the selenide that hydrogen peroxide oxidises next."
+    }
+  ],
+  "title": "Grieco selenylation of the primary alcohol",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Still's periplanone B: tributylphosphine and o-nitrophenyl selenocyanate turn CH₂OH into CH₂SeAr",
+  "baseLabel": "CN⁻",
+  "references": [
+    "W. C. Still, J. Am. Chem. Soc., 1979, 101, 2493 (doi:10.1021/ja00503a048): o-NO₂C₆H₄SeCN, Bu₃P/THF, 5 min, 0 °C as printed for the sister series 6 → 9; 13 in 54% from silylated 1 (deprotection, selenylation, elimination)",
+    "P. A. Grieco, S. Gilman and M. Nishizawa, J. Org. Chem., 1976, 41, 1485 (doi:10.1021/jo00870a052)"
+  ],
+  "reactionSlug": "periplanone-b-grieco-selenide",
+  "startStateId": "alcohol-and-reagents",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "oxonium": {
+      "hintTiers": [
+        "The oxygen is positive and carries a proton. Which base is in the pot?",
+        "Cyanide takes the proton from the oxonium ion. Two arrows.",
+        "Arrow 1: from the lone pair on cyanide's carbon (C36) to the hydrogen on the oxonium oxygen (H35). Arrow 2: from that O–H bond (O34–H35) onto the oxygen (O34)."
+      ],
+      "mappedSmiles": "[C:1]1(/[CH:2]=[CH:3]\\[CH2:4][C@H:5](/[CH:6]=[CH:7]/[C@@H:8]([CH2:9][CH:10]1[O:13][Si:27]([CH3:28])([CH3:29])[C:30]([CH3:31])([CH3:32])[CH3:33])[CH:14]([CH3:15])[CH3:16])[CH2:12][O+:34]([H:35])[P+:38]([CH2:61][CH2:62][CH2:63][CH3:64])([CH2:65][CH2:66][CH2:67][CH3:68])[CH2:69][CH2:70][CH2:71][CH3:72])=[O:11].[Se-:17][C:18]1=[CH:19][CH:20]=[CH:21][CH:22]=[C:23]1[N+:24](=[O:25])[O-:26].[C-:36]#[N:37]",
+      "learnerPrompt": "Draw the proton transfer.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-12": "dash",
+        "8-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.31,
+          0.73
+        ],
+        "3": [
+          -2.64,
+          0
+        ],
+        "4": [
+          -2.64,
+          -1.55
+        ],
+        "5": [
+          -1.31,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.55
+        ],
+        "7": [
+          1.32,
+          -2.29
+        ],
+        "8": [
+          2.65,
+          -1.55
+        ],
+        "9": [
+          2.65,
+          0
+        ],
+        "10": [
+          1.32,
+          0.73
+        ],
+        "11": [
+          0,
+          1.41
+        ],
+        "12": [
+          -1.31,
+          -3.81
+        ],
+        "13": [
+          1.32,
+          1.76
+        ],
+        "14": [
+          3.96,
+          -2.29
+        ],
+        "15": [
+          3.97,
+          -3.79
+        ],
+        "16": [
+          5.25,
+          -1.53
+        ],
+        "17": [
+          12.15,
+          -0.43
+        ],
+        "18": [
+          10.65,
+          -0.43
+        ],
+        "19": [
+          9.9,
+          -1.73
+        ],
+        "20": [
+          8.4,
+          -1.73
+        ],
+        "21": [
+          7.65,
+          -0.43
+        ],
+        "22": [
+          8.4,
+          0.87
+        ],
+        "23": [
+          9.9,
+          0.87
+        ],
+        "24": [
+          10.65,
+          2.17
+        ],
+        "25": [
+          9.9,
+          3.46
+        ],
+        "26": [
+          12.15,
+          2.17
+        ],
+        "27": [
+          2.62,
+          2.51
+        ],
+        "28": [
+          1.87,
+          3.81
+        ],
+        "29": [
+          3.37,
+          1.21
+        ],
+        "30": [
+          3.92,
+          3.26
+        ],
+        "31": [
+          4.67,
+          1.96
+        ],
+        "32": [
+          3.17,
+          4.56
+        ],
+        "33": [
+          5.22,
+          4.01
+        ],
+        "34": [
+          -2.6,
+          -4.57
+        ],
+        "35": [
+          -2.58,
+          -6.12
+        ],
+        "36": [
+          12.9,
+          -1.73
+        ],
+        "37": [
+          13.65,
+          -3.03
+        ],
+        "38": [
+          -3.95,
+          -3.81
+        ],
+        "61": [
+          -3.21,
+          -2.5
+        ],
+        "62": [
+          -3.98,
+          -1.21
+        ],
+        "63": [
+          -5.48,
+          -1.23
+        ],
+        "64": [
+          -6.24,
+          0.06
+        ],
+        "65": [
+          -4.69,
+          -5.12
+        ],
+        "66": [
+          -6.19,
+          -5.13
+        ],
+        "67": [
+          -6.92,
+          -6.44
+        ],
+        "68": [
+          -8.42,
+          -6.46
+        ],
+        "69": [
+          -5.26,
+          -3.07
+        ],
+        "70": [
+          -6.55,
+          -3.84
+        ],
+        "71": [
+          -7.86,
+          -3.1
+        ],
+        "72": [
+          -9.15,
+          -3.87
+        ]
+      }
+    },
+    "selenide": {
+      "mappedSmiles": "[C:1]1(/[CH:2]=[CH:3]\\[CH2:4][C@H:5](/[CH:6]=[CH:7]/[C@@H:8]([CH2:9][CH:10]1[O:13][Si:27]([CH3:28])([CH3:29])[C:30]([CH3:31])([CH3:32])[CH3:33])[CH:14]([CH3:15])[CH3:16])[CH2:12][Se:17][C:18]1=[CH:19][CH:20]=[CH:21][CH:22]=[C:23]1[N+:24](=[O:25])[O-:26])=[O:11].[O-:34][P+:38]([CH2:61][CH2:62][CH2:63][CH3:64])([CH2:65][CH2:66][CH2:67][CH3:68])[CH2:69][CH2:70][CH2:71][CH3:72].[H:35][C:36]#[N:37]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-12": "dash",
+        "8-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.31,
+          0.73
+        ],
+        "3": [
+          -2.64,
+          0
+        ],
+        "4": [
+          -2.64,
+          -1.55
+        ],
+        "5": [
+          -1.31,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.55
+        ],
+        "7": [
+          1.32,
+          -2.29
+        ],
+        "8": [
+          2.65,
+          -1.55
+        ],
+        "9": [
+          2.65,
+          0
+        ],
+        "10": [
+          1.32,
+          0.73
+        ],
+        "11": [
+          0,
+          1.41
+        ],
+        "12": [
+          -1.31,
+          -3.81
+        ],
+        "13": [
+          1.32,
+          1.76
+        ],
+        "14": [
+          3.96,
+          -2.29
+        ],
+        "15": [
+          3.97,
+          -3.79
+        ],
+        "16": [
+          5.25,
+          -1.53
+        ],
+        "17": [
+          -2.6,
+          -4.57
+        ],
+        "18": [
+          -3.91,
+          -3.83
+        ],
+        "19": [
+          -3.92,
+          -2.33
+        ],
+        "20": [
+          -5.22,
+          -1.59
+        ],
+        "21": [
+          -6.52,
+          -2.35
+        ],
+        "22": [
+          -6.5,
+          -3.85
+        ],
+        "23": [
+          -5.2,
+          -4.59
+        ],
+        "24": [
+          -5.18,
+          -6.09
+        ],
+        "25": [
+          -6.48,
+          -6.85
+        ],
+        "26": [
+          -3.88,
+          -6.83
+        ],
+        "27": [
+          2.62,
+          2.51
+        ],
+        "28": [
+          1.87,
+          3.81
+        ],
+        "29": [
+          3.37,
+          1.21
+        ],
+        "30": [
+          3.92,
+          3.26
+        ],
+        "31": [
+          4.67,
+          1.96
+        ],
+        "32": [
+          3.17,
+          4.56
+        ],
+        "33": [
+          5.22,
+          4.01
+        ],
+        "34": [
+          21.05,
+          2.94
+        ],
+        "35": [
+          13.65,
+          -6.03
+        ],
+        "36": [
+          13.65,
+          -4.53
+        ],
+        "37": [
+          13.65,
+          -3.03
+        ],
+        "38": [
+          22.55,
+          2.94
+        ],
+        "61": [
+          22.55,
+          4.44
+        ],
+        "62": [
+          23.85,
+          5.19
+        ],
+        "63": [
+          23.85,
+          6.69
+        ],
+        "64": [
+          25.15,
+          7.44
+        ],
+        "65": [
+          22.55,
+          1.44
+        ],
+        "66": [
+          23.85,
+          0.69
+        ],
+        "67": [
+          25.15,
+          1.44
+        ],
+        "68": [
+          26.44,
+          0.69
+        ],
+        "69": [
+          24.05,
+          2.94
+        ],
+        "70": [
+          24.8,
+          4.24
+        ],
+        "71": [
+          26.3,
+          4.24
+        ],
+        "72": [
+          27.05,
+          5.54
+        ]
+      }
+    },
+    "alkoxyphosphonium": {
+      "hintTiers": [
+        "The selenolate is a soft, strong nucleophile, and the CH₂ next to O–P⁺ is a primary carbon with a good leaving group.",
+        "SN2: selenium attacks the CH₂ carbon and the C–O bond breaks, giving tributylphosphine oxide. Two arrows.",
+        "Arrow 1: from a lone pair on selenium (Se17) to the CH₂ carbon (C12). Arrow 2: from the C–O bond (C12–O34) onto the oxygen (O34)."
+      ],
+      "mappedSmiles": "[C:1]1(/[CH:2]=[CH:3]\\[CH2:4][C@H:5](/[CH:6]=[CH:7]/[C@@H:8]([CH2:9][CH:10]1[O:13][Si:27]([CH3:28])([CH3:29])[C:30]([CH3:31])([CH3:32])[CH3:33])[CH:14]([CH3:15])[CH3:16])[CH2:12][O:34][P+:38]([CH2:61][CH2:62][CH2:63][CH3:64])([CH2:65][CH2:66][CH2:67][CH3:68])[CH2:69][CH2:70][CH2:71][CH3:72])=[O:11].[Se-:17][C:18]1=[CH:19][CH:20]=[CH:21][CH:22]=[C:23]1[N+:24](=[O:25])[O-:26].[H:35][C:36]#[N:37]",
+      "learnerPrompt": "Draw the substitution that makes the selenide.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-12": "dash",
+        "8-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.31,
+          0.73
+        ],
+        "3": [
+          -2.64,
+          0
+        ],
+        "4": [
+          -2.64,
+          -1.55
+        ],
+        "5": [
+          -1.31,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.55
+        ],
+        "7": [
+          1.32,
+          -2.29
+        ],
+        "8": [
+          2.65,
+          -1.55
+        ],
+        "9": [
+          2.65,
+          0
+        ],
+        "10": [
+          1.32,
+          0.73
+        ],
+        "11": [
+          0,
+          1.41
+        ],
+        "12": [
+          -1.31,
+          -3.81
+        ],
+        "13": [
+          1.32,
+          1.76
+        ],
+        "14": [
+          3.96,
+          -2.29
+        ],
+        "15": [
+          3.97,
+          -3.79
+        ],
+        "16": [
+          5.25,
+          -1.53
+        ],
+        "17": [
+          12.15,
+          -0.43
+        ],
+        "18": [
+          10.65,
+          -0.43
+        ],
+        "19": [
+          9.9,
+          -1.73
+        ],
+        "20": [
+          8.4,
+          -1.73
+        ],
+        "21": [
+          7.65,
+          -0.43
+        ],
+        "22": [
+          8.4,
+          0.87
+        ],
+        "23": [
+          9.9,
+          0.87
+        ],
+        "24": [
+          10.65,
+          2.17
+        ],
+        "25": [
+          9.9,
+          3.46
+        ],
+        "26": [
+          12.15,
+          2.17
+        ],
+        "27": [
+          2.62,
+          2.51
+        ],
+        "28": [
+          1.87,
+          3.81
+        ],
+        "29": [
+          3.37,
+          1.21
+        ],
+        "30": [
+          3.92,
+          3.26
+        ],
+        "31": [
+          4.67,
+          1.96
+        ],
+        "32": [
+          3.17,
+          4.56
+        ],
+        "33": [
+          5.22,
+          4.01
+        ],
+        "34": [
+          -2.6,
+          -4.57
+        ],
+        "35": [
+          13.65,
+          -6.03
+        ],
+        "36": [
+          13.65,
+          -4.53
+        ],
+        "37": [
+          13.65,
+          -3.03
+        ],
+        "38": [
+          -3.95,
+          -3.81
+        ],
+        "61": [
+          -3.21,
+          -2.5
+        ],
+        "62": [
+          -3.98,
+          -1.21
+        ],
+        "63": [
+          -5.48,
+          -1.23
+        ],
+        "64": [
+          -6.24,
+          0.06
+        ],
+        "65": [
+          -4.69,
+          -5.12
+        ],
+        "66": [
+          -6.19,
+          -5.13
+        ],
+        "67": [
+          -6.92,
+          -6.44
+        ],
+        "68": [
+          -8.42,
+          -6.46
+        ],
+        "69": [
+          -5.26,
+          -3.07
+        ],
+        "70": [
+          -6.55,
+          -3.84
+        ],
+        "71": [
+          -7.86,
+          -3.1
+        ],
+        "72": [
+          -9.15,
+          -3.87
+        ]
+      }
+    },
+    "selenophosphonium": {
+      "hintTiers": [
+        "Phosphorus is now positive, and phosphorus loves oxygen.",
+        "The alcohol oxygen attacks phosphorus; the arylselenolate leaves. Two arrows.",
+        "Arrow 1: from a lone pair on the alcohol oxygen (O34) to phosphorus (P38). Arrow 2: from the P–Se bond (P38–Se17) onto selenium (Se17)."
+      ],
+      "mappedSmiles": "[C:1]1(/[CH:2]=[CH:3]\\[CH2:4][C@H:5](/[CH:6]=[CH:7]/[C@@H:8]([CH2:9][CH:10]1[O:13][Si:27]([CH3:28])([CH3:29])[C:30]([CH3:31])([CH3:32])[CH3:33])[CH:14]([CH3:15])[CH3:16])[CH2:12][O:34][H:35])=[O:11].[Se:17]([C:18]1=[CH:19][CH:20]=[CH:21][CH:22]=[C:23]1[N+:24](=[O:25])[O-:26])[P+:38]([CH2:61][CH2:62][CH2:63][CH3:64])([CH2:65][CH2:66][CH2:67][CH3:68])[CH2:69][CH2:70][CH2:71][CH3:72].[C-:36]#[N:37]",
+      "learnerPrompt": "The alcohol is now in the pot with the selenophosphonium ion. Draw the next step.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-12": "dash",
+        "8-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.31,
+          0.73
+        ],
+        "3": [
+          -2.64,
+          0
+        ],
+        "4": [
+          -2.64,
+          -1.55
+        ],
+        "5": [
+          -1.31,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.55
+        ],
+        "7": [
+          1.32,
+          -2.29
+        ],
+        "8": [
+          2.65,
+          -1.55
+        ],
+        "9": [
+          2.65,
+          0
+        ],
+        "10": [
+          1.32,
+          0.73
+        ],
+        "11": [
+          0,
+          1.41
+        ],
+        "12": [
+          -1.31,
+          -3.81
+        ],
+        "13": [
+          1.32,
+          1.76
+        ],
+        "14": [
+          3.96,
+          -2.29
+        ],
+        "15": [
+          3.97,
+          -3.79
+        ],
+        "16": [
+          5.25,
+          -1.53
+        ],
+        "17": [
+          12.15,
+          -0.43
+        ],
+        "18": [
+          10.65,
+          -0.43
+        ],
+        "19": [
+          9.9,
+          -1.73
+        ],
+        "20": [
+          8.4,
+          -1.73
+        ],
+        "21": [
+          7.65,
+          -0.43
+        ],
+        "22": [
+          8.4,
+          0.87
+        ],
+        "23": [
+          9.9,
+          0.87
+        ],
+        "24": [
+          10.65,
+          2.17
+        ],
+        "25": [
+          9.9,
+          3.46
+        ],
+        "26": [
+          12.15,
+          2.17
+        ],
+        "27": [
+          2.62,
+          2.51
+        ],
+        "28": [
+          1.87,
+          3.81
+        ],
+        "29": [
+          3.37,
+          1.21
+        ],
+        "30": [
+          3.92,
+          3.26
+        ],
+        "31": [
+          4.67,
+          1.96
+        ],
+        "32": [
+          3.17,
+          4.56
+        ],
+        "33": [
+          5.22,
+          4.01
+        ],
+        "34": [
+          -2.6,
+          -4.57
+        ],
+        "35": [
+          -3.91,
+          -3.83
+        ],
+        "36": [
+          20.5,
+          0.65
+        ],
+        "37": [
+          21.25,
+          -0.65
+        ],
+        "38": [
+          12.9,
+          -1.73
+        ],
+        "61": [
+          14.2,
+          -0.98
+        ],
+        "62": [
+          15.5,
+          -1.73
+        ],
+        "63": [
+          16.8,
+          -0.98
+        ],
+        "64": [
+          18.1,
+          -1.73
+        ],
+        "65": [
+          11.6,
+          -2.48
+        ],
+        "66": [
+          11.6,
+          -3.98
+        ],
+        "67": [
+          10.3,
+          -4.73
+        ],
+        "68": [
+          10.3,
+          -6.23
+        ],
+        "69": [
+          13.65,
+          -3.03
+        ],
+        "70": [
+          12.9,
+          -4.33
+        ],
+        "71": [
+          13.65,
+          -5.63
+        ],
+        "72": [
+          12.9,
+          -6.93
+        ]
+      }
+    },
+    "alcohol-and-reagents": {
+      "caption": "The primary alcohol (EE removed) with o-nitrophenyl selenocyanate and tributylphosphine (THF, 0 °C)",
+      "hintTiers": [
+        "Tributylphosphine is a soft nucleophile. Which atom of Ar–Se–C≡N is the soft electrophile?",
+        "Phosphorus attacks selenium, and cyanide leaves. Two arrows.",
+        "Arrow 1: from the lone pair on phosphorus (P38) to selenium (Se17). Arrow 2: from the Se–CN bond (Se17–C36) onto the cyanide carbon (C36)."
+      ],
+      "mappedSmiles": "[C:1]1(=[O:11])/[CH:2]=[CH:3]\\[CH2:4][C@@H:5]([CH2:12][O:34][H:35])/[CH:6]=[CH:7]/[C@H:8]([CH:14]([CH3:15])[CH3:16])[CH2:9][CH:10]1[O:13][Si:27]([CH3:28])([CH3:29])[C:30]([CH3:31])([CH3:32])[CH3:33].[Se:17]([C:18]1=[CH:19][CH:20]=[CH:21][CH:22]=[C:23]1[N+:24](=[O:25])[O-:26])[C:36]#[N:37].[P:38]([CH2:61][CH2:62][CH2:63][CH3:64])([CH2:65][CH2:66][CH2:67][CH3:68])[CH2:69][CH2:70][CH2:71][CH3:72]",
+      "learnerPrompt": "Tributylphosphine meets o-nitrophenyl selenocyanate. Draw the first step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O34 -> σ O34-Se17",
+          "feedbackMessage": "The neutral alcohol is a poor nucleophile towards selenium. The phosphine reacts first: it is the stronger, softer nucleophile, and it turns the alcohol into a leaving group later.",
+          "misconceptionId": "alcohol-attacks-selenium",
+          "misconceptionTag": "alcohol-as-first-nucleophile"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "5-12": "dash",
+        "8-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.31,
+          0.73
+        ],
+        "3": [
+          -2.64,
+          0
+        ],
+        "4": [
+          -2.64,
+          -1.55
+        ],
+        "5": [
+          -1.31,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.55
+        ],
+        "7": [
+          1.32,
+          -2.29
+        ],
+        "8": [
+          2.65,
+          -1.55
+        ],
+        "9": [
+          2.65,
+          0
+        ],
+        "10": [
+          1.32,
+          0.73
+        ],
+        "11": [
+          0,
+          1.41
+        ],
+        "12": [
+          -1.31,
+          -3.81
+        ],
+        "13": [
+          1.32,
+          1.76
+        ],
+        "14": [
+          3.96,
+          -2.29
+        ],
+        "15": [
+          3.97,
+          -3.79
+        ],
+        "16": [
+          5.25,
+          -1.53
+        ],
+        "17": [
+          12.15,
+          -0.43
+        ],
+        "18": [
+          10.65,
+          -0.43
+        ],
+        "19": [
+          9.9,
+          -1.73
+        ],
+        "20": [
+          8.4,
+          -1.73
+        ],
+        "21": [
+          7.65,
+          -0.43
+        ],
+        "22": [
+          8.4,
+          0.87
+        ],
+        "23": [
+          9.9,
+          0.87
+        ],
+        "24": [
+          10.65,
+          2.17
+        ],
+        "25": [
+          9.9,
+          3.46
+        ],
+        "26": [
+          12.15,
+          2.17
+        ],
+        "27": [
+          2.62,
+          2.51
+        ],
+        "28": [
+          1.87,
+          3.81
+        ],
+        "29": [
+          3.37,
+          1.21
+        ],
+        "30": [
+          3.92,
+          3.26
+        ],
+        "31": [
+          4.67,
+          1.96
+        ],
+        "32": [
+          3.17,
+          4.56
+        ],
+        "33": [
+          5.22,
+          4.01
+        ],
+        "34": [
+          -2.6,
+          -4.57
+        ],
+        "35": [
+          -3.91,
+          -3.83
+        ],
+        "36": [
+          12.9,
+          -1.73
+        ],
+        "37": [
+          13.65,
+          -3.03
+        ],
+        "38": [
+          21.25,
+          0.69
+        ],
+        "61": [
+          19.95,
+          1.44
+        ],
+        "62": [
+          18.65,
+          0.69
+        ],
+        "63": [
+          17.35,
+          1.44
+        ],
+        "64": [
+          16.05,
+          0.69
+        ],
+        "65": [
+          22.55,
+          1.44
+        ],
+        "66": [
+          23.85,
+          0.69
+        ],
+        "67": [
+          25.15,
+          1.44
+        ],
+        "68": [
+          26.44,
+          0.69
+        ],
+        "69": [
+          21.25,
+          -0.81
+        ],
+        "70": [
+          22.55,
+          -1.56
+        ],
+        "71": [
+          22.55,
+          -3.06
+        ],
+        "72": [
+          23.85,
+          -3.81
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "o-NO₂C₆H₄SeCN, Bu₃P, THF, 0 °C, 5 min",
+  "reactionClasses": [
+    "substitution"
+  ],
+  "reactionVersion": 2,
+  "mechanismSummary": "Grieco's method. Tributylphosphine attacks the selenium of o-nitrophenyl selenocyanate, releasing cyanide; the alcohol then bonds to phosphorus, displacing the arylselenolate, and loses its proton to cyanide. The alkoxyphosphonium ion is an activated primary alcohol: the selenolate displaces tributylphosphine oxide in an SN2 reaction, the P=O bond paying for the substitution. The selenide is oxidised next (H₂O₂) and eliminates to the exo-methylene group.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "TBS",
+      "mapNumbers": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "attachmentMapNumber": 27
+    },
+    {
+      "groupLabel": "iPr",
+      "mapNumbers": [
+        14,
+        15,
+        16
+      ],
+      "attachmentMapNumber": 14
+    },
+    {
+      "groupLabel": "Bu",
+      "mapNumbers": [
+        61,
+        62,
+        63,
+        64
+      ],
+      "attachmentMapNumber": 61
+    },
+    {
+      "groupLabel": "Bu",
+      "mapNumbers": [
+        65,
+        66,
+        67,
+        68
+      ],
+      "attachmentMapNumber": 65
+    },
+    {
+      "groupLabel": "Bu",
+      "mapNumbers": [
+        69,
+        70,
+        71,
+        72
+      ],
+      "attachmentMapNumber": 69
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "cyanide": [
+      36,
+      37
+    ],
+    "selenium": [
+      17
+    ],
+    "phosphorus": [
+      38
+    ],
+    "alcoholOxygen": [
+      34
+    ],
+    "primaryCarbon": [
+      12
+    ]
+  },
+  "previousReactionVersion": 1
+}

@@ -1,0 +1,580 @@
+{
+  "steps": [
+    {
+      "stepKey": "sulfonylation",
+      "stepKind": "polar",
+      "toStateId": "oxonium",
+      "fromStateId": "diol-and-tscl",
+      "canonicalArrows": [
+        "lp O19 -> σ O19-S50",
+        "σ S50-Cl60 -> lp Cl60"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The secondary oxygen bonds to sulfur and chloride leaves. The tertiary OH is more hindered, with three carbon neighbours, so the secondary OH reacts first; cold (0 °C, then 3 °C) and a short time keep the tertiary OH free."
+    },
+    {
+      "stepKey": "deprotonation",
+      "stepKind": "polar",
+      "toStateId": "tosylate",
+      "fromStateId": "oxonium",
+      "canonicalArrows": [
+        "lp N62 -> σ N62-H31",
+        "σ O19-H31 -> lp O19"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Pyridine takes the proton: the neutral secondary tosylate and pyridinium chloride. The tosylate is now a good leaving group, on the carbon next to the tertiary alcohol: the set-up for a pinacol-type rearrangement."
+    }
+  ],
+  "title": "Tosylation of the secondary alcohol",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Corey's longifolene: p-toluenesulfonyl chloride marks the secondary OH of diol XII as a leaving group",
+  "baseLabel": "pyridine",
+  "references": [
+    "E. J. Corey, M. Ohno, R. B. Mitra and P. A. Vatakencherry, J. Am. Chem. Soc., 1964, 86, 478–485 (doi:10.1021/ja01057a039), p 483 R, \"Conversion of the Diol XII to the Ketal-Ketone XIII\": freshly recrystallized p-toluenesulfonyl chloride (10.7 g) in dry pyridine and methylene chloride added to crude XII (10.9 g) in dry pyridine–methylene chloride at 0° over 0.5 hr; 0.5 hr at 0°, then 3° for 22 hr; the crude tosylate \"was immediately solvolyzed\"; p 480 R: \"Conditions for this tosylation reaction were critical\"",
+    "E. J. Corey, M. Ohno, R. B. Mitra and P. A. Vatakencherry, J. Am. Chem. Soc., 1964, 86, 478–485 (doi:10.1021/ja01057a039), p 483 R, \"Hydroxylation of XI to the Diol XII\": osmium tetroxide (10 g) in ether added to XI in pyridine–ether at −20°, warmed to room temperature over 1 hr, stirred 24 hr; cleaved with sodium bisulfite in aqueous pyridine; XII \"probably a mixture of diastereoisomers\""
+  ],
+  "reactionSlug": "longifolene-monotosylation",
+  "startStateId": "diol-and-tscl",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "oxonium": {
+      "hintTiers": [
+        "The secondary oxygen now has three bonds and a positive charge. What can pyridine do?",
+        "Pyridine's nitrogen takes the proton on that oxygen. Two arrows.",
+        "Arrow 1: from the lone pair on pyridine's nitrogen (N62) to the proton (H31). Arrow 2: from the O–H bond (O19–H31) onto the oxygen."
+      ],
+      "mappedSmiles": "[C:1]12=[CH:2][C:4]([CH:3]([CH3:12])[O+:19]([H:31])[S:50](=[O:51])(=[O:52])[C:53]3=[CH:54][CH:55]=[C:56]([CH:57]=[CH:58]3)[CH3:59])([CH2:5][CH2:6][C@:7]1([C:8]1([CH2:9][CH2:10][CH2:11]2)[O:20][CH2:21][CH2:22][O:23]1)[CH3:14])[OH:18].[Cl-:60].[N:62]1=[CH:63][CH:64]=[CH:65][CH:66]=[CH:67]1",
+      "learnerPrompt": "Pyridine is present. Draw the next step.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-14": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -0.75
+        ],
+        "2": [
+          -1.3,
+          -1.5
+        ],
+        "3": [
+          -4.09,
+          -0.62
+        ],
+        "4": [
+          -2.6,
+          -0.75
+        ],
+        "5": [
+          -2.6,
+          0.75
+        ],
+        "6": [
+          -1.3,
+          1.5
+        ],
+        "7": [
+          0,
+          0.75
+        ],
+        "8": [
+          1.3,
+          1.5
+        ],
+        "9": [
+          2.6,
+          0.75
+        ],
+        "10": [
+          2.6,
+          -0.75
+        ],
+        "11": [
+          1.3,
+          -1.5
+        ],
+        "12": [
+          -5.39,
+          0.13
+        ],
+        "14": [
+          -0.21,
+          2.24
+        ],
+        "18": [
+          -3.11,
+          -2.16
+        ],
+        "19": [
+          -4.61,
+          -2.03
+        ],
+        "20": [
+          2.78,
+          1.73
+        ],
+        "21": [
+          3.02,
+          3.22
+        ],
+        "22": [
+          1.68,
+          3.9
+        ],
+        "23": [
+          0.62,
+          2.84
+        ],
+        "31": [
+          -6.09,
+          -2.28
+        ],
+        "50": [
+          -3.87,
+          -3.33
+        ],
+        "51": [
+          -5.13,
+          -4.05
+        ],
+        "52": [
+          -2.43,
+          -3.2
+        ],
+        "53": [
+          -3.12,
+          -4.64
+        ],
+        "54": [
+          -1.62,
+          -4.65
+        ],
+        "55": [
+          -0.88,
+          -5.95
+        ],
+        "56": [
+          -1.64,
+          -7.24
+        ],
+        "57": [
+          -3.14,
+          -7.24
+        ],
+        "58": [
+          -3.88,
+          -5.93
+        ],
+        "59": [
+          -0.9,
+          -8.55
+        ],
+        "60": [
+          -6.79,
+          1.53
+        ],
+        "62": [
+          -7.79,
+          -2.88
+        ],
+        "63": [
+          -8.54,
+          -1.58
+        ],
+        "64": [
+          -10.04,
+          -1.58
+        ],
+        "65": [
+          -10.79,
+          -2.88
+        ],
+        "66": [
+          -10.04,
+          -4.18
+        ],
+        "67": [
+          -8.54,
+          -4.18
+        ]
+      }
+    },
+    "tosylate": {
+      "mappedSmiles": "[C:1]12=[CH:2][C:4]([CH:3]([CH3:12])[O:19][S:50](=[O:51])(=[O:52])[C:53]3=[CH:54][CH:55]=[C:56]([CH:57]=[CH:58]3)[CH3:59])([CH2:5][CH2:6][C@:7]1([C:8]1([CH2:9][CH2:10][CH2:11]2)[O:20][CH2:21][CH2:22][O:23]1)[CH3:14])[OH:18].[H:31][N+:62]1=[CH:63][CH:64]=[CH:65][CH:66]=[CH:67]1.[Cl-:60]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-14": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -0.75
+        ],
+        "2": [
+          -1.3,
+          -1.5
+        ],
+        "3": [
+          -4.09,
+          -0.62
+        ],
+        "4": [
+          -2.6,
+          -0.75
+        ],
+        "5": [
+          -2.6,
+          0.75
+        ],
+        "6": [
+          -1.3,
+          1.5
+        ],
+        "7": [
+          0,
+          0.75
+        ],
+        "8": [
+          1.3,
+          1.5
+        ],
+        "9": [
+          2.6,
+          0.75
+        ],
+        "10": [
+          2.6,
+          -0.75
+        ],
+        "11": [
+          1.3,
+          -1.5
+        ],
+        "12": [
+          -5.39,
+          0.13
+        ],
+        "14": [
+          -0.21,
+          2.24
+        ],
+        "18": [
+          -3.11,
+          -2.16
+        ],
+        "19": [
+          -4.61,
+          -2.03
+        ],
+        "20": [
+          2.78,
+          1.73
+        ],
+        "21": [
+          3.02,
+          3.22
+        ],
+        "22": [
+          1.68,
+          3.9
+        ],
+        "23": [
+          0.62,
+          2.84
+        ],
+        "31": [
+          -7.01,
+          -2.88
+        ],
+        "50": [
+          -3.87,
+          -3.33
+        ],
+        "51": [
+          -5.13,
+          -4.05
+        ],
+        "52": [
+          -2.43,
+          -3.2
+        ],
+        "53": [
+          -3.12,
+          -4.64
+        ],
+        "54": [
+          -1.62,
+          -4.65
+        ],
+        "55": [
+          -0.88,
+          -5.95
+        ],
+        "56": [
+          -1.64,
+          -7.24
+        ],
+        "57": [
+          -3.14,
+          -7.24
+        ],
+        "58": [
+          -3.88,
+          -5.93
+        ],
+        "59": [
+          -0.9,
+          -8.55
+        ],
+        "60": [
+          -6.79,
+          1.53
+        ],
+        "62": [
+          -8.01,
+          -2.88
+        ],
+        "63": [
+          -8.76,
+          -1.58
+        ],
+        "64": [
+          -10.26,
+          -1.58
+        ],
+        "65": [
+          -11.01,
+          -2.88
+        ],
+        "66": [
+          -10.26,
+          -4.18
+        ],
+        "67": [
+          -8.76,
+          -4.18
+        ]
+      }
+    },
+    "diol-and-tscl": {
+      "caption": "Diol XII (a mixture of diastereomers) with TsCl and pyridine",
+      "hintTiers": [
+        "Sulfur in TsCl is electron-poor and carries a leaving group. Which OH, the secondary or the tertiary one, can reach it more easily?",
+        "The oxygen of the secondary OH attacks sulfur and chloride leaves in the same step. Two arrows.",
+        "Arrow 1: from a lone pair on the secondary oxygen (O19) to sulfur (S50). Arrow 2: from the S–Cl bond (S50–Cl60) onto chlorine."
+      ],
+      "mappedSmiles": "[C:1]12=[CH:2][C:4]([OH:18])([CH:3]([CH3:12])[O:19][H:31])[CH2:5][CH2:6][C@:7]1([C:8]1([CH2:9][CH2:10][CH2:11]2)[O:20][CH2:21][CH2:22][O:23]1)[CH3:14].[Cl:60][S:50](=[O:51])(=[O:52])[C:53]1=[CH:54][CH:55]=[C:56]([CH3:59])[CH:57]=[CH:58]1.[N:62]1=[CH:63][CH:64]=[CH:65][CH:66]=[CH:67]1",
+      "learnerPrompt": "p-Toluenesulfonyl chloride (TsCl) and pyridine are added to the diol at 0 °C. Only one of the two OH groups reacts. Draw the first step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O18 -> σ O18-S50",
+          "feedbackMessage": "That is the tertiary OH: its carbon has three carbon neighbours, which crowd the approach to the bulky sulfonyl chloride. The secondary OH reacts much faster, and Corey isolated the secondary monotosylate. The tertiary OH is needed free: it becomes the ketone in the next step.",
+          "misconceptionId": "tertiary-oh-tosylated",
+          "misconceptionTag": "tertiary-alcohol-sulfonylated-first"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "7-14": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -0.75
+        ],
+        "2": [
+          -1.3,
+          -1.5
+        ],
+        "3": [
+          -4.09,
+          -0.62
+        ],
+        "4": [
+          -2.6,
+          -0.75
+        ],
+        "5": [
+          -2.6,
+          0.75
+        ],
+        "6": [
+          -1.3,
+          1.5
+        ],
+        "7": [
+          0,
+          0.75
+        ],
+        "8": [
+          1.3,
+          1.5
+        ],
+        "9": [
+          2.6,
+          0.75
+        ],
+        "10": [
+          2.6,
+          -0.75
+        ],
+        "11": [
+          1.3,
+          -1.5
+        ],
+        "12": [
+          -5.39,
+          0.13
+        ],
+        "14": [
+          -0.21,
+          2.24
+        ],
+        "18": [
+          -3.11,
+          -2.16
+        ],
+        "19": [
+          -4.61,
+          -2.03
+        ],
+        "20": [
+          2.78,
+          1.73
+        ],
+        "21": [
+          3.02,
+          3.22
+        ],
+        "22": [
+          1.68,
+          3.9
+        ],
+        "23": [
+          0.62,
+          2.84
+        ],
+        "31": [
+          -6.09,
+          -2.28
+        ],
+        "50": [
+          -3.27,
+          -4.53
+        ],
+        "51": [
+          -4.53,
+          -5.25
+        ],
+        "52": [
+          -1.83,
+          -4.4
+        ],
+        "53": [
+          -2.52,
+          -5.84
+        ],
+        "54": [
+          -1.02,
+          -5.85
+        ],
+        "55": [
+          -0.28,
+          -7.15
+        ],
+        "56": [
+          -1.04,
+          -8.44
+        ],
+        "57": [
+          -2.54,
+          -8.44
+        ],
+        "58": [
+          -3.28,
+          -7.13
+        ],
+        "59": [
+          -0.3,
+          -9.75
+        ],
+        "60": [
+          -4.5,
+          -3.67
+        ],
+        "62": [
+          -7.79,
+          -2.88
+        ],
+        "63": [
+          -8.54,
+          -1.58
+        ],
+        "64": [
+          -10.04,
+          -1.58
+        ],
+        "65": [
+          -10.79,
+          -2.88
+        ],
+        "66": [
+          -10.04,
+          -4.18
+        ],
+        "67": [
+          -8.54,
+          -4.18
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "TsCl, pyridine, CH₂Cl₂ · 0 °C, 0.5 h; then 3 °C, 22 h",
+  "reactionClasses": [
+    "substitution",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "The diol XII comes from osmium tetroxide adding two OH groups to the exocyclic double bond of the diene (the osmium step is not drawn). Its secondary OH attacks the sulfur of p-toluenesulfonyl chloride (TsCl; Ts = tosyl, the p-toluenesulfonyl group, drawn here as Tol–SO₂, Tol = p-tolyl, 4-methylphenyl) as chloride leaves, and pyridine then removes the proton from the oxonium ion: a secondary tosylate. The tertiary OH is crowded by three carbon neighbours and does not react. A tosylate is an excellent leaving group, which the next step needs; Corey found the conditions critical (pure reagents, short time, low temperature) and solvolysed the crude tosylate at once.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "Tol",
+      "mapNumbers": [
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "attachmentMapNumber": 53
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "base": [
+      62
+    ],
+    "sulfur": [
+      50
+    ],
+    "tertiaryOxygen": [
+      18
+    ],
+    "secondaryOxygen": [
+      19
+    ]
+  },
+  "previousReactionVersion": null
+}

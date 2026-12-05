@@ -1,0 +1,1290 @@
+{
+  "steps": [
+    {
+      "stepKey": "carbonyl-protonation",
+      "stepKind": "polar",
+      "toStateId": "protonated-acid",
+      "fromStateId": "hydroxy-acid-and-acid",
+      "canonicalArrows": [
+        "lp O12 -> σ O12-H64",
+        "σ O63-H64 -> lp O63"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Hydronium protonates the carbonyl oxygen. The positive charge is shared with the carbonyl carbon, which becomes a much better electrophile for the weakly nucleophilic alcohol."
+    },
+    {
+      "stepKey": "ring-closure",
+      "stepKind": "polar",
+      "toStateId": "tetrahedral-oxonium",
+      "fromStateId": "protonated-acid",
+      "canonicalArrows": [
+        "lp O7 -> σ O7-C11",
+        "π C11-O12 -> lp O12"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The alcohol oxygen adds to the carbonyl carbon and closes the six-membered ring: a tetrahedral intermediate with a positive charge on the alcohol oxygen."
+    },
+    {
+      "stepKey": "oxonium-deprotonation",
+      "stepKind": "polar",
+      "toStateId": "neutral-tetrahedral",
+      "fromStateId": "tetrahedral-oxonium",
+      "canonicalArrows": [
+        "lp O63 -> σ O63-H42",
+        "σ O7-H42 -> lp O7"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Water takes the proton from the alcohol oxygen, leaving a neutral tetrahedral intermediate with two OH groups on the carbonyl carbon."
+    },
+    {
+      "stepKey": "hydroxyl-protonation",
+      "stepKind": "polar",
+      "toStateId": "protonated-hydroxyl",
+      "fromStateId": "neutral-tetrahedral",
+      "canonicalArrows": [
+        "lp O60 -> σ O60-H42",
+        "σ O63-H42 -> lp O63"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The OH oxygen outside the ring is protonated: the OH becomes OH₂⁺, a good leaving group (water)."
+    },
+    {
+      "stepKey": "water-leaves",
+      "stepKind": "polar",
+      "toStateId": "protonated-lactone",
+      "fromStateId": "protonated-hydroxyl",
+      "canonicalArrows": [
+        "lp O12 -> π O12-C11",
+        "σ C11-O60 -> lp O60"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The carbonyl oxygen lone pair re-forms the C=O bond and water leaves: the protonated lactone."
+    },
+    {
+      "stepKey": "final-deprotonation",
+      "stepKind": "polar",
+      "toStateId": "lactone-17",
+      "fromStateId": "protonated-lactone",
+      "canonicalArrows": [
+        "lp O63 -> σ O63-H64",
+        "σ O12-H64 -> lp O12"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Deprotonation gives the neutral δ-lactone 17 and gives back the hydronium ion: the acid was a catalyst. It is a 1:1 mixture at the side-chain carbon α to the carbonyl."
+    }
+  ],
+  "title": "Acid-catalysed lactonisation of the hydroxy acid",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Heathcock's methyl homosecodaphniphyllate: acidifying the saponification mixture closes the δ-lactone",
+  "acidLabel": "H₃O⁺",
+  "baseLabel": "H₂O",
+  "references": [
+    "C. H. Heathcock, M. M. Hansen, R. B. Ruggeri and J. C. Kath, J. Org. Chem., 1992, 57, 2544 (doi:10.1021/jo00035a008), p 2546: \"Acidification of the saponification mixture provided lactone 17 as a 1:1 mixture of diastereomers in quantitative yield\"; Scheme III (ii. HCl, H₂O; 100%); experimental for 17a,b, p 2551 (cooled to 0 °C; CH₂Cl₂ and 2 M HCl added, pH 1)",
+    "Mechanism not drawn in the paper; drawn as the standard acid-catalysed (Fischer) esterification (e.g. Clayden, Greeves and Warren, Organic Chemistry, 2nd edn, 2012, ch. 10): for the owner to check"
+  ],
+  "reactionSlug": "homosecodaphniphyllate-lactonisation",
+  "startStateId": "hydroxy-acid-and-acid",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "lactone-17": {
+      "mappedSmiles": "[C@:1]12([CH2:2][CH2:3][CH2:4][C@@H:5]1[CH:10]([C:11]([O:7][CH2:6]2)=[O:12])[CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]1=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]1)[CH2:29][CH2:30]/[CH:31]=[C:32](\\[CH3:33])[CH2:34][CH2:35][CH:36]=[C:37]([CH3:38])[CH3:39].[H:42][OH:60].[OH2+:63][H:64].[Cl-:65]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-4": "wedge",
+        "1-29": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.3,
+          -2.25
+        ],
+        "7": [
+          -2.6,
+          -1.5
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.6,
+          0
+        ],
+        "12": [
+          -3.9,
+          0.75
+        ],
+        "18": [
+          -1.3,
+          2.25
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          0,
+          4.5
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          4.5
+        ],
+        "23": [
+          2.86,
+          3.02
+        ],
+        "24": [
+          1.9,
+          1.87
+        ],
+        "25": [
+          2.41,
+          0.46
+        ],
+        "26": [
+          3.89,
+          0.2
+        ],
+        "27": [
+          4.85,
+          1.35
+        ],
+        "28": [
+          4.34,
+          2.76
+        ],
+        "29": [
+          0.39,
+          -2.95
+        ],
+        "30": [
+          1.8,
+          -3.46
+        ],
+        "31": [
+          2.3,
+          -4.85
+        ],
+        "32": [
+          3.71,
+          -5.36
+        ],
+        "33": [
+          4.86,
+          -4.4
+        ],
+        "34": [
+          3.97,
+          -6.84
+        ],
+        "35": [
+          5.38,
+          -7.35
+        ],
+        "36": [
+          5.64,
+          -8.83
+        ],
+        "37": [
+          7.05,
+          -9.34
+        ],
+        "38": [
+          8.2,
+          -8.38
+        ],
+        "39": [
+          7.31,
+          -10.82
+        ],
+        "42": [
+          -5.3,
+          -3.25
+        ],
+        "60": [
+          -5.4,
+          -1.5
+        ],
+        "63": [
+          16.7,
+          -0.38
+        ],
+        "64": [
+          18,
+          0.38
+        ],
+        "65": [
+          14.3,
+          0
+        ]
+      }
+    },
+    "protonated-acid": {
+      "hintTiers": [
+        "Which nucleophile in the molecule can reach the activated carbonyl carbon?",
+        "The alcohol oxygen adds to the carbonyl carbon (a six-membered ring forms); the C=O π electrons go to the carbonyl oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on the alcohol oxygen (O7) to the carbonyl carbon (C11) (forming O7–C11). Arrow 2: from the C=O (C11=O12) π bond onto the carbonyl oxygen (O12)."
+      ],
+      "mappedSmiles": "[C@@:1]1([CH2:2][CH2:3][CH2:4][C@@H:5]1[CH:10]([C:11](=[O+:12][H:64])[OH:60])[CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]1=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]1)([CH2:6][O:7][H:42])[CH2:29][CH2:30]/[CH:31]=[C:32](\\[CH3:33])[CH2:34][CH2:35][CH:36]=[C:37]([CH3:38])[CH3:39].[OH2:63].[Cl-:65]",
+      "learnerPrompt": "Draw the ring closure.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-6": "wedge",
+        "5-10": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.41,
+          -2.01
+        ],
+        "7": [
+          -1.65,
+          -3.5
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.6,
+          0
+        ],
+        "12": [
+          -3.9,
+          0.75
+        ],
+        "18": [
+          -1.3,
+          2.25
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          0,
+          4.5
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          4.5
+        ],
+        "23": [
+          2.86,
+          3.02
+        ],
+        "24": [
+          1.9,
+          1.87
+        ],
+        "25": [
+          2.41,
+          0.46
+        ],
+        "26": [
+          3.89,
+          0.2
+        ],
+        "27": [
+          4.85,
+          1.35
+        ],
+        "28": [
+          4.34,
+          2.76
+        ],
+        "29": [
+          0.39,
+          -2.95
+        ],
+        "30": [
+          1.8,
+          -3.46
+        ],
+        "31": [
+          2.3,
+          -4.85
+        ],
+        "32": [
+          3.71,
+          -5.36
+        ],
+        "33": [
+          4.86,
+          -4.4
+        ],
+        "34": [
+          3.97,
+          -6.84
+        ],
+        "35": [
+          5.38,
+          -7.35
+        ],
+        "36": [
+          5.64,
+          -8.83
+        ],
+        "37": [
+          7.05,
+          -9.34
+        ],
+        "38": [
+          8.2,
+          -8.38
+        ],
+        "39": [
+          7.31,
+          -10.82
+        ],
+        "42": [
+          -3.05,
+          -4.03
+        ],
+        "60": [
+          -3.3,
+          -1.3
+        ],
+        "63": [
+          10.6,
+          -0.37
+        ],
+        "64": [
+          -3.9,
+          2.25
+        ],
+        "65": [
+          14.3,
+          0
+        ]
+      }
+    },
+    "protonated-lactone": {
+      "hintTiers": [
+        "The catalyst must be returned. Which proton goes?",
+        "Water takes the proton from the carbonyl oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on the water oxygen (O63) to the proton on the carbonyl oxygen (H64). Arrow 2: from the O–H (O12–H64) bond onto the carbonyl oxygen (O12)."
+      ],
+      "mappedSmiles": "[C@:1]12([CH2:2][CH2:3][CH2:4][C@@H:5]1[CH:10]([C:11]([O:7][CH2:6]2)=[O+:12][H:64])[CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]1=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]1)[CH2:29][CH2:30]/[CH:31]=[C:32](\\[CH3:33])[CH2:34][CH2:35][CH:36]=[C:37]([CH3:38])[CH3:39].[H:42][OH:60].[OH2:63].[Cl-:65]",
+      "learnerPrompt": "Draw the last step.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-4": "wedge",
+        "1-29": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.3,
+          -2.25
+        ],
+        "7": [
+          -2.6,
+          -1.5
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.6,
+          0
+        ],
+        "12": [
+          -3.9,
+          0.75
+        ],
+        "18": [
+          -1.3,
+          2.25
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          0,
+          4.5
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          4.5
+        ],
+        "23": [
+          2.86,
+          3.02
+        ],
+        "24": [
+          1.9,
+          1.87
+        ],
+        "25": [
+          2.41,
+          0.46
+        ],
+        "26": [
+          3.89,
+          0.2
+        ],
+        "27": [
+          4.85,
+          1.35
+        ],
+        "28": [
+          4.34,
+          2.76
+        ],
+        "29": [
+          0.39,
+          -2.95
+        ],
+        "30": [
+          1.8,
+          -3.46
+        ],
+        "31": [
+          2.3,
+          -4.85
+        ],
+        "32": [
+          3.71,
+          -5.36
+        ],
+        "33": [
+          4.86,
+          -4.4
+        ],
+        "34": [
+          3.97,
+          -6.84
+        ],
+        "35": [
+          5.38,
+          -7.35
+        ],
+        "36": [
+          5.64,
+          -8.83
+        ],
+        "37": [
+          7.05,
+          -9.34
+        ],
+        "38": [
+          8.2,
+          -8.38
+        ],
+        "39": [
+          7.31,
+          -10.82
+        ],
+        "42": [
+          -5.3,
+          -3.25
+        ],
+        "60": [
+          -5.4,
+          -1.5
+        ],
+        "63": [
+          10.6,
+          -0.37
+        ],
+        "64": [
+          -3.9,
+          2.25
+        ],
+        "65": [
+          14.3,
+          0
+        ]
+      }
+    },
+    "neutral-tetrahedral": {
+      "hintTiers": [
+        "To leave, one OH on the carbonyl carbon must become a water molecule. Which one is not part of the ring?",
+        "Hydronium gives a proton to the OH oxygen outside the ring. Two arrows.",
+        "Arrow 1: from a lone pair on the OH oxygen outside the ring (O60) to a hydronium proton (H42). Arrow 2: from the O–H (O63–H42) bond onto the water oxygen (O63)."
+      ],
+      "mappedSmiles": "[C@:1]12([CH2:2][CH2:3][CH2:4][C@@H:5]1[CH:10]([C:11]([O:7][CH2:6]2)([O:12][H:64])[OH:60])[CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]1=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]1)[CH2:29][CH2:30]/[CH:31]=[C:32](\\[CH3:33])[CH2:34][CH2:35][CH:36]=[C:37]([CH3:38])[CH3:39].[H:42][OH2+:63].[Cl-:65]",
+      "learnerPrompt": "Draw the protonation that prepares a leaving group.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-4": "wedge",
+        "1-29": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.3,
+          -2.25
+        ],
+        "7": [
+          -2.6,
+          -1.5
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.6,
+          0
+        ],
+        "12": [
+          -3.9,
+          0.75
+        ],
+        "18": [
+          -1.3,
+          2.25
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          0,
+          4.5
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          4.5
+        ],
+        "23": [
+          2.86,
+          3.02
+        ],
+        "24": [
+          1.9,
+          1.87
+        ],
+        "25": [
+          2.41,
+          0.46
+        ],
+        "26": [
+          3.89,
+          0.2
+        ],
+        "27": [
+          4.85,
+          1.35
+        ],
+        "28": [
+          4.34,
+          2.76
+        ],
+        "29": [
+          0.39,
+          -2.95
+        ],
+        "30": [
+          1.8,
+          -3.46
+        ],
+        "31": [
+          2.3,
+          -4.85
+        ],
+        "32": [
+          3.71,
+          -5.36
+        ],
+        "33": [
+          4.86,
+          -4.4
+        ],
+        "34": [
+          3.97,
+          -6.84
+        ],
+        "35": [
+          5.38,
+          -7.35
+        ],
+        "36": [
+          5.64,
+          -8.83
+        ],
+        "37": [
+          7.05,
+          -9.34
+        ],
+        "38": [
+          8.2,
+          -8.38
+        ],
+        "39": [
+          7.31,
+          -10.82
+        ],
+        "42": [
+          18,
+          0.38
+        ],
+        "60": [
+          -4,
+          -0.5
+        ],
+        "63": [
+          16.7,
+          -0.38
+        ],
+        "64": [
+          -3.9,
+          2.25
+        ],
+        "65": [
+          14.3,
+          0
+        ]
+      }
+    },
+    "protonated-hydroxyl": {
+      "hintTiers": [
+        "Which lone pair can push the water molecule out?",
+        "A lone pair on the carbonyl oxygen forms the C=O π bond as the C–O bond breaks. Two arrows.",
+        "Arrow 1: from a lone pair on the carbonyl oxygen (O12) to make a new O=C π bond (O12=C11). Arrow 2: from the C–O (C11–O60) bond onto the OH oxygen outside the ring (O60)."
+      ],
+      "mappedSmiles": "[C@:1]12([CH2:2][CH2:3][CH2:4][C@@H:5]1[CH:10]([C:11]([O:7][CH2:6]2)([O:12][H:64])[OH+:60][H:42])[CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]1=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]1)[CH2:29][CH2:30]/[CH:31]=[C:32](\\[CH3:33])[CH2:34][CH2:35][CH:36]=[C:37]([CH3:38])[CH3:39].[OH2:63].[Cl-:65]",
+      "learnerPrompt": "Draw the loss of water.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-4": "wedge",
+        "1-29": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.3,
+          -2.25
+        ],
+        "7": [
+          -2.6,
+          -1.5
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.6,
+          0
+        ],
+        "12": [
+          -3.9,
+          0.75
+        ],
+        "18": [
+          -1.3,
+          2.25
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          0,
+          4.5
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          4.5
+        ],
+        "23": [
+          2.86,
+          3.02
+        ],
+        "24": [
+          1.9,
+          1.87
+        ],
+        "25": [
+          2.41,
+          0.46
+        ],
+        "26": [
+          3.89,
+          0.2
+        ],
+        "27": [
+          4.85,
+          1.35
+        ],
+        "28": [
+          4.34,
+          2.76
+        ],
+        "29": [
+          0.39,
+          -2.95
+        ],
+        "30": [
+          1.8,
+          -3.46
+        ],
+        "31": [
+          2.3,
+          -4.85
+        ],
+        "32": [
+          3.71,
+          -5.36
+        ],
+        "33": [
+          4.86,
+          -4.4
+        ],
+        "34": [
+          3.97,
+          -6.84
+        ],
+        "35": [
+          5.38,
+          -7.35
+        ],
+        "36": [
+          5.64,
+          -8.83
+        ],
+        "37": [
+          7.05,
+          -9.34
+        ],
+        "38": [
+          8.2,
+          -8.38
+        ],
+        "39": [
+          7.31,
+          -10.82
+        ],
+        "42": [
+          -3.9,
+          -2.25
+        ],
+        "60": [
+          -4,
+          -0.5
+        ],
+        "63": [
+          10.6,
+          -0.37
+        ],
+        "64": [
+          -3.9,
+          2.25
+        ],
+        "65": [
+          14.3,
+          0
+        ]
+      }
+    },
+    "tetrahedral-oxonium": {
+      "hintTiers": [
+        "Which oxygen carries the positive charge, and what base is present?",
+        "Water takes the alcohol's proton from the alcohol oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on the water oxygen (O63) to the alcohol's proton (H42). Arrow 2: from the O–H (O7–H42) bond onto the alcohol oxygen (O7)."
+      ],
+      "mappedSmiles": "[C@:1]12([CH2:2][CH2:3][CH2:4][C@@H:5]1[CH:10]([C:11]([O+:7]([CH2:6]2)[H:42])([O:12][H:64])[OH:60])[CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]1=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]1)[CH2:29][CH2:30]/[CH:31]=[C:32](\\[CH3:33])[CH2:34][CH2:35][CH:36]=[C:37]([CH3:38])[CH3:39].[OH2:63].[Cl-:65]",
+      "learnerPrompt": "Draw the next step: water removes a proton.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-4": "wedge",
+        "1-29": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.3,
+          -2.25
+        ],
+        "7": [
+          -2.6,
+          -1.5
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.6,
+          0
+        ],
+        "12": [
+          -3.9,
+          0.75
+        ],
+        "18": [
+          -1.3,
+          2.25
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          0,
+          4.5
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          4.5
+        ],
+        "23": [
+          2.86,
+          3.02
+        ],
+        "24": [
+          1.9,
+          1.87
+        ],
+        "25": [
+          2.41,
+          0.46
+        ],
+        "26": [
+          3.89,
+          0.2
+        ],
+        "27": [
+          4.85,
+          1.35
+        ],
+        "28": [
+          4.34,
+          2.76
+        ],
+        "29": [
+          0.39,
+          -2.95
+        ],
+        "30": [
+          1.8,
+          -3.46
+        ],
+        "31": [
+          2.3,
+          -4.85
+        ],
+        "32": [
+          3.71,
+          -5.36
+        ],
+        "33": [
+          4.86,
+          -4.4
+        ],
+        "34": [
+          3.97,
+          -6.84
+        ],
+        "35": [
+          5.38,
+          -7.35
+        ],
+        "36": [
+          5.64,
+          -8.83
+        ],
+        "37": [
+          7.05,
+          -9.34
+        ],
+        "38": [
+          8.2,
+          -8.38
+        ],
+        "39": [
+          7.31,
+          -10.82
+        ],
+        "42": [
+          -3.9,
+          -2.25
+        ],
+        "60": [
+          -4,
+          -0.5
+        ],
+        "63": [
+          10.6,
+          -0.37
+        ],
+        "64": [
+          -3.9,
+          2.25
+        ],
+        "65": [
+          14.3,
+          0
+        ]
+      }
+    },
+    "hydroxy-acid-and-acid": {
+      "caption": "Hydroxy acid (from the KOH step) in aqueous HCl, pH 1, 0 °C",
+      "hintTiers": [
+        "A carboxylic acid is a poor electrophile. How does acid make it better?",
+        "Hydronium protonates the carbonyl oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on the carbonyl oxygen (O12) to the hydronium proton (H64). Arrow 2: from the O–H (O63–H64) bond onto the water oxygen (O63)."
+      ],
+      "mappedSmiles": "[C@@:1]1([CH2:6][O:7][H:42])([CH2:29][CH2:30]/[CH:31]=[C:32](\\[CH3:33])[CH2:34][CH2:35][CH:36]=[C:37]([CH3:38])[CH3:39])[CH2:2][CH2:3][CH2:4][C@@H:5]1[CH:10]([C:11](=[O:12])[OH:60])[CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]1=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]1.[OH2+:63][H:64].[Cl-:65]",
+      "learnerPrompt": "The saponification mixture is acidified to pH 1. The carboxylic acid and the primary alcohol (the CH₂OH on the ring) form a lactone. Draw the first step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O7 -> σ O7-C11",
+          "feedbackMessage": "An alcohol is too weak a nucleophile to add to a neutral carboxylic acid at 0 °C. The acid first protonates the carbonyl oxygen, which makes the carbonyl carbon far more electrophilic.",
+          "misconceptionId": "alcohol-attacks-unactivated-acid",
+          "misconceptionTag": "fischer-without-activation"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "1-6": "wedge",
+        "5-10": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.41,
+          -2.01
+        ],
+        "7": [
+          -1.65,
+          -3.5
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.6,
+          0
+        ],
+        "12": [
+          -3.9,
+          0.75
+        ],
+        "18": [
+          -1.3,
+          2.25
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          0,
+          4.5
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          4.5
+        ],
+        "23": [
+          2.86,
+          3.02
+        ],
+        "24": [
+          1.9,
+          1.87
+        ],
+        "25": [
+          2.41,
+          0.46
+        ],
+        "26": [
+          3.89,
+          0.2
+        ],
+        "27": [
+          4.85,
+          1.35
+        ],
+        "28": [
+          4.34,
+          2.76
+        ],
+        "29": [
+          0.39,
+          -2.95
+        ],
+        "30": [
+          1.8,
+          -3.46
+        ],
+        "31": [
+          2.3,
+          -4.85
+        ],
+        "32": [
+          3.71,
+          -5.36
+        ],
+        "33": [
+          4.86,
+          -4.4
+        ],
+        "34": [
+          3.97,
+          -6.84
+        ],
+        "35": [
+          5.38,
+          -7.35
+        ],
+        "36": [
+          5.64,
+          -8.83
+        ],
+        "37": [
+          7.05,
+          -9.34
+        ],
+        "38": [
+          8.2,
+          -8.38
+        ],
+        "39": [
+          7.31,
+          -10.82
+        ],
+        "42": [
+          -3.05,
+          -4.03
+        ],
+        "60": [
+          -3.3,
+          -1.3
+        ],
+        "63": [
+          10.6,
+          -0.37
+        ],
+        "64": [
+          11.9,
+          0.37
+        ],
+        "65": [
+          14.3,
+          0
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "2 M HCl, CH₂Cl₂ (pH 1), 0 °C → rt",
+  "reactionClasses": [
+    "carbonyl",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "When the saponification mixture is acidified to pH 1, the carboxylate becomes the carboxylic acid (that protonation is not drawn), and the primary alcohol (the CH₂OH on the ring) closes onto it to give the six-membered δ-lactone 17 in quantitative yield. Each step is an acid-catalysed addition or elimination, a Fischer esterification run intramolecularly: hydronium protonates the carbonyl oxygen, the alcohol oxygen adds to the carbonyl carbon, two proton transfers turn the OH on the carbonyl carbon into a good leaving group, water leaves as the carbonyl oxygen lone pair re-forms the C=O, and a final deprotonation returns the catalyst. The CH₂OH and the acid are cis on the cyclopentane, so they can reach each other: the trans hydroxy acid 21 does not lactonise on acidic workup (Heathcock needed TsOH in refluxing benzene). The side-chain stereocentre α to the carbonyl was scrambled by the KOH, so 17 is a 1:1 mixture of epimers (17a and 17b).",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "Bn",
+      "mapNumbers": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "attachmentMapNumber": 22
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    65
+  ],
+  "atomRoleToMapNumbers": {
+    "acid": [
+      63
+    ],
+    "acidCarbonyl": [
+      11
+    ],
+    "leavingWater": [
+      60
+    ],
+    "alcoholOxygen": [
+      7
+    ]
+  },
+  "previousReactionVersion": null
+}

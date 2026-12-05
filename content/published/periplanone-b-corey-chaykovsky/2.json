@@ -1,0 +1,497 @@
+{
+  "steps": [
+    {
+      "stepKey": "ylide-addition",
+      "stepKind": "polar",
+      "toStateId": "betaine",
+      "fromStateId": "epoxyketone-and-ylide",
+      "canonicalArrows": [
+        "lp C50 -> σ C50-C1",
+        "π C1-O11 -> lp O11"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The ylide carbon adds to the ketone, giving a betaine: an alkoxide next to a sulfonium ion. It comes from the outside of the ring, the only open face, setting the new stereocentre at the former ketone carbon."
+    },
+    {
+      "stepKey": "epoxide-closure",
+      "stepKind": "polar",
+      "toStateId": "bisepoxide",
+      "fromStateId": "betaine",
+      "canonicalArrows": [
+        "lp O11 -> σ O11-C50",
+        "σ C50-S51 -> lp S51"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Intramolecular substitution closes the spiro epoxide and releases dimethyl sulfide. This is bisepoxide 15 (69%)."
+    }
+  ],
+  "title": "Corey–Chaykovsky epoxidation of the epoxy ketone",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Still's periplanone B: dimethylsulfonium methylide adds from the periphery to give a single bisepoxide",
+  "references": [
+    "W. C. Still, J. Am. Chem. Soc., 1979, 101, 2493 (doi:10.1021/ja00503a048): dimethylsulfonium methylide gave a single bisepoxide 15 (69%); THF–Me₂SO, −5 °C as printed for the sister series 6 → 7",
+    "E. J. Corey and M. Chaykovsky, J. Am. Chem. Soc., 1965, 87, 1353 (doi:10.1021/ja01084a034)"
+  ],
+  "reactionSlug": "periplanone-b-corey-chaykovsky",
+  "startStateId": "epoxyketone-and-ylide",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "betaine": {
+      "hintTiers": [
+        "The alkoxide is next to a carbon that carries a very good leaving group.",
+        "An intramolecular SN2: the alkoxide oxygen attacks the CH₂ carbon and dimethyl sulfide leaves. Two arrows.",
+        "Arrow 1: from a lone pair on the alkoxide oxygen (O11) to the CH₂ carbon (C50). Arrow 2: from the C–S bond (C50–S51) onto sulfur (S51)."
+      ],
+      "mappedSmiles": "[C@@:1]1([C@H:2]2[C@@H:3]([CH2:4][C:5](/[CH:6]=[CH:7]/[C@@H:8]([CH2:9][CH:10]1[O:13][Si:27]([CH3:28])([CH3:29])[C:30]([CH3:31])([CH3:32])[CH3:33])[CH:14]([CH3:15])[CH3:16])=[CH2:12])[O:41]2)([O-:11])[CH2:50][S+:51]([CH3:52])[CH3:53]",
+      "learnerPrompt": "Draw how the betaine closes the second epoxide.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp O11 -> σ O11-S51",
+          "feedbackMessage": "That is how a phosphorus ylide behaves (Wittig: O bonds to P). Sulfur forms a weaker bond to oxygen, and dimethyl sulfide is an excellent leaving group, so here the alkoxide attacks carbon and closes an epoxide.",
+          "misconceptionId": "betaine-gives-alkene",
+          "misconceptionTag": "ylide-as-wittig"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "1-11": "wedge",
+        "2-41": "wedge",
+        "3-41": "wedge",
+        "8-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.31,
+          0.73
+        ],
+        "3": [
+          -2.64,
+          0
+        ],
+        "4": [
+          -2.64,
+          -1.55
+        ],
+        "5": [
+          -1.31,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.55
+        ],
+        "7": [
+          1.32,
+          -2.29
+        ],
+        "8": [
+          2.65,
+          -1.55
+        ],
+        "9": [
+          2.65,
+          0
+        ],
+        "10": [
+          1.32,
+          0.73
+        ],
+        "11": [
+          -0.43,
+          1.5
+        ],
+        "12": [
+          -1.31,
+          -3.81
+        ],
+        "13": [
+          1.85,
+          1.93
+        ],
+        "14": [
+          3.96,
+          -2.29
+        ],
+        "15": [
+          3.97,
+          -3.79
+        ],
+        "16": [
+          5.25,
+          -1.53
+        ],
+        "27": [
+          3.34,
+          2.09
+        ],
+        "28": [
+          3.18,
+          3.58
+        ],
+        "29": [
+          3.5,
+          0.6
+        ],
+        "30": [
+          4.83,
+          2.25
+        ],
+        "31": [
+          4.67,
+          3.74
+        ],
+        "32": [
+          4.99,
+          0.76
+        ],
+        "33": [
+          6.32,
+          2.41
+        ],
+        "41": [
+          -2.21,
+          1.93
+        ],
+        "50": [
+          0.47,
+          1.5
+        ],
+        "51": [
+          0.49,
+          2.7
+        ],
+        "52": [
+          1.8,
+          3.43
+        ],
+        "53": [
+          -0.8,
+          3.47
+        ]
+      }
+    },
+    "bisepoxide": {
+      "mappedSmiles": "[C@@:1]12([C@H:2]3[C@@H:3]([CH2:4][C:5](/[CH:6]=[CH:7]/[C@@H:8]([CH2:9][CH:10]1[O:13][Si:27]([CH3:28])([CH3:29])[C:30]([CH3:31])([CH3:32])[CH3:33])[CH:14]([CH3:15])[CH3:16])=[CH2:12])[O:41]3)[O:11][CH2:50]2.[S:51]([CH3:52])[CH3:53]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-50": "dash",
+        "2-41": "wedge",
+        "3-41": "wedge",
+        "8-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.31,
+          0.73
+        ],
+        "3": [
+          -2.64,
+          0
+        ],
+        "4": [
+          -2.64,
+          -1.55
+        ],
+        "5": [
+          -1.31,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.55
+        ],
+        "7": [
+          1.32,
+          -2.29
+        ],
+        "8": [
+          2.65,
+          -1.55
+        ],
+        "9": [
+          2.65,
+          0
+        ],
+        "10": [
+          1.32,
+          0.73
+        ],
+        "11": [
+          -0.43,
+          1.5
+        ],
+        "12": [
+          -1.31,
+          -3.81
+        ],
+        "13": [
+          1.85,
+          1.93
+        ],
+        "14": [
+          3.96,
+          -2.29
+        ],
+        "15": [
+          3.97,
+          -3.79
+        ],
+        "16": [
+          5.25,
+          -1.53
+        ],
+        "27": [
+          3.34,
+          2.09
+        ],
+        "28": [
+          3.18,
+          3.58
+        ],
+        "29": [
+          3.5,
+          0.6
+        ],
+        "30": [
+          4.83,
+          2.25
+        ],
+        "31": [
+          4.67,
+          3.74
+        ],
+        "32": [
+          4.99,
+          0.76
+        ],
+        "33": [
+          6.32,
+          2.41
+        ],
+        "41": [
+          -2.21,
+          1.93
+        ],
+        "50": [
+          0.47,
+          1.5
+        ],
+        "51": [
+          10.25,
+          2.25
+        ],
+        "52": [
+          11.55,
+          1.5
+        ],
+        "53": [
+          8.95,
+          1.5
+        ]
+      }
+    },
+    "epoxyketone-and-ylide": {
+      "caption": "Epoxy ketone 14 with dimethylsulfonium methylide (THF–Me₂SO, −5 °C)",
+      "hintTiers": [
+        "The ylide carbon carries a negative charge next to S⁺: it is a nucleophile. Where is the best electrophile?",
+        "The ylide carbon adds to the ketone carbon, and the C=O π electrons move onto oxygen. Two arrows.",
+        "Arrow 1: from the lone pair on the ylide carbon (C50) to the ketone carbon (C1). Arrow 2: from the C=O π bond (C1=O11) onto the oxygen (O11)."
+      ],
+      "mappedSmiles": "[C:1]1([C@H:2]2[C@@H:3]([CH2:4][C:5](/[CH:6]=[CH:7]/[C@@H:8]([CH2:9][CH:10]1[O:13][Si:27]([CH3:28])([CH3:29])[C:30]([CH3:31])([CH3:32])[CH3:33])[CH:14]([CH3:15])[CH3:16])=[CH2:12])[O:41]2)=[O:11].[CH2-:50][S+:51]([CH3:52])[CH3:53]",
+      "learnerPrompt": "The sulfonium ylide meets epoxy ketone 14. Draw the first step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp C50 -> σ C50-C2",
+          "feedbackMessage": "The epoxide is less electrophilic than the ketone, and dimethylsulfonium methylide adds quickly and irreversibly to C=O. Attack the ketone carbon.",
+          "misconceptionId": "ylide-opens-epoxide",
+          "misconceptionTag": "epoxide-opening-by-ylide"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "2-41": "wedge",
+        "3-41": "wedge",
+        "8-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.31,
+          0.73
+        ],
+        "3": [
+          -2.64,
+          0
+        ],
+        "4": [
+          -2.64,
+          -1.55
+        ],
+        "5": [
+          -1.31,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.55
+        ],
+        "7": [
+          1.32,
+          -2.29
+        ],
+        "8": [
+          2.65,
+          -1.55
+        ],
+        "9": [
+          2.65,
+          0
+        ],
+        "10": [
+          1.32,
+          0.73
+        ],
+        "11": [
+          0,
+          1.41
+        ],
+        "12": [
+          -1.31,
+          -3.81
+        ],
+        "13": [
+          1.32,
+          1.76
+        ],
+        "14": [
+          3.96,
+          -2.29
+        ],
+        "15": [
+          3.97,
+          -3.79
+        ],
+        "16": [
+          5.25,
+          -1.53
+        ],
+        "27": [
+          2.62,
+          2.51
+        ],
+        "28": [
+          1.87,
+          3.81
+        ],
+        "29": [
+          3.37,
+          1.21
+        ],
+        "30": [
+          3.92,
+          3.26
+        ],
+        "31": [
+          4.67,
+          1.96
+        ],
+        "32": [
+          3.17,
+          4.56
+        ],
+        "33": [
+          5.22,
+          4.01
+        ],
+        "41": [
+          -2.21,
+          1.93
+        ],
+        "50": [
+          7.65,
+          -0.75
+        ],
+        "51": [
+          8.95,
+          0
+        ],
+        "52": [
+          10.25,
+          -0.75
+        ],
+        "53": [
+          8.95,
+          1.5
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "dimethylsulfonium methylide, THF–Me₂SO, −5 °C",
+  "reactionClasses": [
+    "carbonyl",
+    "substitution"
+  ],
+  "reactionVersion": 2,
+  "mechanismSummary": "The sulfonium ylide adds to the ketone of 14 to give a betaine, whose alkoxide then displaces dimethyl sulfide from the CH₂ group, closing a spiro epoxide. As in the epoxidation before it, the ten-membered ring leaves only its outside face open: Still obtained a single bisepoxide, 15 (69%).",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "TBS",
+      "mapNumbers": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "attachmentMapNumber": 27
+    },
+    {
+      "groupLabel": "iPr",
+      "mapNumbers": [
+        14,
+        15,
+        16
+      ],
+      "attachmentMapNumber": 14
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "sulfonium": [
+      51
+    ],
+    "ylideCarbon": [
+      50
+    ],
+    "carbonylCarbon": [
+      1
+    ],
+    "carbonylOxygen": [
+      11
+    ]
+  },
+  "previousReactionVersion": 1
+}

@@ -1,0 +1,795 @@
+{
+  "steps": [
+    {
+      "stepKey": "oxaphosphetane-formation",
+      "stepKind": "polar",
+      "toStateId": "oxaphosphetane",
+      "fromStateId": "ketone-and-ylide",
+      "canonicalArrows": [
+        "lp C3 -> σ C3-C4",
+        "π C4-O17 -> σ O17-P70"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The ylide carbon adds to the carbonyl carbon while the C=O oxygen bonds to the positive phosphorus: a four-membered ring with P, O and two carbons, the oxaphosphetane. Addition at the carbonyl carbon rather than at the far end of the enone is usual for phosphorus ylides, and the far end here is fully substituted."
+    },
+    {
+      "stepKey": "betaine-formation",
+      "stepKind": "polar",
+      "toStateId": "betaine",
+      "fromStateId": "ketone-and-ylide",
+      "canonicalArrows": [
+        "lp C3 -> σ C3-C4",
+        "π C4-O17 -> lp O17"
+      ],
+      "routePreference": "accepted",
+      "explanationAfterStep": "Also correct: the addition drawn as a separate step, giving a betaine, an alkoxide beside a phosphonium ion. The current evidence (low-temperature ³¹P NMR, calculations) is that with unstabilised ylides the oxaphosphetane forms in one step and no betaine is seen, so the textbook now draws it that way."
+    },
+    {
+      "stepKey": "betaine-ring-closure",
+      "stepKind": "polar",
+      "toStateId": "oxaphosphetane",
+      "fromStateId": "betaine",
+      "canonicalArrows": [
+        "lp O17 -> σ O17-P70"
+      ],
+      "routePreference": "accepted",
+      "explanationAfterStep": "The alkoxide bonds to phosphorus: the oxaphosphetane, the same four-membered ring the one-step route makes."
+    },
+    {
+      "stepKey": "oxaphosphetane-collapse",
+      "stepKind": "polar",
+      "toStateId": "diene",
+      "fromStateId": "oxaphosphetane",
+      "canonicalArrows": [
+        "σ P70-C3 -> π C3-C4",
+        "σ C4-O17 -> π O17-P70"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The oxaphosphetane splits into triphenylphosphine oxide, whose strong P=O bond drives the reaction, and the diene XI. The new exocyclic C=C bond forms as both E and Z isomers (Corey: \"probably a mixture of geometrical isomers\"); the mixture does not matter, because the next steps destroy this double bond."
+    }
+  ],
+  "title": "Wittig olefination of the enone",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Corey's longifolene: ethylidenetriphenylphosphorane turns the ketone of X into the ethylidene diene XI",
+  "references": [
+    "E. J. Corey, M. Ohno, R. B. Mitra and P. A. Vatakencherry, J. Am. Chem. Soc., 1964, 86, 478–485 (doi:10.1021/ja01057a039), p 483 L–R, \"Diene XI by Reaction of Ketone-Ketal X with Ethylidene Triphenylphosphorane\": ethyltriphenylphosphonium bromide (54.4 g) and 1.4 N n-butyllithium (100 ml) in ether, 2–4 hr at 25°; then X (8.15 g) in ether, 12 hr at room temperature; ether replaced by tetrahydrofuran, reflux 36 hr (bath 85°) under nitrogen; 8.159 g (95.8%) of XI, \"probably a mixture of geometrical isomers\"",
+    "E. Vedejs and M. J. Peterson, Top. Stereochem., 1994, 21, 1 (doi:10.1002/9780470147306.ch1; DOI to be checked): the oxaphosphetane formed directly from ylide and carbonyl"
+  ],
+  "reactionSlug": "longifolene-wittig-olefination",
+  "startStateId": "ketone-and-ylide",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "diene": {
+      "mappedSmiles": "[C:1]12=[CH:2][C:4](=[CH:3][CH3:12])[CH2:5][CH2:6][C@:7]1([C:8]1([CH2:9][CH2:10][CH2:11]2)[O:20][CH2:21][CH2:22][O:23]1)[CH3:14].[O:17]=[P:70]([C:71]1=[CH:72][CH:73]=[CH:74][CH:75]=[CH:76]1)([C:77]1=[CH:78][CH:79]=[CH:80][CH:81]=[CH:82]1)[C:83]1=[CH:84][CH:85]=[CH:86][CH:87]=[CH:88]1",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-14": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          9.53,
+          -1.54
+        ],
+        "2": [
+          8.23,
+          -2.29
+        ],
+        "3": [
+          5.44,
+          -1.41
+        ],
+        "4": [
+          6.93,
+          -1.54
+        ],
+        "5": [
+          6.93,
+          -0.04
+        ],
+        "6": [
+          8.23,
+          0.71
+        ],
+        "7": [
+          9.53,
+          -0.04
+        ],
+        "8": [
+          10.83,
+          0.71
+        ],
+        "9": [
+          12.13,
+          -0.04
+        ],
+        "10": [
+          12.13,
+          -1.54
+        ],
+        "11": [
+          10.83,
+          -2.29
+        ],
+        "12": [
+          4.14,
+          -0.66
+        ],
+        "14": [
+          9.32,
+          1.45
+        ],
+        "17": [
+          -3.46,
+          -1.98
+        ],
+        "20": [
+          12.31,
+          0.94
+        ],
+        "21": [
+          12.55,
+          2.43
+        ],
+        "22": [
+          11.21,
+          3.11
+        ],
+        "23": [
+          10.15,
+          2.05
+        ],
+        "70": [
+          -2.16,
+          -1.23
+        ],
+        "71": [
+          -1.41,
+          -2.53
+        ],
+        "72": [
+          -2.16,
+          -3.83
+        ],
+        "73": [
+          -1.41,
+          -5.13
+        ],
+        "74": [
+          0.09,
+          -5.13
+        ],
+        "75": [
+          0.84,
+          -3.83
+        ],
+        "76": [
+          0.09,
+          -2.53
+        ],
+        "77": [
+          -2.91,
+          0.07
+        ],
+        "78": [
+          -2.16,
+          1.37
+        ],
+        "79": [
+          -2.91,
+          2.67
+        ],
+        "80": [
+          -4.41,
+          2.67
+        ],
+        "81": [
+          -5.16,
+          1.37
+        ],
+        "82": [
+          -4.41,
+          0.07
+        ],
+        "83": [
+          -0.86,
+          -0.48
+        ],
+        "84": [
+          0.44,
+          -1.23
+        ],
+        "85": [
+          1.74,
+          -0.48
+        ],
+        "86": [
+          1.74,
+          1.02
+        ],
+        "87": [
+          0.44,
+          1.77
+        ],
+        "88": [
+          -0.86,
+          1.02
+        ]
+      }
+    },
+    "betaine": {
+      "hintTiers": [
+        "The betaine has a negative oxygen and a positive phosphorus next to each other. What can they do?",
+        "The alkoxide oxygen bonds to phosphorus, closing the oxaphosphetane. One arrow.",
+        "Arrow: from a lone pair on the alkoxide oxygen (O17) to phosphorus (P70), forming the new bond to it (O17–P70)."
+      ],
+      "mappedSmiles": "[C:1]12=[CH:2][C:4]([CH:3]([CH3:12])[P+:70]([C:71]3=[CH:72][CH:73]=[CH:74][CH:75]=[CH:76]3)([C:77]3=[CH:78][CH:79]=[CH:80][CH:81]=[CH:82]3)[C:83]3=[CH:84][CH:85]=[CH:86][CH:87]=[CH:88]3)([CH2:5][CH2:6][C@:7]1([C:8]1([CH2:9][CH2:10][CH2:11]2)[O:20][CH2:21][CH2:22][O:23]1)[CH3:14])[O-:17]",
+      "learnerPrompt": "You drew the addition as its own step, giving a betaine. Draw how it closes to the four-membered ring.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-14": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -0.75
+        ],
+        "2": [
+          -1.3,
+          -1.5
+        ],
+        "3": [
+          -4.09,
+          -0.62
+        ],
+        "4": [
+          -2.6,
+          -0.75
+        ],
+        "5": [
+          -2.6,
+          0.75
+        ],
+        "6": [
+          -1.3,
+          1.5
+        ],
+        "7": [
+          0,
+          0.75
+        ],
+        "8": [
+          1.3,
+          1.5
+        ],
+        "9": [
+          2.6,
+          0.75
+        ],
+        "10": [
+          2.6,
+          -0.75
+        ],
+        "11": [
+          1.3,
+          -1.5
+        ],
+        "12": [
+          -5.39,
+          0.13
+        ],
+        "14": [
+          -0.21,
+          2.24
+        ],
+        "17": [
+          -3.46,
+          -1.98
+        ],
+        "20": [
+          2.78,
+          1.73
+        ],
+        "21": [
+          3.02,
+          3.22
+        ],
+        "22": [
+          1.68,
+          3.9
+        ],
+        "23": [
+          0.62,
+          2.84
+        ],
+        "70": [
+          -4.44,
+          -1.81
+        ],
+        "71": [
+          -4.14,
+          -2.75
+        ],
+        "72": [
+          -4.85,
+          -4.42
+        ],
+        "73": [
+          -4.28,
+          -5.8
+        ],
+        "74": [
+          -2.79,
+          -5.99
+        ],
+        "75": [
+          -1.88,
+          -4.8
+        ],
+        "76": [
+          -2.45,
+          -3.42
+        ],
+        "77": [
+          -5.35,
+          -1.43
+        ],
+        "78": [
+          -6.86,
+          -2.43
+        ],
+        "79": [
+          -8.33,
+          -2.11
+        ],
+        "80": [
+          -8.78,
+          -0.68
+        ],
+        "81": [
+          -7.77,
+          0.43
+        ],
+        "82": [
+          -6.3,
+          0.11
+        ],
+        "83": [
+          -5.25,
+          -2.38
+        ],
+        "84": [
+          -7.02,
+          -2.04
+        ],
+        "85": [
+          -8.25,
+          -2.9
+        ],
+        "86": [
+          -8.12,
+          -4.39
+        ],
+        "87": [
+          -6.76,
+          -5.03
+        ],
+        "88": [
+          -5.53,
+          -4.17
+        ]
+      }
+    },
+    "oxaphosphetane": {
+      "hintTiers": [
+        "Which bond in the four-membered ring is strongest once formed? Phosphorus and oxygen make a very strong double bond.",
+        "The ring opens the other way from how it closed: the P–C bond becomes the new C=C, and the C–O bond becomes the P=O. Two arrows.",
+        "Arrow 1: from the P–C bond (P70–C3) to the bond between the two ring carbons (C3–C4). Arrow 2: from the C–O bond (C4–O17) to the O–P bond (O17–P70)."
+      ],
+      "mappedSmiles": "[C:1]12=[CH:2][C:4]3([CH:3]([CH3:12])[P:70]([O:17]3)([C:71]3=[CH:72][CH:73]=[CH:74][CH:75]=[CH:76]3)([C:77]3=[CH:78][CH:79]=[CH:80][CH:81]=[CH:82]3)[C:83]3=[CH:84][CH:85]=[CH:86][CH:87]=[CH:88]3)[CH2:5][CH2:6][C@:7]1([C:8]1([CH2:9][CH2:10][CH2:11]2)[O:20][CH2:21][CH2:22][O:23]1)[CH3:14]",
+      "learnerPrompt": "Draw how the oxaphosphetane falls apart into the alkene and triphenylphosphine oxide.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-14": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -0.75
+        ],
+        "2": [
+          -1.3,
+          -1.5
+        ],
+        "3": [
+          -4.09,
+          -0.62
+        ],
+        "4": [
+          -2.6,
+          -0.75
+        ],
+        "5": [
+          -2.6,
+          0.75
+        ],
+        "6": [
+          -1.3,
+          1.5
+        ],
+        "7": [
+          0,
+          0.75
+        ],
+        "8": [
+          1.3,
+          1.5
+        ],
+        "9": [
+          2.6,
+          0.75
+        ],
+        "10": [
+          2.6,
+          -0.75
+        ],
+        "11": [
+          1.3,
+          -1.5
+        ],
+        "12": [
+          -5.39,
+          0.13
+        ],
+        "14": [
+          -0.21,
+          2.24
+        ],
+        "17": [
+          -3.46,
+          -1.98
+        ],
+        "20": [
+          2.78,
+          1.73
+        ],
+        "21": [
+          3.02,
+          3.22
+        ],
+        "22": [
+          1.68,
+          3.9
+        ],
+        "23": [
+          0.62,
+          2.84
+        ],
+        "70": [
+          -4.44,
+          -1.81
+        ],
+        "71": [
+          -4.14,
+          -2.75
+        ],
+        "72": [
+          -4.85,
+          -4.42
+        ],
+        "73": [
+          -4.28,
+          -5.8
+        ],
+        "74": [
+          -2.79,
+          -5.99
+        ],
+        "75": [
+          -1.88,
+          -4.8
+        ],
+        "76": [
+          -2.45,
+          -3.42
+        ],
+        "77": [
+          -5.35,
+          -1.43
+        ],
+        "78": [
+          -6.86,
+          -2.43
+        ],
+        "79": [
+          -8.33,
+          -2.11
+        ],
+        "80": [
+          -8.78,
+          -0.68
+        ],
+        "81": [
+          -7.77,
+          0.43
+        ],
+        "82": [
+          -6.3,
+          0.11
+        ],
+        "83": [
+          -5.25,
+          -2.38
+        ],
+        "84": [
+          -7.02,
+          -2.04
+        ],
+        "85": [
+          -8.25,
+          -2.9
+        ],
+        "86": [
+          -8.12,
+          -4.39
+        ],
+        "87": [
+          -6.76,
+          -5.03
+        ],
+        "88": [
+          -5.53,
+          -4.17
+        ]
+      }
+    },
+    "ketone-and-ylide": {
+      "caption": "Enone ketal X with ethylidenetriphenylphosphorane (made from EtPPh₃⁺Br⁻ and n-BuLi)",
+      "hintTiers": [
+        "The ketal carbon cannot react. Which carbon of X is electrophilic, and which atom of the ylide carries the negative charge?",
+        "The ylide carbon bonds to the enone's carbonyl carbon, and the C=O π electrons go to phosphorus, not onto oxygen: a ring closes in one step. Two arrows.",
+        "Arrow 1: from the lone pair on the ylide carbon (C3) to the carbonyl carbon (C4). Arrow 2: from the C=O π bond (C4=O17) to the bond between that oxygen and phosphorus (O17–P70)."
+      ],
+      "mappedSmiles": "[CH3:14][C@@:7]12[CH2:6][CH2:5][C:4](=[O:17])[CH:2]=[C:1]1[CH2:11][CH2:10][CH2:9][C:8]23[O:20][CH2:21][CH2:22][O:23]3.[CH3:12][CH-:3][P+:70]([C:71]1=[CH:72][CH:73]=[CH:74][CH:75]=[CH:76]1)([C:77]1=[CH:78][CH:79]=[CH:80][CH:81]=[CH:82]1)[C:83]1=[CH:84][CH:85]=[CH:86][CH:87]=[CH:88]1",
+      "learnerPrompt": "The ylide made from ethyltriphenylphosphonium bromide and butyllithium is added to the enone ketal X. Draw the first step: the carbanion carbon of the ylide is the nucleophile.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp C3 -> σ C3-C1",
+          "feedbackMessage": "Adding the ylide to the far end of the enone would be a conjugate (Michael) addition and would give an enolate, not the Wittig alkene. Phosphorus ylides add to the carbonyl carbon, because the oxygen can then bond to phosphorus; the far end of this enone is also a fully substituted ring-fusion carbon.",
+          "misconceptionId": "ylide-conjugate-addition",
+          "misconceptionTag": "wittig-1-4-addition"
+        },
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp C3 -> σ C3-C8",
+          "feedbackMessage": "That carbon is the ketal carbon: it carries two oxygens but no C=O, so it has no π bond to accept the electrons and no good leaving group (an alkoxide would have to leave). Ketals survive strong bases and nucleophiles; that is why Corey protected this ketone. The enone's carbonyl carbon is the electrophile.",
+          "misconceptionId": "ylide-to-ketal",
+          "misconceptionTag": "nucleophile-attacks-acetal"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "7-14": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          6.27,
+          -1.5
+        ],
+        "2": [
+          4.97,
+          -2.25
+        ],
+        "3": [
+          -4.09,
+          -0.62
+        ],
+        "4": [
+          3.67,
+          -1.5
+        ],
+        "5": [
+          3.67,
+          0
+        ],
+        "6": [
+          4.97,
+          0.75
+        ],
+        "7": [
+          6.27,
+          0
+        ],
+        "8": [
+          7.57,
+          0.75
+        ],
+        "9": [
+          8.87,
+          0
+        ],
+        "10": [
+          8.87,
+          -1.5
+        ],
+        "11": [
+          7.57,
+          -2.25
+        ],
+        "12": [
+          -5.39,
+          0.13
+        ],
+        "14": [
+          6.06,
+          1.49
+        ],
+        "17": [
+          2.81,
+          -2.73
+        ],
+        "20": [
+          9.05,
+          0.98
+        ],
+        "21": [
+          9.29,
+          2.47
+        ],
+        "22": [
+          7.95,
+          3.15
+        ],
+        "23": [
+          6.89,
+          2.09
+        ],
+        "70": [
+          -4.09,
+          -2.12
+        ],
+        "71": [
+          -4.09,
+          -3.62
+        ],
+        "72": [
+          -5.39,
+          -4.37
+        ],
+        "73": [
+          -5.39,
+          -5.87
+        ],
+        "74": [
+          -4.09,
+          -6.62
+        ],
+        "75": [
+          -2.79,
+          -5.87
+        ],
+        "76": [
+          -2.79,
+          -4.37
+        ],
+        "77": [
+          -2.59,
+          -2.12
+        ],
+        "78": [
+          -1.84,
+          -3.42
+        ],
+        "79": [
+          -0.34,
+          -3.42
+        ],
+        "80": [
+          0.41,
+          -2.12
+        ],
+        "81": [
+          -0.34,
+          -0.82
+        ],
+        "82": [
+          -1.84,
+          -0.82
+        ],
+        "83": [
+          -5.59,
+          -2.12
+        ],
+        "84": [
+          -6.34,
+          -0.82
+        ],
+        "85": [
+          -7.84,
+          -0.82
+        ],
+        "86": [
+          -8.59,
+          -2.12
+        ],
+        "87": [
+          -7.84,
+          -3.42
+        ],
+        "88": [
+          -6.34,
+          -3.42
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "EtPPh₃⁺Br⁻, n-BuLi, Et₂O, 25 °C, 2–4 h · then the ketone, rt, 12 h; then THF, reflux, 36 h",
+  "reactionClasses": [
+    "carbonyl",
+    "elimination"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Butyllithium removes a proton from ethyltriphenylphosphonium bromide to give the ylide Ph₃P⁺–C⁻HCH₃ (Ph = phenyl), which is the reagent drawn here. Its carbanion carbon adds to the ketone carbon of the enone as the C=O oxygen bonds to phosphorus, closing a four-membered oxaphosphetane in one step. The ring then breaks the other way: the strong P=O bond of triphenylphosphine oxide forms, and the two carbons are left joined by the new exocyclic double bond. The ketone protected as its ethylene ketal (a cyclic acetal made from ethylene glycol) does not react, so only the enone carbonyl becomes the ethylidene group of the diene XI (95.8%), which Corey obtained as a mixture of E and Z isomers. Drawing the addition as two steps, through a betaine, is accepted too; the evidence favours the one-step ring closure.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "Ph",
+      "mapNumbers": [
+        71,
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "attachmentMapNumber": 71
+    },
+    {
+      "groupLabel": "Ph",
+      "mapNumbers": [
+        77,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "attachmentMapNumber": 77
+    },
+    {
+      "groupLabel": "Ph",
+      "mapNumbers": [
+        83,
+        84,
+        85,
+        86,
+        87,
+        88
+      ],
+      "attachmentMapNumber": 83
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "phosphorus": [
+      70
+    ],
+    "ylideCarbon": [
+      3
+    ],
+    "carbonylCarbon": [
+      4
+    ],
+    "carbonylOxygen": [
+      17
+    ]
+  },
+  "previousReactionVersion": null
+}

@@ -1,0 +1,243 @@
+{
+  "steps": [
+    {
+      "stepKey": "methyl-addition",
+      "stepKind": "polar",
+      "toStateId": "alkoxide",
+      "fromStateId": "ketone-and-methyllithium",
+      "canonicalArrows": [
+        "σ C15-Li72 -> σ C8-C15",
+        "π C8-O16 -> lp O16"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The C–Li electrons carry the methyl group to the carbonyl carbon and the C=O π electrons go onto oxygen: a lithium alkoxide. The new methyl becomes longifolene's exocyclic =CH₂ in the last step."
+    }
+  ],
+  "title": "Methyllithium addition to longicamphenylone",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Corey's longifolene: a large excess of methyllithium adds a methyl group to the bridging ketone",
+  "references": [
+    "E. J. Corey, M. Ohno, R. B. Mitra and P. A. Vatakencherry, J. Am. Chem. Soc., 1964, 86, 478–485 (doi:10.1021/ja01057a039), p 484 R, \"Conversion of d,l-Longicamphenylone XIX to d,l-Longifolene\": XIX (95 mg) in ether (3 cc) added to 1.8 N methyllithium (22 cc), refluxed for 3 days under nitrogen, decomposed dropwise with water; 95 mg (93%) of tertiary alcohol, m.p. ca. 40°, IR hydroxyl, no carbonyl",
+    "E. J. Corey, M. Ohno, R. B. Mitra and P. A. Vatakencherry, J. Am. Chem. Soc., 1964, 86, 478–485 (doi:10.1021/ja01057a039), p 482 L: \"The d,l-ketone XIX was methylated by reaction with excess methyllithium to the corresponding tertiary alcohol which was dehydrated in the cold by thionyl chloride-pyridine to d,l-longifolene (II)\""
+  ],
+  "reactionSlug": "longifolene-methyllithium-addition",
+  "startStateId": "ketone-and-methyllithium",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "alkoxide": {
+      "mappedSmiles": "[C@H:1]12[C@@H:2]3[C:3]([CH2:4][CH2:5][CH2:6][C@:7]1([C:8]([C@@:9]3([CH2:10][CH2:11]2)[H:35])([CH3:15])[O-:16])[CH3:14])([CH3:12])[CH3:13].[Li+:72]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "2-3": "wedge",
+        "1-11": "wedge",
+        "7-14": "wedge",
+        "9-10": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0.19,
+          0.24
+        ],
+        "2": [
+          0.7,
+          2
+        ],
+        "3": [
+          2.54,
+          2.67
+        ],
+        "4": [
+          3.88,
+          1.97
+        ],
+        "5": [
+          4.26,
+          0.52
+        ],
+        "6": [
+          3.38,
+          -0.7
+        ],
+        "7": [
+          1.44,
+          -0.61
+        ],
+        "8": [
+          1.31,
+          0.87
+        ],
+        "9": [
+          -0.42,
+          1.37
+        ],
+        "10": [
+          -1.87,
+          1
+        ],
+        "11": [
+          -1.22,
+          -0.35
+        ],
+        "12": [
+          1.74,
+          3.94
+        ],
+        "13": [
+          3.33,
+          3.94
+        ],
+        "14": [
+          1.38,
+          -2.11
+        ],
+        "15": [
+          2.43,
+          0.22
+        ],
+        "16": [
+          2.49,
+          1.42
+        ],
+        "35": [
+          -0.84,
+          2.28
+        ],
+        "72": [
+          8.1,
+          0.21
+        ]
+      }
+    },
+    "ketone-and-methyllithium": {
+      "caption": "d,l-Longicamphenylone XIX with excess MeLi in refluxing ether",
+      "hintTiers": [
+        "The C–Li bond is polarised towards carbon. Where is the electrophile?",
+        "The methyl carbon bonds to the carbonyl carbon, taking the C–Li electrons, and the C=O π electrons go onto oxygen. Two arrows.",
+        "Arrow 1: from the C–Li bond (C15–Li72) to the carbonyl carbon (C8), forming the C–C bond. Arrow 2: from the C=O π bond (C8=O16) onto oxygen."
+      ],
+      "mappedSmiles": "[C@H:1]12[C@@H:2]3[C:3]([CH2:4][CH2:5][CH2:6][C@:7]1([C:8]([C@@:9]([H:35])3[CH2:10][CH2:11]2)=[O:16])[CH3:14])([CH3:12])[CH3:13].[CH3:15][Li:72]",
+      "learnerPrompt": "Longicamphenylone XIX is heated with a large excess of methyllithium. Draw the addition.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "σ C15-Li72 -> σ C15-H35",
+          "feedbackMessage": "Using MeLi as a base on the bridgehead H would make an enolate with a C=C at the bridgehead of the bicyclo[2.2.1] ring. A bridgehead double bond in such a small ring cannot be planar (Bredt's rule), so the ketone cannot enolise that way, and the quaternary carbon on its other side has no hydrogen. MeLi can only add.",
+          "misconceptionId": "bridgehead-enolisation",
+          "misconceptionTag": "anti-bredt-enolate"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "2-3": "wedge",
+        "1-11": "wedge",
+        "7-14": "wedge",
+        "9-10": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0.19,
+          0.24
+        ],
+        "2": [
+          0.7,
+          2
+        ],
+        "3": [
+          2.54,
+          2.67
+        ],
+        "4": [
+          3.88,
+          1.97
+        ],
+        "5": [
+          4.26,
+          0.52
+        ],
+        "6": [
+          3.38,
+          -0.7
+        ],
+        "7": [
+          1.44,
+          -0.61
+        ],
+        "8": [
+          1.31,
+          0.87
+        ],
+        "9": [
+          -0.42,
+          1.37
+        ],
+        "10": [
+          -1.87,
+          1
+        ],
+        "11": [
+          -1.22,
+          -0.35
+        ],
+        "12": [
+          1.74,
+          3.94
+        ],
+        "13": [
+          3.33,
+          3.94
+        ],
+        "14": [
+          1.38,
+          -2.11
+        ],
+        "15": [
+          6.66,
+          -0.21
+        ],
+        "16": [
+          2.49,
+          1.42
+        ],
+        "35": [
+          -0.84,
+          2.28
+        ],
+        "72": [
+          8.1,
+          0.21
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "MeLi, Et₂O · reflux, 3 days",
+  "reactionClasses": [
+    "carbonyl",
+    "addition"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Methyllithium's C–Li bond is strongly polarised towards carbon, so its methyl group adds to the carbonyl carbon like a carbanion, and the C=O π electrons go onto oxygen: a lithium alkoxide, which the printed water quench turns into the tertiary alcohol (not drawn). Corey used a large excess of MeLi in refluxing ether for 3 days (93%). The ketone cannot be enolised: the quaternary carbon beside it has no hydrogen, and removing the hydrogen on the bridgehead carbon would need a bridgehead double bond (Bredt's rule). The configuration of the new carbinol carbon is not given in the paper and does not matter: the next step removes it.",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "lithium": [
+      72
+    ],
+    "methylCarbon": [
+      15
+    ],
+    "carbonylCarbon": [
+      8
+    ],
+    "carbonylOxygen": [
+      16
+    ]
+  },
+  "previousReactionVersion": null
+}

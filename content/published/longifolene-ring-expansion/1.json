@@ -1,0 +1,506 @@
+{
+  "steps": [
+    {
+      "stepKey": "ionisation-and-vinyl-shift",
+      "stepKind": "polar",
+      "toStateId": "protonated-ketone",
+      "fromStateId": "tosylate",
+      "canonicalArrows": [
+        "σ C3-O19 -> lp O19",
+        "σ C2-C4 -> σ C2-C3",
+        "lp O18 -> π C4-O18"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "As the tosylate leaves, the vinyl carbon shifts onto the carbon it leaves from, and the OH lone pair forms the C=O π bond: one concerted step, so no free secondary cation forms. The former side-chain carbon is now in the ring: six-membered has become seven-membered. Its methyl ends up next to the ketone, on either face (two epimers, as Corey found)."
+    },
+    {
+      "stepKey": "deprotonation",
+      "stepKind": "polar",
+      "toStateId": "cycloheptenone",
+      "fromStateId": "protonated-ketone",
+      "canonicalArrows": [
+        "lp O19 -> σ O19-H30",
+        "σ O18-H30 -> lp O18"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The tosylate anion takes the proton and the ketone XIII is neutral; the calcium carbonate suspended in the THF neutralises the p-toluenesulfonic acid. The ring double bond is β,γ to the new ketone: it has not moved into conjugation."
+    }
+  ],
+  "title": "Pinacol-type ring expansion",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Corey's longifolene: the vinyl carbon migrates as the tosylate leaves, turning the six-membered ring into the cycloheptenone XIII",
+  "baseLabel": "TsO⁻",
+  "references": [
+    "E. J. Corey, M. Ohno, R. B. Mitra and P. A. Vatakencherry, J. Am. Chem. Soc., 1964, 86, 478–485 (doi:10.1021/ja01057a039), p 483 R – 484 L: the crude tosylate in tetrahydrofuran added to lithium perchlorate (150 g) and calcium carbonate (25 g) in tetrahydrofuran at room temperature, then \"stirred for 2.5 days at 50°\" under nitrogen; 4.73 g (48%) of XIII over-all from XI, \"two stereoisomers having different orientations of methyl α to the carbonyl group\"",
+    "E. J. Corey, M. Ohno, R. B. Mitra and P. A. Vatakencherry, J. Am. Chem. Soc., 1964, 86, 478–485 (doi:10.1021/ja01057a039), pp 480 R – 481 L: \"lithium perchlorate at saturation to facilitate ionization of the p-toluenesulfonate and suspended calcium carbonate to ensure neutrality\"; 50° for 60 hr, 41–48% from XI; XIII \"involves vinyl rearrangement with π-electron participation (C4 in XII as the migrating group)\", XIIIa (ca. 5%) \"a less favorable alkyl rearrangement (C2 in XII as the migrating group)\" (the paper's C4 and C2 are this file's C2 and C5)"
+  ],
+  "reactionSlug": "longifolene-ring-expansion",
+  "startStateId": "tosylate",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "tosylate": {
+      "caption": "Secondary tosylate XII (R = Ts) in THF saturated with LiClO₄, over CaCO₃",
+      "hintTiers": [
+        "Which bond breaks to start? One carbon carries a good leaving group, and the carbon next to it carries an OH and two ring carbons that could move.",
+        "The C–OTs bond breaks, the ring's vinyl carbon moves from the carbinol carbon to the tosylate carbon, and a lone pair of the OH makes a C=O. Three arrows.",
+        "Arrow 1: from the C–OTs bond (C3–O19) onto the tosylate oxygen. Arrow 2: from the bond between the vinyl carbon and the carbinol carbon (C2–C4) to the bond between the vinyl carbon and the tosylate carbon (C2–C3). Arrow 3: from a lone pair on the OH oxygen (O18) to its C–O bond (C4–O18)."
+      ],
+      "mappedSmiles": "[C:1]12=[CH:2][C:4]([CH:3]([CH3:12])[O:19][S:50](=[O:51])(=[O:52])[C:53]3=[CH:54][CH:55]=[C:56]([CH:57]=[CH:58]3)[CH3:59])([CH2:5][CH2:6][C@:7]1([C:8]1([CH2:9][CH2:10][CH2:11]2)[O:20][CH2:21][CH2:22][O:23]1)[CH3:14])[O:18][H:30]",
+      "learnerPrompt": "The tosylate is warmed in THF saturated with lithium perchlorate, with calcium carbonate to keep it neutral. One ring carbon moves as the tosylate leaves: draw that single step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "σ C4-C5 -> σ C5-C3",
+          "feedbackMessage": "Moving the ring CH₂ instead would also expand the ring, but it puts the ketone next to the double bond and gives the conjugated ketone XIIIa, which Corey isolated as a minor product (about 5%). The vinyl carbon migrates much better: its π electrons help it bridge across during the shift.",
+          "misconceptionId": "alkyl-shift",
+          "misconceptionTag": "ring-expansion-alkyl-not-vinyl-shift"
+        },
+        {
+          "severity": "wrong",
+          "arrowPattern": "σ C4-O18 -> lp O18",
+          "feedbackMessage": "Hydroxide is a poor leaving group, and the mixture is kept neutral with calcium carbonate so that the tertiary OH is never protonated. The tosylate is the leaving group; the OH stays and becomes the ketone oxygen.",
+          "misconceptionId": "tertiary-oh-leaves",
+          "misconceptionTag": "hydroxide-as-leaving-group"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "7-14": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -0.75
+        ],
+        "2": [
+          -1.3,
+          -1.5
+        ],
+        "3": [
+          -4.09,
+          -0.62
+        ],
+        "4": [
+          -2.6,
+          -0.75
+        ],
+        "5": [
+          -2.6,
+          0.75
+        ],
+        "6": [
+          -1.3,
+          1.5
+        ],
+        "7": [
+          0,
+          0.75
+        ],
+        "8": [
+          1.3,
+          1.5
+        ],
+        "9": [
+          2.6,
+          0.75
+        ],
+        "10": [
+          2.6,
+          -0.75
+        ],
+        "11": [
+          1.3,
+          -1.5
+        ],
+        "12": [
+          -5.39,
+          0.13
+        ],
+        "14": [
+          -0.21,
+          2.24
+        ],
+        "18": [
+          -3.11,
+          -2.16
+        ],
+        "19": [
+          -4.61,
+          -2.03
+        ],
+        "20": [
+          2.78,
+          1.73
+        ],
+        "21": [
+          3.02,
+          3.22
+        ],
+        "22": [
+          1.68,
+          3.9
+        ],
+        "23": [
+          0.62,
+          2.84
+        ],
+        "30": [
+          -2.11,
+          -2.16
+        ],
+        "50": [
+          -3.87,
+          -3.33
+        ],
+        "51": [
+          -5.13,
+          -4.05
+        ],
+        "52": [
+          -2.43,
+          -3.2
+        ],
+        "53": [
+          -3.12,
+          -4.64
+        ],
+        "54": [
+          -1.62,
+          -4.65
+        ],
+        "55": [
+          -0.88,
+          -5.95
+        ],
+        "56": [
+          -1.64,
+          -7.24
+        ],
+        "57": [
+          -3.14,
+          -7.24
+        ],
+        "58": [
+          -3.88,
+          -5.93
+        ],
+        "59": [
+          -0.9,
+          -8.55
+        ]
+      }
+    },
+    "cycloheptenone": {
+      "mappedSmiles": "[C:1]12=[CH:2][CH:3]([C:4]([CH2:5][CH2:6][C@:7]1([C:8]1([CH2:9][CH2:10][CH2:11]2)[O:20][CH2:21][CH2:22][O:23]1)[CH3:14])=[O:18])[CH3:12].[O:19]([H:30])[S:50](=[O:51])(=[O:52])[C:53]1=[CH:54][CH:55]=[C:56]([CH:57]=[CH:58]1)[CH3:59]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-14": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -0.75
+        ],
+        "2": [
+          -1.17,
+          -1.69
+        ],
+        "3": [
+          -2.64,
+          -1.35
+        ],
+        "4": [
+          -3.29,
+          0
+        ],
+        "5": [
+          -2.64,
+          1.35
+        ],
+        "6": [
+          -1.17,
+          1.69
+        ],
+        "7": [
+          0,
+          0.75
+        ],
+        "8": [
+          1.3,
+          1.5
+        ],
+        "9": [
+          2.6,
+          0.75
+        ],
+        "10": [
+          2.6,
+          -0.75
+        ],
+        "11": [
+          1.3,
+          -1.5
+        ],
+        "12": [
+          -3.57,
+          -2.52
+        ],
+        "14": [
+          -0.21,
+          2.24
+        ],
+        "18": [
+          -4.79,
+          0
+        ],
+        "19": [
+          -6.39,
+          2
+        ],
+        "20": [
+          2.78,
+          1.73
+        ],
+        "21": [
+          3.02,
+          3.22
+        ],
+        "22": [
+          1.68,
+          3.9
+        ],
+        "23": [
+          0.62,
+          2.84
+        ],
+        "30": [
+          -5.41,
+          2.17
+        ],
+        "50": [
+          -7.54,
+          2.88
+        ],
+        "51": [
+          -6.92,
+          4.19
+        ],
+        "52": [
+          -8.65,
+          1.95
+        ],
+        "53": [
+          -8.91,
+          3.52
+        ],
+        "54": [
+          -10.14,
+          2.67
+        ],
+        "55": [
+          -11.49,
+          3.31
+        ],
+        "56": [
+          -11.61,
+          4.81
+        ],
+        "57": [
+          -10.38,
+          5.67
+        ],
+        "58": [
+          -9.02,
+          5.02
+        ],
+        "59": [
+          -12.97,
+          5.46
+        ]
+      }
+    },
+    "protonated-ketone": {
+      "hintTiers": [
+        "Which base is now in the flask? The leaving group left with a negative charge.",
+        "An oxygen of the tosylate anion takes the proton on the ketone oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on the tosylate oxygen (O19) to the proton (H30). Arrow 2: from the O–H bond (O18–H30) onto the ketone oxygen."
+      ],
+      "mappedSmiles": "[C:1]12=[CH:2][CH:3]([C:4]([CH2:5][CH2:6][C@:7]1([C:8]1([CH2:9][CH2:10][CH2:11]2)[O:20][CH2:21][CH2:22][O:23]1)[CH3:14])=[O+:18][H:30])[CH3:12].[O-:19][S:50](=[O:51])(=[O:52])[C:53]1=[CH:54][CH:55]=[C:56]([CH:57]=[CH:58]1)[CH3:59]",
+      "learnerPrompt": "The ketone is still protonated. Draw the last step.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-14": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -0.75
+        ],
+        "2": [
+          -1.17,
+          -1.69
+        ],
+        "3": [
+          -2.64,
+          -1.35
+        ],
+        "4": [
+          -3.29,
+          0
+        ],
+        "5": [
+          -2.64,
+          1.35
+        ],
+        "6": [
+          -1.17,
+          1.69
+        ],
+        "7": [
+          0,
+          0.75
+        ],
+        "8": [
+          1.3,
+          1.5
+        ],
+        "9": [
+          2.6,
+          0.75
+        ],
+        "10": [
+          2.6,
+          -0.75
+        ],
+        "11": [
+          1.3,
+          -1.5
+        ],
+        "12": [
+          -3.57,
+          -2.52
+        ],
+        "14": [
+          -0.21,
+          2.24
+        ],
+        "18": [
+          -4.79,
+          0
+        ],
+        "19": [
+          -6.39,
+          2
+        ],
+        "20": [
+          2.78,
+          1.73
+        ],
+        "21": [
+          3.02,
+          3.22
+        ],
+        "22": [
+          1.68,
+          3.9
+        ],
+        "23": [
+          0.62,
+          2.84
+        ],
+        "30": [
+          -5.29,
+          0.87
+        ],
+        "50": [
+          -7.69,
+          2.74
+        ],
+        "51": [
+          -6.97,
+          4
+        ],
+        "52": [
+          -8.87,
+          1.89
+        ],
+        "53": [
+          -9,
+          3.49
+        ],
+        "54": [
+          -10.3,
+          2.74
+        ],
+        "55": [
+          -11.59,
+          3.48
+        ],
+        "56": [
+          -11.59,
+          4.98
+        ],
+        "57": [
+          -10.3,
+          5.74
+        ],
+        "58": [
+          -9,
+          4.99
+        ],
+        "59": [
+          -12.9,
+          5.73
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "LiClO₄, CaCO₃, THF · 50 °C, 2.5 days",
+  "reactionClasses": [
+    "rearrangement"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "In THF saturated with lithium perchlorate the secondary tosylate ionises; as its C–O bond breaks, the ring's vinyl carbon (one end of the ring double bond) moves from the carbinol carbon to the tosylate carbon, and the lone pair of the tertiary OH becomes a C=O π bond. This semipinacol (pinacol-type) rearrangement takes the side-chain carbon into the ring: the six-membered ring becomes seven-membered, with its methyl group next to the new ketone and the double bond still at the ring fusion, out of conjugation. The tosylate anion takes the proton from the protonated ketone, and suspended calcium carbonate keeps the mixture neutral. Corey explains why the vinyl carbon migrates rather than the ring CH₂: the vinyl shift is helped by its π electrons; the alkyl shift gives the minor product XIIIa (about 5%). XIII was isolated in 41–48% from XI, as two epimers at the methyl-bearing carbon.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "Tol",
+      "mapNumbers": [
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "attachmentMapNumber": 53
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "leavingOxygen": [
+      19
+    ],
+    "carbinolCarbon": [
+      4
+    ],
+    "cationicCarbon": [
+      3
+    ],
+    "hydroxylOxygen": [
+      18
+    ],
+    "migratingCarbon": [
+      2
+    ]
+  },
+  "previousReactionVersion": null
+}

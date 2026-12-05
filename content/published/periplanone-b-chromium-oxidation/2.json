@@ -1,0 +1,915 @@
+{
+  "steps": [
+    {
+      "stepKey": "alcohol-adds-to-chromium",
+      "stepKind": "polar",
+      "toStateId": "chromium-adduct",
+      "fromStateId": "alcohol-and-collins-reagent",
+      "canonicalArrows": [
+        "lp O13 -> σ O13-Cr85",
+        "π Cr85-O86 -> lp O86"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The alcohol oxygen adds to chromium, and a Cr=O π bond goes onto its oxygen. Chromium stays Cr(VI), d0: it has gained a bond and lost a π bond."
+    },
+    {
+      "stepKey": "proton-transfer",
+      "stepKind": "polar",
+      "toStateId": "chromate-ester",
+      "fromStateId": "chromium-adduct",
+      "canonicalArrows": [
+        "lp N53 -> σ N53-H78",
+        "σ O13-H78 -> lp O13"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Pyridine takes the proton: a neutral chromate ester and pyridinium."
+    },
+    {
+      "stepKey": "elimination",
+      "stepKind": "polar",
+      "toStateId": "periplanone-b",
+      "fromStateId": "chromate-ester",
+      "canonicalArrows": [
+        "lp N59 -> σ N59-H77",
+        "σ C10-H77 -> π C10-O13",
+        "σ O13-Cr85 -> lp Cr85"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The C=O bond forms as the O–Cr bond breaks with its electrons going to chromium: Cr(VI), d0, is reduced to Cr(IV), d2. The ketone is (±)-periplanone B."
+    },
+    {
+      "stepKey": "intramolecular-elimination",
+      "stepKind": "polar",
+      "toStateId": "intramolecular-elimination-product",
+      "fromStateId": "chromate-ester",
+      "canonicalArrows": [
+        "lp O86 -> σ O86-H77",
+        "σ C10-H77 -> π C10-O13",
+        "σ O13-Cr85 -> lp Cr85"
+      ],
+      "routePreference": "accepted",
+      "explanationAfterStep": "Also correct: the chromate's own negative oxygen takes the hydrogen, through a cyclic arrangement, as the C=O bond forms and chromium takes the O–Cr electrons. Both pictures appear in textbooks; with Collins reagent, pyridine is the base usually drawn."
+    }
+  ],
+  "title": "Collins oxidation to periplanone B",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Still's periplanone B: CrO₃·2pyridine turns the C-10 alcohol into the ketone",
+  "baseLabel": "pyridine",
+  "references": [
+    "W. C. Still, J. Am. Chem. Soc., 1979, 101, 2493 (doi:10.1021/ja00503a048), p 2495: deprotection (Bu₄N⁺F⁻/THF) and oxidation (CrO₃·2Pyr) gave 16 (81%)",
+    "J. C. Collins, W. W. Hess and F. J. Frank, Tetrahedron Lett., 1968, 9, 3363 (doi:10.1016/S0040-4039(00)89494-0): the CrO₃·2pyridine complex"
+  ],
+  "reactionSlug": "periplanone-b-chromium-oxidation",
+  "startStateId": "alcohol-and-collins-reagent",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "periplanone-b": {
+      "mappedSmiles": "[C@@:1]12([C@H:2]3[C@@H:3]([CH2:4][C:5](/[CH:6]=[CH:7]/[C@@H:8]([CH2:9][C:10]1=[O:13])[CH:14]([CH3:15])[CH3:16])=[CH2:12])[O:41]3)[O:11][CH2:50]2.[N+:53]1(=[CH:54][CH:55]=[CH:56][CH:57]=[CH:58]1)[H:78].[N+:59]1(=[CH:60][CH:61]=[CH:62][CH:63]=[CH:64]1)[H:77].[Cr-:85]([O-:86])(=[O:87])=[O:88]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-50": "dash",
+        "2-41": "wedge",
+        "3-41": "wedge",
+        "8-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.31,
+          0.73
+        ],
+        "3": [
+          -2.64,
+          0
+        ],
+        "4": [
+          -2.64,
+          -1.55
+        ],
+        "5": [
+          -1.31,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.55
+        ],
+        "7": [
+          1.32,
+          -2.29
+        ],
+        "8": [
+          2.65,
+          -1.55
+        ],
+        "9": [
+          2.65,
+          0
+        ],
+        "10": [
+          1.32,
+          0.73
+        ],
+        "11": [
+          -0.43,
+          1.5
+        ],
+        "12": [
+          -1.31,
+          -3.81
+        ],
+        "13": [
+          1.85,
+          1.93
+        ],
+        "14": [
+          3.96,
+          -2.29
+        ],
+        "15": [
+          3.97,
+          -3.79
+        ],
+        "16": [
+          5.25,
+          -1.53
+        ],
+        "41": [
+          -2.21,
+          1.93
+        ],
+        "50": [
+          0.47,
+          1.5
+        ],
+        "53": [
+          15.05,
+          0.63
+        ],
+        "54": [
+          14.3,
+          -0.67
+        ],
+        "55": [
+          12.8,
+          -0.67
+        ],
+        "56": [
+          12.05,
+          0.63
+        ],
+        "57": [
+          12.8,
+          1.93
+        ],
+        "58": [
+          14.3,
+          1.93
+        ],
+        "59": [
+          15.05,
+          -3.37
+        ],
+        "60": [
+          14.3,
+          -4.67
+        ],
+        "61": [
+          12.8,
+          -4.67
+        ],
+        "62": [
+          12.05,
+          -3.37
+        ],
+        "63": [
+          12.8,
+          -2.07
+        ],
+        "64": [
+          14.3,
+          -2.07
+        ],
+        "77": [
+          16.55,
+          -3.37
+        ],
+        "78": [
+          16.55,
+          0.63
+        ],
+        "85": [
+          8.95,
+          0
+        ],
+        "86": [
+          7.65,
+          -0.75
+        ],
+        "87": [
+          10.25,
+          -0.75
+        ],
+        "88": [
+          8.95,
+          1.5
+        ]
+      }
+    },
+    "chromate-ester": {
+      "hintTiers": [
+        "As in a Swern oxidation, a base removes the H on the carbon bearing the O–Cr group.",
+        "The second pyridine takes the hydrogen on the carbinol carbon; the C–H electrons form the C=O bond, and the O–Cr bond's electrons go to chromium. Three arrows.",
+        "Arrow 1: from the lone pair on the second pyridine nitrogen (N59) to the carbinol hydrogen (H77). Arrow 2: from that C–H bond (C10–H77) to the C–O bond (C10–O13). Arrow 3: from the O–Cr bond (O13–Cr85) onto chromium (Cr85)."
+      ],
+      "mappedSmiles": "[C@@:1]12([C@H:2]3[C@@H:3]([CH2:4][C:5](/[CH:6]=[CH:7]/[C@@H:8]([CH2:9][C:10]1([O:13][Cr:85]([O-:86])(=[O:87])=[O:88])[H:77])[CH:14]([CH3:15])[CH3:16])=[CH2:12])[O:41]3)[O:11][CH2:50]2.[N+:53]1(=[CH:54][CH:55]=[CH:56][CH:57]=[CH:58]1)[H:78].[N:59]1=[CH:60][CH:61]=[CH:62][CH:63]=[CH:64]1",
+      "learnerPrompt": "Draw how the chromate ester gives the ketone.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "σ O13-Cr85 -> lp O13",
+          "feedbackMessage": "If the O–Cr electrons went to the oxygen, the C–H electrons would have nowhere to go: that oxygen cannot take a second π bond. Chromium is the oxidant, so it takes the electrons and is reduced from Cr(VI), d0, to Cr(IV), d2.",
+          "misconceptionId": "electrons-to-oxygen",
+          "misconceptionTag": "chromate-electrons-to-oxygen"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "1-50": "dash",
+        "2-41": "wedge",
+        "3-41": "wedge",
+        "8-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.31,
+          0.73
+        ],
+        "3": [
+          -2.64,
+          0
+        ],
+        "4": [
+          -2.64,
+          -1.55
+        ],
+        "5": [
+          -1.31,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.55
+        ],
+        "7": [
+          1.32,
+          -2.29
+        ],
+        "8": [
+          2.65,
+          -1.55
+        ],
+        "9": [
+          2.65,
+          0
+        ],
+        "10": [
+          1.32,
+          0.73
+        ],
+        "11": [
+          -0.43,
+          1.5
+        ],
+        "12": [
+          -1.31,
+          -3.81
+        ],
+        "13": [
+          1.85,
+          1.93
+        ],
+        "14": [
+          3.96,
+          -2.29
+        ],
+        "15": [
+          3.97,
+          -3.79
+        ],
+        "16": [
+          5.25,
+          -1.53
+        ],
+        "41": [
+          -2.21,
+          1.93
+        ],
+        "50": [
+          0.47,
+          1.5
+        ],
+        "53": [
+          10.05,
+          2.28
+        ],
+        "54": [
+          9.3,
+          0.98
+        ],
+        "55": [
+          7.8,
+          0.98
+        ],
+        "56": [
+          7.05,
+          2.28
+        ],
+        "57": [
+          7.8,
+          3.58
+        ],
+        "58": [
+          9.3,
+          3.58
+        ],
+        "59": [
+          10.05,
+          -1.72
+        ],
+        "60": [
+          9.3,
+          -3.02
+        ],
+        "61": [
+          7.8,
+          -3.02
+        ],
+        "62": [
+          7.05,
+          -1.72
+        ],
+        "63": [
+          7.8,
+          -0.42
+        ],
+        "64": [
+          9.3,
+          -0.42
+        ],
+        "77": [
+          1.32,
+          -0.27
+        ],
+        "78": [
+          11.55,
+          2.28
+        ],
+        "85": [
+          3.34,
+          2.09
+        ],
+        "86": [
+          4.83,
+          2.25
+        ],
+        "87": [
+          3.18,
+          3.58
+        ],
+        "88": [
+          3.5,
+          0.6
+        ]
+      }
+    },
+    "chromium-adduct": {
+      "hintTiers": [
+        "The oxygen that added now carries a positive charge and an H. What does pyridine do?",
+        "Pyridine takes the O–H proton. Two arrows.",
+        "Arrow 1: from the lone pair on a pyridine nitrogen (N53) to the hydrogen on the oxonium oxygen (H78). Arrow 2: from that O–H bond (O13–H78) onto the oxygen (O13)."
+      ],
+      "mappedSmiles": "[C@@:1]12([C@H:2]3[C@@H:3]([CH2:4][C:5](/[CH:6]=[CH:7]/[C@@H:8]([CH2:9][C:10]1([O+:13]([H:78])[Cr:85]([O-:86])(=[O:87])=[O:88])[H:77])[CH:14]([CH3:15])[CH3:16])=[CH2:12])[O:41]3)[O:11][CH2:50]2.[N:53]1=[CH:54][CH:55]=[CH:56][CH:57]=[CH:58]1.[N:59]1=[CH:60][CH:61]=[CH:62][CH:63]=[CH:64]1",
+      "learnerPrompt": "Pyridine is present. Draw the next step.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-50": "dash",
+        "2-41": "wedge",
+        "3-41": "wedge",
+        "8-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.31,
+          0.73
+        ],
+        "3": [
+          -2.64,
+          0
+        ],
+        "4": [
+          -2.64,
+          -1.55
+        ],
+        "5": [
+          -1.31,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.55
+        ],
+        "7": [
+          1.32,
+          -2.29
+        ],
+        "8": [
+          2.65,
+          -1.55
+        ],
+        "9": [
+          2.65,
+          0
+        ],
+        "10": [
+          1.32,
+          0.73
+        ],
+        "11": [
+          -0.43,
+          1.5
+        ],
+        "12": [
+          -1.31,
+          -3.81
+        ],
+        "13": [
+          1.85,
+          1.93
+        ],
+        "14": [
+          3.96,
+          -2.29
+        ],
+        "15": [
+          3.97,
+          -3.79
+        ],
+        "16": [
+          5.25,
+          -1.53
+        ],
+        "41": [
+          -2.21,
+          1.93
+        ],
+        "50": [
+          0.47,
+          1.5
+        ],
+        "53": [
+          10.05,
+          3.05
+        ],
+        "54": [
+          9.3,
+          1.75
+        ],
+        "55": [
+          7.8,
+          1.75
+        ],
+        "56": [
+          7.05,
+          3.05
+        ],
+        "57": [
+          7.8,
+          4.35
+        ],
+        "58": [
+          9.3,
+          4.35
+        ],
+        "59": [
+          10.05,
+          -0.95
+        ],
+        "60": [
+          9.3,
+          -2.25
+        ],
+        "61": [
+          7.8,
+          -2.25
+        ],
+        "62": [
+          7.05,
+          -0.95
+        ],
+        "63": [
+          7.8,
+          0.35
+        ],
+        "64": [
+          9.3,
+          0.35
+        ],
+        "77": [
+          1.32,
+          -0.27
+        ],
+        "78": [
+          3.34,
+          2.09
+        ],
+        "85": [
+          0.97,
+          3.14
+        ],
+        "86": [
+          0.08,
+          4.35
+        ],
+        "87": [
+          2.18,
+          4.02
+        ],
+        "88": [
+          -0.42,
+          2.57
+        ]
+      }
+    },
+    "alcohol-and-collins-reagent": {
+      "caption": "The C-10 alcohol with CrO₃·2pyridine (Collins reagent)",
+      "hintTiers": [
+        "Chromium(VI) in CrO₃ is very electron-poor. What in the alcohol can attack it?",
+        "The alcohol oxygen adds to chromium; a Cr=O π bond goes onto its oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on the alcohol oxygen (O13) to chromium (Cr85). Arrow 2: from a Cr=O π bond (Cr85=O86) onto that oxygen (O86)."
+      ],
+      "mappedSmiles": "[C@@:1]12([C@H:2]3[C@@H:3]([CH2:4][C:5](/[CH:6]=[CH:7]/[C@@H:8]([CH2:9][C:10]1([H:77])[O:13][H:78])[CH:14]([CH3:15])[CH3:16])=[CH2:12])[O:41]3)[O:11][CH2:50]2.[O:86]=[Cr:85](=[O:87])=[O:88].[N:53]1=[CH:54][CH:55]=[CH:56][CH:57]=[CH:58]1.[N:59]1=[CH:60][CH:61]=[CH:62][CH:63]=[CH:64]1",
+      "learnerPrompt": "The alcohol is treated with chromium trioxide–pyridine. Draw the first step.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-50": "dash",
+        "2-41": "wedge",
+        "3-41": "wedge",
+        "8-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.31,
+          0.73
+        ],
+        "3": [
+          -2.64,
+          0
+        ],
+        "4": [
+          -2.64,
+          -1.55
+        ],
+        "5": [
+          -1.31,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.55
+        ],
+        "7": [
+          1.32,
+          -2.29
+        ],
+        "8": [
+          2.65,
+          -1.55
+        ],
+        "9": [
+          2.65,
+          0
+        ],
+        "10": [
+          1.32,
+          0.73
+        ],
+        "11": [
+          -0.43,
+          1.5
+        ],
+        "12": [
+          -1.31,
+          -3.81
+        ],
+        "13": [
+          1.85,
+          1.93
+        ],
+        "14": [
+          3.96,
+          -2.29
+        ],
+        "15": [
+          3.97,
+          -3.79
+        ],
+        "16": [
+          5.25,
+          -1.53
+        ],
+        "41": [
+          -2.21,
+          1.93
+        ],
+        "50": [
+          0.47,
+          1.5
+        ],
+        "53": [
+          15.05,
+          0.79
+        ],
+        "54": [
+          14.3,
+          -0.51
+        ],
+        "55": [
+          12.8,
+          -0.51
+        ],
+        "56": [
+          12.05,
+          0.79
+        ],
+        "57": [
+          12.8,
+          2.09
+        ],
+        "58": [
+          14.3,
+          2.09
+        ],
+        "59": [
+          15.05,
+          -3.21
+        ],
+        "60": [
+          14.3,
+          -4.51
+        ],
+        "61": [
+          12.8,
+          -4.51
+        ],
+        "62": [
+          12.05,
+          -3.21
+        ],
+        "63": [
+          12.8,
+          -1.91
+        ],
+        "64": [
+          14.3,
+          -1.91
+        ],
+        "77": [
+          1.32,
+          -0.27
+        ],
+        "78": [
+          3.34,
+          2.09
+        ],
+        "85": [
+          8.95,
+          0
+        ],
+        "86": [
+          7.65,
+          -0.75
+        ],
+        "87": [
+          10.25,
+          -0.75
+        ],
+        "88": [
+          8.95,
+          1.5
+        ]
+      }
+    },
+    "intramolecular-elimination-product": {
+      "caption": "Periplanone B; the chromate's own oxygen took the hydrogen",
+      "mappedSmiles": "[C@@:1]12([C@H:2]3[C@@H:3]([CH2:4][C:5](/[CH:6]=[CH:7]/[C@@H:8]([CH2:9][C:10]1=[O:13])[CH:14]([CH3:15])[CH3:16])=[CH2:12])[O:41]3)[O:11][CH2:50]2.[N+:53]1(=[CH:54][CH:55]=[CH:56][CH:57]=[CH:58]1)[H:78].[N:59]1=[CH:60][CH:61]=[CH:62][CH:63]=[CH:64]1.[H:77][O:86][Cr-:85](=[O:87])=[O:88]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-50": "dash",
+        "2-41": "wedge",
+        "3-41": "wedge",
+        "8-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.31,
+          0.73
+        ],
+        "3": [
+          -2.64,
+          0
+        ],
+        "4": [
+          -2.64,
+          -1.55
+        ],
+        "5": [
+          -1.31,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.55
+        ],
+        "7": [
+          1.32,
+          -2.29
+        ],
+        "8": [
+          2.65,
+          -1.55
+        ],
+        "9": [
+          2.65,
+          0
+        ],
+        "10": [
+          1.32,
+          0.73
+        ],
+        "11": [
+          -0.43,
+          1.5
+        ],
+        "12": [
+          -1.31,
+          -3.81
+        ],
+        "13": [
+          1.85,
+          1.93
+        ],
+        "14": [
+          3.96,
+          -2.29
+        ],
+        "15": [
+          3.97,
+          -3.79
+        ],
+        "16": [
+          5.25,
+          -1.53
+        ],
+        "41": [
+          -2.21,
+          1.93
+        ],
+        "50": [
+          0.47,
+          1.5
+        ],
+        "53": [
+          10.05,
+          2.28
+        ],
+        "54": [
+          9.3,
+          0.98
+        ],
+        "55": [
+          7.8,
+          0.98
+        ],
+        "56": [
+          7.05,
+          2.28
+        ],
+        "57": [
+          7.8,
+          3.58
+        ],
+        "58": [
+          9.3,
+          3.58
+        ],
+        "59": [
+          10.05,
+          -1.72
+        ],
+        "60": [
+          9.3,
+          -3.02
+        ],
+        "61": [
+          7.8,
+          -3.02
+        ],
+        "62": [
+          7.05,
+          -1.72
+        ],
+        "63": [
+          7.8,
+          -0.42
+        ],
+        "64": [
+          9.3,
+          -0.42
+        ],
+        "77": [
+          5.824283881187634,
+          2.3567687389194774
+        ],
+        "78": [
+          11.05,
+          2.2799999999999994
+        ],
+        "85": [
+          3.34,
+          2.09
+        ],
+        "86": [
+          4.83,
+          2.25
+        ],
+        "87": [
+          3.18,
+          3.58
+        ],
+        "88": [
+          3.5,
+          0.6
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "CrO₃·2Pyr",
+  "reactionClasses": [
+    "elimination",
+    "carbonyl"
+  ],
+  "reactionVersion": 2,
+  "mechanismSummary": "The alcohol adds to chromium trioxide, chromium(VI) with no d electrons, and pyridine takes the O–H proton: a chromate ester. A second pyridine then removes the hydrogen on the carbinol carbon while the C–H electrons form the C=O bond and the O–Cr bond's electrons go to chromium. Chromium is reduced from Cr(VI), d0, to Cr(IV), d2, and the ketone is periplanone B (81% from the silyl ether over two steps).",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "iPr",
+      "mapNumbers": [
+        14,
+        15,
+        16
+      ],
+      "attachmentMapNumber": 14
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "chromium": [
+      85
+    ],
+    "alcoholOxygen": [
+      13
+    ],
+    "carbinolHydrogen": [
+      77
+    ]
+  },
+  "previousReactionVersion": 1
+}

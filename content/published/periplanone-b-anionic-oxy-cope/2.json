@@ -1,0 +1,818 @@
+{
+  "steps": [
+    {
+      "stepKey": "alkoxide-formation",
+      "stepKind": "polar",
+      "toStateId": "potassium-alkoxide",
+      "fromStateId": "alcohol-and-kh",
+      "canonicalArrows": [
+        "lp H52 -> σ H52-H50",
+        "σ O11-H50 -> lp O11"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Hydride takes the O–H proton: hydrogen gas and a potassium alkoxide. 18-Crown-6 wraps the potassium ion, leaving a reactive, 'naked' alkoxide."
+    },
+    {
+      "caption": "The hydrogen gas is set aside; the mixture is heated to 70 °C.",
+      "stepKey": "hydrogen-set-aside",
+      "stepKind": "change",
+      "toStateId": "alkoxide",
+      "fromStateId": "potassium-alkoxide",
+      "routePreference": "preferred",
+      "removedFragmentMapNumbers": [
+        50
+      ]
+    },
+    {
+      "stepKey": "oxy-cope",
+      "stepKind": "polar",
+      "toStateId": "enolate",
+      "fromStateId": "alkoxide",
+      "stereoQuestion": {
+        "acceptEnantiomer": false,
+        "otherArrangements": [
+          {
+            "severity": "wrong",
+            "mappedSmiles": "[C:1]1([O-:11])=[CH:10][CH2:9][C@H:8]([CH:14]([CH3:15])[CH3:16])[CH:7]=[CH:6][C@H:5]([CH2:12][O:34][CH:35]([CH3:36])[O:37][CH2:38][CH3:39])[CH2:4][CH:3]=[CH:2]1.[K+:51]",
+            "feedbackMessage": "This configuration at the isopropyl-bearing carbon is not the one a chair-like transition state gives from the E side chain. Still found a single stereoisomer, the one the chair requires."
+          }
+        ],
+        "otherArrangementMessage": "Draw the six carbons of the 1,5-diene as a chair, with the isopropyl group of the E side chain where the E geometry puts it. The configuration of the isopropyl-bearing carbon follows from that position."
+      },
+      "canonicalArrows": [
+        "σ C1-C6 -> π C6-C7",
+        "π C7-C8 -> σ C8-C9",
+        "π C9-C10 -> π C10-C1"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "A concerted [3,3] sigmatropic shift through a chair-like transition state. Breaking the central bond and joining the ends of the diene expands the six-membered ring into a ten-membered one; the new ring alkene from the side chain is E (trans in the ring, as Still's coupling constants show), the old ring alkene stays cis, and the carbon carrying the isopropyl group is set relative to the CH₂OEE-bearing carbon. The product is a potassium enolate."
+    },
+    {
+      "caption": "The mixture is chilled to −78 °C and chlorotrimethylsilane is added.",
+      "stepKey": "chlorotrimethylsilane-added",
+      "stepKind": "change",
+      "toStateId": "enolate-and-tmscl",
+      "fromStateId": "enolate",
+      "addedSpecies": "[Si:70]([CH3:71])([CH3:72])([CH3:73])[Cl:74]",
+      "routePreference": "preferred"
+    },
+    {
+      "stepKey": "o-silylation",
+      "stepKind": "polar",
+      "toStateId": "silyl-enol-ether",
+      "fromStateId": "enolate-and-tmscl",
+      "canonicalArrows": [
+        "lp O11 -> σ O11-Si70",
+        "σ Si70-Cl74 -> lp Cl74"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "O-Silylation gives the trimethylsilyl enol ether of the cyclodecadienone. Still worked it up with MCPBA, which oxidises the silyl enol ether at its far carbon (the next reaction)."
+    }
+  ],
+  "title": "Anionic oxy-Cope ring expansion to the cyclodecadienone",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Still's periplanone B: a chair-like [3,3] shift turns the divinylcyclohexenol into a ten-membered ring",
+  "baseLabel": "KH",
+  "references": [
+    "W. C. Still, J. Am. Chem. Soc., 1979, 101, 2493 (doi:10.1021/ja00503a048): KH/THF–18-crown-6, 1 h, 70 °C; then Me₃SiCl at −78 °C; then MCPBA workup; 1 in 57% from 5, a single stereoisomer",
+    "D. A. Evans and A. M. Golob, J. Am. Chem. Soc., 1975, 97, 4765 (doi:10.1021/ja00849a054)"
+  ],
+  "reactionSlug": "periplanone-b-anionic-oxy-cope",
+  "startStateId": "alcohol-and-kh",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "enolate": {
+      "mappedSmiles": "[C:1]1([O-:11])=[CH:10][CH2:9][C@@H:8]([CH:14]([CH3:15])[CH3:16])[CH:7]=[CH:6][C@H:5]([CH2:12][O:34][CH:35]([CH3:36])[O:37][CH2:38][CH3:39])[CH2:4][CH:3]=[CH:2]1.[K+:51]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-12": "dash",
+        "8-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.31,
+          0.73
+        ],
+        "3": [
+          -2.64,
+          0
+        ],
+        "4": [
+          -2.64,
+          -1.55
+        ],
+        "5": [
+          -1.31,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.55
+        ],
+        "7": [
+          1.32,
+          -2.29
+        ],
+        "8": [
+          2.65,
+          -1.55
+        ],
+        "9": [
+          2.65,
+          0
+        ],
+        "10": [
+          1.32,
+          0.73
+        ],
+        "11": [
+          0,
+          1.41
+        ],
+        "12": [
+          -1.31,
+          -3.81
+        ],
+        "14": [
+          3.96,
+          -2.29
+        ],
+        "15": [
+          3.97,
+          -3.79
+        ],
+        "16": [
+          5.25,
+          -1.53
+        ],
+        "34": [
+          -2.6,
+          -4.57
+        ],
+        "35": [
+          -3.91,
+          -3.83
+        ],
+        "36": [
+          -5.2,
+          -4.59
+        ],
+        "37": [
+          -3.92,
+          -2.33
+        ],
+        "38": [
+          -5.22,
+          -1.59
+        ],
+        "39": [
+          -5.24,
+          -0.09
+        ],
+        "51": [
+          7.7,
+          0
+        ]
+      }
+    },
+    "alkoxide": {
+      "hintTiers": [
+        "Find the 1,5-diene: vinyl C=C, the carbinol carbon, the ring carbon next to it, then the side chain's C=C. The alkoxide sits on the carbinol carbon, one of its two central carbons.",
+        "A [3,3] sigmatropic shift: the bond between the two central carbons breaks, a new bond forms between the two ends of the diene, and both π bonds move along. Three arrows, in a ring.",
+        "Arrow 1: from the central σ bond (C1–C6) to the bond between the ring carbon and the side chain (C6–C7). Arrow 2: from the side chain's C=C π bond (C7=C8) to a new bond with the vinyl group's end (C8–C9). Arrow 3: from the vinyl C=C π bond (C9=C10) to the vinyl carbon's bond to the carbinol carbon (C10–C1)."
+      ],
+      "mappedSmiles": "[C@:1]1([CH:2]=[CH:3][CH2:4][C@H:5]([C@@H:6]1/[CH:7]=[CH:8]/[CH:14]([CH3:15])[CH3:16])[CH2:12][O:34][CH:35]([CH3:36])[O:37][CH2:38][CH3:39])([CH:10]=[CH2:9])[O-:11].[K+:51]",
+      "learnerPrompt": "The potassium alkoxide is heated to 70 °C. Draw the rearrangement.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O11 -> π O11-C1",
+          "feedbackMessage": "The alkoxide does push electron density into the bond between the two central carbons, but here the electrons flow round the 1,5-diene in one concerted [3,3] shift, not out onto oxygen. Start from that central σ bond.",
+          "misconceptionId": "retro-aldol-fragmentation",
+          "misconceptionTag": "alkoxide-fragmentation"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "6-7": "wedge",
+        "1-11": "wedge",
+        "5-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.34,
+          0.76
+        ],
+        "3": [
+          -2.65,
+          0.03
+        ],
+        "4": [
+          -2.65,
+          -1.58
+        ],
+        "5": [
+          -1.34,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.58
+        ],
+        "7": [
+          1.34,
+          -2.29
+        ],
+        "8": [
+          2.68,
+          -1.58
+        ],
+        "9": [
+          2.62,
+          -0.1
+        ],
+        "10": [
+          1.34,
+          0.71
+        ],
+        "11": [
+          0,
+          1.5
+        ],
+        "12": [
+          -1.34,
+          -3.87
+        ],
+        "14": [
+          4.03,
+          -2.29
+        ],
+        "15": [
+          4.09,
+          -3.79
+        ],
+        "16": [
+          5.3,
+          -1.49
+        ],
+        "34": [
+          -2.64,
+          -4.62
+        ],
+        "35": [
+          -2.64,
+          -6.12
+        ],
+        "36": [
+          -3.94,
+          -6.87
+        ],
+        "37": [
+          -1.34,
+          -6.87
+        ],
+        "38": [
+          -1.34,
+          -8.37
+        ],
+        "39": [
+          -0.04,
+          -9.12
+        ],
+        "51": [
+          7.7,
+          0
+        ]
+      }
+    },
+    "alcohol-and-kh": {
+      "caption": "The divinylcyclohexenol with potassium hydride and 18-crown-6 (THF)",
+      "hintTiers": [
+        "Hydride is a strong base. Which proton is acidic?",
+        "Hydride takes the O–H proton. Two arrows.",
+        "Arrow 1: from the hydride's lone pair (H52) to the alcohol's hydrogen (H50). Arrow 2: from the O–H bond (O11–H50) onto the oxygen (O11)."
+      ],
+      "mappedSmiles": "[C@:1]1([CH:10]=[CH2:9])([O:11][H:50])[CH:2]=[CH:3][CH2:4][C@@H:5]([CH2:12][O:34][CH:35]([CH3:36])[O:37][CH2:38][CH3:39])[C@@H:6]1/[CH:7]=[CH:8]/[CH:14]([CH3:15])[CH3:16].[K+:51].[H-:52]",
+      "learnerPrompt": "Potassium hydride is added to the divinylcyclohexenol. Draw the first step.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "6-7": "wedge",
+        "1-11": "wedge",
+        "5-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.34,
+          0.76
+        ],
+        "3": [
+          -2.65,
+          0.03
+        ],
+        "4": [
+          -2.65,
+          -1.58
+        ],
+        "5": [
+          -1.34,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.58
+        ],
+        "7": [
+          1.34,
+          -2.29
+        ],
+        "8": [
+          2.68,
+          -1.58
+        ],
+        "9": [
+          2.62,
+          -0.1
+        ],
+        "10": [
+          1.34,
+          0.71
+        ],
+        "11": [
+          0,
+          1.5
+        ],
+        "12": [
+          -1.34,
+          -3.87
+        ],
+        "14": [
+          4.03,
+          -2.29
+        ],
+        "15": [
+          4.09,
+          -3.79
+        ],
+        "16": [
+          5.3,
+          -1.49
+        ],
+        "34": [
+          -2.64,
+          -4.62
+        ],
+        "35": [
+          -2.64,
+          -6.12
+        ],
+        "36": [
+          -3.94,
+          -6.87
+        ],
+        "37": [
+          -1.34,
+          -6.87
+        ],
+        "38": [
+          -1.34,
+          -8.37
+        ],
+        "39": [
+          -0.04,
+          -9.12
+        ],
+        "50": [
+          1.3,
+          2.25
+        ],
+        "51": [
+          7.7,
+          0
+        ],
+        "52": [
+          10.1,
+          0
+        ]
+      }
+    },
+    "silyl-enol-ether": {
+      "mappedSmiles": "[C:1]1([CH:2]=[CH:3][CH2:4][C@H:5]([CH:6]=[CH:7][C@@H:8]([CH2:9][CH:10]=1)[CH:14]([CH3:15])[CH3:16])[CH2:12][O:34][CH:35]([CH3:36])[O:37][CH2:38][CH3:39])[O:11][Si:70]([CH3:71])([CH3:72])[CH3:73].[K+:51].[Cl-:74]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-12": "dash",
+        "8-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.31,
+          0.73
+        ],
+        "3": [
+          -2.64,
+          0
+        ],
+        "4": [
+          -2.64,
+          -1.55
+        ],
+        "5": [
+          -1.31,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.55
+        ],
+        "7": [
+          1.32,
+          -2.29
+        ],
+        "8": [
+          2.65,
+          -1.55
+        ],
+        "9": [
+          2.65,
+          0
+        ],
+        "10": [
+          1.32,
+          0.73
+        ],
+        "11": [
+          0,
+          1.41
+        ],
+        "12": [
+          -1.31,
+          -3.81
+        ],
+        "14": [
+          3.96,
+          -2.29
+        ],
+        "15": [
+          3.97,
+          -3.79
+        ],
+        "16": [
+          5.25,
+          -1.53
+        ],
+        "34": [
+          -2.6,
+          -4.57
+        ],
+        "35": [
+          -3.91,
+          -3.83
+        ],
+        "36": [
+          -5.2,
+          -4.59
+        ],
+        "37": [
+          -3.92,
+          -2.33
+        ],
+        "38": [
+          -5.22,
+          -1.59
+        ],
+        "39": [
+          -5.24,
+          -0.09
+        ],
+        "51": [
+          7.7,
+          0
+        ],
+        "70": [
+          0,
+          2.64
+        ],
+        "71": [
+          1.5,
+          2.64
+        ],
+        "72": [
+          -1.5,
+          2.64
+        ],
+        "73": [
+          0,
+          4.14
+        ],
+        "74": [
+          10.65,
+          1.3
+        ]
+      }
+    },
+    "enolate-and-tmscl": {
+      "hintTiers": [
+        "Silicon bonds very strongly to oxygen.",
+        "The enolate oxygen attacks silicon, and chloride leaves. Two arrows.",
+        "Arrow 1: from a lone pair on the enolate oxygen (O11) to silicon (Si70). Arrow 2: from the Si–Cl bond (Si70–Cl74) onto chlorine (Cl74)."
+      ],
+      "mappedSmiles": "[C:1]1([CH:2]=[CH:3][CH2:4][C@H:5]([CH:6]=[CH:7][C@@H:8]([CH2:9][CH:10]=1)[CH:14]([CH3:15])[CH3:16])[CH2:12][O:34][CH:35]([CH3:36])[O:37][CH2:38][CH3:39])[O-:11].[K+:51].[Si:70]([CH3:71])([CH3:72])([CH3:73])[Cl:74]",
+      "learnerPrompt": "Chlorotrimethylsilane is added at −78 °C. Draw how the enolate is trapped.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-12": "dash",
+        "8-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.31,
+          0.73
+        ],
+        "3": [
+          -2.64,
+          0
+        ],
+        "4": [
+          -2.64,
+          -1.55
+        ],
+        "5": [
+          -1.31,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.55
+        ],
+        "7": [
+          1.32,
+          -2.29
+        ],
+        "8": [
+          2.65,
+          -1.55
+        ],
+        "9": [
+          2.65,
+          0
+        ],
+        "10": [
+          1.32,
+          0.73
+        ],
+        "11": [
+          0,
+          1.41
+        ],
+        "12": [
+          -1.31,
+          -3.81
+        ],
+        "14": [
+          3.96,
+          -2.29
+        ],
+        "15": [
+          3.97,
+          -3.79
+        ],
+        "16": [
+          5.25,
+          -1.53
+        ],
+        "34": [
+          -2.6,
+          -4.57
+        ],
+        "35": [
+          -3.91,
+          -3.83
+        ],
+        "36": [
+          -5.2,
+          -4.59
+        ],
+        "37": [
+          -3.92,
+          -2.33
+        ],
+        "38": [
+          -5.22,
+          -1.59
+        ],
+        "39": [
+          -5.24,
+          -0.09
+        ],
+        "51": [
+          7.7,
+          0
+        ],
+        "70": [
+          11.4,
+          0
+        ],
+        "71": [
+          10.1,
+          -0.75
+        ],
+        "72": [
+          12.7,
+          0.75
+        ],
+        "73": [
+          12.15,
+          -1.3
+        ],
+        "74": [
+          10.65,
+          1.3
+        ]
+      }
+    },
+    "potassium-alkoxide": {
+      "mappedSmiles": "[C@:1]1([CH:2]=[CH:3][CH2:4][C@H:5]([C@@H:6]1/[CH:7]=[CH:8]/[CH:14]([CH3:15])[CH3:16])[CH2:12][O:34][CH:35]([CH3:36])[O:37][CH2:38][CH3:39])([CH:10]=[CH2:9])[O-:11].[H:50][H:52].[K+:51]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "6-7": "wedge",
+        "1-11": "wedge",
+        "5-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.34,
+          0.76
+        ],
+        "3": [
+          -2.65,
+          0.03
+        ],
+        "4": [
+          -2.65,
+          -1.58
+        ],
+        "5": [
+          -1.34,
+          -2.29
+        ],
+        "6": [
+          0,
+          -1.58
+        ],
+        "7": [
+          1.34,
+          -2.29
+        ],
+        "8": [
+          2.68,
+          -1.58
+        ],
+        "9": [
+          2.62,
+          -0.1
+        ],
+        "10": [
+          1.34,
+          0.71
+        ],
+        "11": [
+          0,
+          1.5
+        ],
+        "12": [
+          -1.34,
+          -3.87
+        ],
+        "14": [
+          4.03,
+          -2.29
+        ],
+        "15": [
+          4.09,
+          -3.79
+        ],
+        "16": [
+          5.3,
+          -1.49
+        ],
+        "34": [
+          -2.64,
+          -4.62
+        ],
+        "35": [
+          -2.64,
+          -6.12
+        ],
+        "36": [
+          -3.94,
+          -6.87
+        ],
+        "37": [
+          -1.34,
+          -6.87
+        ],
+        "38": [
+          -1.34,
+          -8.37
+        ],
+        "39": [
+          -0.04,
+          -9.12
+        ],
+        "50": [
+          10.1,
+          0.75
+        ],
+        "51": [
+          7.7,
+          0
+        ],
+        "52": [
+          10.1,
+          -0.75
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "KH, THF–18-crown-6, 1 h, 70 °C; then Me₃SiCl, −78 °C",
+  "reactionClasses": [
+    "pericyclic",
+    "rearrangement",
+    "acid-base"
+  ],
+  "reactionVersion": 2,
+  "mechanismSummary": "Potassium hydride, with 18-crown-6 holding the potassium ion away from the oxygen, turns the tertiary alcohol into a 'naked' alkoxide. The alkoxide weakens the bond between the two central carbons of the 1,5-diene, which undergoes a [3,3] sigmatropic shift at 70 °C, about 10¹⁰–10¹⁷ times faster than the neutral oxy-Cope. The six-membered ring opens into a ten-membered ring as a potassium enolate; a chair-like transition state sets the E ring alkene and the configuration of the isopropyl-bearing carbon (Still: 'a single stereoisomer… required by a chair-like oxy-Cope transition'). The enolate is trapped as its trimethylsilyl ether at −78 °C, ready for the MCPBA workup.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "EE",
+      "mapNumbers": [
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "attachmentMapNumber": 35
+    },
+    {
+      "groupLabel": "iPr",
+      "mapNumbers": [
+        14,
+        15,
+        16
+      ],
+      "attachmentMapNumber": 14
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    51
+  ],
+  "atomRoleToMapNumbers": {
+    "newBond": [
+      8,
+      9
+    ],
+    "silicon": [
+      70
+    ],
+    "brokenBond": [
+      1,
+      6
+    ],
+    "alkoxideOxygen": [
+      11
+    ]
+  },
+  "previousReactionVersion": 1
+}

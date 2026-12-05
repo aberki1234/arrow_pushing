@@ -1,0 +1,1267 @@
+{
+  "steps": [
+    {
+      "stepKey": "alcohol-attacks-sulfur",
+      "stepKind": "polar",
+      "toStateId": "alkoxysulfonium-oxonium",
+      "fromStateId": "diol-and-sulfonium",
+      "canonicalArrows": [
+        "lp O7 -> σ O7-S80",
+        "σ S80-Cl83 -> lp Cl83"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The alcohol oxygen attacks the electrophilic sulfur of the chlorodimethylsulfonium ion and chloride leaves."
+    },
+    {
+      "stepKey": "deprotonation",
+      "stepKind": "polar",
+      "toStateId": "alkoxysulfonium",
+      "fromStateId": "alkoxysulfonium-oxonium",
+      "canonicalArrows": [
+        "lp Cl83 -> σ Cl83-H43",
+        "σ O7-H43 -> lp O7"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Loss of the proton gives the alkoxysulfonium ion: the alcohol oxygen is now bonded to a sulfonium sulfur, a superb leaving group."
+    },
+    {
+      "caption": "Triethylamine is added (HCl set aside)",
+      "stepKey": "triethylamine-added",
+      "stepKind": "change",
+      "toStateId": "alkoxysulfonium-and-base",
+      "fromStateId": "alkoxysulfonium",
+      "addedSpecies": "[N:86]([CH2:87][CH3:88])([CH2:89][CH3:90])[CH2:91][CH3:92]",
+      "routePreference": "preferred",
+      "removedFragmentMapNumbers": [
+        83
+      ]
+    },
+    {
+      "stepKey": "ylide-formation",
+      "stepKind": "polar",
+      "toStateId": "sulfur-ylide",
+      "fromStateId": "alkoxysulfonium-and-base",
+      "canonicalArrows": [
+        "lp N86 -> σ N86-H85",
+        "σ C81-H85 -> lp C81"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Triethylamine removes a proton from the S-methyl group next to the positive sulfur: a sulfur ylide, with a carbanion on the S-methyl carbon beside S⁺."
+    },
+    {
+      "stepKey": "intramolecular-elimination",
+      "stepKind": "polar",
+      "toStateId": "aldehyde",
+      "fromStateId": "sulfur-ylide",
+      "canonicalArrows": [
+        "lp C81 -> σ C81-H45",
+        "σ C6-H45 -> π C6-O7",
+        "σ O7-S80 -> lp S80"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Through a five-membered cyclic transition state, the ylide carbon takes the hydrogen on the carbinol carbon as the O–S bond breaks: the aldehyde and dimethyl sulfide (the smell of every Swern). Carbon has been oxidised from the alcohol to the aldehyde level; the neighbouring quaternary carbon has no hydrogen, so this aldehyde cannot epimerise."
+    }
+  ],
+  "title": "Swern oxidation of the primary alcohol",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Heathcock's methyl homosecodaphniphyllate: DMSO and oxalyl chloride turn the diol into the dialdehyde",
+  "baseLabel": "Cl⁻, then Et₃N",
+  "references": [
+    "C. H. Heathcock, M. M. Hansen, R. B. Ruggeri and J. C. Kath, J. Org. Chem., 1992, 57, 2544 (doi:10.1021/jo00035a008), p 2547: \"Diols 18a,b were subjected to Swern oxidation under normal conditions (oxalyl chloride, DMSO, Et₃N, CH₂Cl₂)\"; experimental for 23, pp 2551–2552 ((COCl)₂ and DMSO, CH₂Cl₂, −78 °C; diols added, 15 min at −78 °C; Et₃N; dry-ice bath removed, then ice bath; oxidation complete after about 25 min at 0 °C); ref 19, D. Swern and A. J. Mancuso, Synthesis 1981, 165"
+  ],
+  "reactionSlug": "homosecodaphniphyllate-swern-oxidation",
+  "startStateId": "diol-and-sulfonium",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "aldehyde": {
+      "mappedSmiles": "[C@@:1]1([CH2:2][CH2:3][CH2:4][C@@H:5]1[CH:10]([CH2:11][OH:12])[CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]1=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]1)([CH:6]=[O:7])[CH2:29][CH2:30]/[CH:31]=[C:32](\\[CH3:33])[CH2:34][CH2:35][CH:36]=[C:37]([CH3:38])[CH3:39].[H:45][CH2:81][S:80][CH3:82].[Cl-:84].[H:85][N+:86]([CH2:87][CH3:88])([CH2:89][CH3:90])[CH2:91][CH3:92]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-29": "dash",
+        "5-10": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.41,
+          -2.01
+        ],
+        "7": [
+          -1.65,
+          -3.5
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.6,
+          0
+        ],
+        "12": [
+          -3.9,
+          0.75
+        ],
+        "18": [
+          -1.3,
+          2.25
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          0,
+          4.5
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          4.5
+        ],
+        "23": [
+          2.86,
+          3.02
+        ],
+        "24": [
+          1.9,
+          1.87
+        ],
+        "25": [
+          2.41,
+          0.46
+        ],
+        "26": [
+          3.89,
+          0.2
+        ],
+        "27": [
+          4.85,
+          1.35
+        ],
+        "28": [
+          4.34,
+          2.76
+        ],
+        "29": [
+          0.39,
+          -2.95
+        ],
+        "30": [
+          1.8,
+          -3.46
+        ],
+        "31": [
+          2.3,
+          -4.85
+        ],
+        "32": [
+          3.71,
+          -5.36
+        ],
+        "33": [
+          4.86,
+          -4.4
+        ],
+        "34": [
+          3.97,
+          -6.84
+        ],
+        "35": [
+          5.38,
+          -7.35
+        ],
+        "36": [
+          5.64,
+          -8.83
+        ],
+        "37": [
+          7.05,
+          -9.34
+        ],
+        "38": [
+          8.2,
+          -8.38
+        ],
+        "39": [
+          7.31,
+          -10.82
+        ],
+        "45": [
+          -5.32,
+          -2.71
+        ],
+        "80": [
+          -4.3,
+          -5.1
+        ],
+        "81": [
+          -5.5,
+          -4.2
+        ],
+        "82": [
+          -4.6,
+          -6.6
+        ],
+        "84": [
+          15.69,
+          0
+        ],
+        "85": [
+          21.99,
+          -0.43
+        ],
+        "86": [
+          20.69,
+          0.32
+        ],
+        "87": [
+          19.39,
+          1.07
+        ],
+        "88": [
+          18.09,
+          0.32
+        ],
+        "89": [
+          19.94,
+          -0.98
+        ],
+        "90": [
+          20.69,
+          -2.28
+        ],
+        "91": [
+          21.44,
+          1.62
+        ],
+        "92": [
+          22.94,
+          1.62
+        ]
+      }
+    },
+    "sulfur-ylide": {
+      "hintTiers": [
+        "The ylide carbanion can reach the hydrogen on the carbinol carbon through a five-membered ring.",
+        "The S-methyl carbon takes the carbinol hydrogen from the carbinol carbon; the C–H electrons form the C=O π bond; the O–S bond breaks onto sulfur. Three arrows.",
+        "Arrow 1: from the lone pair on the S-methyl carbon (C81) to the carbinol hydrogen (H45). Arrow 2: from the C–H (C6–H45) bond to make a new C=O π bond (C6=O7). Arrow 3: from the O–S (O7–S80) bond onto the sulfur (S80)."
+      ],
+      "mappedSmiles": "[C@@:1]1([CH2:2][CH2:3][CH2:4][C@@H:5]1[CH:10]([CH2:11][OH:12])[CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]1=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]1)([CH:6]([O:7][S+:80]([CH2-:81])[CH3:82])[H:45])[CH2:29][CH2:30]/[CH:31]=[C:32](\\[CH3:33])[CH2:34][CH2:35][CH:36]=[C:37]([CH3:38])[CH3:39].[Cl-:84].[H:85][N+:86]([CH2:87][CH3:88])([CH2:89][CH3:90])[CH2:91][CH3:92]",
+      "learnerPrompt": "Draw the step that forms the aldehyde.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-29": "dash",
+        "5-10": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.41,
+          -2.01
+        ],
+        "7": [
+          -1.65,
+          -3.5
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.6,
+          0
+        ],
+        "12": [
+          -3.9,
+          0.75
+        ],
+        "18": [
+          -1.3,
+          2.25
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          0,
+          4.5
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          4.5
+        ],
+        "23": [
+          2.86,
+          3.02
+        ],
+        "24": [
+          1.9,
+          1.87
+        ],
+        "25": [
+          2.41,
+          0.46
+        ],
+        "26": [
+          3.89,
+          0.2
+        ],
+        "27": [
+          4.85,
+          1.35
+        ],
+        "28": [
+          4.34,
+          2.76
+        ],
+        "29": [
+          0.39,
+          -2.95
+        ],
+        "30": [
+          1.8,
+          -3.46
+        ],
+        "31": [
+          2.3,
+          -4.85
+        ],
+        "32": [
+          3.71,
+          -5.36
+        ],
+        "33": [
+          4.86,
+          -4.4
+        ],
+        "34": [
+          3.97,
+          -6.84
+        ],
+        "35": [
+          5.38,
+          -7.35
+        ],
+        "36": [
+          5.64,
+          -8.83
+        ],
+        "37": [
+          7.05,
+          -9.34
+        ],
+        "38": [
+          8.2,
+          -8.38
+        ],
+        "39": [
+          7.31,
+          -10.82
+        ],
+        "45": [
+          -2.57,
+          -1.05
+        ],
+        "80": [
+          -3.1,
+          -3.9
+        ],
+        "81": [
+          -4.3,
+          -3
+        ],
+        "82": [
+          -3.4,
+          -5.4
+        ],
+        "84": [
+          15.69,
+          0
+        ],
+        "85": [
+          21.99,
+          -0.43
+        ],
+        "86": [
+          20.69,
+          0.32
+        ],
+        "87": [
+          19.39,
+          1.07
+        ],
+        "88": [
+          18.09,
+          0.32
+        ],
+        "89": [
+          19.94,
+          -0.98
+        ],
+        "90": [
+          20.69,
+          -2.28
+        ],
+        "91": [
+          21.44,
+          1.62
+        ],
+        "92": [
+          22.94,
+          1.62
+        ]
+      }
+    },
+    "alkoxysulfonium": {
+      "mappedSmiles": "[C@@:1]1([CH2:2][CH2:3][CH2:4][C@@H:5]1[CH:10]([CH2:11][OH:12])[CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]1=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]1)([CH:6]([O:7][S+:80]([CH2:81][H:85])[CH3:82])[H:45])[CH2:29][CH2:30]/[CH:31]=[C:32](\\[CH3:33])[CH2:34][CH2:35][CH:36]=[C:37]([CH3:38])[CH3:39].[H:43][Cl:83].[Cl-:84]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-29": "dash",
+        "5-10": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.41,
+          -2.01
+        ],
+        "7": [
+          -1.65,
+          -3.5
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.6,
+          0
+        ],
+        "12": [
+          -3.9,
+          0.75
+        ],
+        "18": [
+          -1.3,
+          2.25
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          0,
+          4.5
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          4.5
+        ],
+        "23": [
+          2.86,
+          3.02
+        ],
+        "24": [
+          1.9,
+          1.87
+        ],
+        "25": [
+          2.41,
+          0.46
+        ],
+        "26": [
+          3.89,
+          0.2
+        ],
+        "27": [
+          4.85,
+          1.35
+        ],
+        "28": [
+          4.34,
+          2.76
+        ],
+        "29": [
+          0.39,
+          -2.95
+        ],
+        "30": [
+          1.8,
+          -3.46
+        ],
+        "31": [
+          2.3,
+          -4.85
+        ],
+        "32": [
+          3.71,
+          -5.36
+        ],
+        "33": [
+          4.86,
+          -4.4
+        ],
+        "34": [
+          3.97,
+          -6.84
+        ],
+        "35": [
+          5.38,
+          -7.35
+        ],
+        "36": [
+          5.64,
+          -8.83
+        ],
+        "37": [
+          7.05,
+          -9.34
+        ],
+        "38": [
+          8.2,
+          -8.38
+        ],
+        "39": [
+          7.31,
+          -10.82
+        ],
+        "43": [
+          19.39,
+          0.38
+        ],
+        "45": [
+          -2.57,
+          -1.05
+        ],
+        "80": [
+          -3.1,
+          -3.9
+        ],
+        "81": [
+          -4.3,
+          -3
+        ],
+        "82": [
+          -3.4,
+          -5.4
+        ],
+        "83": [
+          18.09,
+          -0.38
+        ],
+        "84": [
+          15.69,
+          0
+        ],
+        "85": [
+          -4.12,
+          -1.51
+        ]
+      }
+    },
+    "diol-and-sulfonium": {
+      "caption": "Diol 18 with the chlorodimethylsulfonium ion (from DMSO and (COCl)₂), CH₂Cl₂, −78 °C",
+      "hintTiers": [
+        "The sulfonium sulfur is electrophilic and carries a leaving group. Which atom of the diol is the nucleophile?",
+        "The alcohol oxygen attacks the sulfur and chloride leaves. Two arrows.",
+        "Arrow 1: from a lone pair on the alcohol oxygen (O7) to the sulfur (S80) (forming O7–S80). Arrow 2: from the S–Cl (S80–Cl83) bond onto the chloride (Cl83)."
+      ],
+      "mappedSmiles": "[C@@:1]1([CH:6]([O:7][H:43])[H:45])([CH2:29][CH2:30]/[CH:31]=[C:32](\\[CH3:33])[CH2:34][CH2:35][CH:36]=[C:37]([CH3:38])[CH3:39])[CH2:2][CH2:3][CH2:4][C@@H:5]1[CH:10]([CH2:11][OH:12])[CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]1=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]1.[CH3:82][S+:80]([CH2:81][H:85])[Cl:83].[Cl-:84]",
+      "learnerPrompt": "DMSO and oxalyl chloride have given the chlorodimethylsulfonium ion, Me₂S⁺Cl. Diol 18 is added. Draw how the CH₂OH on the ring reacts. (Both CH₂OH groups are oxidised; draw the one on the ring.)",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-29": "dash",
+        "5-10": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.41,
+          -2.01
+        ],
+        "7": [
+          -1.65,
+          -3.5
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.6,
+          0
+        ],
+        "12": [
+          -3.9,
+          0.75
+        ],
+        "18": [
+          -1.3,
+          2.25
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          0,
+          4.5
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          4.5
+        ],
+        "23": [
+          2.86,
+          3.02
+        ],
+        "24": [
+          1.9,
+          1.87
+        ],
+        "25": [
+          2.41,
+          0.46
+        ],
+        "26": [
+          3.89,
+          0.2
+        ],
+        "27": [
+          4.85,
+          1.35
+        ],
+        "28": [
+          4.34,
+          2.76
+        ],
+        "29": [
+          0.39,
+          -2.95
+        ],
+        "30": [
+          1.8,
+          -3.46
+        ],
+        "31": [
+          2.3,
+          -4.85
+        ],
+        "32": [
+          3.71,
+          -5.36
+        ],
+        "33": [
+          4.86,
+          -4.4
+        ],
+        "34": [
+          3.97,
+          -6.84
+        ],
+        "35": [
+          5.38,
+          -7.35
+        ],
+        "36": [
+          5.64,
+          -8.83
+        ],
+        "37": [
+          7.05,
+          -9.34
+        ],
+        "38": [
+          8.2,
+          -8.38
+        ],
+        "39": [
+          7.31,
+          -10.82
+        ],
+        "43": [
+          -2.88,
+          -4.36
+        ],
+        "45": [
+          -2.57,
+          -1.05
+        ],
+        "80": [
+          10.6,
+          -1.59
+        ],
+        "81": [
+          9.4,
+          -0.69
+        ],
+        "82": [
+          10.3,
+          -3.09
+        ],
+        "83": [
+          12.09,
+          -1.41
+        ],
+        "84": [
+          15.69,
+          0
+        ],
+        "85": [
+          9.58,
+          0.8
+        ]
+      }
+    },
+    "alkoxysulfonium-oxonium": {
+      "hintTiers": [
+        "The alcohol oxygen now has three bonds and a positive charge. Which proton is acidic?",
+        "Chloride takes the O–H proton from the alcohol oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on the chloride (Cl83) to the O–H proton (H43). Arrow 2: from the O–H (O7–H43) bond onto the alcohol oxygen (O7)."
+      ],
+      "mappedSmiles": "[C@@:1]1([CH2:2][CH2:3][CH2:4][C@@H:5]1[CH:10]([CH2:11][OH:12])[CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]1=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]1)([CH:6]([O+:7]([H:43])[S+:80]([CH2:81][H:85])[CH3:82])[H:45])[CH2:29][CH2:30]/[CH:31]=[C:32](\\[CH3:33])[CH2:34][CH2:35][CH:36]=[C:37]([CH3:38])[CH3:39].[Cl-:83].[Cl-:84]",
+      "learnerPrompt": "Draw the next step: chloride acts as a base.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-29": "dash",
+        "5-10": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.41,
+          -2.01
+        ],
+        "7": [
+          -1.65,
+          -3.5
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.6,
+          0
+        ],
+        "12": [
+          -3.9,
+          0.75
+        ],
+        "18": [
+          -1.3,
+          2.25
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          0,
+          4.5
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          4.5
+        ],
+        "23": [
+          2.86,
+          3.02
+        ],
+        "24": [
+          1.9,
+          1.87
+        ],
+        "25": [
+          2.41,
+          0.46
+        ],
+        "26": [
+          3.89,
+          0.2
+        ],
+        "27": [
+          4.85,
+          1.35
+        ],
+        "28": [
+          4.34,
+          2.76
+        ],
+        "29": [
+          0.39,
+          -2.95
+        ],
+        "30": [
+          1.8,
+          -3.46
+        ],
+        "31": [
+          2.3,
+          -4.85
+        ],
+        "32": [
+          3.71,
+          -5.36
+        ],
+        "33": [
+          4.86,
+          -4.4
+        ],
+        "34": [
+          3.97,
+          -6.84
+        ],
+        "35": [
+          5.38,
+          -7.35
+        ],
+        "36": [
+          5.64,
+          -8.83
+        ],
+        "37": [
+          7.05,
+          -9.34
+        ],
+        "38": [
+          8.2,
+          -8.38
+        ],
+        "39": [
+          7.31,
+          -10.82
+        ],
+        "43": [
+          -0.53,
+          -4.5
+        ],
+        "45": [
+          -2.57,
+          -1.05
+        ],
+        "80": [
+          -3.1,
+          -3.9
+        ],
+        "81": [
+          -4.3,
+          -3
+        ],
+        "82": [
+          -3.4,
+          -5.4
+        ],
+        "83": [
+          13.29,
+          -0.21
+        ],
+        "84": [
+          15.69,
+          0
+        ],
+        "85": [
+          -4.12,
+          -1.51
+        ]
+      }
+    },
+    "alkoxysulfonium-and-base": {
+      "caption": "Alkoxysulfonium ion with triethylamine",
+      "hintTiers": [
+        "Et₃N is a base. Which C–H next to the positive sulfur is acidic?",
+        "The triethylamine nitrogen removes a methyl hydrogen from the S-methyl carbon, giving a sulfur ylide. Two arrows.",
+        "Arrow 1: from the lone pair on the triethylamine nitrogen (N86) to a methyl hydrogen (H85). Arrow 2: from the C–H (C81–H85) bond onto the S-methyl carbon (C81)."
+      ],
+      "mappedSmiles": "[C@@:1]1([CH2:2][CH2:3][CH2:4][C@@H:5]1[CH:10]([CH2:11][OH:12])[CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]1=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]1)([CH:6]([O:7][S+:80]([CH2:81][H:85])[CH3:82])[H:45])[CH2:29][CH2:30]/[CH:31]=[C:32](\\[CH3:33])[CH2:34][CH2:35][CH:36]=[C:37]([CH3:38])[CH3:39].[Cl-:84].[N:86]([CH2:87][CH3:88])([CH2:89][CH3:90])[CH2:91][CH3:92]",
+      "learnerPrompt": "Triethylamine is added and the mixture warmed to 0 °C. Draw the first step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp N86 -> σ N86-H45",
+          "feedbackMessage": "Triethylamine does not remove a CH₂ hydrogen directly (an E2). It deprotonates an S-methyl group, which is more acidic next to the positive sulfur; the ylide then takes that hydrogen intramolecularly, through a five-membered ring.",
+          "misconceptionId": "base-removes-carbinol-h-directly",
+          "misconceptionTag": "swern-intermolecular-e2"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "1-29": "dash",
+        "5-10": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.41,
+          -2.01
+        ],
+        "7": [
+          -1.65,
+          -3.5
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.6,
+          0
+        ],
+        "12": [
+          -3.9,
+          0.75
+        ],
+        "18": [
+          -1.3,
+          2.25
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          0,
+          4.5
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          4.5
+        ],
+        "23": [
+          2.86,
+          3.02
+        ],
+        "24": [
+          1.9,
+          1.87
+        ],
+        "25": [
+          2.41,
+          0.46
+        ],
+        "26": [
+          3.89,
+          0.2
+        ],
+        "27": [
+          4.85,
+          1.35
+        ],
+        "28": [
+          4.34,
+          2.76
+        ],
+        "29": [
+          0.39,
+          -2.95
+        ],
+        "30": [
+          1.8,
+          -3.46
+        ],
+        "31": [
+          2.3,
+          -4.85
+        ],
+        "32": [
+          3.71,
+          -5.36
+        ],
+        "33": [
+          4.86,
+          -4.4
+        ],
+        "34": [
+          3.97,
+          -6.84
+        ],
+        "35": [
+          5.38,
+          -7.35
+        ],
+        "36": [
+          5.64,
+          -8.83
+        ],
+        "37": [
+          7.05,
+          -9.34
+        ],
+        "38": [
+          8.2,
+          -8.38
+        ],
+        "39": [
+          7.31,
+          -10.82
+        ],
+        "45": [
+          -2.57,
+          -1.05
+        ],
+        "80": [
+          -3.1,
+          -3.9
+        ],
+        "81": [
+          -4.3,
+          -3
+        ],
+        "82": [
+          -3.4,
+          -5.4
+        ],
+        "84": [
+          15.69,
+          0
+        ],
+        "85": [
+          -4.12,
+          -1.51
+        ],
+        "86": [
+          20.69,
+          0.32
+        ],
+        "87": [
+          19.39,
+          1.07
+        ],
+        "88": [
+          18.09,
+          0.32
+        ],
+        "89": [
+          21.99,
+          1.07
+        ],
+        "90": [
+          23.29,
+          0.32
+        ],
+        "91": [
+          20.69,
+          -1.18
+        ],
+        "92": [
+          21.99,
+          -1.93
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "(COCl)₂, DMSO, CH₂Cl₂, −78 °C, 15 min; then Et₃N, −78 → 0 °C",
+  "reactionClasses": [
+    "elimination",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "In a Swern oxidation, DMSO (dimethyl sulfoxide, Me₂S=O) is first activated by oxalyl chloride at −78 °C: it gives the chlorodimethylsulfonium ion, Me₂S⁺Cl, with CO₂, CO and chloride (that activation is not drawn here; it is the same for every Swern). The alcohol oxygen attacks sulfur and displaces chloride, and chloride removes the O–H proton: an alkoxysulfonium ion. Triethylamine then removes a proton from one S-methyl group, giving a sulfur ylide, whose carbanion takes the hydrogen on the carbinol carbon through a five-membered ring as the O–S bond breaks: the aldehyde and dimethyl sulfide. The oxidation stops at the aldehyde (no water, no over-oxidation) and runs at low temperature, which keeps the sensitive dialdehyde intact. Heathcock oxidised both primary alcohols of the diols 18a,b this way; the second, on the side chain, reacts exactly like the first and is not drawn.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "Bn",
+      "mapNumbers": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "attachmentMapNumber": 22
+    },
+    {
+      "groupLabel": "Et",
+      "mapNumbers": [
+        87,
+        88
+      ],
+      "attachmentMapNumber": 87
+    },
+    {
+      "groupLabel": "Et",
+      "mapNumbers": [
+        89,
+        90
+      ],
+      "attachmentMapNumber": 89
+    },
+    {
+      "groupLabel": "Et",
+      "mapNumbers": [
+        91,
+        92
+      ],
+      "attachmentMapNumber": 91
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    84
+  ],
+  "atomRoleToMapNumbers": {
+    "base": [
+      86
+    ],
+    "sulfur": [
+      80
+    ],
+    "ylideCarbon": [
+      81
+    ],
+    "alcoholOxygen": [
+      7
+    ],
+    "carbinolCarbon": [
+      6
+    ]
+  },
+  "previousReactionVersion": null
+}

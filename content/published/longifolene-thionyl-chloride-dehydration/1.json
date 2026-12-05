@@ -1,0 +1,764 @@
+{
+  "steps": [
+    {
+      "stepKey": "attack-on-sulfur",
+      "stepKind": "polar",
+      "toStateId": "oxonium",
+      "fromStateId": "alcohol-thionyl-chloride-pyridine",
+      "canonicalArrows": [
+        "lp O16 -> σ O16-S75",
+        "σ S75-Cl77 -> lp Cl77"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The alcohol oxygen bonds to sulfur and chloride leaves: the hydroxyl group is being turned into a leaving group. The oxygen now has three bonds and a positive charge."
+    },
+    {
+      "stepKey": "deprotonation",
+      "stepKind": "polar",
+      "toStateId": "chlorosulfite",
+      "fromStateId": "oxonium",
+      "canonicalArrows": [
+        "lp N50 -> σ N50-H74",
+        "σ O16-H74 -> lp O16"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Pyridine takes the proton: a neutral chlorosulfite ester, R–O–S(=O)Cl. Unlike OH, this group leaves easily, taking the C–O electrons."
+    },
+    {
+      "caption": "Pyridinium chloride is set aside; pyridine (in excess) acts again as the base.",
+      "stepKey": "second-pyridine",
+      "stepKind": "change",
+      "toStateId": "chlorosulfite-and-pyridine",
+      "fromStateId": "chlorosulfite",
+      "addedSpecies": "[N:90]1=[CH:91][CH:92]=[CH:93][CH:94]=[CH:95]1",
+      "routePreference": "preferred",
+      "removedFragmentMapNumbers": [
+        50,
+        77
+      ]
+    },
+    {
+      "stepKey": "e2-elimination",
+      "stepKind": "polar",
+      "toStateId": "longifolene",
+      "fromStateId": "chlorosulfite-and-pyridine",
+      "canonicalArrows": [
+        "lp N90 -> σ N90-H79",
+        "σ C15-H79 -> π C8-C15",
+        "σ C8-O16 -> lp O16"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Pyridine removes a methyl hydrogen as the chlorosulfite leaves in one step (E2): the exocyclic C=CH₂ of (±)-longifolene. The quaternary carbon has no hydrogen and a double bond to the bridgehead carbon would break Bredt's rule, so the exocyclic alkene is the only one possible."
+    }
+  ],
+  "title": "Dehydration with thionyl chloride and pyridine",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Corey's longifolene: the tertiary alcohol loses water to give the exocyclic alkene of (±)-longifolene",
+  "baseLabel": "pyridine",
+  "references": [
+    "E. J. Corey, M. Ohno, R. B. Mitra and P. A. Vatakencherry, J. Am. Chem. Soc., 1964, 86, 478–485 (doi:10.1021/ja01057a039), p 484 R: the tertiary alcohol in Freon 11 (3 cc) and pyridine (0.23 cc) at 0°; redistilled, purified thionyl chloride (0.10 cc) in Freon 11 (1 cc); after 12 min at 0°, washed with dilute hydrochloric acid; 83 mg of d,l-longifolene, identical in infrared and n.m.r. spectra with the natural product",
+    "E. J. Corey, M. Ohno, R. B. Mitra and P. A. Vatakencherry, J. Am. Chem. Soc., 1964, 86, 478–485 (doi:10.1021/ja01057a039), p 482 L: \"dehydrated in the cold by thionyl chloride-pyridine to d,l-longifolene (II), obtained as a colorless liquid identical spectroscopically and vapor chromatographically with natural d-longifolene (70% over-all yield from XVII)\"",
+    "Standard mechanism of SOCl₂–pyridine dehydration of tertiary alcohols through the chlorosulfite (E2 with pyridine; e.g. J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch. 17): not given in the paper"
+  ],
+  "reactionSlug": "longifolene-thionyl-chloride-dehydration",
+  "startStateId": "alcohol-thionyl-chloride-pyridine",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "oxonium": {
+      "hintTiers": [
+        "The oxygen still carries its H and now a positive charge. What does pyridine do?",
+        "Pyridine's nitrogen takes the proton on that oxygen. Two arrows.",
+        "Arrow 1: from the lone pair on pyridine's nitrogen (N50) to the proton (H74). Arrow 2: from the O–H bond (O16–H74) onto the oxygen."
+      ],
+      "mappedSmiles": "[C@H:1]12[C@@H:2]3[C:3]([CH2:4][CH2:5][CH2:6][C@:7]1([C:8]([C@@:9]3([CH2:10][CH2:11]2)[H:35])([CH2:15][H:79])[O+:16]([H:74])[S:75](=[O:76])[Cl:78])[CH3:14])([CH3:12])[CH3:13].[N:50]1=[CH:51][CH:52]=[CH:53][CH:54]=[CH:55]1.[Cl-:77]",
+      "learnerPrompt": "Pyridine is present. Draw the next step.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "2-3": "wedge",
+        "1-11": "wedge",
+        "7-14": "wedge",
+        "9-10": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0.19,
+          0.24
+        ],
+        "2": [
+          0.7,
+          2
+        ],
+        "3": [
+          2.54,
+          2.67
+        ],
+        "4": [
+          3.88,
+          1.97
+        ],
+        "5": [
+          4.26,
+          0.52
+        ],
+        "6": [
+          3.38,
+          -0.7
+        ],
+        "7": [
+          1.44,
+          -0.61
+        ],
+        "8": [
+          1.31,
+          0.87
+        ],
+        "9": [
+          -0.42,
+          1.37
+        ],
+        "10": [
+          -1.87,
+          1
+        ],
+        "11": [
+          -1.22,
+          -0.35
+        ],
+        "12": [
+          1.74,
+          3.94
+        ],
+        "13": [
+          3.33,
+          3.94
+        ],
+        "14": [
+          1.38,
+          -2.11
+        ],
+        "15": [
+          2.43,
+          0.22
+        ],
+        "16": [
+          2.49,
+          1.42
+        ],
+        "35": [
+          -0.84,
+          2.28
+        ],
+        "50": [
+          14.66,
+          0
+        ],
+        "51": [
+          13.91,
+          1.3
+        ],
+        "52": [
+          12.41,
+          1.3
+        ],
+        "53": [
+          11.66,
+          0
+        ],
+        "54": [
+          12.41,
+          -1.3
+        ],
+        "55": [
+          13.91,
+          -1.3
+        ],
+        "74": [
+          1.72,
+          2.06
+        ],
+        "75": [
+          3.51,
+          2.93
+        ],
+        "76": [
+          4.95,
+          3.34
+        ],
+        "77": [
+          4.88,
+          2.32
+        ],
+        "78": [
+          4.35,
+          4.17
+        ],
+        "79": [
+          2.43,
+          -1.28
+        ]
+      }
+    },
+    "longifolene": {
+      "mappedSmiles": "[C@H:1]12[C@@H:2]3[C:3]([CH2:4][CH2:5][CH2:6][C@:7]1([C:8]([C@@:9]3([CH2:10][CH2:11]2)[H:35])=[CH2:15])[CH3:14])([CH3:12])[CH3:13].[O-:16][S:75](=[O:76])[Cl:78].[H:79][N+:90]1=[CH:91][CH:92]=[CH:93][CH:94]=[CH:95]1",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "2-3": "wedge",
+        "1-11": "wedge",
+        "7-14": "wedge",
+        "9-10": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0.19,
+          0.24
+        ],
+        "2": [
+          0.7,
+          2
+        ],
+        "3": [
+          2.54,
+          2.67
+        ],
+        "4": [
+          3.88,
+          1.97
+        ],
+        "5": [
+          4.26,
+          0.52
+        ],
+        "6": [
+          3.38,
+          -0.7
+        ],
+        "7": [
+          1.44,
+          -0.61
+        ],
+        "8": [
+          1.31,
+          0.87
+        ],
+        "9": [
+          -0.42,
+          1.37
+        ],
+        "10": [
+          -1.87,
+          1
+        ],
+        "11": [
+          -1.22,
+          -0.35
+        ],
+        "12": [
+          1.74,
+          3.94
+        ],
+        "13": [
+          3.33,
+          3.94
+        ],
+        "14": [
+          1.38,
+          -2.11
+        ],
+        "15": [
+          2.43,
+          0.22
+        ],
+        "16": [
+          6.66,
+          -0.74
+        ],
+        "35": [
+          -0.84,
+          2.28
+        ],
+        "75": [
+          7.96,
+          0.01
+        ],
+        "76": [
+          9.26,
+          -0.74
+        ],
+        "78": [
+          8.32,
+          1.47
+        ],
+        "79": [
+          16.16,
+          0
+        ],
+        "90": [
+          14.66,
+          0
+        ],
+        "91": [
+          13.91,
+          1.3
+        ],
+        "92": [
+          12.41,
+          1.3
+        ],
+        "93": [
+          11.66,
+          0
+        ],
+        "94": [
+          12.41,
+          -1.3
+        ],
+        "95": [
+          13.91,
+          -1.3
+        ]
+      }
+    },
+    "chlorosulfite": {
+      "mappedSmiles": "[C@H:1]12[C@@H:2]3[C:3]([CH2:4][CH2:5][CH2:6][C@:7]1([C:8]([C@@:9]3([CH2:10][CH2:11]2)[H:35])([CH2:15][H:79])[O:16][S:75](=[O:76])[Cl:78])[CH3:14])([CH3:12])[CH3:13].[N+:50]1(=[CH:51][CH:52]=[CH:53][CH:54]=[CH:55]1)[H:74].[Cl-:77]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "2-3": "wedge",
+        "1-11": "wedge",
+        "7-14": "wedge",
+        "9-10": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0.19,
+          0.24
+        ],
+        "2": [
+          0.7,
+          2
+        ],
+        "3": [
+          2.54,
+          2.67
+        ],
+        "4": [
+          3.88,
+          1.97
+        ],
+        "5": [
+          4.26,
+          0.52
+        ],
+        "6": [
+          3.38,
+          -0.7
+        ],
+        "7": [
+          1.44,
+          -0.61
+        ],
+        "8": [
+          1.31,
+          0.87
+        ],
+        "9": [
+          -0.42,
+          1.37
+        ],
+        "10": [
+          -1.87,
+          1
+        ],
+        "11": [
+          -1.22,
+          -0.35
+        ],
+        "12": [
+          1.74,
+          3.94
+        ],
+        "13": [
+          3.33,
+          3.94
+        ],
+        "14": [
+          1.38,
+          -2.11
+        ],
+        "15": [
+          2.43,
+          0.22
+        ],
+        "16": [
+          2.49,
+          1.42
+        ],
+        "35": [
+          -0.84,
+          2.28
+        ],
+        "50": [
+          14.66,
+          0
+        ],
+        "51": [
+          13.91,
+          1.3
+        ],
+        "52": [
+          12.41,
+          1.3
+        ],
+        "53": [
+          11.66,
+          0
+        ],
+        "54": [
+          12.41,
+          -1.3
+        ],
+        "55": [
+          13.91,
+          -1.3
+        ],
+        "74": [
+          16.16,
+          0
+        ],
+        "75": [
+          1.32,
+          2.92
+        ],
+        "76": [
+          0.05,
+          3.71
+        ],
+        "77": [
+          9.26,
+          -0.75
+        ],
+        "78": [
+          0.86,
+          4.35
+        ],
+        "79": [
+          2.43,
+          -1.28
+        ]
+      }
+    },
+    "chlorosulfite-and-pyridine": {
+      "hintTiers": [
+        "Which neighbour of the carbinol carbon can lose a hydrogen to form a C=C? Check the quaternary carbon, the bridgehead carbon and the methyl in turn.",
+        "Pyridine takes a hydrogen from the methyl; its C–H electrons form the C=C and the C–O bond breaks onto the oxygen. Three arrows.",
+        "Arrow 1: from the lone pair on pyridine's nitrogen (N90) to a methyl H (H79). Arrow 2: from that C–H bond (C15–H79) to the bond between the methyl and the carbinol carbon (C8–C15). Arrow 3: from the C–O bond (C8–O16) onto the oxygen."
+      ],
+      "mappedSmiles": "[C@H:1]12[C@@H:2]3[C:3]([CH2:4][CH2:5][CH2:6][C@:7]1([C:8]([C@@:9]3([CH2:10][CH2:11]2)[H:35])([CH2:15][H:79])[O:16][S:75](=[O:76])[Cl:78])[CH3:14])([CH3:12])[CH3:13].[N:90]1=[CH:91][CH:92]=[CH:93][CH:94]=[CH:95]1",
+      "learnerPrompt": "Draw the elimination that forms longifolene's double bond. Pyridine is the base.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp N90 -> σ N90-H35",
+          "feedbackMessage": "Removing the bridgehead H would put a C=C at a bridgehead of the bicyclo[2.2.1] ring system. The p orbitals of such a bridgehead alkene cannot line up (Bredt's rule), so it does not form. The only hydrogens that can go are on the methyl, which gives the exocyclic double bond of longifolene.",
+          "misconceptionId": "bredt-alkene",
+          "misconceptionTag": "anti-bredt-alkene"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "2-3": "wedge",
+        "1-11": "wedge",
+        "7-14": "wedge",
+        "9-10": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0.19,
+          0.24
+        ],
+        "2": [
+          0.7,
+          2
+        ],
+        "3": [
+          2.54,
+          2.67
+        ],
+        "4": [
+          3.88,
+          1.97
+        ],
+        "5": [
+          4.26,
+          0.52
+        ],
+        "6": [
+          3.38,
+          -0.7
+        ],
+        "7": [
+          1.44,
+          -0.61
+        ],
+        "8": [
+          1.31,
+          0.87
+        ],
+        "9": [
+          -0.42,
+          1.37
+        ],
+        "10": [
+          -1.87,
+          1
+        ],
+        "11": [
+          -1.22,
+          -0.35
+        ],
+        "12": [
+          1.74,
+          3.94
+        ],
+        "13": [
+          3.33,
+          3.94
+        ],
+        "14": [
+          1.38,
+          -2.11
+        ],
+        "15": [
+          2.43,
+          0.22
+        ],
+        "16": [
+          2.49,
+          1.42
+        ],
+        "35": [
+          -0.84,
+          2.28
+        ],
+        "75": [
+          1.32,
+          2.92
+        ],
+        "76": [
+          0.05,
+          3.71
+        ],
+        "78": [
+          0.86,
+          4.35
+        ],
+        "79": [
+          2.43,
+          -1.28
+        ],
+        "90": [
+          10.45,
+          0
+        ],
+        "91": [
+          9.7,
+          1.3
+        ],
+        "92": [
+          8.2,
+          1.3
+        ],
+        "93": [
+          7.45,
+          0
+        ],
+        "94": [
+          8.2,
+          -1.3
+        ],
+        "95": [
+          9.7,
+          -1.3
+        ]
+      }
+    },
+    "alcohol-thionyl-chloride-pyridine": {
+      "caption": "The tertiary alcohol with SOCl₂ and pyridine in Freon 11 at 0 °C",
+      "hintTiers": [
+        "OH is a poor leaving group. Which electrophile in the flask can the alcohol oxygen attack?",
+        "The alcohol oxygen attacks the sulfur of SOCl₂ and a chloride leaves. Two arrows.",
+        "Arrow 1: from a lone pair on the alcohol oxygen (O16) to sulfur (S75). Arrow 2: from an S–Cl bond (S75–Cl77) onto chlorine."
+      ],
+      "mappedSmiles": "[C@H:1]12[C@@H:2]3[C:3]([CH3:12])([CH3:13])[CH2:4][CH2:5][CH2:6][C@@:7]1([CH3:14])[C:8]([CH2:15][H:79])([O:16][H:74])[C@:9]3([H:35])[CH2:10][CH2:11]2.[O:76]=[S:75]([Cl:77])[Cl:78].[N:50]1=[CH:51][CH:52]=[CH:53][CH:54]=[CH:55]1",
+      "learnerPrompt": "The tertiary alcohol is treated with thionyl chloride and pyridine at 0 °C. First the OH is made into a leaving group: draw that step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "σ C8-O16 -> lp O16",
+          "feedbackMessage": "Hydroxide is a poor leaving group, and pyridine keeps the mixture from becoming acidic. Thionyl chloride first converts the OH into a chlorosulfite, which can leave.",
+          "misconceptionId": "hydroxide-leaves",
+          "misconceptionTag": "hydroxide-as-leaving-group"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "2-3": "wedge",
+        "1-11": "wedge",
+        "7-14": "wedge",
+        "9-10": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0.19,
+          0.24
+        ],
+        "2": [
+          0.7,
+          2
+        ],
+        "3": [
+          2.54,
+          2.67
+        ],
+        "4": [
+          3.88,
+          1.97
+        ],
+        "5": [
+          4.26,
+          0.52
+        ],
+        "6": [
+          3.38,
+          -0.7
+        ],
+        "7": [
+          1.44,
+          -0.61
+        ],
+        "8": [
+          1.31,
+          0.87
+        ],
+        "9": [
+          -0.42,
+          1.37
+        ],
+        "10": [
+          -1.87,
+          1
+        ],
+        "11": [
+          -1.22,
+          -0.35
+        ],
+        "12": [
+          1.74,
+          3.94
+        ],
+        "13": [
+          3.33,
+          3.94
+        ],
+        "14": [
+          1.38,
+          -2.11
+        ],
+        "15": [
+          2.43,
+          0.22
+        ],
+        "16": [
+          2.49,
+          1.42
+        ],
+        "35": [
+          -0.84,
+          2.28
+        ],
+        "50": [
+          14.66,
+          0
+        ],
+        "51": [
+          13.91,
+          1.3
+        ],
+        "52": [
+          12.41,
+          1.3
+        ],
+        "53": [
+          11.66,
+          0
+        ],
+        "54": [
+          12.41,
+          -1.3
+        ],
+        "55": [
+          13.91,
+          -1.3
+        ],
+        "74": [
+          1.72,
+          2.06
+        ],
+        "75": [
+          5.38,
+          1.62
+        ],
+        "76": [
+          6.04,
+          2.97
+        ],
+        "77": [
+          6.3,
+          0.44
+        ],
+        "78": [
+          6.87,
+          1.83
+        ],
+        "79": [
+          2.43,
+          -1.28
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "SOCl₂, pyridine, Freon 11 · 0 °C, 12 min",
+  "reactionClasses": [
+    "elimination",
+    "substitution",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "The tertiary alcohol attacks the sulfur of thionyl chloride as chloride leaves, and pyridine removes the O–H proton: a chlorosulfite ester, O–S(=O)Cl, which is a good leaving group. A second pyridine then removes a hydrogen from the methyl group on the carbinol carbon while the C–O bond breaks (an E2 elimination), forming the exocyclic C=CH₂ double bond of longifolene; the leaving group departs as chlorosulfite (which falls apart to SO₂ and chloride). Only the methyl hydrogens can be removed: the quaternary carbon on one side has no hydrogen, and a double bond to the bridgehead carbon on the other is forbidden by Bredt's rule. So the alkene can only be exocyclic, which is exactly what longifolene needs. The product was identical with natural longifolene by IR, NMR and gas chromatography (70% from the thioketal XVII over five steps). Freon 11 (CCl₃F) is an inert solvent.",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "sulfur": [
+      75
+    ],
+    "methylCarbon": [
+      15
+    ],
+    "alcoholOxygen": [
+      16
+    ],
+    "carbinolCarbon": [
+      8
+    ],
+    "eliminatedHydrogen": [
+      79
+    ]
+  },
+  "previousReactionVersion": null
+}

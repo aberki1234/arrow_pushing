@@ -1,0 +1,1001 @@
+{
+  "steps": [
+    {
+      "stepKey": "thiol-addition",
+      "stepKind": "polar",
+      "toStateId": "adduct",
+      "fromStateId": "diketone-dithiol-bf3",
+      "canonicalArrows": [
+        "lp S61 -> σ S61-C4",
+        "π C4-O18 -> σ O18-B80"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "A sulfur of the dithiol adds to the carbonyl carbon as the C=O oxygen bonds to boron: the Lewis acid makes the carbonyl carbon more electrophilic and turns the oxygen into an O–BF₃⁻ group. The sulfur now has three bonds and a positive charge."
+    },
+    {
+      "stepKey": "bf3-coordination",
+      "stepKind": "polar",
+      "toStateId": "bf3-complex",
+      "fromStateId": "diketone-dithiol-bf3",
+      "canonicalArrows": [
+        "lp O18 -> σ O18-B80"
+      ],
+      "routePreference": "accepted",
+      "explanationAfterStep": "Also correct: BF₃, a Lewis acid, first binds a lone pair of the carbonyl oxygen. The positive oxygen pulls electron density from the carbonyl carbon and makes it a much better electrophile."
+    },
+    {
+      "stepKey": "activated-thiol-addition",
+      "stepKind": "polar",
+      "toStateId": "adduct",
+      "fromStateId": "bf3-complex",
+      "canonicalArrows": [
+        "lp S61 -> σ S61-C4",
+        "π C4-O18 -> lp O18"
+      ],
+      "routePreference": "accepted",
+      "explanationAfterStep": "The thiol adds to the activated carbonyl carbon and the C=O π electrons settle on the oxygen, which keeps its bond to boron: the same adduct as when the two happen together."
+    },
+    {
+      "stepKey": "proton-transfer",
+      "stepKind": "polar",
+      "toStateId": "hemithioketal-complex",
+      "fromStateId": "adduct",
+      "canonicalArrows": [
+        "lp O18 -> σ O18-H65",
+        "σ S61-H65 -> lp S61"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The proton moves from sulfur to oxygen (in the flask, through other dithiol or ether molecules). Oxygen bonded to both H and BF₃ is now a good leaving group: it can leave as HO–BF₃⁻."
+    },
+    {
+      "stepKey": "thionium-formation",
+      "stepKind": "polar",
+      "toStateId": "thionium",
+      "fromStateId": "hemithioketal-complex",
+      "canonicalArrows": [
+        "lp S61 -> π S61-C4",
+        "σ C4-O18 -> lp O18"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The sulfur lone pair pushes out HO–BF₃⁻ and a thionium ion forms: the carbon doubly bonded to a positive sulfur, a sulfur analogue of an oxocarbenium ion and a strong electrophile."
+    },
+    {
+      "stepKey": "ring-closure",
+      "stepKind": "polar",
+      "toStateId": "protonated-thioketal",
+      "fromStateId": "thionium",
+      "canonicalArrows": [
+        "lp S64 -> σ S64-C4",
+        "π C4-S61 -> lp S61"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The second sulfur bonds to the thionium carbon and closes the five-membered 1,3-dithiolane ring. It still carries its proton and a positive charge."
+    },
+    {
+      "stepKey": "deprotonation",
+      "stepKind": "polar",
+      "toStateId": "thioketal",
+      "fromStateId": "protonated-thioketal",
+      "canonicalArrows": [
+        "lp O18 -> σ O18-H66",
+        "σ S64-H66 -> lp S64"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Losing the proton gives the neutral thioketal XVII and water bound to BF₃. The seven-ring ketone is now a dithiolane, which the hydrazine–sodium step will remove; the bridging ketone is untouched."
+    }
+  ],
+  "title": "Thioketal of the seven-ring ketone",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Corey's longifolene: ethanedithiol and boron trifluoride turn the seven-ring ketone of XVI into the dithiolane XVII",
+  "baseLabel": "HOBF₃⁻",
+  "references": [
+    "E. J. Corey, M. Ohno, R. B. Mitra and P. A. Vatakencherry, J. Am. Chem. Soc., 1964, 86, 478–485 (doi:10.1021/ja01057a039), p 484 R, \"Thioketal XVII from the Diketone XVI\": XVI (136 mg), ethanedithiol (0.8 cc) and boron trifluoride etherate (0.5 cc), room temperature, 1.5 hr; poured into chilled 10% NaOH; 131 mg (72%), m.p. 167–168°, IR 5.74 μ (printed \"of VIII\", meaning XVII)",
+    "E. J. Corey, M. Ohno, R. B. Mitra and P. A. Vatakencherry, J. Am. Chem. Soc., 1964, 86, 478–485 (doi:10.1021/ja01057a039), p 481 R: \"it was not possible to detect appreciable amounts of the monoketone in the product from direct Wolff–Kishner reduction of XVI\"; \"The diketone XVI could be converted to the monoethylene thioketal XVII, a nicely crystalline solid, infrared max. 5.74 μ\"",
+    "Standard mechanism of Lewis-acid-catalysed thioacetal formation (e.g. J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch. 11): not given in the paper"
+  ],
+  "reactionSlug": "longifolene-thioketal-formation",
+  "startStateId": "diketone-dithiol-bf3",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "adduct": {
+      "hintTiers": [
+        "The sulfur that added carries a proton and a positive charge; the oxygen, bonded to boron, is negatively charged. Where can the proton go?",
+        "The oxygen takes the proton from that sulfur. Two arrows.",
+        "Arrow 1: from a lone pair on oxygen (O18) to the proton (H65). Arrow 2: from the S–H bond (S61–H65) onto sulfur."
+      ],
+      "mappedSmiles": "[C@H:1]12[C@@H:2]3[C:3]([C:4]([CH2:5][CH2:6][C@:7]1([C:8]([C@@H:9]3[CH2:10][CH2:11]2)=[O:16])[CH3:14])([O:18][B-:80]([F:81])([F:82])[F:83])[S+:61]([CH2:62][CH2:63][S:64][H:66])[H:65])([CH3:12])[CH3:13]",
+      "learnerPrompt": "Draw the proton transfer that prepares the oxygen to leave.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "2-3": "wedge",
+        "1-11": "wedge",
+        "7-14": "wedge",
+        "9-10": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0.19,
+          0.24
+        ],
+        "2": [
+          0.7,
+          2
+        ],
+        "3": [
+          2.09,
+          2.61
+        ],
+        "4": [
+          3.43,
+          1.91
+        ],
+        "5": [
+          3.82,
+          0.46
+        ],
+        "6": [
+          2.93,
+          -0.76
+        ],
+        "7": [
+          1.44,
+          -0.61
+        ],
+        "8": [
+          1.31,
+          0.87
+        ],
+        "9": [
+          -0.42,
+          1.37
+        ],
+        "10": [
+          -1.87,
+          1
+        ],
+        "11": [
+          -1.22,
+          -0.35
+        ],
+        "12": [
+          1.3,
+          3.88
+        ],
+        "13": [
+          2.89,
+          3.88
+        ],
+        "14": [
+          1.38,
+          -2.11
+        ],
+        "16": [
+          2.42,
+          1.32
+        ],
+        "18": [
+          4.75,
+          1.43
+        ],
+        "61": [
+          3.93,
+          3.32
+        ],
+        "62": [
+          5.43,
+          3.28
+        ],
+        "63": [
+          5.82,
+          4.73
+        ],
+        "64": [
+          7.3,
+          4.99
+        ],
+        "65": [
+          4.35,
+          4.23
+        ],
+        "66": [
+          8.28,
+          5.16
+        ],
+        "80": [
+          5.89,
+          0.47
+        ],
+        "81": [
+          6.76,
+          1.5
+        ],
+        "82": [
+          6.93,
+          -0.4
+        ],
+        "83": [
+          5.03,
+          -0.57
+        ]
+      }
+    },
+    "thionium": {
+      "hintTiers": [
+        "The other end of the dithiol still has an SH group, three atoms away. What can it attack?",
+        "The free SH sulfur adds to the thionium carbon and the C=S π electrons go back onto the first sulfur, closing a five-membered ring. Two arrows.",
+        "Arrow 1: from a lone pair on the free sulfur (S64) to the thionium carbon (C4). Arrow 2: from the C=S π bond (C4=S61) onto that sulfur."
+      ],
+      "mappedSmiles": "[C@H:1]12[C@@H:2]3[C:3]([C:4]([CH2:5][CH2:6][C@:7]1([C:8]([C@@H:9]3[CH2:10][CH2:11]2)=[O:16])[CH3:14])=[S+:61][CH2:62][CH2:63][S:64][H:66])([CH3:12])[CH3:13].[O:18]([H:65])[B-:80]([F:81])([F:82])[F:83]",
+      "learnerPrompt": "Draw the ring closure.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp S64 -> σ S64-S61",
+          "feedbackMessage": "The positive charge of the thionium ion is shared with the carbon (C=S⁺ ↔ ⁺C–S): the carbon is the electrophilic atom, as in an oxocarbenium ion. The free sulfur bonds to that carbon, closing the five-membered dithiolane.",
+          "misconceptionId": "second-thiol-not-tethered",
+          "misconceptionTag": "thionium-attacked-at-sulfur"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "2-3": "wedge",
+        "1-11": "wedge",
+        "7-14": "wedge",
+        "9-10": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0.19,
+          0.24
+        ],
+        "2": [
+          0.7,
+          2
+        ],
+        "3": [
+          2.09,
+          2.61
+        ],
+        "4": [
+          3.43,
+          1.91
+        ],
+        "5": [
+          3.82,
+          0.46
+        ],
+        "6": [
+          2.93,
+          -0.76
+        ],
+        "7": [
+          1.44,
+          -0.61
+        ],
+        "8": [
+          1.31,
+          0.87
+        ],
+        "9": [
+          -0.42,
+          1.37
+        ],
+        "10": [
+          -1.87,
+          1
+        ],
+        "11": [
+          -1.22,
+          -0.35
+        ],
+        "12": [
+          1.3,
+          3.88
+        ],
+        "13": [
+          2.89,
+          3.88
+        ],
+        "14": [
+          1.38,
+          -2.11
+        ],
+        "16": [
+          2.42,
+          1.32
+        ],
+        "18": [
+          10.64,
+          -0.81
+        ],
+        "61": [
+          3.93,
+          3.32
+        ],
+        "62": [
+          5.43,
+          3.28
+        ],
+        "63": [
+          5.86,
+          1.85
+        ],
+        "64": [
+          7.16,
+          2.6
+        ],
+        "65": [
+          11.72,
+          0.23
+        ],
+        "66": [
+          7.8,
+          3.37
+        ],
+        "80": [
+          9.34,
+          -0.06
+        ],
+        "81": [
+          8.26,
+          0.98
+        ],
+        "82": [
+          9.29,
+          -1.56
+        ],
+        "83": [
+          10.09,
+          1.24
+        ]
+      }
+    },
+    "thioketal": {
+      "mappedSmiles": "[C@H:1]12[C@@H:2]3[C:3]([C:4]4([CH2:5][CH2:6][C@:7]1([C:8]([C@@H:9]3[CH2:10][CH2:11]2)=[O:16])[CH3:14])[S:61][CH2:62][CH2:63][S:64]4)([CH3:12])[CH3:13].[O+:18]([H:65])([H:66])[B-:80]([F:81])([F:82])[F:83]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "2-3": "wedge",
+        "1-11": "wedge",
+        "7-14": "wedge",
+        "9-10": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0.19,
+          0.24
+        ],
+        "2": [
+          0.7,
+          2
+        ],
+        "3": [
+          2.09,
+          2.61
+        ],
+        "4": [
+          3.43,
+          1.91
+        ],
+        "5": [
+          3.82,
+          0.46
+        ],
+        "6": [
+          2.93,
+          -0.76
+        ],
+        "7": [
+          1.44,
+          -0.61
+        ],
+        "8": [
+          1.31,
+          0.87
+        ],
+        "9": [
+          -0.42,
+          1.37
+        ],
+        "10": [
+          -1.87,
+          1
+        ],
+        "11": [
+          -1.22,
+          -0.35
+        ],
+        "12": [
+          1.3,
+          3.88
+        ],
+        "13": [
+          2.89,
+          3.88
+        ],
+        "14": [
+          1.38,
+          -2.11
+        ],
+        "16": [
+          2.42,
+          1.32
+        ],
+        "18": [
+          9.72,
+          0.64
+        ],
+        "61": [
+          3.93,
+          3.32
+        ],
+        "62": [
+          5.43,
+          3.28
+        ],
+        "63": [
+          5.86,
+          1.85
+        ],
+        "64": [
+          4.62,
+          1
+        ],
+        "65": [
+          10.79,
+          1.68
+        ],
+        "66": [
+          8.92,
+          1.91
+        ],
+        "80": [
+          9.72,
+          -0.86
+        ],
+        "81": [
+          9.72,
+          -2.36
+        ],
+        "82": [
+          11.17,
+          -0.5
+        ],
+        "83": [
+          8.26,
+          -0.5
+        ]
+      }
+    },
+    "bf3-complex": {
+      "hintTiers": [
+        "With boron on the oxygen, the carbonyl carbon is much more electrophilic. Which atom of the dithiol is the nucleophile?",
+        "A thiol sulfur bonds to the carbonyl carbon, and the C=O π electrons go onto the oxygen, already bonded to boron. Two arrows.",
+        "Arrow 1: from a lone pair on a sulfur (S61) to the carbonyl carbon (C4). Arrow 2: from the C=O π bond (C4=O18) onto the oxygen (O18)."
+      ],
+      "mappedSmiles": "[C@H:1]12[C@@H:2]3[C:3]([C:4]([CH2:5][CH2:6][C@:7]1([C:8]([C@@H:9]3[CH2:10][CH2:11]2)=[O:16])[CH3:14])=[O+:18][B-:80]([F:81])([F:82])[F:83])([CH3:12])[CH3:13].[S:61]([CH2:62][CH2:63][S:64][H:66])[H:65]",
+      "learnerPrompt": "BF₃ now holds the carbonyl oxygen. Draw the dithiol adding to the activated ketone.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "2-3": "wedge",
+        "1-11": "wedge",
+        "7-14": "wedge",
+        "9-10": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0.19,
+          0.24
+        ],
+        "2": [
+          0.7,
+          2
+        ],
+        "3": [
+          2.09,
+          2.61
+        ],
+        "4": [
+          3.43,
+          1.91
+        ],
+        "5": [
+          3.82,
+          0.46
+        ],
+        "6": [
+          2.93,
+          -0.76
+        ],
+        "7": [
+          1.44,
+          -0.61
+        ],
+        "8": [
+          1.31,
+          0.87
+        ],
+        "9": [
+          -0.42,
+          1.37
+        ],
+        "10": [
+          -1.87,
+          1
+        ],
+        "11": [
+          -1.22,
+          -0.35
+        ],
+        "12": [
+          1.3,
+          3.88
+        ],
+        "13": [
+          2.89,
+          3.88
+        ],
+        "14": [
+          1.38,
+          -2.11
+        ],
+        "16": [
+          2.42,
+          1.32
+        ],
+        "18": [
+          4.745569669100272,
+          1.4311717993440638
+        ],
+        "61": [
+          6.529999999999999,
+          5.62
+        ],
+        "62": [
+          8.03,
+          5.58
+        ],
+        "63": [
+          8.46,
+          4.15
+        ],
+        "64": [
+          7.22,
+          3.3
+        ],
+        "65": [
+          5.76,
+          6.26
+        ],
+        "66": [
+          6.25,
+          3.56
+        ],
+        "80": [
+          5.894636333778739,
+          0.4669903848142549
+        ],
+        "81": [
+          6.762399606855567,
+          1.5011503830248754
+        ],
+        "82": [
+          6.92879633198936,
+          -0.4007728882625732
+        ],
+        "83": [
+          5.026873060701911,
+          -0.5671696133963653
+        ]
+      }
+    },
+    "diketone-dithiol-bf3": {
+      "caption": "Diketone XVI with ethane-1,2-dithiol and BF₃·OEt₂",
+      "hintTiers": [
+        "BF₃ is a Lewis acid: it binds the carbonyl oxygen and makes the carbon more electrophilic. Which nucleophile in the flask adds to the carbonyl carbon?",
+        "A thiol sulfur bonds to the carbonyl carbon, and the C=O π electrons form a bond from oxygen to boron. Two arrows.",
+        "Arrow 1: from a lone pair on a sulfur (S61) to the carbonyl carbon (C4). Arrow 2: from the C=O π bond (C4=O18) to boron (B80), forming the O–B bond."
+      ],
+      "mappedSmiles": "[C@H:1]12[C@@H:2]3[C:3]([CH3:12])([CH3:13])[C:4](=[O:18])[CH2:5][CH2:6][C@@:7]1([CH3:14])[C:8](=[O:16])[C@@H:9]3[CH2:10][CH2:11]2.[H:65][S:61][CH2:62][CH2:63][S:64][H:66].[B:80]([F:81])([F:82])[F:83]",
+      "learnerPrompt": "XVI is stirred with ethane-1,2-dithiol and boron trifluoride etherate. Only the seven-ring ketone reacts. Draw the first step at that ketone.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp S61 -> σ S61-C8",
+          "feedbackMessage": "That is the bridging ketone, inside the bicyclic cage between the quaternary carbon and the bridgehead CH. Corey found it survives these conditions: XVII still shows its C=O band (IR 5.74 μ). The thiol adds to the seven-ring ketone.",
+          "misconceptionId": "thiol-to-bridging-ketone",
+          "misconceptionTag": "wrong-ketone-thioketalised"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "2-3": "wedge",
+        "1-11": "wedge",
+        "7-14": "wedge",
+        "9-10": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0.19,
+          0.24
+        ],
+        "2": [
+          0.7,
+          2
+        ],
+        "3": [
+          2.09,
+          2.61
+        ],
+        "4": [
+          3.43,
+          1.91
+        ],
+        "5": [
+          3.82,
+          0.46
+        ],
+        "6": [
+          2.93,
+          -0.76
+        ],
+        "7": [
+          1.44,
+          -0.61
+        ],
+        "8": [
+          1.31,
+          0.87
+        ],
+        "9": [
+          -0.42,
+          1.37
+        ],
+        "10": [
+          -1.87,
+          1
+        ],
+        "11": [
+          -1.22,
+          -0.35
+        ],
+        "12": [
+          1.3,
+          3.88
+        ],
+        "13": [
+          2.89,
+          3.88
+        ],
+        "14": [
+          1.38,
+          -2.11
+        ],
+        "16": [
+          2.42,
+          1.32
+        ],
+        "18": [
+          4.45,
+          2.72
+        ],
+        "61": [
+          5.93,
+          4.72
+        ],
+        "62": [
+          7.43,
+          4.68
+        ],
+        "63": [
+          7.86,
+          3.25
+        ],
+        "64": [
+          6.62,
+          2.4
+        ],
+        "65": [
+          5.02,
+          5.14
+        ],
+        "66": [
+          5.98,
+          3.17
+        ],
+        "80": [
+          6.05,
+          0.07
+        ],
+        "81": [
+          6.92,
+          1.11
+        ],
+        "82": [
+          7.09,
+          -0.79
+        ],
+        "83": [
+          5.18,
+          -0.96
+        ]
+      }
+    },
+    "protonated-thioketal": {
+      "hintTiers": [
+        "Which species in the flask can take the proton from the ring sulfur?",
+        "The oxygen of HO–BF₃⁻ takes the proton on the ring sulfur. Two arrows.",
+        "Arrow 1: from a lone pair on the HO–BF₃⁻ oxygen (O18) to the proton (H66). Arrow 2: from the S–H bond (S64–H66) onto sulfur."
+      ],
+      "mappedSmiles": "[C@H:1]12[C@@H:2]3[C:3]([C:4]4([CH2:5][CH2:6][C@:7]1([C:8]([C@@H:9]3[CH2:10][CH2:11]2)=[O:16])[CH3:14])[S:61][CH2:62][CH2:63][S+:64]4[H:66])([CH3:12])[CH3:13].[O:18]([H:65])[B-:80]([F:81])([F:82])[F:83]",
+      "learnerPrompt": "Draw the last proton transfer.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "2-3": "wedge",
+        "1-11": "wedge",
+        "7-14": "wedge",
+        "9-10": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0.19,
+          0.24
+        ],
+        "2": [
+          0.7,
+          2
+        ],
+        "3": [
+          2.09,
+          2.61
+        ],
+        "4": [
+          3.43,
+          1.91
+        ],
+        "5": [
+          3.82,
+          0.46
+        ],
+        "6": [
+          2.93,
+          -0.76
+        ],
+        "7": [
+          1.44,
+          -0.61
+        ],
+        "8": [
+          1.31,
+          0.87
+        ],
+        "9": [
+          -0.42,
+          1.37
+        ],
+        "10": [
+          -1.87,
+          1
+        ],
+        "11": [
+          -1.22,
+          -0.35
+        ],
+        "12": [
+          1.3,
+          3.88
+        ],
+        "13": [
+          2.89,
+          3.88
+        ],
+        "14": [
+          1.38,
+          -2.11
+        ],
+        "16": [
+          2.42,
+          1.32
+        ],
+        "18": [
+          10.64,
+          -0.81
+        ],
+        "61": [
+          3.93,
+          3.32
+        ],
+        "62": [
+          5.43,
+          3.28
+        ],
+        "63": [
+          5.86,
+          1.85
+        ],
+        "64": [
+          4.62,
+          1
+        ],
+        "65": [
+          11.72,
+          0.23
+        ],
+        "66": [
+          4.58,
+          -0.5
+        ],
+        "80": [
+          9.34,
+          -0.06
+        ],
+        "81": [
+          8.26,
+          0.98
+        ],
+        "82": [
+          9.29,
+          -1.56
+        ],
+        "83": [
+          10.09,
+          1.24
+        ]
+      }
+    },
+    "hemithioketal-complex": {
+      "hintTiers": [
+        "What can push the oxygen out of the former carbonyl carbon? Look at the sulfur on that carbon: it has lone pairs.",
+        "The sulfur's lone pair forms a C=S π bond as the C–O bond breaks: a thionium ion. Two arrows.",
+        "Arrow 1: from a lone pair on the bonded sulfur (S61) to its C–S bond (C4–S61). Arrow 2: from the C–O bond (C4–O18) onto oxygen."
+      ],
+      "mappedSmiles": "[C@H:1]12[C@@H:2]3[C:3]([C:4]([CH2:5][CH2:6][C@:7]1([C:8]([C@@H:9]3[CH2:10][CH2:11]2)=[O:16])[CH3:14])([O+:18]([H:65])[B-:80]([F:81])([F:82])[F:83])[S:61][CH2:62][CH2:63][S:64][H:66])([CH3:12])[CH3:13]",
+      "learnerPrompt": "Draw how the oxygen leaves.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "2-3": "wedge",
+        "1-11": "wedge",
+        "7-14": "wedge",
+        "9-10": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0.19,
+          0.24
+        ],
+        "2": [
+          0.7,
+          2
+        ],
+        "3": [
+          2.09,
+          2.61
+        ],
+        "4": [
+          3.43,
+          1.91
+        ],
+        "5": [
+          3.82,
+          0.46
+        ],
+        "6": [
+          2.93,
+          -0.76
+        ],
+        "7": [
+          1.44,
+          -0.61
+        ],
+        "8": [
+          1.31,
+          0.87
+        ],
+        "9": [
+          -0.42,
+          1.37
+        ],
+        "10": [
+          -1.87,
+          1
+        ],
+        "11": [
+          -1.22,
+          -0.35
+        ],
+        "12": [
+          1.3,
+          3.88
+        ],
+        "13": [
+          2.89,
+          3.88
+        ],
+        "14": [
+          1.38,
+          -2.11
+        ],
+        "16": [
+          2.42,
+          1.32
+        ],
+        "18": [
+          4.75,
+          1.43
+        ],
+        "61": [
+          3.93,
+          3.32
+        ],
+        "62": [
+          5.43,
+          3.28
+        ],
+        "63": [
+          5.82,
+          4.73
+        ],
+        "64": [
+          7.3,
+          4.99
+        ],
+        "65": [
+          5.57,
+          2
+        ],
+        "66": [
+          8.28,
+          5.16
+        ],
+        "80": [
+          5.89,
+          0.47
+        ],
+        "81": [
+          6.76,
+          1.5
+        ],
+        "82": [
+          6.93,
+          -0.4
+        ],
+        "83": [
+          5.03,
+          -0.57
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "HSCH₂CH₂SH, BF₃·OEt₂ · rt, 1.5 h",
+  "reactionClasses": [
+    "carbonyl",
+    "addition",
+    "substitution"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Corey needed to remove the seven-ring ketone completely (C=O to CH₂), so he first made its thioketal with ethane-1,2-dithiol and boron trifluoride etherate (BF₃·OEt₂, a Lewis acid). A thiol sulfur adds to the carbonyl carbon while the C=O oxygen binds boron; a proton moves from sulfur to that oxygen, which then leaves as HO–BF₃⁻ as the sulfur lone pair forms a thionium ion (C=S⁺). The second SH of the same molecule closes the five-membered ring, and the proton it carried is lost. Only the seven-ring ketone reacts: the bridging ketone of XVII is still there (IR 5.74 μ). XVII was isolated in 72%. Binding BF₃ to the carbonyl oxygen first, then adding the thiol, is accepted too: it reaches the same adduct.",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "sulfur": [
+      61,
+      64
+    ],
+    "lewisAcid": [
+      80
+    ],
+    "carbonylCarbon": [
+      4
+    ],
+    "carbonylOxygen": [
+      18
+    ]
+  },
+  "previousReactionVersion": null
+}

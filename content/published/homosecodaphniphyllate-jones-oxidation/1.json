@@ -1,0 +1,860 @@
+{
+  "steps": [
+    {
+      "stepKey": "alcohol-attacks-chromium",
+      "stepKind": "polar",
+      "toStateId": "chromium-adduct",
+      "fromStateId": "alcohol-and-chromic-acid",
+      "canonicalArrows": [
+        "lp O21 -> σ O21-Cr80",
+        "σ Cr80-O83 -> lp O83"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The alcohol oxygen attacks chromium and displaces water from protonated chromic acid: a substitution at chromium, as at a sulfonyl group. The alcohol oxygen now carries a positive charge."
+    },
+    {
+      "stepKey": "oxonium-deprotonation",
+      "stepKind": "polar",
+      "toStateId": "chromate-ester",
+      "fromStateId": "chromium-adduct",
+      "canonicalArrows": [
+        "lp O85 -> σ O85-H94",
+        "σ O21-H94 -> lp O21"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Water removes the proton from the alcohol oxygen: the chromate ester, RCH₂–O–CrO₂(OH), with chromium still Cr(VI), d⁰."
+    },
+    {
+      "stepKey": "elimination",
+      "stepKind": "polar",
+      "toStateId": "aldehyde",
+      "fromStateId": "chromate-ester",
+      "canonicalArrows": [
+        "lp O83 -> σ O83-H95",
+        "σ C20-H95 -> π C20-O21",
+        "σ O21-Cr80 -> lp Cr80"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Water takes the carbinol hydrogen as the C=O bond forms, and the O–Cr bond's electrons go onto chromium: the aldehyde, and chromium(IV), d². The carbinol carbon has been oxidised from the alcohol to the aldehyde level. In the aqueous acid the aldehyde adds water to give its hydrate, which more Cr(VI) oxidises the same way to the carboxylic acid 36·H⁺ (not drawn)."
+    },
+    {
+      "stepKey": "intramolecular-elimination",
+      "stepKind": "polar",
+      "toStateId": "intramolecular-elimination-product",
+      "fromStateId": "chromate-ester",
+      "canonicalArrows": [
+        "lp O81 -> σ O81-H95",
+        "σ C20-H95 -> π C20-O21",
+        "σ O21-Cr80 -> lp Cr80"
+      ],
+      "routePreference": "accepted",
+      "explanationAfterStep": "Also correct: an oxygen of the chromate takes the hydrogen, through a cyclic arrangement, as the C=O bond forms and chromium takes the O–Cr electrons. Both pictures appear in textbooks; in aqueous acid, water is the base usually drawn."
+    }
+  ],
+  "title": "Jones oxidation of the primary alcohol",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Heathcock's methyl homosecodaphniphyllate: chromic acid in aqueous acid, on the way to the carboxylic acid",
+  "baseLabel": "H₂O",
+  "references": [
+    "C. H. Heathcock, M. M. Hansen, R. B. Ruggeri and J. C. Kath, J. Org. Chem., 1992, 57, 2544 (doi:10.1021/jo00035a008), p 2549: \"Salt 35-H⁺ was directly converted to amino acid 36 by oxidation with excess Jones reagent … addition of 15 equiv of 9 M H₂SO₄ to the HCl salt afforded a cloudy solution. Excess Jones reagent (29 mol of Cr(VI) per mole of substrate) was added at 0 °C and after 30 min the excess oxidant was quenched with isopropyl alcohol\"; experimental for 4, p 2553; ref 28, C. Djerassi, R. R. Engle and A. Bowers, J. Org. Chem. 1956, 21, 1547",
+    "Mechanism not drawn in the paper; drawn as the standard chromate-ester mechanism of chromic acid oxidation (F. H. Westheimer, Chem. Rev. 1949, 45, 419, doi:10.1021/cr60142a003; Clayden, Greeves and Warren, Organic Chemistry, 2nd edn, 2012, ch. 23): for the owner to check"
+  ],
+  "reactionSlug": "homosecodaphniphyllate-jones-oxidation",
+  "startStateId": "alcohol-and-chromic-acid",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "aldehyde": {
+      "mappedSmiles": "[C@@:1]123[CH2:2][CH2:3][CH2:4][C@@H:5]1[C@@:10]1([C@H:11]4[C@@H:36]([CH2:35][CH2:34][C@@:32]1([C@H:31]([C@@H:6]2[NH2+:40]4)[CH2:30][CH2:29]3)[CH3:33])[CH:37]([CH3:38])[CH3:39])[CH2:18][CH2:19][CH:20]=[O:21].[Cr-:80](=[O:81])(=[O:82])[OH:84].[OH2+:83][H:95].[OH2+:85][H:94].[Cl-:97]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-2": "wedge",
+        "5-4": "wedge",
+        "6-40": "wedge",
+        "10-18": "dash",
+        "11-40": "dash",
+        "31-30": "dash",
+        "32-33": "dash",
+        "36-37": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.3,
+          -2.25
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.2,
+          1.85
+        ],
+        "18": [
+          0,
+          1.5
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          1.3,
+          3.75
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "29": [
+          -0.4,
+          -3.35
+        ],
+        "30": [
+          -2.2,
+          -3.35
+        ],
+        "31": [
+          -2.6,
+          -1.5
+        ],
+        "32": [
+          -2.6,
+          0
+        ],
+        "33": [
+          -3.9,
+          -0.75
+        ],
+        "34": [
+          -3.9,
+          0.75
+        ],
+        "35": [
+          -3.9,
+          2.25
+        ],
+        "36": [
+          -2.75,
+          3.15
+        ],
+        "37": [
+          -2.75,
+          4.65
+        ],
+        "38": [
+          -4.05,
+          5.4
+        ],
+        "39": [
+          -1.45,
+          5.4
+        ],
+        "40": [
+          -1.3,
+          -0.8
+        ],
+        "80": [
+          6.3,
+          0
+        ],
+        "81": [
+          5,
+          -0.75
+        ],
+        "82": [
+          7.6,
+          0.75
+        ],
+        "83": [
+          14.8,
+          -0.38
+        ],
+        "84": [
+          5.55,
+          1.3
+        ],
+        "85": [
+          18.5,
+          -0.38
+        ],
+        "94": [
+          19.8,
+          0.38
+        ],
+        "95": [
+          16.1,
+          0.38
+        ],
+        "97": [
+          12.4,
+          0
+        ]
+      }
+    },
+    "chromate-ester": {
+      "hintTiers": [
+        "Chromium(VI) is an electron sink. Which C–H bond must break to make a C=O bond at the carbinol carbon?",
+        "Water removes the carbinol hydrogen from the carbinol carbon; the C–H electrons form the C=O π bond; the O–Cr bond breaks onto chromium. Three arrows.",
+        "Arrow 1: from a lone pair on the released water molecule (O83) to the carbinol hydrogen (H95). Arrow 2: from the C–H (C20–H95) bond to make a new C=O π bond (C20=O21). Arrow 3: from the O–Cr (O21–Cr80) bond onto the chromium (Cr80)."
+      ],
+      "mappedSmiles": "[C@@:1]123[CH2:2][CH2:3][CH2:4][C@@H:5]1[C@@:10]1([C@H:11]4[C@@H:36]([CH2:35][CH2:34][C@@:32]1([C@H:31]([C@@H:6]2[NH2+:40]4)[CH2:30][CH2:29]3)[CH3:33])[CH:37]([CH3:38])[CH3:39])[CH2:18][CH2:19][CH:20]([O:21][Cr:80](=[O:81])(=[O:82])[OH:84])[H:95].[OH2:83].[OH2+:85][H:94].[Cl-:97]",
+      "learnerPrompt": "Draw the step that forms the aldehyde.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-2": "wedge",
+        "5-4": "wedge",
+        "6-40": "wedge",
+        "10-18": "dash",
+        "11-40": "dash",
+        "31-30": "dash",
+        "32-33": "dash",
+        "36-37": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.3,
+          -2.25
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.2,
+          1.85
+        ],
+        "18": [
+          0,
+          1.5
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          1.3,
+          3.75
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "29": [
+          -0.4,
+          -3.35
+        ],
+        "30": [
+          -2.2,
+          -3.35
+        ],
+        "31": [
+          -2.6,
+          -1.5
+        ],
+        "32": [
+          -2.6,
+          0
+        ],
+        "33": [
+          -3.9,
+          -0.75
+        ],
+        "34": [
+          -3.9,
+          0.75
+        ],
+        "35": [
+          -3.9,
+          2.25
+        ],
+        "36": [
+          -2.75,
+          3.15
+        ],
+        "37": [
+          -2.75,
+          4.65
+        ],
+        "38": [
+          -4.05,
+          5.4
+        ],
+        "39": [
+          -1.45,
+          5.4
+        ],
+        "40": [
+          -1.3,
+          -0.8
+        ],
+        "80": [
+          2.6,
+          6
+        ],
+        "81": [
+          3.9,
+          6.75
+        ],
+        "82": [
+          1.85,
+          7.3
+        ],
+        "83": [
+          7.05,
+          -1.3
+        ],
+        "84": [
+          3.35,
+          4.7
+        ],
+        "85": [
+          14.8,
+          -0.38
+        ],
+        "94": [
+          16.1,
+          0.38
+        ],
+        "95": [
+          2.6,
+          3
+        ],
+        "97": [
+          12.4,
+          0
+        ]
+      }
+    },
+    "chromium-adduct": {
+      "hintTiers": [
+        "The alcohol oxygen carries a positive charge and a hydrogen. What base is present in aqueous acid?",
+        "Water takes the O–H proton from the alcohol oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on a water molecule (O85) to the O–H proton (H94). Arrow 2: from the O–H (O21–H94) bond onto the alcohol oxygen (O21)."
+      ],
+      "mappedSmiles": "[C@@:1]123[CH2:2][CH2:3][CH2:4][C@@H:5]1[C@@:10]1([C@H:11]4[C@@H:36]([CH2:35][CH2:34][C@@:32]1([C@H:31]([C@@H:6]2[NH2+:40]4)[CH2:30][CH2:29]3)[CH3:33])[CH:37]([CH3:38])[CH3:39])[CH2:18][CH2:19][CH:20]([O+:21]([Cr:80](=[O:81])(=[O:82])[OH:84])[H:94])[H:95].[OH2:83].[OH2:85].[Cl-:97]",
+      "learnerPrompt": "Draw the next step: water takes a proton.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-2": "wedge",
+        "5-4": "wedge",
+        "6-40": "wedge",
+        "10-18": "dash",
+        "11-40": "dash",
+        "31-30": "dash",
+        "32-33": "dash",
+        "36-37": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.3,
+          -2.25
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.2,
+          1.85
+        ],
+        "18": [
+          0,
+          1.5
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          1.3,
+          3.75
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "29": [
+          -0.4,
+          -3.35
+        ],
+        "30": [
+          -2.2,
+          -3.35
+        ],
+        "31": [
+          -2.6,
+          -1.5
+        ],
+        "32": [
+          -2.6,
+          0
+        ],
+        "33": [
+          -3.9,
+          -0.75
+        ],
+        "34": [
+          -3.9,
+          0.75
+        ],
+        "35": [
+          -3.9,
+          2.25
+        ],
+        "36": [
+          -2.75,
+          3.15
+        ],
+        "37": [
+          -2.75,
+          4.65
+        ],
+        "38": [
+          -4.05,
+          5.4
+        ],
+        "39": [
+          -1.45,
+          5.4
+        ],
+        "40": [
+          -1.3,
+          -0.8
+        ],
+        "80": [
+          0,
+          6
+        ],
+        "81": [
+          -1.3,
+          6.75
+        ],
+        "82": [
+          0.75,
+          7.3
+        ],
+        "83": [
+          7.05,
+          -1.3
+        ],
+        "84": [
+          -0.75,
+          4.7
+        ],
+        "85": [
+          10,
+          0
+        ],
+        "94": [
+          2.6,
+          6
+        ],
+        "95": [
+          2.6,
+          3
+        ],
+        "97": [
+          12.4,
+          0
+        ]
+      }
+    },
+    "alcohol-and-chromic-acid": {
+      "caption": "Amino alcohol 35·HCl with Jones reagent, 9 M H₂SO₄, acetone, 0 °C",
+      "hintTiers": [
+        "Chromium(VI) is electrophilic. Which atom of 35 is the nucleophile? (The nitrogen is protonated and has no lone pair.)",
+        "The alcohol oxygen attacks the chromium and water leaves from chromium. Two arrows.",
+        "Arrow 1: from a lone pair on the alcohol oxygen (O21) to the chromium (Cr80) (forming O21–Cr80). Arrow 2: from the Cr–O (Cr80–O83) bond onto that oxygen (O83)."
+      ],
+      "mappedSmiles": "[C@@:1]123[CH2:2][CH2:3][CH2:4][C@@H:5]1[C@:10]1([CH2:18][CH2:19][CH:20]([O:21][H:94])[H:95])[C@H:11]4[C@H:36]([CH:37]([CH3:38])[CH3:39])[CH2:35][CH2:34][C@:32]1([CH3:33])[C@H:31]([C@@H:6]2[NH2+:40]4)[CH2:30][CH2:29]3.[O:81]=[Cr:80](=[O:82])([OH:84])[OH2+:83].[OH2:85].[Cl-:97]",
+      "learnerPrompt": "Jones reagent is added to the ammonium salt of amino alcohol 35 at 0 °C; in the strong acid some chromic acid is protonated on an OH (drawn). Draw the first step.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-2": "wedge",
+        "5-4": "wedge",
+        "6-40": "wedge",
+        "10-18": "dash",
+        "11-40": "dash",
+        "31-30": "dash",
+        "32-33": "dash",
+        "36-37": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.3,
+          -2.25
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.2,
+          1.85
+        ],
+        "18": [
+          0,
+          1.5
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          1.3,
+          3.75
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "29": [
+          -0.4,
+          -3.35
+        ],
+        "30": [
+          -2.2,
+          -3.35
+        ],
+        "31": [
+          -2.6,
+          -1.5
+        ],
+        "32": [
+          -2.6,
+          0
+        ],
+        "33": [
+          -3.9,
+          -0.75
+        ],
+        "34": [
+          -3.9,
+          0.75
+        ],
+        "35": [
+          -3.9,
+          2.25
+        ],
+        "36": [
+          -2.75,
+          3.15
+        ],
+        "37": [
+          -2.75,
+          4.65
+        ],
+        "38": [
+          -4.05,
+          5.4
+        ],
+        "39": [
+          -1.45,
+          5.4
+        ],
+        "40": [
+          -1.3,
+          -0.8
+        ],
+        "80": [
+          6.3,
+          0
+        ],
+        "81": [
+          5,
+          -0.75
+        ],
+        "82": [
+          7.6,
+          0.75
+        ],
+        "83": [
+          7.05,
+          -1.3
+        ],
+        "84": [
+          5.55,
+          1.3
+        ],
+        "85": [
+          10,
+          0
+        ],
+        "94": [
+          2.6,
+          6
+        ],
+        "95": [
+          2.6,
+          3
+        ],
+        "97": [
+          12.4,
+          0
+        ]
+      }
+    },
+    "intramolecular-elimination-product": {
+      "caption": "The same aldehyde; the chromate's own oxygen took the hydrogen",
+      "mappedSmiles": "[C@@:1]123[CH2:2][CH2:3][CH2:4][C@@H:5]1[C@@:10]1([C@H:11]4[C@@H:36]([CH2:35][CH2:34][C@@:32]1([C@H:31]([C@@H:6]2[NH2+:40]4)[CH2:30][CH2:29]3)[CH3:33])[CH:37]([CH3:38])[CH3:39])[CH2:18][CH2:19][CH:20]=[O:21].[Cr-:80](=[O+:81][H:95])(=[O:82])[OH:84].[OH2:83].[OH2+:85][H:94].[Cl-:97]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-2": "wedge",
+        "5-4": "wedge",
+        "6-40": "wedge",
+        "10-18": "dash",
+        "11-40": "dash",
+        "31-30": "dash",
+        "32-33": "dash",
+        "36-37": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.3,
+          -2.25
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.2,
+          1.85
+        ],
+        "18": [
+          0,
+          1.5
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          1.3,
+          3.75
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "29": [
+          -0.4,
+          -3.35
+        ],
+        "30": [
+          -2.2,
+          -3.35
+        ],
+        "31": [
+          -2.6,
+          -1.5
+        ],
+        "32": [
+          -2.6,
+          0
+        ],
+        "33": [
+          -3.9,
+          -0.75
+        ],
+        "34": [
+          -3.9,
+          0.75
+        ],
+        "35": [
+          -3.9,
+          2.25
+        ],
+        "36": [
+          -2.75,
+          3.15
+        ],
+        "37": [
+          -2.75,
+          4.65
+        ],
+        "38": [
+          -4.05,
+          5.4
+        ],
+        "39": [
+          -1.45,
+          5.4
+        ],
+        "40": [
+          -1.3,
+          -0.8
+        ],
+        "80": [
+          2.6,
+          6
+        ],
+        "81": [
+          3.9,
+          6.75
+        ],
+        "82": [
+          1.85,
+          7.3
+        ],
+        "83": [
+          7.05,
+          -1.3
+        ],
+        "84": [
+          3.35,
+          4.7
+        ],
+        "85": [
+          14.8,
+          -0.38
+        ],
+        "94": [
+          15.8,
+          -0.38
+        ],
+        "95": [
+          4.7661855860486,
+          7.249722453489577
+        ],
+        "97": [
+          12.4,
+          0
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "Jones reagent (29 mol of Cr(VI) per mol), 9 M H₂SO₄, acetone, 0 °C, 30 min",
+  "reactionClasses": [
+    "elimination",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Jones reagent is chromium(VI) oxide in aqueous sulfuric acid, which contains chromic acid, H₂CrO₄, partly protonated in the strong acid. The primary alcohol attacks chromium and displaces water, and loss of a proton gives a chromate ester. Water then removes the hydrogen on the carbinol carbon as the O–Cr bond breaks, and its electrons go onto chromium: the C=O bond of an aldehyde forms, and chromium is reduced from Cr(VI), d⁰, to Cr(IV), d². In aqueous acid the aldehyde adds water to give its hydrate, which is oxidised by more Cr(VI) in exactly the same way to the carboxylic acid (not drawn). The amine is protected as its ammonium salt: Heathcock added 15 equiv of H₂SO₄ so that the hydrochloride of 35 would dissolve, and the protonated nitrogen cannot be oxidised. The crude amino acid salt 36·H⁺ was taken straight into methanol.",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    97
+  ],
+  "atomRoleToMapNumbers": {
+    "base": [
+      85
+    ],
+    "chromium": [
+      80
+    ],
+    "alcoholOxygen": [
+      21
+    ],
+    "carbinolCarbon": [
+      20
+    ]
+  },
+  "previousReactionVersion": null
+}

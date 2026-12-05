@@ -1,0 +1,743 @@
+{
+  "steps": [
+    {
+      "caption": "Trityl sodium in ether is added to the diketone in dioxane under nitrogen.",
+      "stepKey": "trityl-sodium-added",
+      "stepKind": "change",
+      "toStateId": "ketone-and-trityl-sodium",
+      "fromStateId": "tricyclic-diketone",
+      "addedSpecies": "[C-:70]([C:71]1=[CH:72][CH:73]=[CH:74][CH:75]=[CH:76]1)([C:77]1=[CH:78][CH:79]=[CH:80][CH:81]=[CH:82]1)[C:83]1=[CH:84][CH:85]=[CH:86][CH:87]=[CH:88]1.[Na+:89]",
+      "routePreference": "preferred"
+    },
+    {
+      "stepKey": "enolate-formation",
+      "stepKind": "polar",
+      "toStateId": "enolate",
+      "fromStateId": "ketone-and-trityl-sodium",
+      "canonicalArrows": [
+        "lp C70 -> σ C70-H33",
+        "σ C3-H33 -> π C3-C4",
+        "π C4-O18 -> lp O18"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The trityl anion takes the proton: a sodium enolate, with the charge shared between the α carbon and the oxygen, and triphenylmethane. The bridging ketone cannot enolise: the quaternary carbon on one side has no H, and a C=C to the bridgehead carbon on the other side would sit at a bridgehead of the bicyclo[2.2.1] ring (Bredt's rule)."
+    },
+    {
+      "caption": "Triphenylmethane is set aside; methyl iodide (12-fold excess) is added.",
+      "stepKey": "methyl-iodide-added",
+      "stepKind": "change",
+      "toStateId": "enolate-and-methyl-iodide",
+      "fromStateId": "enolate",
+      "addedSpecies": "[CH3:13][I:60]",
+      "routePreference": "preferred",
+      "removedFragmentMapNumbers": [
+        70
+      ]
+    },
+    {
+      "stepKey": "c-methylation",
+      "stepKind": "polar",
+      "toStateId": "gem-dimethyl-diketone",
+      "fromStateId": "enolate-and-methyl-iodide",
+      "canonicalArrows": [
+        "lp O18 -> π C4-O18",
+        "π C3-C4 -> σ C3-C13",
+        "σ C13-I60 -> lp I60"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The α carbon attacks the methyl carbon and iodide leaves: an SN2 reaction on methyl iodide. That carbon now carries two methyl groups, the gem-dimethyl group of longifolene, and the ketone is back: the diketone XVI (60%)."
+    }
+  ],
+  "title": "Enolate methylation to the gem-dimethyl group",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Corey's longifolene: trityl sodium and methyl iodide add the second methyl next to the seven-ring ketone, giving XVI",
+  "baseLabel": "Ph₃C⁻",
+  "references": [
+    "E. J. Corey, M. Ohno, R. B. Mitra and P. A. Vatakencherry, J. Am. Chem. Soc., 1964, 86, 478–485 (doi:10.1021/ja01057a039), p 484 L–R, \"Methylation of XV to XVI\": XV (219 mg) in dry dioxane under nitrogen; \"a small excess of triphenylmethyl sodium in ether\" (pale red), then after 3 min \"a 12-fold excess of freshly distilled methyl iodide\"; 36 hr at 30°; 137 mg of XVI after sublimation, m.p. 117–119°",
+    "E. J. Corey, M. Ohno, R. B. Mitra and P. A. Vatakencherry, J. Am. Chem. Soc., 1964, 86, 478–485 (doi:10.1021/ja01057a039), p 481 R: XVI, m.p. 119°, \"in 60% yield using the trityl sodium-methyl iodide procedure\"; \"That the newly introduced methyl group was located at the proper site was clearly indicated by the presence of a single sharp peak in the n.m.r. spectrum due to >C-(CH₃)₂ at 1.15 δ (6 protons)\"; \"it was unnecessary to resort to a more lengthy sequence in which the α-methylene of the cycloheptanone moiety is protected\""
+  ],
+  "reactionSlug": "longifolene-enolate-methylation",
+  "startStateId": "tricyclic-diketone",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "enolate": {
+      "mappedSmiles": "[C@H:1]12[C@@H:2]3[C:3](=[C:4]([CH:5]([CH2:6][C@:7]1([C:8]([C@@H:9]3[CH2:10][CH2:11]2)=[O:16])[CH3:14])[H:34])[O-:18])[CH3:12].[H:33][C:70]([C:71]1=[CH:72][CH:73]=[CH:74][CH:75]=[CH:76]1)([C:77]1=[CH:78][CH:79]=[CH:80][CH:81]=[CH:82]1)[C:83]1=[CH:84][CH:85]=[CH:86][CH:87]=[CH:88]1.[Na+:89]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "2-3": "wedge",
+        "1-11": "wedge",
+        "7-14": "wedge",
+        "9-10": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0.19,
+          0.24
+        ],
+        "2": [
+          0.7,
+          2
+        ],
+        "3": [
+          2.09,
+          2.61
+        ],
+        "4": [
+          3.43,
+          1.91
+        ],
+        "5": [
+          3.82,
+          0.46
+        ],
+        "6": [
+          2.93,
+          -0.76
+        ],
+        "7": [
+          1.44,
+          -0.61
+        ],
+        "8": [
+          1.31,
+          0.87
+        ],
+        "9": [
+          -0.42,
+          1.37
+        ],
+        "10": [
+          -1.87,
+          1
+        ],
+        "11": [
+          -1.22,
+          -0.35
+        ],
+        "12": [
+          1.3,
+          3.88
+        ],
+        "14": [
+          1.38,
+          -2.11
+        ],
+        "16": [
+          2.42,
+          1.32
+        ],
+        "18": [
+          4.45,
+          2.72
+        ],
+        "33": [
+          13.71,
+          0
+        ],
+        "34": [
+          5.31,
+          0.19
+        ],
+        "70": [
+          12.21,
+          0
+        ],
+        "71": [
+          10.71,
+          0
+        ],
+        "72": [
+          9.96,
+          1.3
+        ],
+        "73": [
+          8.46,
+          1.3
+        ],
+        "74": [
+          7.71,
+          0
+        ],
+        "75": [
+          8.46,
+          -1.3
+        ],
+        "76": [
+          9.96,
+          -1.3
+        ],
+        "77": [
+          12.21,
+          1.5
+        ],
+        "78": [
+          13.51,
+          2.25
+        ],
+        "79": [
+          13.51,
+          3.75
+        ],
+        "80": [
+          12.21,
+          4.5
+        ],
+        "81": [
+          10.91,
+          3.75
+        ],
+        "82": [
+          10.91,
+          2.25
+        ],
+        "83": [
+          12.21,
+          -1.5
+        ],
+        "84": [
+          10.91,
+          -2.25
+        ],
+        "85": [
+          10.91,
+          -3.75
+        ],
+        "86": [
+          12.21,
+          -4.5
+        ],
+        "87": [
+          13.51,
+          -3.75
+        ],
+        "88": [
+          13.51,
+          -2.25
+        ],
+        "89": [
+          17.61,
+          0
+        ]
+      }
+    },
+    "tricyclic-diketone": {
+      "caption": "Tricyclic diketone XV in dry dioxane under nitrogen",
+      "mappedSmiles": "[C@H:1]12[C@@H:2]3[C:3]([C:4]([CH:5]([H:34])[CH2:6][C@:7]1([C:8]([C@@H:9]3[CH2:10][CH2:11]2)=[O:16])[CH3:14])=[O:18])([CH3:12])[H:33]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "2-3": "wedge",
+        "1-11": "wedge",
+        "7-14": "wedge",
+        "9-10": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0.19,
+          0.24
+        ],
+        "2": [
+          0.7,
+          2
+        ],
+        "3": [
+          2.09,
+          2.61
+        ],
+        "4": [
+          3.43,
+          1.91
+        ],
+        "5": [
+          3.82,
+          0.46
+        ],
+        "6": [
+          2.93,
+          -0.76
+        ],
+        "7": [
+          1.44,
+          -0.61
+        ],
+        "8": [
+          1.31,
+          0.87
+        ],
+        "9": [
+          -0.42,
+          1.37
+        ],
+        "10": [
+          -1.87,
+          1
+        ],
+        "11": [
+          -1.22,
+          -0.35
+        ],
+        "12": [
+          1.3,
+          3.88
+        ],
+        "14": [
+          1.38,
+          -2.11
+        ],
+        "16": [
+          2.42,
+          1.32
+        ],
+        "18": [
+          4.45,
+          2.72
+        ],
+        "33": [
+          2.8,
+          3.32
+        ],
+        "34": [
+          5.31,
+          0.19
+        ]
+      }
+    },
+    "gem-dimethyl-diketone": {
+      "mappedSmiles": "[C@H:1]12[C@@H:2]3[C:3]([C:4]([CH:5]([CH2:6][C@:7]1([C:8]([C@@H:9]3[CH2:10][CH2:11]2)=[O:16])[CH3:14])[H:34])=[O:18])([CH3:12])[CH3:13].[I-:60].[Na+:89]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "2-3": "wedge",
+        "1-11": "wedge",
+        "7-14": "wedge",
+        "9-10": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0.19,
+          0.24
+        ],
+        "2": [
+          0.7,
+          2
+        ],
+        "3": [
+          2.09,
+          2.61
+        ],
+        "4": [
+          3.43,
+          1.91
+        ],
+        "5": [
+          3.82,
+          0.46
+        ],
+        "6": [
+          2.93,
+          -0.76
+        ],
+        "7": [
+          1.44,
+          -0.61
+        ],
+        "8": [
+          1.31,
+          0.87
+        ],
+        "9": [
+          -0.42,
+          1.37
+        ],
+        "10": [
+          -1.87,
+          1
+        ],
+        "11": [
+          -1.22,
+          -0.35
+        ],
+        "12": [
+          1.3,
+          3.88
+        ],
+        "13": [
+          2.89,
+          3.88
+        ],
+        "14": [
+          1.38,
+          -2.11
+        ],
+        "16": [
+          2.42,
+          1.32
+        ],
+        "18": [
+          4.45,
+          2.72
+        ],
+        "34": [
+          5.31,
+          0.19
+        ],
+        "60": [
+          4.19,
+          4.63
+        ],
+        "89": [
+          17.61,
+          0
+        ]
+      }
+    },
+    "ketone-and-trityl-sodium": {
+      "hintTiers": [
+        "Longifolene has two methyls on one carbon next to the seven-ring ketone. Which α carbon of that ketone already carries one methyl?",
+        "The trityl carbanion takes the proton from the methyl-bearing α carbon; the C–H electrons form a C=C to the carbonyl carbon and the C=O π electrons go onto oxygen. Three arrows.",
+        "Arrow 1: from the lone pair on the trityl carbon (C70) to the proton (H33). Arrow 2: from the C–H bond (C3–H33) to the bond to the carbonyl carbon (C3–C4). Arrow 3: from the C=O π bond (C4=O18) onto oxygen."
+      ],
+      "mappedSmiles": "[C@H:1]12[C@@H:2]3[C:3]([C:4]([CH:5]([CH2:6][C@:7]1([C:8]([C@@H:9]3[CH2:10][CH2:11]2)=[O:16])[CH3:14])[H:34])=[O:18])([CH3:12])[H:33].[C-:70]([C:71]1=[CH:72][CH:73]=[CH:74][CH:75]=[CH:76]1)([C:77]1=[CH:78][CH:79]=[CH:80][CH:81]=[CH:82]1)[C:83]1=[CH:84][CH:85]=[CH:86][CH:87]=[CH:88]1.[Na+:89]",
+      "learnerPrompt": "Trityl sodium (Ph₃C⁻ Na⁺) is a strong carbon base. Draw the step that makes the enolate needed for the gem-dimethyl group.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp C70 -> σ C70-H34",
+          "feedbackMessage": "That proton is on the other α carbon of the seven-ring ketone, the ring CH₂, which Corey had considered protecting. Methylation there would put the two methyls on different carbons, not the gem-dimethyl group. The NMR of XVI (one 6-proton singlet for C(CH₃)₂) showed that the methyl-bearing α carbon is the one methylated.",
+          "misconceptionId": "deprotonate-c5",
+          "misconceptionTag": "wrong-alpha-carbon-enolised"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "2-3": "wedge",
+        "1-11": "wedge",
+        "7-14": "wedge",
+        "9-10": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0.19,
+          0.24
+        ],
+        "2": [
+          0.7,
+          2
+        ],
+        "3": [
+          2.09,
+          2.61
+        ],
+        "4": [
+          3.43,
+          1.91
+        ],
+        "5": [
+          3.82,
+          0.46
+        ],
+        "6": [
+          2.93,
+          -0.76
+        ],
+        "7": [
+          1.44,
+          -0.61
+        ],
+        "8": [
+          1.31,
+          0.87
+        ],
+        "9": [
+          -0.42,
+          1.37
+        ],
+        "10": [
+          -1.87,
+          1
+        ],
+        "11": [
+          -1.22,
+          -0.35
+        ],
+        "12": [
+          1.3,
+          3.88
+        ],
+        "14": [
+          1.38,
+          -2.11
+        ],
+        "16": [
+          2.42,
+          1.32
+        ],
+        "18": [
+          4.45,
+          2.72
+        ],
+        "33": [
+          2.8,
+          3.32
+        ],
+        "34": [
+          5.31,
+          0.19
+        ],
+        "70": [
+          12.21,
+          0
+        ],
+        "71": [
+          10.71,
+          0
+        ],
+        "72": [
+          9.96,
+          1.3
+        ],
+        "73": [
+          8.46,
+          1.3
+        ],
+        "74": [
+          7.71,
+          0
+        ],
+        "75": [
+          8.46,
+          -1.3
+        ],
+        "76": [
+          9.96,
+          -1.3
+        ],
+        "77": [
+          12.96,
+          -1.3
+        ],
+        "78": [
+          12.21,
+          -2.6
+        ],
+        "79": [
+          12.96,
+          -3.9
+        ],
+        "80": [
+          14.46,
+          -3.9
+        ],
+        "81": [
+          15.21,
+          -2.6
+        ],
+        "82": [
+          14.46,
+          -1.3
+        ],
+        "83": [
+          12.96,
+          1.3
+        ],
+        "84": [
+          14.46,
+          1.3
+        ],
+        "85": [
+          15.21,
+          2.6
+        ],
+        "86": [
+          14.46,
+          3.9
+        ],
+        "87": [
+          12.96,
+          3.9
+        ],
+        "88": [
+          12.21,
+          2.6
+        ],
+        "89": [
+          17.61,
+          0
+        ]
+      }
+    },
+    "enolate-and-methyl-iodide": {
+      "hintTiers": [
+        "The enolate has two nucleophilic atoms, the oxygen and the α carbon. Methyl iodide is a soft electrophile: which one bonds to it?",
+        "The α carbon attacks the methyl carbon of MeI and iodide leaves (SN2); start the electron flow from the oxygen lone pair. Three arrows.",
+        "Arrow 1: from a lone pair on oxygen (O18) to its C–O bond (C4–O18). Arrow 2: from the C=C (C3=C4) to the methyl carbon (C13), forming the new C–C bond. Arrow 3: from the C–I bond (C13–I60) onto iodine."
+      ],
+      "mappedSmiles": "[C@H:1]12[C@@H:2]3[C:3](=[C:4]([CH:5]([CH2:6][C@:7]1([C:8]([C@@H:9]3[CH2:10][CH2:11]2)=[O:16])[CH3:14])[H:34])[O-:18])[CH3:12].[CH3:13][I:60].[Na+:89]",
+      "learnerPrompt": "Methyl iodide is added. Draw the methylation.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O18 -> σ O18-C13",
+          "feedbackMessage": "Attack through oxygen would give a methyl enol ether. With a soft electrophile such as methyl iodide and a sodium enolate, enolates react mainly through carbon: the α carbon bonds to the methyl and the ketone re-forms, making the gem-dimethyl group.",
+          "misconceptionId": "o-methylation",
+          "misconceptionTag": "enolate-o-alkylation"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "2-3": "wedge",
+        "1-11": "wedge",
+        "7-14": "wedge",
+        "9-10": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0.19,
+          0.24
+        ],
+        "2": [
+          0.7,
+          2
+        ],
+        "3": [
+          2.09,
+          2.61
+        ],
+        "4": [
+          3.43,
+          1.91
+        ],
+        "5": [
+          3.82,
+          0.46
+        ],
+        "6": [
+          2.93,
+          -0.76
+        ],
+        "7": [
+          1.44,
+          -0.61
+        ],
+        "8": [
+          1.31,
+          0.87
+        ],
+        "9": [
+          -0.42,
+          1.37
+        ],
+        "10": [
+          -1.87,
+          1
+        ],
+        "11": [
+          -1.22,
+          -0.35
+        ],
+        "12": [
+          1.3,
+          3.88
+        ],
+        "13": [
+          2.89,
+          3.88
+        ],
+        "14": [
+          1.38,
+          -2.11
+        ],
+        "16": [
+          2.42,
+          1.32
+        ],
+        "18": [
+          4.45,
+          2.72
+        ],
+        "34": [
+          5.31,
+          0.19
+        ],
+        "60": [
+          4.19,
+          4.63
+        ],
+        "89": [
+          17.61,
+          0
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "Ph₃CNa (small excess), Et₂O–dioxane · then MeI (12-fold), 30 °C, 36 h",
+  "reactionClasses": [
+    "acid-base",
+    "substitution",
+    "carbonyl"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Trityl sodium, Ph₃C⁻ Na⁺ (Ph = phenyl), is a strong carbon base; the pale red colour of the trityl anion shows a small excess of base. It removes the proton on the α carbon of the seven-ring ketone that already carries a methyl, giving the sodium enolate. The bridging ketone cannot form an enolate: the quaternary carbon beside it has no hydrogen, and an enolate towards the bridgehead carbon would put a double bond at a bridgehead of the small bicyclic ring (Bredt's rule). Methyl iodide, added in a 12-fold excess, is attacked by the enolate carbon (an SN2 reaction), which gives the gem-dimethyl group of longifolene: XVI, 60%. Corey had planned to block the other α carbon, the ring CH₂, if needed; the NMR of XVI (one 6-proton singlet for C(CH₃)₂) showed that methylation had gone to the right carbon directly. The paper does not say why.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "Ph",
+      "mapNumbers": [
+        71,
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "attachmentMapNumber": 71
+    },
+    {
+      "groupLabel": "Ph",
+      "mapNumbers": [
+        77,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "attachmentMapNumber": 77
+    },
+    {
+      "groupLabel": "Ph",
+      "mapNumbers": [
+        83,
+        84,
+        85,
+        86,
+        87,
+        88
+      ],
+      "attachmentMapNumber": 83
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    89
+  ],
+  "atomRoleToMapNumbers": {
+    "base": [
+      70
+    ],
+    "alphaCarbon": [
+      3
+    ],
+    "methylCarbon": [
+      13
+    ],
+    "enolateOxygen": [
+      18
+    ]
+  },
+  "previousReactionVersion": null
+}

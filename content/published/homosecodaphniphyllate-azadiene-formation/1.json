@@ -1,0 +1,1817 @@
+{
+  "steps": [
+    {
+      "stepKey": "ring-closure",
+      "stepKind": "polar",
+      "toStateId": "cyclic-zwitterion",
+      "fromStateId": "enamine-and-aldehyde",
+      "canonicalArrows": [
+        "lp N40 -> σ N40-C6",
+        "π C6-O7 -> lp O7"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The enamine nitrogen adds to the ring aldehyde carbon and closes a six-membered ring: a cyclic zwitterion, N⁺ and O⁻."
+    },
+    {
+      "stepKey": "oxygen-protonation",
+      "stepKind": "polar",
+      "toStateId": "cyclic-ammonium-alcohol",
+      "fromStateId": "cyclic-zwitterion",
+      "canonicalArrows": [
+        "lp O7 -> σ O7-H93",
+        "σ N86-H93 -> lp N86"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The alkoxide takes a proton from triethylammonium: an OH group next to the ring's ammonium nitrogen."
+    },
+    {
+      "stepKey": "nitrogen-deprotonation",
+      "stepKind": "polar",
+      "toStateId": "cyclic-hemiaminal",
+      "fromStateId": "cyclic-ammonium-alcohol",
+      "canonicalArrows": [
+        "lp N70 -> σ N70-H47",
+        "σ N40-H47 -> lp N40"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Ammonia removes a proton from the ring nitrogen: the neutral cyclic hemiaminal."
+    },
+    {
+      "stepKey": "hydroxyl-protonation",
+      "stepKind": "polar",
+      "toStateId": "cyclic-oxonium",
+      "fromStateId": "cyclic-hemiaminal",
+      "canonicalArrows": [
+        "lp O7 -> σ O7-H79",
+        "σ N71-H79 -> lp N71"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The OH oxygen is protonated: OH₂⁺, ready to leave as water."
+    },
+    {
+      "stepKey": "water-leaves",
+      "stepKind": "polar",
+      "toStateId": "cyclic-iminium",
+      "fromStateId": "cyclic-oxonium",
+      "canonicalArrows": [
+        "lp N40 -> π N40-C6",
+        "σ C6-O7 -> lp O7"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Water leaves: a cyclic iminium ion, C=N⁺, conjugated through nitrogen with the enamine C=C double bond."
+    },
+    {
+      "stepKey": "iminium-deprotonation",
+      "stepKind": "polar",
+      "toStateId": "azadiene-27",
+      "fromStateId": "cyclic-iminium",
+      "canonicalArrows": [
+        "lp N80 -> σ N80-H48",
+        "σ N40-H48 -> lp N40"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Loss of the N–H proton gives the neutral 2-azadiene 27: C=N–C=C, a diene with nitrogen at position 2, fused cis to the cyclopentane. Below it hangs the homogeranyl chain, its nearer alkene placed to react with the two ends of the azadiene."
+    }
+  ],
+  "title": "Ring closure to the 2-azadiene",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Heathcock's methyl homosecodaphniphyllate: the second condensation makes the dihydropyridine that starts the cascade",
+  "acidLabel": "Et₃NH⁺",
+  "baseLabel": "NH₃",
+  "references": [
+    "C. H. Heathcock, M. M. Hansen, R. B. Ruggeri and J. C. Kath, J. Org. Chem., 1992, 57, 2544 (doi:10.1021/jo00035a008), p 2548: \"The reaction was repeated without isolation to the dialdehydes and ammonia was added in the normal manner to afford aza diene 27. Compound 27 was isolated in 44% yield … the aza diene protons were observed at 6.5 and 7.3 ppm\"; experimental for 27, p 2552 (named as a 4a,6,7,7a-tetrahydro-5H-2-pyrindine); experimental for 23, p 2552 (ice bath removed; excess NH₃ evaporated as the mixture warmed to rt over 45 min; solvent removed)",
+    "Mechanism not drawn in the paper; drawn as the standard imine formation (e.g. Clayden, Greeves and Warren, Organic Chemistry, 2nd edn, 2012, ch. 11): for the owner to check"
+  ],
+  "reactionSlug": "homosecodaphniphyllate-azadiene-formation",
+  "startStateId": "enamine-and-aldehyde",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "azadiene-27": {
+      "mappedSmiles": "[C@:1]12([CH2:2][CH2:3][CH2:4][C@@H:5]1[C:10](=[CH:11][N:40]=[CH:6]2)[CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]1=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]1)[CH2:29][CH2:30]/[CH:31]=[C:32](\\[CH3:33])[CH2:34][CH2:35][CH:36]=[C:37]([CH3:38])[CH3:39].[O:7]([H:79])[H:93].[H:47][NH3+:70].[H:48][NH3+:80].[N:71]([CH2:72][CH3:73])([CH2:74][CH3:75])[CH2:76][CH3:77].[Cl-:78].[Cl-:84].[N:86]([CH2:87][CH3:88])([CH2:89][CH3:90])[CH2:91][CH3:92]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-4": "wedge",
+        "1-29": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.3,
+          -2.25
+        ],
+        "7": [
+          7.35,
+          -1.59
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.6,
+          0
+        ],
+        "18": [
+          -1.3,
+          2.25
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          0,
+          4.5
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          4.5
+        ],
+        "23": [
+          2.86,
+          3.02
+        ],
+        "24": [
+          1.9,
+          1.87
+        ],
+        "25": [
+          2.41,
+          0.46
+        ],
+        "26": [
+          3.89,
+          0.2
+        ],
+        "27": [
+          4.85,
+          1.35
+        ],
+        "28": [
+          4.34,
+          2.76
+        ],
+        "29": [
+          0.16,
+          -2.99
+        ],
+        "30": [
+          -0.2,
+          -4.45
+        ],
+        "31": [
+          -1.7,
+          -4.75
+        ],
+        "32": [
+          -2.5,
+          -6
+        ],
+        "33": [
+          -1.8,
+          -7.3
+        ],
+        "34": [
+          -4,
+          -5.9
+        ],
+        "35": [
+          -4.9,
+          -7.1
+        ],
+        "36": [
+          -6.4,
+          -7
+        ],
+        "37": [
+          -7.3,
+          -8.2
+        ],
+        "38": [
+          -8.8,
+          -8.1
+        ],
+        "39": [
+          -6.9,
+          -9.65
+        ],
+        "40": [
+          -2.6,
+          -1.5
+        ],
+        "47": [
+          11.89,
+          -1.45
+        ],
+        "48": [
+          11.89,
+          -10.31
+        ],
+        "70": [
+          10.59,
+          -2.21
+        ],
+        "71": [
+          13.19,
+          -4.91
+        ],
+        "72": [
+          11.89,
+          -4.16
+        ],
+        "73": [
+          10.59,
+          -4.91
+        ],
+        "74": [
+          12.44,
+          -6.21
+        ],
+        "75": [
+          13.19,
+          -7.51
+        ],
+        "76": [
+          13.94,
+          -3.61
+        ],
+        "77": [
+          15.44,
+          -3.61
+        ],
+        "78": [
+          10.59,
+          -8.91
+        ],
+        "79": [
+          8.79,
+          -1.17
+        ],
+        "80": [
+          10.59,
+          -11.07
+        ],
+        "84": [
+          10.59,
+          -0.05
+        ],
+        "86": [
+          13.19,
+          3.95
+        ],
+        "87": [
+          11.89,
+          4.7
+        ],
+        "88": [
+          10.59,
+          3.95
+        ],
+        "89": [
+          12.44,
+          2.65
+        ],
+        "90": [
+          13.19,
+          1.35
+        ],
+        "91": [
+          13.94,
+          5.25
+        ],
+        "92": [
+          15.44,
+          5.25
+        ],
+        "93": [
+          6.05,
+          -0.84
+        ]
+      }
+    },
+    "cyclic-iminium": {
+      "hintTiers": [
+        "The iminium nitrogen still carries a proton.",
+        "Another ammonia takes the last N–H proton from the iminium nitrogen. Two arrows.",
+        "Arrow 1: from the lone pair on another ammonia nitrogen (N80) to the N–H proton (H48). Arrow 2: from the N–H (N40–H48) bond onto the iminium nitrogen (N40)."
+      ],
+      "mappedSmiles": "[C@:1]12([CH2:2][CH2:3][CH2:4][C@@H:5]1[C:10](=[CH:11][N+:40](=[CH:6]2)[H:48])[CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]1=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]1)[CH2:29][CH2:30]/[CH:31]=[C:32](\\[CH3:33])[CH2:34][CH2:35][CH:36]=[C:37]([CH3:38])[CH3:39].[O:7]([H:79])[H:93].[H:47][NH3+:70].[N:71]([CH2:72][CH3:73])([CH2:74][CH3:75])[CH2:76][CH3:77].[Cl-:78].[NH3:80].[Cl-:84].[N:86]([CH2:87][CH3:88])([CH2:89][CH3:90])[CH2:91][CH3:92]",
+      "learnerPrompt": "Draw the last step.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-4": "wedge",
+        "1-29": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.3,
+          -2.25
+        ],
+        "7": [
+          7.35,
+          -1.59
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.6,
+          0
+        ],
+        "18": [
+          -1.3,
+          2.25
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          0,
+          4.5
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          4.5
+        ],
+        "23": [
+          2.86,
+          3.02
+        ],
+        "24": [
+          1.9,
+          1.87
+        ],
+        "25": [
+          2.41,
+          0.46
+        ],
+        "26": [
+          3.89,
+          0.2
+        ],
+        "27": [
+          4.85,
+          1.35
+        ],
+        "28": [
+          4.34,
+          2.76
+        ],
+        "29": [
+          0.16,
+          -2.99
+        ],
+        "30": [
+          -0.2,
+          -4.45
+        ],
+        "31": [
+          -1.7,
+          -4.75
+        ],
+        "32": [
+          -2.5,
+          -6
+        ],
+        "33": [
+          -1.8,
+          -7.3
+        ],
+        "34": [
+          -4,
+          -5.9
+        ],
+        "35": [
+          -4.9,
+          -7.1
+        ],
+        "36": [
+          -6.4,
+          -7
+        ],
+        "37": [
+          -7.3,
+          -8.2
+        ],
+        "38": [
+          -8.8,
+          -8.1
+        ],
+        "39": [
+          -6.9,
+          -9.65
+        ],
+        "40": [
+          -2.6,
+          -1.5
+        ],
+        "47": [
+          11.89,
+          -1.45
+        ],
+        "48": [
+          -4.08,
+          -1.24
+        ],
+        "70": [
+          10.59,
+          -2.21
+        ],
+        "71": [
+          13.19,
+          -4.91
+        ],
+        "72": [
+          11.89,
+          -4.16
+        ],
+        "73": [
+          10.59,
+          -4.91
+        ],
+        "74": [
+          12.44,
+          -6.21
+        ],
+        "75": [
+          13.19,
+          -7.51
+        ],
+        "76": [
+          13.94,
+          -3.61
+        ],
+        "77": [
+          15.44,
+          -3.61
+        ],
+        "78": [
+          10.59,
+          -8.91
+        ],
+        "79": [
+          8.79,
+          -1.17
+        ],
+        "80": [
+          10.59,
+          -10.31
+        ],
+        "84": [
+          10.59,
+          -0.05
+        ],
+        "86": [
+          13.19,
+          3.95
+        ],
+        "87": [
+          11.89,
+          4.7
+        ],
+        "88": [
+          10.59,
+          3.95
+        ],
+        "89": [
+          12.44,
+          2.65
+        ],
+        "90": [
+          13.19,
+          1.35
+        ],
+        "91": [
+          13.94,
+          5.25
+        ],
+        "92": [
+          15.44,
+          5.25
+        ],
+        "93": [
+          6.05,
+          -0.84
+        ]
+      }
+    },
+    "cyclic-oxonium": {
+      "hintTiers": [
+        "Which lone pair pushes the water out?",
+        "The ring nitrogen's lone pair makes a new C=N π bond as the C–O bond breaks and water leaves. Two arrows.",
+        "Arrow 1: from the lone pair on the ring nitrogen (N40) to make a new N=C π bond (N40=C6). Arrow 2: from the C–O (C6–O7) bond onto the oxygen of the leaving water (O7)."
+      ],
+      "mappedSmiles": "[C@:1]12([CH2:2][CH2:3][CH2:4][C@@H:5]1[C:10](=[CH:11][N:40]([CH:6]2[O+:7]([H:79])[H:93])[H:48])[CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]1=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]1)[CH2:29][CH2:30]/[CH:31]=[C:32](\\[CH3:33])[CH2:34][CH2:35][CH:36]=[C:37]([CH3:38])[CH3:39].[H:47][NH3+:70].[N:71]([CH2:72][CH3:73])([CH2:74][CH3:75])[CH2:76][CH3:77].[Cl-:78].[NH3:80].[Cl-:84].[N:86]([CH2:87][CH3:88])([CH2:89][CH3:90])[CH2:91][CH3:92]",
+      "learnerPrompt": "Draw the loss of water.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-4": "wedge",
+        "1-29": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.3,
+          -2.25
+        ],
+        "7": [
+          -2.5,
+          -3.1
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.6,
+          0
+        ],
+        "18": [
+          -1.3,
+          2.25
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          0,
+          4.5
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          4.5
+        ],
+        "23": [
+          2.86,
+          3.02
+        ],
+        "24": [
+          1.9,
+          1.87
+        ],
+        "25": [
+          2.41,
+          0.46
+        ],
+        "26": [
+          3.89,
+          0.2
+        ],
+        "27": [
+          4.85,
+          1.35
+        ],
+        "28": [
+          4.34,
+          2.76
+        ],
+        "29": [
+          0.16,
+          -2.99
+        ],
+        "30": [
+          -0.2,
+          -4.45
+        ],
+        "31": [
+          -1.7,
+          -4.75
+        ],
+        "32": [
+          -2.5,
+          -6
+        ],
+        "33": [
+          -1.8,
+          -7.3
+        ],
+        "34": [
+          -4,
+          -5.9
+        ],
+        "35": [
+          -4.9,
+          -7.1
+        ],
+        "36": [
+          -6.4,
+          -7
+        ],
+        "37": [
+          -7.3,
+          -8.2
+        ],
+        "38": [
+          -8.8,
+          -8.1
+        ],
+        "39": [
+          -6.9,
+          -9.65
+        ],
+        "40": [
+          -2.6,
+          -1.5
+        ],
+        "47": [
+          7.95,
+          -1.45
+        ],
+        "48": [
+          -4.08,
+          -1.24
+        ],
+        "70": [
+          6.65,
+          -2.21
+        ],
+        "71": [
+          9.25,
+          -4.91
+        ],
+        "72": [
+          7.95,
+          -4.16
+        ],
+        "73": [
+          6.65,
+          -4.91
+        ],
+        "74": [
+          8.5,
+          -6.21
+        ],
+        "75": [
+          9.25,
+          -7.51
+        ],
+        "76": [
+          10,
+          -3.61
+        ],
+        "77": [
+          11.5,
+          -3.61
+        ],
+        "78": [
+          6.65,
+          -8.91
+        ],
+        "79": [
+          -3.86,
+          -2.47
+        ],
+        "80": [
+          6.65,
+          -10.31
+        ],
+        "84": [
+          6.65,
+          -0.05
+        ],
+        "86": [
+          9.25,
+          3.95
+        ],
+        "87": [
+          7.95,
+          4.7
+        ],
+        "88": [
+          6.65,
+          3.95
+        ],
+        "89": [
+          8.5,
+          2.65
+        ],
+        "90": [
+          9.25,
+          1.35
+        ],
+        "91": [
+          10,
+          5.25
+        ],
+        "92": [
+          11.5,
+          5.25
+        ],
+        "93": [
+          -2.73,
+          -4.58
+        ]
+      }
+    },
+    "cyclic-hemiaminal": {
+      "hintTiers": [
+        "Which group must leave from the ring carbon that carries the OH, and how is it made a good leaving group?",
+        "A second triethylammonium gives a proton to the OH oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on the OH oxygen (O7) to the N–H proton of the second triethylammonium (H79). Arrow 2: from the N–H (N71–H79) bond onto its nitrogen (N71)."
+      ],
+      "mappedSmiles": "[C@:1]12([CH2:2][CH2:3][CH2:4][C@@H:5]1[C:10](=[CH:11][N:40]([CH:6]2[O:7][H:93])[H:48])[CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]1=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]1)[CH2:29][CH2:30]/[CH:31]=[C:32](\\[CH3:33])[CH2:34][CH2:35][CH:36]=[C:37]([CH3:38])[CH3:39].[H:47][NH3+:70].[N+:71]([CH2:72][CH3:73])([CH2:74][CH3:75])([CH2:76][CH3:77])[H:79].[Cl-:78].[NH3:80].[Cl-:84].[N:86]([CH2:87][CH3:88])([CH2:89][CH3:90])[CH2:91][CH3:92]",
+      "learnerPrompt": "Draw the protonation that prepares the leaving group.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-4": "wedge",
+        "1-29": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.3,
+          -2.25
+        ],
+        "7": [
+          -2.5,
+          -3.1
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.6,
+          0
+        ],
+        "18": [
+          -1.3,
+          2.25
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          0,
+          4.5
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          4.5
+        ],
+        "23": [
+          2.86,
+          3.02
+        ],
+        "24": [
+          1.9,
+          1.87
+        ],
+        "25": [
+          2.41,
+          0.46
+        ],
+        "26": [
+          3.89,
+          0.2
+        ],
+        "27": [
+          4.85,
+          1.35
+        ],
+        "28": [
+          4.34,
+          2.76
+        ],
+        "29": [
+          0.16,
+          -2.99
+        ],
+        "30": [
+          -0.2,
+          -4.45
+        ],
+        "31": [
+          -1.7,
+          -4.75
+        ],
+        "32": [
+          -2.5,
+          -6
+        ],
+        "33": [
+          -1.8,
+          -7.3
+        ],
+        "34": [
+          -4,
+          -5.9
+        ],
+        "35": [
+          -4.9,
+          -7.1
+        ],
+        "36": [
+          -6.4,
+          -7
+        ],
+        "37": [
+          -7.3,
+          -8.2
+        ],
+        "38": [
+          -8.8,
+          -8.1
+        ],
+        "39": [
+          -6.9,
+          -9.65
+        ],
+        "40": [
+          -2.6,
+          -1.5
+        ],
+        "47": [
+          7.95,
+          -1.45
+        ],
+        "48": [
+          -4.08,
+          -1.24
+        ],
+        "70": [
+          6.65,
+          -2.21
+        ],
+        "71": [
+          9.25,
+          -4.91
+        ],
+        "72": [
+          7.95,
+          -4.16
+        ],
+        "73": [
+          6.65,
+          -4.91
+        ],
+        "74": [
+          8.5,
+          -6.21
+        ],
+        "75": [
+          9.25,
+          -7.51
+        ],
+        "76": [
+          10,
+          -3.61
+        ],
+        "77": [
+          11.5,
+          -3.61
+        ],
+        "78": [
+          6.65,
+          -8.91
+        ],
+        "79": [
+          10.55,
+          -5.66
+        ],
+        "80": [
+          6.65,
+          -10.31
+        ],
+        "84": [
+          6.65,
+          -0.05
+        ],
+        "86": [
+          9.25,
+          3.95
+        ],
+        "87": [
+          7.95,
+          4.7
+        ],
+        "88": [
+          6.65,
+          3.95
+        ],
+        "89": [
+          8.5,
+          2.65
+        ],
+        "90": [
+          9.25,
+          1.35
+        ],
+        "91": [
+          10,
+          5.25
+        ],
+        "92": [
+          11.5,
+          5.25
+        ],
+        "93": [
+          -3.86,
+          -2.47
+        ]
+      }
+    },
+    "cyclic-zwitterion": {
+      "hintTiers": [
+        "As in the first condensation, which acid is in the flask?",
+        "Triethylammonium protonates the alkoxide oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on the alkoxide oxygen (O7) to the N–H proton of triethylammonium (H93). Arrow 2: from the N–H (N86–H93) bond onto the triethylamine nitrogen (N86)."
+      ],
+      "mappedSmiles": "[C@:1]12([CH2:2][CH2:3][CH2:4][C@@H:5]1[C:10](=[CH:11][N+:40]([CH:6]2[O-:7])([H:47])[H:48])[CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]1=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]1)[CH2:29][CH2:30]/[CH:31]=[C:32](\\[CH3:33])[CH2:34][CH2:35][CH:36]=[C:37]([CH3:38])[CH3:39].[NH3:70].[N+:71]([CH2:72][CH3:73])([CH2:74][CH3:75])([CH2:76][CH3:77])[H:79].[Cl-:78].[NH3:80].[Cl-:84].[N+:86]([CH2:87][CH3:88])([CH2:89][CH3:90])([CH2:91][CH3:92])[H:93]",
+      "learnerPrompt": "Draw the next step: the alkoxide is protonated.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-4": "wedge",
+        "1-29": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.3,
+          -2.25
+        ],
+        "7": [
+          -2.5,
+          -3.1
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.6,
+          0
+        ],
+        "18": [
+          -1.3,
+          2.25
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          0,
+          4.5
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          4.5
+        ],
+        "23": [
+          2.86,
+          3.02
+        ],
+        "24": [
+          1.9,
+          1.87
+        ],
+        "25": [
+          2.41,
+          0.46
+        ],
+        "26": [
+          3.89,
+          0.2
+        ],
+        "27": [
+          4.85,
+          1.35
+        ],
+        "28": [
+          4.34,
+          2.76
+        ],
+        "29": [
+          0.16,
+          -2.99
+        ],
+        "30": [
+          -0.2,
+          -4.45
+        ],
+        "31": [
+          -1.7,
+          -4.75
+        ],
+        "32": [
+          -2.5,
+          -6
+        ],
+        "33": [
+          -1.8,
+          -7.3
+        ],
+        "34": [
+          -4,
+          -5.9
+        ],
+        "35": [
+          -4.9,
+          -7.1
+        ],
+        "36": [
+          -6.4,
+          -7
+        ],
+        "37": [
+          -7.3,
+          -8.2
+        ],
+        "38": [
+          -8.8,
+          -8.1
+        ],
+        "39": [
+          -6.9,
+          -9.65
+        ],
+        "40": [
+          -2.6,
+          -1.5
+        ],
+        "47": [
+          -3.44,
+          -2.74
+        ],
+        "48": [
+          -4.08,
+          -1.24
+        ],
+        "70": [
+          6.65,
+          -1.45
+        ],
+        "71": [
+          9.25,
+          -4.15
+        ],
+        "72": [
+          7.95,
+          -3.4
+        ],
+        "73": [
+          6.65,
+          -4.15
+        ],
+        "74": [
+          8.5,
+          -5.45
+        ],
+        "75": [
+          9.25,
+          -6.75
+        ],
+        "76": [
+          10,
+          -2.85
+        ],
+        "77": [
+          11.5,
+          -2.85
+        ],
+        "78": [
+          6.65,
+          -8.15
+        ],
+        "79": [
+          10.55,
+          -4.9
+        ],
+        "80": [
+          6.65,
+          -9.55
+        ],
+        "84": [
+          6.65,
+          -0.05
+        ],
+        "86": [
+          9.25,
+          3.95
+        ],
+        "87": [
+          7.95,
+          4.7
+        ],
+        "88": [
+          6.65,
+          3.95
+        ],
+        "89": [
+          8.5,
+          2.65
+        ],
+        "90": [
+          9.25,
+          1.35
+        ],
+        "91": [
+          10,
+          5.25
+        ],
+        "92": [
+          11.5,
+          5.25
+        ],
+        "93": [
+          10.55,
+          3.2
+        ]
+      }
+    },
+    "enamine-and-aldehyde": {
+      "caption": "Primary enamine with the ring aldehyde (same flask: NH₃, Et₃NH⁺Cl⁻; Et₃NH⁺ the acid, NH₃ the base)",
+      "hintTiers": [
+        "Which nucleophile can reach the ring aldehyde, and what size of ring would it make?",
+        "The NH₂ nitrogen adds to the ring aldehyde carbon, closing a six-membered ring; the C=O π electrons go onto the aldehyde oxygen. Two arrows.",
+        "Arrow 1: from the lone pair on the NH₂ nitrogen (N40) to the ring aldehyde carbon (C6) (forming N40–C6). Arrow 2: from the C=O (C6=O7) π bond onto the aldehyde oxygen (O7)."
+      ],
+      "mappedSmiles": "[C@@:1]1([CH:6]=[O:7])([CH2:29][CH2:30]/[CH:31]=[C:32](\\[CH3:33])[CH2:34][CH2:35][CH:36]=[C:37]([CH3:38])[CH3:39])[CH2:2][CH2:3][CH2:4][C@@H:5]1[C:10](=[CH:11][N:40]([H:47])[H:48])[CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]1=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]1.[N+:86]([H:93])([CH2:87][CH3:88])([CH2:89][CH3:90])[CH2:91][CH3:92].[Cl-:84].[NH3:70].[N+:71]([H:79])([CH2:72][CH3:73])([CH2:74][CH3:75])[CH2:76][CH3:77].[Cl-:78].[NH3:80]",
+      "learnerPrompt": "The enamine's NH₂ group sits near the ring aldehyde. Draw the ring closure.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "π C10-C11 -> σ C10-C6",
+          "feedbackMessage": "The enamine carbon attacking the ring aldehyde carbon would make a four-membered ring. The nitrogen reaches it through a six-membered ring, and its addition then dehydrates to the 2-azadiene.",
+          "misconceptionId": "enamine-carbon-attacks",
+          "misconceptionTag": "enamine-c-vs-n-nucleophile"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "1-29": "dash",
+        "5-10": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.41,
+          -2.01
+        ],
+        "7": [
+          -1.65,
+          -3.5
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.6,
+          0
+        ],
+        "18": [
+          -1.3,
+          2.25
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          0,
+          4.5
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          4.5
+        ],
+        "23": [
+          2.86,
+          3.02
+        ],
+        "24": [
+          1.9,
+          1.87
+        ],
+        "25": [
+          2.41,
+          0.46
+        ],
+        "26": [
+          3.89,
+          0.2
+        ],
+        "27": [
+          4.85,
+          1.35
+        ],
+        "28": [
+          4.34,
+          2.76
+        ],
+        "29": [
+          0.39,
+          -2.95
+        ],
+        "30": [
+          1.8,
+          -3.46
+        ],
+        "31": [
+          2.3,
+          -4.85
+        ],
+        "32": [
+          3.71,
+          -5.36
+        ],
+        "33": [
+          4.86,
+          -4.4
+        ],
+        "34": [
+          3.97,
+          -6.84
+        ],
+        "35": [
+          5.38,
+          -7.35
+        ],
+        "36": [
+          5.64,
+          -8.83
+        ],
+        "37": [
+          7.05,
+          -9.34
+        ],
+        "38": [
+          8.2,
+          -8.38
+        ],
+        "39": [
+          7.31,
+          -10.82
+        ],
+        "40": [
+          -3.3,
+          -1.3
+        ],
+        "47": [
+          -4.6,
+          -2
+        ],
+        "48": [
+          -2.9,
+          -2.7
+        ],
+        "70": [
+          10,
+          -1.45
+        ],
+        "71": [
+          12.6,
+          -4.15
+        ],
+        "72": [
+          11.3,
+          -3.4
+        ],
+        "73": [
+          10,
+          -4.15
+        ],
+        "74": [
+          11.85,
+          -5.45
+        ],
+        "75": [
+          12.6,
+          -6.75
+        ],
+        "76": [
+          13.35,
+          -2.85
+        ],
+        "77": [
+          14.85,
+          -2.85
+        ],
+        "78": [
+          10,
+          -8.15
+        ],
+        "79": [
+          13.9,
+          -4.9
+        ],
+        "80": [
+          10,
+          -9.55
+        ],
+        "84": [
+          10,
+          -0.05
+        ],
+        "86": [
+          12.6,
+          3.95
+        ],
+        "87": [
+          11.3,
+          4.7
+        ],
+        "88": [
+          10,
+          3.95
+        ],
+        "89": [
+          11.85,
+          2.65
+        ],
+        "90": [
+          12.6,
+          1.35
+        ],
+        "91": [
+          13.35,
+          5.25
+        ],
+        "92": [
+          14.85,
+          5.25
+        ],
+        "93": [
+          13.9,
+          3.2
+        ]
+      }
+    },
+    "cyclic-ammonium-alcohol": {
+      "hintTiers": [
+        "The ring nitrogen is positively charged and carries two hydrogens.",
+        "Ammonia takes an N–H proton from the ring ammonium nitrogen. Two arrows.",
+        "Arrow 1: from the lone pair on the ammonia nitrogen (N70) to an N–H proton (H47). Arrow 2: from the N–H (N40–H47) bond onto the ring nitrogen (N40)."
+      ],
+      "mappedSmiles": "[C@:1]12([CH2:2][CH2:3][CH2:4][C@@H:5]1[C:10](=[CH:11][N+:40]([CH:6]2[O:7][H:93])([H:47])[H:48])[CH2:18][CH2:19][CH2:20][O:21][CH2:22][C:23]1=[CH:24][CH:25]=[CH:26][CH:27]=[CH:28]1)[CH2:29][CH2:30]/[CH:31]=[C:32](\\[CH3:33])[CH2:34][CH2:35][CH:36]=[C:37]([CH3:38])[CH3:39].[NH3:70].[N+:71]([CH2:72][CH3:73])([CH2:74][CH3:75])([CH2:76][CH3:77])[H:79].[Cl-:78].[NH3:80].[Cl-:84].[N:86]([CH2:87][CH3:88])([CH2:89][CH3:90])[CH2:91][CH3:92]",
+      "learnerPrompt": "Draw the next step: ammonia acts as a base.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-4": "wedge",
+        "1-29": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.5
+        ],
+        "2": [
+          1.43,
+          -1.96
+        ],
+        "3": [
+          2.31,
+          -0.75
+        ],
+        "4": [
+          1.43,
+          0.46
+        ],
+        "5": [
+          0,
+          0
+        ],
+        "6": [
+          -1.3,
+          -2.25
+        ],
+        "7": [
+          -2.5,
+          -3.1
+        ],
+        "10": [
+          -1.3,
+          0.75
+        ],
+        "11": [
+          -2.6,
+          0
+        ],
+        "18": [
+          -1.3,
+          2.25
+        ],
+        "19": [
+          0,
+          3
+        ],
+        "20": [
+          0,
+          4.5
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          2.6,
+          4.5
+        ],
+        "23": [
+          2.86,
+          3.02
+        ],
+        "24": [
+          1.9,
+          1.87
+        ],
+        "25": [
+          2.41,
+          0.46
+        ],
+        "26": [
+          3.89,
+          0.2
+        ],
+        "27": [
+          4.85,
+          1.35
+        ],
+        "28": [
+          4.34,
+          2.76
+        ],
+        "29": [
+          0.16,
+          -2.99
+        ],
+        "30": [
+          -0.2,
+          -4.45
+        ],
+        "31": [
+          -1.7,
+          -4.75
+        ],
+        "32": [
+          -2.5,
+          -6
+        ],
+        "33": [
+          -1.8,
+          -7.3
+        ],
+        "34": [
+          -4,
+          -5.9
+        ],
+        "35": [
+          -4.9,
+          -7.1
+        ],
+        "36": [
+          -6.4,
+          -7
+        ],
+        "37": [
+          -7.3,
+          -8.2
+        ],
+        "38": [
+          -8.8,
+          -8.1
+        ],
+        "39": [
+          -6.9,
+          -9.65
+        ],
+        "40": [
+          -2.6,
+          -1.5
+        ],
+        "47": [
+          -1.73,
+          -1
+        ],
+        "48": [
+          -4.08,
+          -1.24
+        ],
+        "70": [
+          6.65,
+          -1.45
+        ],
+        "71": [
+          9.25,
+          -4.15
+        ],
+        "72": [
+          7.95,
+          -3.4
+        ],
+        "73": [
+          6.65,
+          -4.15
+        ],
+        "74": [
+          8.5,
+          -5.45
+        ],
+        "75": [
+          9.25,
+          -6.75
+        ],
+        "76": [
+          10,
+          -2.85
+        ],
+        "77": [
+          11.5,
+          -2.85
+        ],
+        "78": [
+          6.65,
+          -8.15
+        ],
+        "79": [
+          10.55,
+          -4.9
+        ],
+        "80": [
+          6.65,
+          -9.55
+        ],
+        "84": [
+          6.65,
+          -0.05
+        ],
+        "86": [
+          9.25,
+          3.95
+        ],
+        "87": [
+          7.95,
+          4.7
+        ],
+        "88": [
+          6.65,
+          3.95
+        ],
+        "89": [
+          8.5,
+          2.65
+        ],
+        "90": [
+          9.25,
+          1.35
+        ],
+        "91": [
+          10,
+          5.25
+        ],
+        "92": [
+          11.5,
+          5.25
+        ],
+        "93": [
+          -3.21,
+          -3.81
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "warmed to rt as excess NH₃ evaporates, 45 min (same flask)",
+  "reactionClasses": [
+    "carbonyl",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "The primary enamine's nitrogen attacks the second aldehyde, on the ring, and closes a six-membered ring. The same sequence as the first condensation follows: proton transfers give a cyclic hemiaminal, its OH is protonated and leaves as water, pushed by the nitrogen lone pair, and the cyclic iminium ion loses its N–H proton. The product, 27, is a 2-azadiene (C=N and C=C, joined through the nitrogen): a 3,4-dihydropyridine (Heathcock: a tetrahydro-2-pyrindine) fused cis to the cyclopentane. Heathcock isolated it (44%; its two ring CH protons appear at δ 6.47 and 7.26) by stopping after the ammonia step; it decomposes on chromatography. The homogeranyl chain on the quaternary ring carbon now hangs below the azadiene, and its nearer double bond is the dienophile of the next step.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "Bn",
+      "mapNumbers": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "attachmentMapNumber": 22
+    },
+    {
+      "groupLabel": "Et",
+      "mapNumbers": [
+        87,
+        88
+      ],
+      "attachmentMapNumber": 87
+    },
+    {
+      "groupLabel": "Et",
+      "mapNumbers": [
+        89,
+        90
+      ],
+      "attachmentMapNumber": 89
+    },
+    {
+      "groupLabel": "Et",
+      "mapNumbers": [
+        91,
+        92
+      ],
+      "attachmentMapNumber": 91
+    },
+    {
+      "groupLabel": "Et",
+      "mapNumbers": [
+        72,
+        73
+      ],
+      "attachmentMapNumber": 72
+    },
+    {
+      "groupLabel": "Et",
+      "mapNumbers": [
+        74,
+        75
+      ],
+      "attachmentMapNumber": 74
+    },
+    {
+      "groupLabel": "Et",
+      "mapNumbers": [
+        76,
+        77
+      ],
+      "attachmentMapNumber": 76
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    84,
+    78
+  ],
+  "atomRoleToMapNumbers": {
+    "acid": [
+      86,
+      71
+    ],
+    "base": [
+      70,
+      80
+    ],
+    "nitrogen": [
+      40
+    ],
+    "aldehydeCarbon": [
+      6
+    ]
+  },
+  "previousReactionVersion": null
+}

@@ -1,0 +1,419 @@
+{
+  "steps": [
+    {
+      "stepKey": "dienolate-formation",
+      "stepKind": "polar",
+      "toStateId": "dienolate",
+      "fromStateId": "diketone-and-triethylamine",
+      "canonicalArrows": [
+        "lp N90 -> σ N90-H32",
+        "σ C3-H32 -> π C3-C4",
+        "π C4-O18 -> lp O18"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Triethylamine takes that proton. It is acidic because the C–H electrons can spread onto the ketone oxygen and, through the new C=C, into the ring double bond: a dienolate, with the negative charge shared by the oxygen, the α carbon and the ring-fusion carbon."
+    },
+    {
+      "stepKey": "gamma-protonation",
+      "stepKind": "polar",
+      "toStateId": "enone",
+      "fromStateId": "dienolate",
+      "canonicalArrows": [
+        "lp O18 -> π C4-O18",
+        "π C3-C4 -> π C2-C3",
+        "π C1-C2 -> σ C1-H32",
+        "σ N90-H32 -> lp N90"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Protonation at the ring-fusion carbon, the γ carbon, gives the conjugated enone XIV: its C=C is now in line with the C=O, which makes the β carbon electrophilic. The ring-fusion carbon is a new stereocentre; the cis-fused isomer (its H on the same side as the angular methyl) is drawn, because only it can reach across to form the bridge."
+    }
+  ],
+  "title": "Moving the double bond into conjugation",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Corey's longifolene: triethylamine at 225 °C turns the unconjugated diketone into the enone XIV",
+  "acidLabel": "Et₃NH⁺",
+  "baseLabel": "Et₃N",
+  "references": [
+    "E. J. Corey, M. Ohno, R. B. Mitra and P. A. Vatakencherry, J. Am. Chem. Soc., 1964, 86, 478–485 (doi:10.1021/ja01057a039), p 484 L, \"Formation of the Tricyclic Diketone XV by Intramolecular Michael Reaction\": the unconjugated diketone (1.0 g), triethylamine (2.42 g) and redistilled dry ethylene glycol (40 ml), sealed tube under nitrogen, 24 hr at 225°; Figure 2 (p 480 R) draws XIV in brackets between XIII and XV",
+    "E. J. Corey, M. Ohno, R. B. Mitra and P. A. Vatakencherry, J. Am. Chem. Soc., 1964, 86, 478–485 (doi:10.1021/ja01057a039), p 481 L: the bridging reaction \"was effected starting from either XIV or the nonconjugated isomer (preferably the latter) in ethylene glycol containing triethylamine at 225° for 24 hr\"; p 479 R: \"the isomer of V with cis ring fusion is required for the cyclization\", with \"a mobile equilibrium between the cis and trans isomers by way of the i-carbonyl enolate\"",
+    "E. J. Corey, M. Ohno, R. B. Mitra and P. A. Vatakencherry, J. Am. Chem. Soc., 1964, 86, 478–485 (doi:10.1021/ja01057a039), p 484 L, part (a): the ketal XIII (3.70 g) in 95% ethanol with 6 N hydrochloric acid (8 ml), room temperature, 4 hr, under nitrogen, gave the unconjugated diketone (100%)"
+  ],
+  "reactionSlug": "longifolene-enone-isomerisation",
+  "startStateId": "diketone-and-triethylamine",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "enone": {
+      "mappedSmiles": "[C@@:1]12([CH:2]=[C:3]([C:4]([CH2:5][CH2:6][C@:7]1([C:8]([CH2:9][CH2:10][CH2:11]2)=[O:16])[CH3:14])=[O:18])[CH3:12])[H:32].[N:90]([CH2:91][CH3:92])([CH2:93][CH3:94])[CH2:95][CH3:96]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-32": "dash",
+        "7-14": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -0.75
+        ],
+        "2": [
+          -1.17,
+          -1.69
+        ],
+        "3": [
+          -2.64,
+          -1.35
+        ],
+        "4": [
+          -3.29,
+          0
+        ],
+        "5": [
+          -2.64,
+          1.35
+        ],
+        "6": [
+          -1.17,
+          1.69
+        ],
+        "7": [
+          0,
+          0.75
+        ],
+        "8": [
+          1.3,
+          1.5
+        ],
+        "9": [
+          2.6,
+          0.75
+        ],
+        "10": [
+          2.6,
+          -0.75
+        ],
+        "11": [
+          1.3,
+          -1.5
+        ],
+        "12": [
+          -3.57,
+          -2.52
+        ],
+        "14": [
+          -0.21,
+          2.24
+        ],
+        "16": [
+          1.3,
+          3
+        ],
+        "18": [
+          -4.79,
+          0
+        ],
+        "32": [
+          0.12,
+          -2.25
+        ],
+        "90": [
+          7.6,
+          0.32
+        ],
+        "91": [
+          6.3,
+          1.07
+        ],
+        "92": [
+          5,
+          0.32
+        ],
+        "93": [
+          8.9,
+          1.07
+        ],
+        "94": [
+          10.2,
+          0.32
+        ],
+        "95": [
+          7.6,
+          -1.18
+        ],
+        "96": [
+          8.9,
+          -1.93
+        ]
+      }
+    },
+    "dienolate": {
+      "hintTiers": [
+        "The dienolate can take the proton back where it lost it (back to the start) or at its far end, the ring-fusion carbon. Which gives a C=C next to the C=O?",
+        "Push electrons from the oxygen through both C=C bonds so that the ring-fusion carbon takes the proton from the triethylammonium ion. Four arrows.",
+        "Arrow 1: from a lone pair on oxygen (O18) to its C–O bond (C4–O18). Arrow 2: from the C=C next to the carbonyl carbon (C3=C4) to the next C–C bond (C2–C3). Arrow 3: from the ring-fusion C=C (C1=C2) to the proton (H32), forming the C–H bond. Arrow 4: from the N–H bond (N90–H32) onto nitrogen."
+      ],
+      "mappedSmiles": "[C:1]12=[CH:2][C:3](=[C:4]([CH2:5][CH2:6][C@:7]1([C:8]([CH2:9][CH2:10][CH2:11]2)=[O:16])[CH3:14])[O-:18])[CH3:12].[H:32][N+:90]([CH2:91][CH3:92])([CH2:93][CH3:94])[CH2:95][CH3:96]",
+      "learnerPrompt": "Triethylammonium gives the proton back, but not to the carbon it came from. Draw the step that leaves the double bond conjugated with the ketone.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-14": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -0.75
+        ],
+        "2": [
+          -1.17,
+          -1.69
+        ],
+        "3": [
+          -2.64,
+          -1.35
+        ],
+        "4": [
+          -3.29,
+          0
+        ],
+        "5": [
+          -2.64,
+          1.35
+        ],
+        "6": [
+          -1.17,
+          1.69
+        ],
+        "7": [
+          0,
+          0.75
+        ],
+        "8": [
+          1.3,
+          1.5
+        ],
+        "9": [
+          2.6,
+          0.75
+        ],
+        "10": [
+          2.6,
+          -0.75
+        ],
+        "11": [
+          1.3,
+          -1.5
+        ],
+        "12": [
+          -3.57,
+          -2.52
+        ],
+        "14": [
+          -0.21,
+          2.24
+        ],
+        "16": [
+          1.3,
+          3
+        ],
+        "18": [
+          -4.79,
+          0
+        ],
+        "32": [
+          8.9,
+          -0.43
+        ],
+        "90": [
+          7.6,
+          0.32
+        ],
+        "91": [
+          6.3,
+          1.07
+        ],
+        "92": [
+          5,
+          0.32
+        ],
+        "93": [
+          6.85,
+          -0.98
+        ],
+        "94": [
+          7.6,
+          -2.28
+        ],
+        "95": [
+          8.35,
+          1.62
+        ],
+        "96": [
+          9.85,
+          1.62
+        ]
+      }
+    },
+    "diketone-and-triethylamine": {
+      "caption": "The unconjugated diketone with triethylamine in ethylene glycol (sealed tube, 225 °C)",
+      "hintTiers": [
+        "Which C–H is most acidic? Look for a hydrogen next to a C=O and next to a C=C at the same time.",
+        "Triethylamine takes the proton from the carbon that is both α to the seven-ring ketone and next to the double bond; the C–H electrons form a C=C to the carbonyl carbon and the C=O π electrons go onto oxygen. Three arrows.",
+        "Arrow 1: from the lone pair on nitrogen (N90) to that proton (H32). Arrow 2: from its C–H bond (C3–H32) to the bond to the carbonyl carbon (C3–C4). Arrow 3: from the C=O π bond (C4=O18) onto oxygen."
+      ],
+      "mappedSmiles": "[C:1]12=[CH:2][C:3]([H:32])([C:4]([CH2:5][CH2:6][C@:7]1([C:8](=[O:16])[CH2:9][CH2:10][CH2:11]2)[CH3:14])=[O:18])[CH3:12].[N:90]([CH2:91][CH3:92])([CH2:93][CH3:94])[CH2:95][CH3:96]",
+      "learnerPrompt": "The diketone is heated with triethylamine in ethylene glycol. First the double bond moves into conjugation with the seven-ring ketone. Draw the first step: the base removes a proton.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-14": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -0.75
+        ],
+        "2": [
+          -1.17,
+          -1.69
+        ],
+        "3": [
+          -2.64,
+          -1.35
+        ],
+        "4": [
+          -3.29,
+          0
+        ],
+        "5": [
+          -2.64,
+          1.35
+        ],
+        "6": [
+          -1.17,
+          1.69
+        ],
+        "7": [
+          0,
+          0.75
+        ],
+        "8": [
+          1.3,
+          1.5
+        ],
+        "9": [
+          2.6,
+          0.75
+        ],
+        "10": [
+          2.6,
+          -0.75
+        ],
+        "11": [
+          1.3,
+          -1.5
+        ],
+        "12": [
+          -3.57,
+          -2.52
+        ],
+        "14": [
+          -0.21,
+          2.24
+        ],
+        "16": [
+          1.3,
+          3
+        ],
+        "18": [
+          -4.79,
+          0
+        ],
+        "32": [
+          -2,
+          -0.58
+        ],
+        "90": [
+          7.6,
+          0.32
+        ],
+        "91": [
+          6.3,
+          1.07
+        ],
+        "92": [
+          5,
+          0.32
+        ],
+        "93": [
+          8.9,
+          1.07
+        ],
+        "94": [
+          10.2,
+          0.32
+        ],
+        "95": [
+          7.6,
+          -1.18
+        ],
+        "96": [
+          8.9,
+          -1.93
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "Et₃N, HOCH₂CH₂OH · 225 °C, 24 h, sealed tube",
+  "reactionClasses": [
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "The ketal was removed with dilute acid (not drawn), which left the ring double bond β,γ to the seven-ring ketone. In hot ethylene glycol, triethylamine removes the proton that is both α to the ketone and allylic, giving a dienolate in which the negative charge is spread over the oxygen, the α carbon and the ring-fusion carbon. Triethylammonium gives the proton back at the ring-fusion carbon, the far (γ) end, which leaves the C=C conjugated with the ketone: the enone-dione XIV, the Michael acceptor of the next step. Corey ran the cyclisation preferably from this unconjugated isomer and drew XIV in brackets in Figure 2: an intermediate that was not isolated on the route. Protonation at the ring fusion makes a new stereocentre; only the cis isomer, drawn here, can close the bridge.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "Et",
+      "mapNumbers": [
+        91,
+        92
+      ],
+      "attachmentMapNumber": 91
+    },
+    {
+      "groupLabel": "Et",
+      "mapNumbers": [
+        93,
+        94
+      ],
+      "attachmentMapNumber": 93
+    },
+    {
+      "groupLabel": "Et",
+      "mapNumbers": [
+        95,
+        96
+      ],
+      "attachmentMapNumber": 95
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "base": [
+      90
+    ],
+    "alphaCarbon": [
+      3
+    ],
+    "gammaCarbon": [
+      1
+    ],
+    "ketoneOxygen": [
+      18
+    ]
+  },
+  "previousReactionVersion": null
+}

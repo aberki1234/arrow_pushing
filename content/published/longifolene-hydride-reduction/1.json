@@ -1,0 +1,277 @@
+{
+  "steps": [
+    {
+      "stepKey": "hydride-addition",
+      "stepKind": "polar",
+      "toStateId": "alkoxide",
+      "fromStateId": "thioketal-and-lah",
+      "canonicalArrows": [
+        "σ Al70-H71 -> σ C8-H71",
+        "π C8-O16 -> lp O16"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The Al–H electrons carry a hydride to the carbonyl carbon and the C=O π electrons go onto oxygen: a lithium alkoxide and AlH₃. The bridging ketone is now a secondary alcohol (after the water work-up), which survives the hot sodium–hydrazine treatment that removes the thioketal."
+    }
+  ],
+  "title": "Hydride reduction of the bridging ketone",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Corey's longifolene: LiAlH₄ turns the bridging ketone of XVII into an alcohol, protecting it through the desulfurisation",
+  "references": [
+    "E. J. Corey, M. Ohno, R. B. Mitra and P. A. Vatakencherry, J. Am. Chem. Soc., 1964, 86, 478–485 (doi:10.1021/ja01057a039), p 484 R, \"Conversion of the Thioketal XVII to d,l-Longicamphenylone XIX\": LiAlH₄ (ca. 200 mg) in dry ether added to XVII (131 mg) in dry ether, refluxed under nitrogen for 5 hr, then cautiously decomposed with water; 137 mg (quantitative) of the hydroxy thioketal, IR 2.7 μ, no C=O",
+    "E. J. Corey, M. Ohno, R. B. Mitra and P. A. Vatakencherry, J. Am. Chem. Soc., 1964, 86, 478–485 (doi:10.1021/ja01057a039), p 481 R: desulfurisation of XVII gave \"no more than trace amounts of XIX\" and crude products \"practically devoid of carbonyl absorption\"; \"the combination of carbonyl reduction by hydride and direct Wolff–Kishner reaction with the hydroxy thioketal by the method of Georgian, et al., did afford the desired product d,l-longicamphenylol (XVIII) in good yield\" (ref. 23: V. Georgian, R. Harrisson and N. Gubitsch, J. Am. Chem. Soc., 1959, 81, 5835)"
+  ],
+  "reactionSlug": "longifolene-hydride-reduction",
+  "startStateId": "thioketal-and-lah",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "alkoxide": {
+      "mappedSmiles": "[C@H:1]12[C@@H:2]3[C:3]([C:4]4([CH2:5][CH2:6][C@:7]1([C:8]([C@@H:9]3[CH2:10][CH2:11]2)([O-:16])[H:71])[CH3:14])[S:61][CH2:62][CH2:63][S:64]4)([CH3:12])[CH3:13].[AlH3:70].[Li+:72]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "2-3": "wedge",
+        "1-11": "wedge",
+        "7-14": "wedge",
+        "9-10": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0.19,
+          0.24
+        ],
+        "2": [
+          0.7,
+          2
+        ],
+        "3": [
+          2.09,
+          2.61
+        ],
+        "4": [
+          3.43,
+          1.91
+        ],
+        "5": [
+          3.82,
+          0.46
+        ],
+        "6": [
+          2.93,
+          -0.76
+        ],
+        "7": [
+          1.44,
+          -0.61
+        ],
+        "8": [
+          1.31,
+          0.87
+        ],
+        "9": [
+          -0.42,
+          1.37
+        ],
+        "10": [
+          -1.87,
+          1
+        ],
+        "11": [
+          -1.22,
+          -0.35
+        ],
+        "12": [
+          1.3,
+          3.88
+        ],
+        "13": [
+          2.89,
+          3.88
+        ],
+        "14": [
+          1.38,
+          -2.11
+        ],
+        "16": [
+          2.42,
+          1.32
+        ],
+        "61": [
+          3.93,
+          3.32
+        ],
+        "62": [
+          5.43,
+          3.28
+        ],
+        "63": [
+          5.86,
+          1.85
+        ],
+        "64": [
+          4.62,
+          1
+        ],
+        "70": [
+          8.26,
+          -0.38
+        ],
+        "71": [
+          2.13,
+          0.3
+        ],
+        "72": [
+          11.96,
+          0
+        ]
+      }
+    },
+    "thioketal-and-lah": {
+      "caption": "Thioketal XVII with LiAlH₄ in refluxing ether",
+      "hintTiers": [
+        "Only one carbonyl is left, the bridging ketone. Where does the hydride come from?",
+        "An H on aluminium moves with its bonding electrons to the carbonyl carbon, and the C=O π electrons go onto oxygen. Two arrows.",
+        "Arrow 1: from an Al–H bond (Al70–H71) to the carbonyl carbon (C8), forming the C–H bond. Arrow 2: from the C=O π bond (C8=O16) onto oxygen."
+      ],
+      "mappedSmiles": "[C@H:1]12[C@@H:2]3[C:3]([C:4]4([CH2:5][CH2:6][C@:7]1([C:8]([C@@H:9]3[CH2:10][CH2:11]2)=[O:16])[CH3:14])[S:61][CH2:62][CH2:63][S:64]4)([CH3:12])[CH3:13].[H:71][AlH3-:70].[Li+:72]",
+      "learnerPrompt": "Lithium aluminium hydride is added to the thioketal XVII. Draw the reduction of the remaining ketone.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "σ Al70-H71 -> σ O16-H71",
+          "feedbackMessage": "Hydride is a nucleophile, and the electron-poor atom of a C=O is the carbon, not the oxygen. The hydride bonds to the carbon, and the oxygen takes the π electrons and becomes an alkoxide.",
+          "misconceptionId": "hydride-to-oxygen",
+          "misconceptionTag": "hydride-attacks-carbonyl-oxygen"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "2-3": "wedge",
+        "1-11": "wedge",
+        "7-14": "wedge",
+        "9-10": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0.19,
+          0.24
+        ],
+        "2": [
+          0.7,
+          2
+        ],
+        "3": [
+          2.09,
+          2.61
+        ],
+        "4": [
+          3.43,
+          1.91
+        ],
+        "5": [
+          3.82,
+          0.46
+        ],
+        "6": [
+          2.93,
+          -0.76
+        ],
+        "7": [
+          1.44,
+          -0.61
+        ],
+        "8": [
+          1.31,
+          0.87
+        ],
+        "9": [
+          -0.42,
+          1.37
+        ],
+        "10": [
+          -1.87,
+          1
+        ],
+        "11": [
+          -1.22,
+          -0.35
+        ],
+        "12": [
+          1.3,
+          3.88
+        ],
+        "13": [
+          2.89,
+          3.88
+        ],
+        "14": [
+          1.38,
+          -2.11
+        ],
+        "16": [
+          2.42,
+          1.32
+        ],
+        "61": [
+          3.93,
+          3.32
+        ],
+        "62": [
+          5.43,
+          3.28
+        ],
+        "63": [
+          5.86,
+          1.85
+        ],
+        "64": [
+          4.62,
+          1
+        ],
+        "70": [
+          8.26,
+          -0.38
+        ],
+        "71": [
+          9.56,
+          0.38
+        ],
+        "72": [
+          11.96,
+          0
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "LiAlH₄, Et₂O · reflux, 5 h",
+  "reactionClasses": [
+    "carbonyl",
+    "addition"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Lithium aluminium hydride delivers a hydride (H⁻) from aluminium to the carbonyl carbon of the bridging ketone, and the C=O π electrons go onto oxygen: a lithium alkoxide, which the printed water work-up turns into the alcohol (not drawn). Why reduce a ketone that is needed at the end? Corey's attempts to strip the thioketal while the bridging ketone was present gave products with no carbonyl group at all. So he reduced it to the alcohol first, removed the thioketal with sodium and hydrazine in hot ethylene glycol (not drawn: the paper does not give a mechanism), and then oxidised the alcohol back to the ketone. Corey refluxed it with LiAlH₄ for 5 h in ether. The configuration of the new alcohol carbon is not given in the paper, and it does not matter: the oxidation removes it.",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    72
+  ],
+  "atomRoleToMapNumbers": {
+    "hydride": [
+      71
+    ],
+    "aluminium": [
+      70
+    ],
+    "carbonylCarbon": [
+      8
+    ],
+    "carbonylOxygen": [
+      16
+    ]
+  },
+  "previousReactionVersion": null
+}
