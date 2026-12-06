@@ -1,0 +1,2087 @@
+{
+  "steps": [
+    {
+      "stepKey": "acid-deprotonation",
+      "stepKind": "polar",
+      "toStateId": "carboxylate",
+      "fromStateId": "acid-and-chloroformate",
+      "canonicalArrows": [
+        "lp N70 -> σ N70-H80",
+        "σ O39-H80 -> lp O39"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Triethylamine removes the carboxylic acid proton: a triethylammonium carboxylate. The carboxylate oxygen is now a good nucleophile."
+    },
+    {
+      "stepKey": "chloroformate-addition",
+      "stepKind": "polar",
+      "toStateId": "tetrahedral-1",
+      "fromStateId": "carboxylate",
+      "canonicalArrows": [
+        "lp O39 -> σ O39-C63",
+        "π C63-O64 -> lp O64"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The carboxylate adds to the acid chloride's carbonyl carbon: a tetrahedral intermediate carrying chlorine, an ethoxy group and the carboxylate."
+    },
+    {
+      "stepKey": "chloride-leaves",
+      "stepKind": "polar",
+      "toStateId": "mixed-anhydride",
+      "fromStateId": "tetrahedral-1",
+      "canonicalArrows": [
+        "lp O64 -> π C63-O64",
+        "σ C63-Cl62 -> lp Cl62"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Chloride, the best leaving group, is expelled: a mixed carbonic anhydride, RCO–O–CO₂Et. The acid's carbonyl now carries a good leaving group, ethyl carbonate."
+    },
+    {
+      "caption": "3-(Benzyloxy)propylamine and more Et₃N are added at −15 °C",
+      "stepKey": "amine-added",
+      "stepKind": "change",
+      "toStateId": "anhydride-and-amine",
+      "fromStateId": "mixed-anhydride",
+      "addedSpecies": "[H:81][NH:17][CH2:1][CH2:2][CH2:3][O:24][CH2:25][C:40]1=[CH:41][CH:42]=[CH:43][CH:44]=[CH:45]1.[N:84]([CH2:85][CH3:86])([CH2:87][CH3:88])[CH2:89][CH3:90]",
+      "routePreference": "preferred"
+    },
+    {
+      "stepKey": "amine-addition",
+      "stepKind": "polar",
+      "toStateId": "tetrahedral-2",
+      "fromStateId": "anhydride-and-amine",
+      "canonicalArrows": [
+        "lp N17 -> σ N17-C9",
+        "π C9-O38 -> lp O38"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The amine adds to the acid-derived carbonyl carbon: a second tetrahedral intermediate, with a positive nitrogen and an alkoxide."
+    },
+    {
+      "stepKey": "carbonate-leaves",
+      "stepKind": "polar",
+      "toStateId": "ammonium-amide",
+      "fromStateId": "tetrahedral-2",
+      "canonicalArrows": [
+        "lp O38 -> π C9-O38",
+        "σ C9-O39 -> lp O39"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The intermediate collapses, expelling ethyl carbonate, a stabilised anion and a good leaving group (it then loses CO₂). What is left is the amide, still protonated on nitrogen."
+    },
+    {
+      "stepKey": "nitrogen-deprotonation",
+      "stepKind": "polar",
+      "toStateId": "amide",
+      "fromStateId": "ammonium-amide",
+      "canonicalArrows": [
+        "lp N84 -> σ N84-H81",
+        "σ N17-H81 -> lp N17"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Triethylamine removes the proton from nitrogen: the neutral secondary amide. The amide nitrogen is not basic: its lone pair is delocalised into the carbonyl."
+    },
+    {
+      "stepKey": "carbonate-deprotonates-nitrogen",
+      "stepKind": "polar",
+      "toStateId": "carbonate-deprotonates-nitrogen-product",
+      "fromStateId": "ammonium-amide",
+      "canonicalArrows": [
+        "lp O39 -> σ O39-H81",
+        "σ N17-H81 -> lp N17"
+      ],
+      "routePreference": "accepted",
+      "explanationAfterStep": "Also correct: the ethyl carbonate anion that has just left is a base too, and can take the N–H proton itself, giving the amide and ethyl hydrogen carbonate (which loses CO₂ to ethanol). Triethylamine, present in excess, is the base usually drawn."
+    }
+  ],
+  "title": "Amide formation through a mixed carbonic anhydride",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Heathcock's lycopodine: the nitrogen and the three carbons that will close ring A",
+  "baseLabel": "Et₃N",
+  "references": [
+    "C. H. Heathcock, E. F. Kleinman and E. S. Binkley, J. Am. Chem. Soc., 1982, 104, 1054–1068 (doi:10.1021/ja00368a024), Scheme II (c) \"ClCO₂Et, Et₃N, H₂N(CH₂)₃OCH₂C₆H₅\", p 1057; experimental, p 1063: acid 16 (14.0 mmol) and Et₃N (21.1 mmol) in THF, −15 °C; ethyl chloroformate (21.1 mmol); 5 min at −15 °C; 3-(benzyloxy)-1-propylamine (22.5 mmol), not above −10 °C; 5 min at −15 °C, 0.5 h at 0 °C, 0.5 h at 25 °C; 88% of the amide",
+    "C. H. Heathcock, E. Kleinman and E. S. Binkley, J. Am. Chem. Soc., 1978, 100, 8036–8037 (doi:10.1021/ja00493a057), p 8036: \"Treatment of acid 6 with ethyl chloroformate in the presence of triethylamine, followed by 3-benzyloxypropylamine (THF, −10 °C; 88%)\"",
+    "Mechanism not drawn in the paper: mixed carbonic anhydride activation, standard (e.g. J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch. 10): for the owner to check"
+  ],
+  "reactionSlug": "lycopodine-mixed-anhydride-coupling",
+  "startStateId": "acid-and-chloroformate",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "amide": {
+      "mappedSmiles": "[CH2:1]([CH2:2][CH2:3][O:24][CH2:25][C:40]1=[CH:41][CH:42]=[CH:43][CH:44]=[CH:45]1)[NH:17][C:9]([CH2:10][CH2:11][CH:12]1[C@@H:7]([CH2:6][C:5]2([CH3:4])[O:34][CH2:35][CH2:36][O:37]2)[CH2:8][C@@H:15]([CH2:14][C:13]11[O:30][CH2:31][CH2:32][O:33]1)[CH3:16])=[O:38].[O-:39][C:63](=[O:64])[O:65][CH2:66][CH3:67].[Cl-:62].[N+:70]([CH2:71][CH3:72])([CH2:73][CH3:74])([CH2:75][CH3:76])[H:80].[H:81][N+:84]([CH2:85][CH3:86])([CH2:87][CH3:88])[CH2:89][CH3:90]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -6.5,
+          2.25
+        ],
+        "2": [
+          -7.8,
+          1.5
+        ],
+        "3": [
+          -9.1,
+          2.25
+        ],
+        "4": [
+          3.9,
+          3.75
+        ],
+        "5": [
+          2.6,
+          4.5
+        ],
+        "6": [
+          1.3,
+          3.75
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          2.6,
+          1.5
+        ],
+        "9": [
+          -3.9,
+          2.25
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          1.3,
+          -0.75
+        ],
+        "15": [
+          2.6,
+          0
+        ],
+        "16": [
+          3.9,
+          -0.75
+        ],
+        "17": [
+          -5.2,
+          1.5
+        ],
+        "24": [
+          -10.4,
+          1.5
+        ],
+        "25": [
+          -11.7,
+          2.25
+        ],
+        "30": [
+          -1.3,
+          -0.75
+        ],
+        "31": [
+          -2,
+          -2
+        ],
+        "32": [
+          -1,
+          -2.75
+        ],
+        "33": [
+          -0.25,
+          -1.48
+        ],
+        "34": [
+          1.65,
+          5.6
+        ],
+        "35": [
+          2.15,
+          7
+        ],
+        "36": [
+          3.65,
+          7
+        ],
+        "37": [
+          3.55,
+          5.6
+        ],
+        "38": [
+          -3.9,
+          3.75
+        ],
+        "39": [
+          4.6,
+          -2.6
+        ],
+        "40": [
+          -11.7,
+          3.75
+        ],
+        "41": [
+          -10.4,
+          4.5
+        ],
+        "42": [
+          -10.4,
+          6
+        ],
+        "43": [
+          -11.7,
+          6.75
+        ],
+        "44": [
+          -13,
+          6
+        ],
+        "45": [
+          -13,
+          4.5
+        ],
+        "62": [
+          10.4,
+          1.6
+        ],
+        "63": [
+          5.9,
+          -3.35
+        ],
+        "64": [
+          5.9,
+          -4.85
+        ],
+        "65": [
+          7.2,
+          -2.6
+        ],
+        "66": [
+          8.5,
+          -3.35
+        ],
+        "67": [
+          9.3,
+          -2.8
+        ],
+        "70": [
+          7.4,
+          3.2
+        ],
+        "71": [
+          8.4,
+          3.8
+        ],
+        "72": [
+          9.2,
+          4.2
+        ],
+        "73": [
+          8.4,
+          2.6
+        ],
+        "74": [
+          9.2,
+          2.2
+        ],
+        "75": [
+          6.6,
+          4.1
+        ],
+        "76": [
+          6.6,
+          5
+        ],
+        "80": [
+          6.6000000000000005,
+          2.6000000000000005
+        ],
+        "81": [
+          6.6000000000000005,
+          -0.4000000000000003
+        ],
+        "84": [
+          7.4,
+          0.2
+        ],
+        "85": [
+          8.4,
+          0.8
+        ],
+        "86": [
+          9.2,
+          1.2
+        ],
+        "87": [
+          8.4,
+          -0.4
+        ],
+        "88": [
+          9.2,
+          -0.8
+        ],
+        "89": [
+          6.6,
+          1.1
+        ],
+        "90": [
+          6.6,
+          2
+        ]
+      }
+    },
+    "carboxylate": {
+      "hintTiers": [
+        "Ethyl chloroformate is an acid chloride. Where is it electrophilic?",
+        "The carboxylate oxygen adds to the chloroformate carbonyl carbon; its C=O π electrons go onto oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on the carboxylate oxygen (O39) to the chloroformate carbon (C63) (forming O39–C63). Arrow 2: from the C=O (C63=O64) π bond onto the chloroformate's carbonyl oxygen (O64)."
+      ],
+      "mappedSmiles": "[CH3:4][C:5]1([CH2:6][C@H:7]2[CH2:8][C@@H:15]([CH2:14][C:13]3([CH:12]2[CH2:11][CH2:10][C:9](=[O:38])[O-:39])[O:30][CH2:31][CH2:32][O:33]3)[CH3:16])[O:34][CH2:35][CH2:36][O:37]1.[Cl:62][C:63](=[O:64])[O:65][CH2:66][CH3:67].[N+:70]([CH2:71][CH3:72])([CH2:73][CH3:74])([CH2:75][CH3:76])[H:80]",
+      "learnerPrompt": "Draw the carboxylate's attack on ethyl chloroformate.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "4": [
+          3.9,
+          3.75
+        ],
+        "5": [
+          2.6,
+          4.5
+        ],
+        "6": [
+          1.3,
+          3.75
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          2.6,
+          1.5
+        ],
+        "9": [
+          -3.9,
+          2.25
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          1.3,
+          -0.75
+        ],
+        "15": [
+          2.6,
+          0
+        ],
+        "16": [
+          3.9,
+          -0.75
+        ],
+        "30": [
+          -1.3,
+          -0.75
+        ],
+        "31": [
+          -2,
+          -2
+        ],
+        "32": [
+          -1,
+          -2.75
+        ],
+        "33": [
+          -0.25,
+          -1.48
+        ],
+        "34": [
+          1.65,
+          5.6
+        ],
+        "35": [
+          2.15,
+          7
+        ],
+        "36": [
+          3.65,
+          7
+        ],
+        "37": [
+          3.55,
+          5.6
+        ],
+        "38": [
+          -3.9,
+          3.75
+        ],
+        "39": [
+          -3.9,
+          0.75
+        ],
+        "62": [
+          -5.1,
+          -1.5
+        ],
+        "63": [
+          -6.4,
+          -0.7
+        ],
+        "64": [
+          -7.7,
+          0.05
+        ],
+        "65": [
+          -6.4,
+          -2.2
+        ],
+        "66": [
+          -7.7,
+          -2.95
+        ],
+        "67": [
+          -8.5,
+          -2.4
+        ],
+        "70": [
+          7.4,
+          3.2
+        ],
+        "71": [
+          8.4,
+          3.8
+        ],
+        "72": [
+          9.2,
+          4.2
+        ],
+        "73": [
+          8.4,
+          2.6
+        ],
+        "74": [
+          9.2,
+          2.2
+        ],
+        "75": [
+          6.6,
+          4.1
+        ],
+        "76": [
+          6.6,
+          5
+        ],
+        "80": [
+          6.6000000000000005,
+          2.6000000000000005
+        ]
+      }
+    },
+    "tetrahedral-1": {
+      "hintTiers": [
+        "Which group on the tetrahedral carbon is the best leaving group?",
+        "The chloroformate's carbonyl oxygen lone pair re-forms the C=O bond and chloride leaves. Two arrows.",
+        "Arrow 1: from a lone pair on the chloroformate's carbonyl oxygen (O64) to make a new O=C π bond (O64=C63). Arrow 2: from the C–Cl (C63–Cl62) bond onto chlorine (Cl62)."
+      ],
+      "mappedSmiles": "[CH3:4][C:5]1([CH2:6][C@H:7]2[CH2:8][C@@H:15]([CH2:14][C:13]3([CH:12]2[CH2:11][CH2:10][C:9](=[O:38])[O:39][C:63]([Cl:62])([O-:64])[O:65][CH2:66][CH3:67])[O:30][CH2:31][CH2:32][O:33]3)[CH3:16])[O:34][CH2:35][CH2:36][O:37]1.[N+:70]([CH2:71][CH3:72])([CH2:73][CH3:74])([CH2:75][CH3:76])[H:80]",
+      "learnerPrompt": "Draw the collapse of the tetrahedral intermediate.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "4": [
+          3.9,
+          3.75
+        ],
+        "5": [
+          2.6,
+          4.5
+        ],
+        "6": [
+          1.3,
+          3.75
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          2.6,
+          1.5
+        ],
+        "9": [
+          -3.9,
+          2.25
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          1.3,
+          -0.75
+        ],
+        "15": [
+          2.6,
+          0
+        ],
+        "16": [
+          3.9,
+          -0.75
+        ],
+        "30": [
+          -1.3,
+          -0.75
+        ],
+        "31": [
+          -2,
+          -2
+        ],
+        "32": [
+          -1,
+          -2.75
+        ],
+        "33": [
+          -0.25,
+          -1.48
+        ],
+        "34": [
+          1.65,
+          5.6
+        ],
+        "35": [
+          2.15,
+          7
+        ],
+        "36": [
+          3.65,
+          7
+        ],
+        "37": [
+          3.55,
+          5.6
+        ],
+        "38": [
+          -3.9,
+          3.75
+        ],
+        "39": [
+          -3.9,
+          0.75
+        ],
+        "62": [
+          -4.1,
+          -1
+        ],
+        "63": [
+          -5.2,
+          0
+        ],
+        "64": [
+          -6.5,
+          0.75
+        ],
+        "65": [
+          -5.2,
+          -1.5
+        ],
+        "66": [
+          -6.5,
+          -2.25
+        ],
+        "67": [
+          -7.8,
+          -1.5
+        ],
+        "70": [
+          7.4,
+          3.2
+        ],
+        "71": [
+          8.4,
+          3.8
+        ],
+        "72": [
+          9.2,
+          4.2
+        ],
+        "73": [
+          8.4,
+          2.6
+        ],
+        "74": [
+          9.2,
+          2.2
+        ],
+        "75": [
+          6.6,
+          4.1
+        ],
+        "76": [
+          6.6,
+          5
+        ],
+        "80": [
+          6.6000000000000005,
+          2.6000000000000005
+        ]
+      }
+    },
+    "tetrahedral-2": {
+      "hintTiers": [
+        "Of the groups on the tetrahedral carbon, which leaves best?",
+        "The its carbonyl oxygen lone pair re-forms the C=O bond and the ethyl carbonate oxygen leaves. Two arrows.",
+        "Arrow 1: from a lone pair on its carbonyl oxygen (O38) to make a new O=C π bond (O38=C9). Arrow 2: from the C–O (C9–O39) bond onto the carboxylate oxygen (O39)."
+      ],
+      "mappedSmiles": "[CH2:1]([CH2:2][CH2:3][O:24][CH2:25][C:40]1=[CH:41][CH:42]=[CH:43][CH:44]=[CH:45]1)[NH+:17]([C:9]([CH2:10][CH2:11][CH:12]1[C@@H:7]([CH2:6][C:5]2([CH3:4])[O:34][CH2:35][CH2:36][O:37]2)[CH2:8][C@@H:15]([CH2:14][C:13]11[O:30][CH2:31][CH2:32][O:33]1)[CH3:16])([O-:38])[O:39][C:63](=[O:64])[O:65][CH2:66][CH3:67])[H:81].[Cl-:62].[N+:70]([CH2:71][CH3:72])([CH2:73][CH3:74])([CH2:75][CH3:76])[H:80].[N:84]([CH2:85][CH3:86])([CH2:87][CH3:88])[CH2:89][CH3:90]",
+      "learnerPrompt": "Draw the collapse of this tetrahedral intermediate.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -6.5,
+          2.25
+        ],
+        "2": [
+          -7.8,
+          1.5
+        ],
+        "3": [
+          -9.1,
+          2.25
+        ],
+        "4": [
+          3.9,
+          3.75
+        ],
+        "5": [
+          2.6,
+          4.5
+        ],
+        "6": [
+          1.3,
+          3.75
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          2.6,
+          1.5
+        ],
+        "9": [
+          -3.9,
+          2.25
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          1.3,
+          -0.75
+        ],
+        "15": [
+          2.6,
+          0
+        ],
+        "16": [
+          3.9,
+          -0.75
+        ],
+        "17": [
+          -5.2,
+          1.5
+        ],
+        "24": [
+          -10.4,
+          1.5
+        ],
+        "25": [
+          -11.7,
+          2.25
+        ],
+        "30": [
+          -1.3,
+          -0.75
+        ],
+        "31": [
+          -2,
+          -2
+        ],
+        "32": [
+          -1,
+          -2.75
+        ],
+        "33": [
+          -0.25,
+          -1.48
+        ],
+        "34": [
+          1.65,
+          5.6
+        ],
+        "35": [
+          2.15,
+          7
+        ],
+        "36": [
+          3.65,
+          7
+        ],
+        "37": [
+          3.55,
+          5.6
+        ],
+        "38": [
+          -3.9,
+          3.75
+        ],
+        "39": [
+          -3.9,
+          0.75
+        ],
+        "40": [
+          -11.7,
+          3.75
+        ],
+        "41": [
+          -10.4,
+          4.5
+        ],
+        "42": [
+          -10.4,
+          6
+        ],
+        "43": [
+          -11.7,
+          6.75
+        ],
+        "44": [
+          -13,
+          6
+        ],
+        "45": [
+          -13,
+          4.5
+        ],
+        "62": [
+          10.4,
+          1.6
+        ],
+        "63": [
+          -5.2,
+          0
+        ],
+        "64": [
+          -6.5,
+          0.75
+        ],
+        "65": [
+          -5.2,
+          -1.5
+        ],
+        "66": [
+          -6.5,
+          -2.25
+        ],
+        "67": [
+          -7.8,
+          -1.5
+        ],
+        "70": [
+          7.4,
+          3.2
+        ],
+        "71": [
+          8.4,
+          3.8
+        ],
+        "72": [
+          9.2,
+          4.2
+        ],
+        "73": [
+          8.4,
+          2.6
+        ],
+        "74": [
+          9.2,
+          2.2
+        ],
+        "75": [
+          6.6,
+          4.1
+        ],
+        "76": [
+          6.6,
+          5
+        ],
+        "80": [
+          6.6000000000000005,
+          2.6000000000000005
+        ],
+        "81": [
+          -5.2,
+          2.5
+        ],
+        "84": [
+          7.4,
+          0.2
+        ],
+        "85": [
+          8.4,
+          0.8
+        ],
+        "86": [
+          9.2,
+          1.2
+        ],
+        "87": [
+          8.4,
+          -0.4
+        ],
+        "88": [
+          9.2,
+          -0.8
+        ],
+        "89": [
+          6.6,
+          1.1
+        ],
+        "90": [
+          6.6,
+          2
+        ]
+      }
+    },
+    "ammonium-amide": {
+      "hintTiers": [
+        "The nitrogen still carries an extra proton and a positive charge.",
+        "The second triethylamine takes the N–H proton. Two arrows.",
+        "Arrow 1: from the lone pair on the second triethylamine nitrogen (N84) to the N–H proton (H81) (forming N84–H81). Arrow 2: from the N–H (N17–H81) bond onto the amine nitrogen (N17)."
+      ],
+      "mappedSmiles": "[CH2:1]([CH2:2][CH2:3][O:24][CH2:25][C:40]1=[CH:41][CH:42]=[CH:43][CH:44]=[CH:45]1)[NH+:17]([C:9]([CH2:10][CH2:11][CH:12]1[C@@H:7]([CH2:6][C:5]2([CH3:4])[O:34][CH2:35][CH2:36][O:37]2)[CH2:8][C@@H:15]([CH2:14][C:13]11[O:30][CH2:31][CH2:32][O:33]1)[CH3:16])=[O:38])[H:81].[O-:39][C:63](=[O:64])[O:65][CH2:66][CH3:67].[Cl-:62].[N+:70]([CH2:71][CH3:72])([CH2:73][CH3:74])([CH2:75][CH3:76])[H:80].[N:84]([CH2:85][CH3:86])([CH2:87][CH3:88])[CH2:89][CH3:90]",
+      "learnerPrompt": "Draw the last step.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -6.5,
+          2.25
+        ],
+        "2": [
+          -7.8,
+          1.5
+        ],
+        "3": [
+          -9.1,
+          2.25
+        ],
+        "4": [
+          3.9,
+          3.75
+        ],
+        "5": [
+          2.6,
+          4.5
+        ],
+        "6": [
+          1.3,
+          3.75
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          2.6,
+          1.5
+        ],
+        "9": [
+          -3.9,
+          2.25
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          1.3,
+          -0.75
+        ],
+        "15": [
+          2.6,
+          0
+        ],
+        "16": [
+          3.9,
+          -0.75
+        ],
+        "17": [
+          -5.2,
+          1.5
+        ],
+        "24": [
+          -10.4,
+          1.5
+        ],
+        "25": [
+          -11.7,
+          2.25
+        ],
+        "30": [
+          -1.3,
+          -0.75
+        ],
+        "31": [
+          -2,
+          -2
+        ],
+        "32": [
+          -1,
+          -2.75
+        ],
+        "33": [
+          -0.25,
+          -1.48
+        ],
+        "34": [
+          1.65,
+          5.6
+        ],
+        "35": [
+          2.15,
+          7
+        ],
+        "36": [
+          3.65,
+          7
+        ],
+        "37": [
+          3.55,
+          5.6
+        ],
+        "38": [
+          -3.9,
+          3.75
+        ],
+        "39": [
+          4.6,
+          -2.6
+        ],
+        "40": [
+          -11.7,
+          3.75
+        ],
+        "41": [
+          -10.4,
+          4.5
+        ],
+        "42": [
+          -10.4,
+          6
+        ],
+        "43": [
+          -11.7,
+          6.75
+        ],
+        "44": [
+          -13,
+          6
+        ],
+        "45": [
+          -13,
+          4.5
+        ],
+        "62": [
+          10.4,
+          1.6
+        ],
+        "63": [
+          5.9,
+          -3.35
+        ],
+        "64": [
+          5.9,
+          -4.85
+        ],
+        "65": [
+          7.2,
+          -2.6
+        ],
+        "66": [
+          8.5,
+          -3.35
+        ],
+        "67": [
+          9.3,
+          -2.8
+        ],
+        "70": [
+          7.4,
+          3.2
+        ],
+        "71": [
+          8.4,
+          3.8
+        ],
+        "72": [
+          9.2,
+          4.2
+        ],
+        "73": [
+          8.4,
+          2.6
+        ],
+        "74": [
+          9.2,
+          2.2
+        ],
+        "75": [
+          6.6,
+          4.1
+        ],
+        "76": [
+          6.6,
+          5
+        ],
+        "80": [
+          6.6000000000000005,
+          2.6000000000000005
+        ],
+        "81": [
+          -5.2,
+          0.5
+        ],
+        "84": [
+          7.4,
+          0.2
+        ],
+        "85": [
+          8.4,
+          0.8
+        ],
+        "86": [
+          9.2,
+          1.2
+        ],
+        "87": [
+          8.4,
+          -0.4
+        ],
+        "88": [
+          9.2,
+          -0.8
+        ],
+        "89": [
+          6.6,
+          1.1
+        ],
+        "90": [
+          6.6,
+          2
+        ]
+      }
+    },
+    "mixed-anhydride": {
+      "mappedSmiles": "[CH3:4][C:5]1([CH2:6][C@H:7]2[CH2:8][C@@H:15]([CH2:14][C:13]3([CH:12]2[CH2:11][CH2:10][C:9](=[O:38])[O:39][C:63](=[O:64])[O:65][CH2:66][CH3:67])[O:30][CH2:31][CH2:32][O:33]3)[CH3:16])[O:34][CH2:35][CH2:36][O:37]1.[Cl-:62].[N+:70]([CH2:71][CH3:72])([CH2:73][CH3:74])([CH2:75][CH3:76])[H:80]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "4": [
+          3.9,
+          3.75
+        ],
+        "5": [
+          2.6,
+          4.5
+        ],
+        "6": [
+          1.3,
+          3.75
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          2.6,
+          1.5
+        ],
+        "9": [
+          -3.9,
+          2.25
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          1.3,
+          -0.75
+        ],
+        "15": [
+          2.6,
+          0
+        ],
+        "16": [
+          3.9,
+          -0.75
+        ],
+        "30": [
+          -1.3,
+          -0.75
+        ],
+        "31": [
+          -2,
+          -2
+        ],
+        "32": [
+          -1,
+          -2.75
+        ],
+        "33": [
+          -0.25,
+          -1.48
+        ],
+        "34": [
+          1.65,
+          5.6
+        ],
+        "35": [
+          2.15,
+          7
+        ],
+        "36": [
+          3.65,
+          7
+        ],
+        "37": [
+          3.55,
+          5.6
+        ],
+        "38": [
+          -3.9,
+          3.75
+        ],
+        "39": [
+          -3.9,
+          0.75
+        ],
+        "62": [
+          10.4,
+          1.6
+        ],
+        "63": [
+          -5.2,
+          0
+        ],
+        "64": [
+          -6.5,
+          0.75
+        ],
+        "65": [
+          -5.2,
+          -1.5
+        ],
+        "66": [
+          -6.5,
+          -2.25
+        ],
+        "67": [
+          -7.8,
+          -1.5
+        ],
+        "70": [
+          7.4,
+          3.2
+        ],
+        "71": [
+          8.4,
+          3.8
+        ],
+        "72": [
+          9.2,
+          4.2
+        ],
+        "73": [
+          8.4,
+          2.6
+        ],
+        "74": [
+          9.2,
+          2.2
+        ],
+        "75": [
+          6.6,
+          4.1
+        ],
+        "76": [
+          6.6,
+          5
+        ],
+        "80": [
+          6.6000000000000005,
+          2.6000000000000005
+        ]
+      }
+    },
+    "anhydride-and-amine": {
+      "caption": "Mixed anhydride with 3-(benzyloxy)propylamine, THF, −15 °C → 25 °C",
+      "hintTiers": [
+        "The mixed anhydride has two carbonyl groups. Which is more electrophilic, the one from the acid or the carbonate one?",
+        "The amine nitrogen adds to the carbonyl carbon that came from the acid; its C=O π electrons go onto oxygen. Two arrows.",
+        "Arrow 1: from the lone pair on the amine nitrogen (N17) to the acid's carbonyl carbon (C9) (forming N17–C9). Arrow 2: from the C=O (C9=O38) π bond onto its carbonyl oxygen (O38)."
+      ],
+      "mappedSmiles": "[CH2:1]([CH2:2][CH2:3][O:24][CH2:25][C:40]1=[CH:41][CH:42]=[CH:43][CH:44]=[CH:45]1)[NH:17][H:81].[CH3:4][C:5]1([CH2:6][C@H:7]2[CH2:8][C@@H:15]([CH2:14][C:13]3([CH:12]2[CH2:11][CH2:10][C:9](=[O:38])[O:39][C:63](=[O:64])[O:65][CH2:66][CH3:67])[O:30][CH2:31][CH2:32][O:33]3)[CH3:16])[O:34][CH2:35][CH2:36][O:37]1.[Cl-:62].[N+:70]([CH2:71][CH3:72])([CH2:73][CH3:74])([CH2:75][CH3:76])[H:80].[N:84]([CH2:85][CH3:86])([CH2:87][CH3:88])[CH2:89][CH3:90]",
+      "learnerPrompt": "3-(Benzyloxy)propylamine is added. Draw its attack on the mixed anhydride.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp N17 -> σ N17-C63",
+          "feedbackMessage": "Attack at the carbonate carbonyl would give a urethane (an ethyl carbamate of the amine) and give back the acid; it is a known side reaction, but a minor one. The carbonate carbonyl is the less electrophilic of the two, because two oxygen lone pairs feed into it, so the amine adds to the carbonyl that came from the acid.",
+          "misconceptionId": "amine-attacks-carbonate",
+          "misconceptionTag": "mixed-anhydride-wrong-carbonyl"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -7.7,
+          3.85
+        ],
+        "2": [
+          -9,
+          3.1
+        ],
+        "3": [
+          -10.299999999999999,
+          3.85
+        ],
+        "4": [
+          3.9,
+          3.75
+        ],
+        "5": [
+          2.6,
+          4.5
+        ],
+        "6": [
+          1.3,
+          3.75
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          2.6,
+          1.5
+        ],
+        "9": [
+          -3.9,
+          2.25
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          1.3,
+          -0.75
+        ],
+        "15": [
+          2.6,
+          0
+        ],
+        "16": [
+          3.9,
+          -0.75
+        ],
+        "17": [
+          -6.4,
+          3.1
+        ],
+        "24": [
+          -11.6,
+          3.1
+        ],
+        "25": [
+          -12.899999999999999,
+          3.85
+        ],
+        "30": [
+          -1.3,
+          -0.75
+        ],
+        "31": [
+          -2,
+          -2
+        ],
+        "32": [
+          -1,
+          -2.75
+        ],
+        "33": [
+          -0.25,
+          -1.48
+        ],
+        "34": [
+          1.65,
+          5.6
+        ],
+        "35": [
+          2.15,
+          7
+        ],
+        "36": [
+          3.65,
+          7
+        ],
+        "37": [
+          3.55,
+          5.6
+        ],
+        "38": [
+          -3.9,
+          3.75
+        ],
+        "39": [
+          -3.9,
+          0.75
+        ],
+        "40": [
+          -12.899999999999999,
+          5.35
+        ],
+        "41": [
+          -11.6,
+          6.1
+        ],
+        "42": [
+          -11.6,
+          7.6
+        ],
+        "43": [
+          -12.899999999999999,
+          8.35
+        ],
+        "44": [
+          -14.2,
+          7.6
+        ],
+        "45": [
+          -14.2,
+          6.1
+        ],
+        "62": [
+          10.4,
+          1.6
+        ],
+        "63": [
+          -5.2,
+          0
+        ],
+        "64": [
+          -6.5,
+          0.75
+        ],
+        "65": [
+          -5.2,
+          -1.5
+        ],
+        "66": [
+          -6.5,
+          -2.25
+        ],
+        "67": [
+          -7.8,
+          -1.5
+        ],
+        "70": [
+          7.4,
+          3.2
+        ],
+        "71": [
+          8.4,
+          3.8
+        ],
+        "72": [
+          9.2,
+          4.2
+        ],
+        "73": [
+          8.4,
+          2.6
+        ],
+        "74": [
+          9.2,
+          2.2
+        ],
+        "75": [
+          6.6,
+          4.1
+        ],
+        "76": [
+          6.6,
+          5
+        ],
+        "80": [
+          6.6000000000000005,
+          2.6000000000000005
+        ],
+        "81": [
+          -6.4,
+          4.1
+        ],
+        "84": [
+          7.4,
+          0.2
+        ],
+        "85": [
+          8.4,
+          0.8
+        ],
+        "86": [
+          9.2,
+          1.2
+        ],
+        "87": [
+          8.4,
+          -0.4
+        ],
+        "88": [
+          9.2,
+          -0.8
+        ],
+        "89": [
+          6.6,
+          1.1
+        ],
+        "90": [
+          6.6,
+          2
+        ]
+      }
+    },
+    "acid-and-chloroformate": {
+      "caption": "Acid 16 with Et₃N and ethyl chloroformate, THF, −15 °C",
+      "hintTiers": [
+        "Which is the most acidic proton, and which species is the base?",
+        "Triethylamine removes the O–H proton of the carboxylic acid. Two arrows.",
+        "Arrow 1: from the lone pair on the triethylamine nitrogen (N70) to the acid proton (H80) (forming N70–H80). Arrow 2: from the O–H (O39–H80) bond onto the acid oxygen (O39)."
+      ],
+      "mappedSmiles": "[CH3:4][C:5]1([CH2:6][C@H:7]2[CH2:8][C@H:15]([CH3:16])[CH2:14][C:13]3([CH:12]2[CH2:11][CH2:10][C:9](=[O:38])[O:39][H:80])[O:30][CH2:31][CH2:32][O:33]3)[O:34][CH2:35][CH2:36][O:37]1.[N:70]([CH2:71][CH3:72])([CH2:73][CH3:74])[CH2:75][CH3:76].[Cl:62][C:63](=[O:64])[O:65][CH2:66][CH3:67]",
+      "learnerPrompt": "Triethylamine and ethyl chloroformate are added to acid 16 at −15 °C. Draw the first step.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "4": [
+          3.9,
+          3.75
+        ],
+        "5": [
+          2.6,
+          4.5
+        ],
+        "6": [
+          1.3,
+          3.75
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          2.6,
+          1.5
+        ],
+        "9": [
+          -3.9,
+          2.25
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          1.3,
+          -0.75
+        ],
+        "15": [
+          2.6,
+          0
+        ],
+        "16": [
+          3.9,
+          -0.75
+        ],
+        "30": [
+          -1.3,
+          -0.75
+        ],
+        "31": [
+          -2,
+          -2
+        ],
+        "32": [
+          -1,
+          -2.75
+        ],
+        "33": [
+          -0.25,
+          -1.48
+        ],
+        "34": [
+          1.65,
+          5.6
+        ],
+        "35": [
+          2.15,
+          7
+        ],
+        "36": [
+          3.65,
+          7
+        ],
+        "37": [
+          3.55,
+          5.6
+        ],
+        "38": [
+          -3.9,
+          3.75
+        ],
+        "39": [
+          -3.9,
+          0.75
+        ],
+        "62": [
+          -5.1,
+          -1.5
+        ],
+        "63": [
+          -6.4,
+          -0.7
+        ],
+        "64": [
+          -7.7,
+          0.05
+        ],
+        "65": [
+          -6.4,
+          -2.2
+        ],
+        "66": [
+          -7.7,
+          -2.95
+        ],
+        "67": [
+          -8.5,
+          -2.4
+        ],
+        "70": [
+          7.4,
+          3.2
+        ],
+        "71": [
+          8.4,
+          3.8
+        ],
+        "72": [
+          9.2,
+          4.2
+        ],
+        "73": [
+          8.4,
+          2.6
+        ],
+        "74": [
+          9.2,
+          2.2
+        ],
+        "75": [
+          6.6,
+          4.1
+        ],
+        "76": [
+          6.6,
+          5
+        ],
+        "80": [
+          -3.345299803774771,
+          -0.08205029433784372
+        ]
+      }
+    },
+    "carbonate-deprotonates-nitrogen-product": {
+      "caption": "Amide 11; the ethyl carbonate anion took the N–H proton",
+      "mappedSmiles": "[CH2:1]([CH2:2][CH2:3][O:24][CH2:25][C:40]1=[CH:41][CH:42]=[CH:43][CH:44]=[CH:45]1)[NH:17][C:9]([CH2:10][CH2:11][CH:12]1[C@@H:7]([CH2:6][C:5]2([CH3:4])[O:34][CH2:35][CH2:36][O:37]2)[CH2:8][C@@H:15]([CH2:14][C:13]11[O:30][CH2:31][CH2:32][O:33]1)[CH3:16])=[O:38].[O:39]([C:63](=[O:64])[O:65][CH2:66][CH3:67])[H:81].[Cl-:62].[N+:70]([CH2:71][CH3:72])([CH2:73][CH3:74])([CH2:75][CH3:76])[H:80].[N:84]([CH2:85][CH3:86])([CH2:87][CH3:88])[CH2:89][CH3:90]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -6.5,
+          2.25
+        ],
+        "2": [
+          -7.8,
+          1.5
+        ],
+        "3": [
+          -9.1,
+          2.25
+        ],
+        "4": [
+          3.9,
+          3.75
+        ],
+        "5": [
+          2.6,
+          4.5
+        ],
+        "6": [
+          1.3,
+          3.75
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          2.6,
+          1.5
+        ],
+        "9": [
+          -3.9,
+          2.25
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          1.3,
+          -0.75
+        ],
+        "15": [
+          2.6,
+          0
+        ],
+        "16": [
+          3.9,
+          -0.75
+        ],
+        "17": [
+          -5.2,
+          1.5
+        ],
+        "24": [
+          -10.4,
+          1.5
+        ],
+        "25": [
+          -11.7,
+          2.25
+        ],
+        "30": [
+          -1.3,
+          -0.75
+        ],
+        "31": [
+          -2,
+          -2
+        ],
+        "32": [
+          -1,
+          -2.75
+        ],
+        "33": [
+          -0.25,
+          -1.48
+        ],
+        "34": [
+          1.65,
+          5.6
+        ],
+        "35": [
+          2.15,
+          7
+        ],
+        "36": [
+          3.65,
+          7
+        ],
+        "37": [
+          3.55,
+          5.6
+        ],
+        "38": [
+          -3.9,
+          3.75
+        ],
+        "39": [
+          4.6,
+          -2.6
+        ],
+        "40": [
+          -11.7,
+          3.75
+        ],
+        "41": [
+          -10.4,
+          4.5
+        ],
+        "42": [
+          -10.4,
+          6
+        ],
+        "43": [
+          -11.7,
+          6.75
+        ],
+        "44": [
+          -13,
+          6
+        ],
+        "45": [
+          -13,
+          4.5
+        ],
+        "62": [
+          10.4,
+          1.6
+        ],
+        "63": [
+          5.9,
+          -3.35
+        ],
+        "64": [
+          5.9,
+          -4.85
+        ],
+        "65": [
+          7.2,
+          -2.6
+        ],
+        "66": [
+          8.5,
+          -3.35
+        ],
+        "67": [
+          9.3,
+          -2.8
+        ],
+        "70": [
+          7.4,
+          3.2
+        ],
+        "71": [
+          8.4,
+          3.8
+        ],
+        "72": [
+          9.2,
+          4.2
+        ],
+        "73": [
+          8.4,
+          2.6
+        ],
+        "74": [
+          9.2,
+          2.2
+        ],
+        "75": [
+          6.6,
+          4.1
+        ],
+        "76": [
+          6.6,
+          5
+        ],
+        "80": [
+          6.6000000000000005,
+          2.6000000000000005
+        ],
+        "81": [
+          3.733814413951399,
+          -2.100277546510423
+        ],
+        "84": [
+          7.4,
+          0.2
+        ],
+        "85": [
+          8.4,
+          0.8
+        ],
+        "86": [
+          9.2,
+          1.2
+        ],
+        "87": [
+          8.4,
+          -0.4
+        ],
+        "88": [
+          9.2,
+          -0.8
+        ],
+        "89": [
+          6.6,
+          1.1
+        ],
+        "90": [
+          6.6,
+          2
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "ClCO₂Et (1.5 equiv), Et₃N (1.5 equiv), THF, −15 °C, 5 min; then H₂N(CH₂)₃OBn (1.6 equiv), −15 °C → 25 °C, 1 h",
+  "reactionClasses": [
+    "carbonyl",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "A carboxylic acid does not react with an amine at −15 °C (it would only form a salt), so Heathcock activates it as a mixed carbonic anhydride. Triethylamine (Et₃N) deprotonates acid 16; the carboxylate attacks ethyl chloroformate (ClCO₂Et), and the tetrahedral intermediate expels chloride. 3-(Benzyloxy)propylamine is then added: it attacks the carbonyl that came from the acid, and the tetrahedral intermediate expels ethyl carbonate (EtOCO₂⁻, which falls apart to CO₂ and ethoxide or ethanol), a far better leaving group than hydroxide. A second triethylamine takes the proton from nitrogen, giving the amide (88%). Both stages are nucleophilic acyl substitutions: addition to C=O, then loss of a leaving group. Bn is a benzyl group, PhCH₂–; it protects the alcohol as its benzyl ether until it is needed. The ketals (1,3-dioxolanes) still protect both ketones.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "Bn",
+      "mapNumbers": [
+        25,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "attachmentMapNumber": 25
+    },
+    {
+      "groupLabel": "Et",
+      "mapNumbers": [
+        66,
+        67
+      ],
+      "attachmentMapNumber": 66
+    },
+    {
+      "groupLabel": "Et",
+      "mapNumbers": [
+        71,
+        72
+      ],
+      "attachmentMapNumber": 71
+    },
+    {
+      "groupLabel": "Et",
+      "mapNumbers": [
+        73,
+        74
+      ],
+      "attachmentMapNumber": 73
+    },
+    {
+      "groupLabel": "Et",
+      "mapNumbers": [
+        75,
+        76
+      ],
+      "attachmentMapNumber": 75
+    },
+    {
+      "groupLabel": "Et",
+      "mapNumbers": [
+        85,
+        86
+      ],
+      "attachmentMapNumber": 85
+    },
+    {
+      "groupLabel": "Et",
+      "mapNumbers": [
+        87,
+        88
+      ],
+      "attachmentMapNumber": 87
+    },
+    {
+      "groupLabel": "Et",
+      "mapNumbers": [
+        89,
+        90
+      ],
+      "attachmentMapNumber": 89
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "base": [
+      70,
+      84
+    ],
+    "acidCarbon": [
+      9
+    ],
+    "amineNitrogen": [
+      17
+    ],
+    "carboxylateOxygen": [
+      39
+    ],
+    "chloroformateCarbon": [
+      63
+    ]
+  },
+  "previousReactionVersion": null
+}

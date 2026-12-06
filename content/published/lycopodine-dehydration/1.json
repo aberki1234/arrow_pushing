@@ -1,0 +1,471 @@
+{
+  "steps": [
+    {
+      "stepKey": "enolate-formation",
+      "stepKind": "polar",
+      "toStateId": "enolate",
+      "fromStateId": "aldol-and-base",
+      "canonicalArrows": [
+        "lp O72 -> σ O72-H89",
+        "σ C4-H89 -> π C4-C5",
+        "π C5-O21 -> lp O21"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "tert-Butoxide removes the hydrogen on the α carbon, between the ketone and the new alcohol: an enolate (the conjugate base of the aldol)."
+    },
+    {
+      "stepKey": "hydroxide-leaves",
+      "stepKind": "polar",
+      "toStateId": "enone",
+      "fromStateId": "enolate",
+      "canonicalArrows": [
+        "lp O21 -> π O21-C5",
+        "π C5-C4 -> π C4-C3",
+        "σ C3-O24 -> lp O24"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The enolate expels hydroxide from the β carbon: the C=C double bond forms, conjugated with the ketone. This is (±)-3,4-dehydrolycopodine (20). The double bond lies in a ring, so it has no E/Z isomer; hydrogenation from the less hindered face later sets the last stereocentre."
+    }
+  ],
+  "title": "E1cB dehydration to the enone",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Heathcock's lycopodine: (±)-3,4-dehydrolycopodine, one hydrogenation from the target",
+  "baseLabel": "t-BuO⁻",
+  "references": [
+    "C. H. Heathcock, E. F. Kleinman and E. S. Binkley, J. Am. Chem. Soc., 1982, 104, 1054–1068 (doi:10.1021/ja00368a024), Scheme II (g), p 1057; experimental for 20, pp 1063–1064: 72%; UV 245 nm (ε 5000); ¹H NMR δ 6.95 (1 H, t)",
+    "C. H. Heathcock, E. Kleinman and E. S. Binkley, J. Am. Chem. Soc., 1978, 100, 8036–8037 (doi:10.1021/ja00493a057), p 8036: \"subsequent intramolecular aldolization and dehydration to afford racemic dehydrolycopodine (13, mp 104–105 °C; λmax 245 nm (ε 5000)) in 72% yield\"",
+    "Mechanism not drawn in the paper: E1cB dehydration of an aldol, standard (e.g. J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch. 26), as in the published reaction e1cb-diacetone-alcohol: for the owner to check"
+  ],
+  "reactionSlug": "lycopodine-dehydration",
+  "startStateId": "aldol-and-base",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "enone": {
+      "mappedSmiles": "[CH2:1]1[CH2:2][CH:3]=[C:4]2[C:5]([CH2:6][C@@H:7]3[CH2:8][C@H:15]([CH2:14][C@@:13]22[C@@H:12]3[CH2:11][CH2:10][CH2:9][N:17]12)[CH3:16])=[O:21].[OH-:24].[O:72]([C:73]([CH3:74])([CH3:75])[CH3:76])[H:89].[K+:82]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "12-11": "dash",
+        "13-14": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -1.3,
+          -2.25
+        ],
+        "2": [
+          0,
+          -3
+        ],
+        "3": [
+          1.3,
+          -2.25
+        ],
+        "4": [
+          1.3,
+          -0.75
+        ],
+        "5": [
+          2.6,
+          0
+        ],
+        "6": [
+          2.6,
+          1.5
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          1.95,
+          4
+        ],
+        "9": [
+          -2.6,
+          0
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          0.9,
+          1.05
+        ],
+        "15": [
+          0.55,
+          3.65
+        ],
+        "16": [
+          -0.75,
+          4.4
+        ],
+        "17": [
+          -1.3,
+          -0.75
+        ],
+        "21": [
+          3.9,
+          -0.75
+        ],
+        "24": [
+          5.8,
+          -2.4
+        ],
+        "72": [
+          6.6,
+          3.2
+        ],
+        "73": [
+          7.9,
+          3.95
+        ],
+        "74": [
+          6.6,
+          3.2
+        ],
+        "75": [
+          9.200000000000001,
+          4.7
+        ],
+        "76": [
+          8.65,
+          2.6500000000000004
+        ],
+        "82": [
+          9.2,
+          2
+        ],
+        "89": [
+          7.6,
+          2.6
+        ]
+      }
+    },
+    "enolate": {
+      "hintTiers": [
+        "The enolate can push electrons towards the β carbon. What leaves from there?",
+        "The oxygen lone pair re-forms the C=O, the enolate C=C moves to between the α and β carbons, and hydroxide leaves. Three arrows.",
+        "Arrow 1: from a lone pair on the ketone oxygen (O21) to make a new O=C π bond (O21=C5). Arrow 2: from the C=C (C4=C5) π bond to make a new C=C π bond (C4=C3). Arrow 3: from the C–O (C3–O24) bond onto the hydroxyl oxygen (O24)."
+      ],
+      "mappedSmiles": "[CH2:1]1[CH2:2][CH:3]([C:4]2=[C:5]([CH2:6][C@@H:7]3[CH2:8][C@H:15]([CH2:14][C@@:13]22[C@@H:12]3[CH2:11][CH2:10][CH2:9][N:17]12)[CH3:16])[O-:21])[OH:24].[O:72]([C:73]([CH3:74])([CH3:75])[CH3:76])[H:89].[K+:82]",
+      "learnerPrompt": "Draw the loss of the leaving group.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "σ C4-C3 -> π C3-O24",
+          "feedbackMessage": "Breaking the new C–C bond would be a retro-aldol, back to the keto aldehyde; it can happen, since the aldol is reversible, but it undoes the ring. Here the enolate pushes out the hydroxide on the β carbon instead (E1cB), giving the conjugated enone, which does not go back.",
+          "misconceptionId": "retro-aldol",
+          "misconceptionTag": "e1cb-vs-retro-aldol"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "12-11": "dash",
+        "13-14": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -1.3,
+          -2.25
+        ],
+        "2": [
+          0,
+          -3
+        ],
+        "3": [
+          1.3,
+          -2.25
+        ],
+        "4": [
+          1.3,
+          -0.75
+        ],
+        "5": [
+          2.6,
+          0
+        ],
+        "6": [
+          2.6,
+          1.5
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          1.95,
+          4
+        ],
+        "9": [
+          -2.6,
+          0
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          0.9,
+          1.05
+        ],
+        "15": [
+          0.55,
+          3.65
+        ],
+        "16": [
+          -0.75,
+          4.4
+        ],
+        "17": [
+          -1.3,
+          -0.75
+        ],
+        "21": [
+          3.9,
+          -0.75
+        ],
+        "24": [
+          2.6,
+          -3
+        ],
+        "72": [
+          6.6,
+          3.2
+        ],
+        "73": [
+          7.9,
+          3.95
+        ],
+        "74": [
+          6.6,
+          3.2
+        ],
+        "75": [
+          9.200000000000001,
+          4.7
+        ],
+        "76": [
+          8.65,
+          2.6500000000000004
+        ],
+        "82": [
+          9.2,
+          2
+        ],
+        "89": [
+          6.6,
+          2.2
+        ]
+      }
+    },
+    "aldol-and-base": {
+      "caption": "Aldol (β-hydroxy ketone) with t-BuO⁻, benzene, reflux",
+      "hintTiers": [
+        "A β-hydroxy ketone in base: which hydrogen is now the most acidic?",
+        "tert-Butoxide removes the hydrogen on the α carbon between the ketone and the alcohol. Three arrows.",
+        "Arrow 1: from a lone pair on the tert-butoxide oxygen (O72) to the α hydrogen (H89) (forming O72–H89). Arrow 2: from the C–H (C4–H89) bond to make a new C=C π bond (C4=C5). Arrow 3: from the C=O (C5=O21) π bond onto the ketone oxygen (O21)."
+      ],
+      "mappedSmiles": "[CH2:1]1[CH2:2][CH:3]([OH:24])[C:4]2([H:89])[C:5](=[O:21])[CH2:6][C@@H:7]3[CH2:8][C@@H:15]([CH3:16])[CH2:14][C@@:13]24[C@@H:12]3[CH2:11][CH2:10][CH2:9][N:17]14.[O-:72][C:73]([CH3:74])([CH3:75])[CH3:76].[K+:82]",
+      "learnerPrompt": "The aldol is still in hot tert-butoxide solution. Draw the first step of its dehydration.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "σ C3-O24 -> lp O24",
+          "feedbackMessage": "Hydroxide is a poor leaving group and cannot leave on its own (or in one concerted E2 step with this base). In base the α hydrogen goes first, giving the enolate, which then pushes out hydroxide: the E1cB mechanism.",
+          "misconceptionId": "e2-on-alcohol",
+          "misconceptionTag": "hydroxide-leaves-directly"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "12-11": "dash",
+        "13-14": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -1.3,
+          -2.25
+        ],
+        "2": [
+          0,
+          -3
+        ],
+        "3": [
+          1.3,
+          -2.25
+        ],
+        "4": [
+          1.3,
+          -0.75
+        ],
+        "5": [
+          2.6,
+          0
+        ],
+        "6": [
+          2.6,
+          1.5
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          1.95,
+          4
+        ],
+        "9": [
+          -2.6,
+          0
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          0.9,
+          1.05
+        ],
+        "15": [
+          0.55,
+          3.65
+        ],
+        "16": [
+          -0.75,
+          4.4
+        ],
+        "17": [
+          -1.3,
+          -0.75
+        ],
+        "21": [
+          3.9,
+          -0.75
+        ],
+        "24": [
+          2.6,
+          -3
+        ],
+        "72": [
+          6.6,
+          3.2
+        ],
+        "73": [
+          7.9,
+          3.95
+        ],
+        "74": [
+          6.6,
+          3.2
+        ],
+        "75": [
+          9.200000000000001,
+          4.7
+        ],
+        "76": [
+          8.65,
+          2.6500000000000004
+        ],
+        "82": [
+          9.2,
+          2
+        ],
+        "89": [
+          2.3,
+          -1.25
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "KOt-Bu, Ph₂C=O, benzene, reflux, 40 min (same flask; 72% from 19)",
+  "reactionClasses": [
+    "elimination",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "In base, a β-hydroxy ketone loses water by the E1cB mechanism (elimination, unimolecular, through the conjugate base). tert-Butoxide removes the acidic hydrogen on the α carbon, between the ketone and the alcohol, giving an enolate; the enolate then pushes out hydroxide from the β carbon, forming the C=C conjugated with the ketone. Hydroxide is a poor leaving group, but here it leaves from an enolate, and the conjugated enone is the stable product. This gives (±)-3,4-dehydrolycopodine (20, 72% from alcohol 19 over the three steps in one flask): its UV absorption at 245 nm and its vinyl hydrogen at δ 6.95 show the enone. Hydrogenation over platinum (not drawn) then gives (±)-lycopodine.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "t-Bu",
+      "mapNumbers": [
+        73,
+        74,
+        75,
+        76
+      ],
+      "attachmentMapNumber": 73
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    82
+  ],
+  "atomRoleToMapNumbers": {
+    "base": [
+      72
+    ],
+    "betaCarbon": [
+      3
+    ],
+    "alphaCarbon": [
+      4
+    ],
+    "ketoneOxygen": [
+      21
+    ],
+    "hydroxylOxygen": [
+      24
+    ]
+  },
+  "previousReactionVersion": null
+}

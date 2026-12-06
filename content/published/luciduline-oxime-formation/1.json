@@ -1,0 +1,707 @@
+{
+  "steps": [
+    {
+      "stepKey": "nitrogen-adds",
+      "stepKind": "polar",
+      "toStateId": "zwitterion",
+      "fromStateId": "ketone-and-hydroxylamine",
+      "canonicalArrows": [
+        "lp N14 -> σ N14-C1",
+        "π C1-O13 -> lp O13"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The nitrogen of hydroxylamine, its most nucleophilic atom, adds to the carbonyl carbon and the C=O π electrons move onto oxygen: a tetrahedral intermediate with N⁺ and O⁻."
+    },
+    {
+      "stepKey": "n-deprotonation",
+      "stepKind": "polar",
+      "toStateId": "alkoxide",
+      "fromStateId": "zwitterion",
+      "canonicalArrows": [
+        "lp O90 -> σ O90-H33",
+        "σ N14-H33 -> lp N14"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Hydroxide removes a proton from the positively charged nitrogen: the nitrogen is neutral again, and the oxygen still carries the negative charge."
+    },
+    {
+      "stepKey": "o-protonation",
+      "stepKind": "polar",
+      "toStateId": "carbinolamine",
+      "fromStateId": "alkoxide",
+      "canonicalArrows": [
+        "lp O13 -> σ O13-H35",
+        "σ O91-H35 -> lp O91"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The alkoxide takes a proton from water: the neutral carbinolamine, with OH and NHOH on the same carbon."
+    },
+    {
+      "caption": "The spent water and hydroxide are set aside; another hydroxide ion from the solution is shown.",
+      "stepKey": "fresh-hydroxide",
+      "stepKind": "change",
+      "toStateId": "carbinolamine-and-hydroxide",
+      "fromStateId": "carbinolamine",
+      "addedSpecies": "[OH-:92]",
+      "routePreference": "preferred",
+      "removedFragmentMapNumbers": [
+        90,
+        91
+      ]
+    },
+    {
+      "stepKey": "dehydration",
+      "stepKind": "polar",
+      "toStateId": "oxime",
+      "fromStateId": "carbinolamine-and-hydroxide",
+      "canonicalArrows": [
+        "lp O92 -> σ O92-H34",
+        "σ N14-H34 -> π N14-C1",
+        "σ C1-O13 -> lp O13"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Hydroxide removes the N–H proton, the C=N bond forms, and hydroxide leaves from carbon: an elimination that completes the loss of water. The oxime 14 keeps the cis ring fusion and all three stereocentres of 13a."
+    }
+  ],
+  "title": "Oxime formation from the cis-octalone",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Oppolzer's luciduline: hydroxylamine turns the ketone 13a into the oxime 14, pulling the trans isomer 13b over as it goes",
+  "acidLabel": "H₂O",
+  "baseLabel": "HO⁻",
+  "references": [
+    "W. Oppolzer and M. Petrzilka, Helv. Chim. Acta, 1978, 61, 2755–2762 (doi:10.1002/hlca.19780610802), p 2761: powdered KOH (1.42 g, 25 mmol) was added to a stirred solution of a 1:2.5 mixture of chiral 13a and 13b (670 mg, 4.09 mmol) in dry methanol (5 ml) at 25°; after the KOH had dissolved completely a solution of hydroxylamine hydrochloride (313 mg, 4.5 mmol) in dry methanol (7.4 ml) was added very slowly during 17.5 h by means of a syringe drive; usual work-up and chromatography (toluene/ethyl acetate 9:1): the cis-fused oxime 14 (436 mg, 60% yield) and the trans-fused C(8a)-epimer of 14 (86 mg, 12%); Scheme 6: \"NH₂OH, pH = 13, 60%\"",
+    "W. Oppolzer and M. Petrzilka, Helv. Chim. Acta, 1978, 61, 2755–2762 (doi:10.1002/hlca.19780610802), p 2758: \"the cis-octalone 13a reacted faster (giving the oxime 14) than its trans-isomer 13b. Consequently we devised conditions for effecting the rapid epimerization 13a ⇄ 13b while simultaneously withdrawing the cis-octalone 13a from the equilibrium mixture by selective transformation to the oxime 14\"; footnote 4: no interconversion of 14 and its trans-fused C(8a) epimer, \"showing the selective conversion 13a + 13b → 14 to be kinetically controlled\"",
+    "The paper gives no mechanism; drawn as the standard base-catalysed addition–elimination of a carbonyl condensation (Clayden, Greeves and Warren, Organic Chemistry, 2nd edn, 2012, ch. 11): for the owner to check"
+  ],
+  "reactionSlug": "luciduline-oxime-formation",
+  "startStateId": "ketone-and-hydroxylamine",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "oxime": {
+      "mappedSmiles": "[C:1]1([CH2:2][C@@H:3]([CH2:4][C@:10]2([CH2:5][CH:6]=[CH:7][CH2:8][C@@:9]12[H:44])[H:45])[CH3:12])=[N:14][OH:15].[O-:13][H:35].[H:34][OH:92]",
+      "bondToWedgeStyle": {
+        "3-12": "dash",
+        "9-44": "dash",
+        "10-45": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          1.5
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          1.3,
+          -0.75
+        ],
+        "4": [
+          0,
+          -1.5
+        ],
+        "5": [
+          -2.6,
+          -1.5
+        ],
+        "6": [
+          -3.9,
+          -0.75
+        ],
+        "7": [
+          -3.9,
+          0.75
+        ],
+        "8": [
+          -2.6,
+          1.5
+        ],
+        "9": [
+          -1.3,
+          0.75
+        ],
+        "10": [
+          -1.3,
+          -0.75
+        ],
+        "12": [
+          2.6,
+          -1.5
+        ],
+        "13": [
+          2.51,
+          2.17
+        ],
+        "14": [
+          0,
+          3
+        ],
+        "15": [
+          1.3,
+          3.75
+        ],
+        "34": [
+          -0.4,
+          5.44
+        ],
+        "35": [
+          3.81,
+          2.93
+        ],
+        "44": [
+          -1.56,
+          1.72
+        ],
+        "45": [
+          -1.56,
+          -1.72
+        ],
+        "92": [
+          -1.7,
+          4.7
+        ]
+      }
+    },
+    "alkoxide": {
+      "hintTiers": [
+        "An alkoxide is a strong base. Water (formed when KOH neutralises the hydroxylamine hydrochloride) can give it a proton.",
+        "A water molecule protonates the alkoxide oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on the alkoxide oxygen (O13) to a hydrogen of the water molecule (H35). Arrow 2: from the O91–H35 bond onto that water's oxygen (O91)."
+      ],
+      "mappedSmiles": "[C:1]1([CH2:2][C@@H:3]([CH2:4][C@:10]2([CH2:5][CH:6]=[CH:7][CH2:8][C@@:9]12[H:44])[H:45])[CH3:12])([O-:13])[N:14]([OH:15])[H:34].[H:33][OH:90].[H:35][OH:91]",
+      "learnerPrompt": "Draw the next step.",
+      "bondToWedgeStyle": {
+        "3-12": "dash",
+        "9-44": "dash",
+        "10-45": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          1.5
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          1.3,
+          -0.75
+        ],
+        "4": [
+          0,
+          -1.5
+        ],
+        "5": [
+          -2.6,
+          -1.5
+        ],
+        "6": [
+          -3.9,
+          -0.75
+        ],
+        "7": [
+          -3.9,
+          0.75
+        ],
+        "8": [
+          -2.6,
+          1.5
+        ],
+        "9": [
+          -1.3,
+          0.75
+        ],
+        "10": [
+          -1.3,
+          -0.75
+        ],
+        "12": [
+          2.6,
+          -1.5
+        ],
+        "13": [
+          -0.3,
+          2.97
+        ],
+        "14": [
+          1.31,
+          2.65
+        ],
+        "15": [
+          2.79,
+          2.39
+        ],
+        "33": [
+          4.28,
+          5.4
+        ],
+        "34": [
+          0.8,
+          4.06
+        ],
+        "35": [
+          -1.72,
+          4.36
+        ],
+        "44": [
+          -1.56,
+          1.72
+        ],
+        "45": [
+          -1.56,
+          -1.72
+        ],
+        "90": [
+          2.63,
+          4.64
+        ],
+        "91": [
+          -3.02,
+          3.62
+        ]
+      }
+    },
+    "zwitterion": {
+      "hintTiers": [
+        "The nitrogen now carries a positive charge and two hydrogens. What can hydroxide do?",
+        "Hydroxide takes one N–H proton. Two arrows.",
+        "Arrow 1: from a lone pair on the hydroxide oxygen (O90) to an N–H hydrogen (H33). Arrow 2: from the N14–H33 bond onto the nitrogen (N14)."
+      ],
+      "mappedSmiles": "[C:1]1([CH2:2][C@@H:3]([CH2:4][C@:10]2([CH2:5][CH:6]=[CH:7][CH2:8][C@@:9]12[H:44])[H:45])[CH3:12])([O-:13])[N+:14]([OH:15])([H:33])[H:34].[H:35][OH:91].[OH-:90]",
+      "learnerPrompt": "The solution is strongly basic. Draw the next step.",
+      "bondToWedgeStyle": {
+        "3-12": "dash",
+        "9-44": "dash",
+        "10-45": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          1.5
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          1.3,
+          -0.75
+        ],
+        "4": [
+          0,
+          -1.5
+        ],
+        "5": [
+          -2.6,
+          -1.5
+        ],
+        "6": [
+          -3.9,
+          -0.75
+        ],
+        "7": [
+          -3.9,
+          0.75
+        ],
+        "8": [
+          -2.6,
+          1.5
+        ],
+        "9": [
+          -1.3,
+          0.75
+        ],
+        "10": [
+          -1.3,
+          -0.75
+        ],
+        "12": [
+          2.6,
+          -1.5
+        ],
+        "13": [
+          -0.3,
+          2.97
+        ],
+        "14": [
+          1.31,
+          2.65
+        ],
+        "15": [
+          2.28,
+          3.8
+        ],
+        "33": [
+          2.46,
+          1.68
+        ],
+        "34": [
+          0.62,
+          3.96
+        ],
+        "35": [
+          -0.46,
+          5.62
+        ],
+        "44": [
+          -1.56,
+          1.72
+        ],
+        "45": [
+          -1.56,
+          -1.72
+        ],
+        "90": [
+          3.5,
+          1.8
+        ],
+        "91": [
+          -1.76,
+          4.88
+        ]
+      }
+    },
+    "carbinolamine": {
+      "mappedSmiles": "[C:1]1([CH2:2][C@@H:3]([CH2:4][C@:10]2([CH2:5][CH:6]=[CH:7][CH2:8][C@@:9]12[H:44])[H:45])[CH3:12])([O:13][H:35])[N:14]([OH:15])[H:34].[H:33][OH:90].[OH-:91]",
+      "bondToWedgeStyle": {
+        "3-12": "dash",
+        "9-44": "dash",
+        "10-45": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          1.5
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          1.3,
+          -0.75
+        ],
+        "4": [
+          0,
+          -1.5
+        ],
+        "5": [
+          -2.6,
+          -1.5
+        ],
+        "6": [
+          -3.9,
+          -0.75
+        ],
+        "7": [
+          -3.9,
+          0.75
+        ],
+        "8": [
+          -2.6,
+          1.5
+        ],
+        "9": [
+          -1.3,
+          0.75
+        ],
+        "10": [
+          -1.3,
+          -0.75
+        ],
+        "12": [
+          2.6,
+          -1.5
+        ],
+        "13": [
+          -0.3,
+          2.97
+        ],
+        "14": [
+          1.31,
+          2.65
+        ],
+        "15": [
+          2.79,
+          2.39
+        ],
+        "33": [
+          4.45,
+          5.25
+        ],
+        "34": [
+          0.98,
+          4.11
+        ],
+        "35": [
+          0.03,
+          4.43
+        ],
+        "44": [
+          -1.56,
+          1.72
+        ],
+        "45": [
+          -1.56,
+          -1.72
+        ],
+        "90": [
+          2.8,
+          4.49
+        ],
+        "91": [
+          -1.7,
+          5.01
+        ]
+      }
+    },
+    "ketone-and-hydroxylamine": {
+      "caption": "cis-Octalone 13a with hydroxylamine in methanolic KOH at 25 °C",
+      "hintTiers": [
+        "Hydroxylamine has lone pairs on nitrogen and on oxygen. Which atom is the better nucleophile, and what does it attack?",
+        "The nitrogen adds to the carbonyl carbon and the C=O π electrons move onto oxygen. Two arrows.",
+        "Arrow 1: from the lone pair on nitrogen (N14) to the carbonyl carbon (C1). Arrow 2: from the C1=O13 π bond onto the oxygen (O13)."
+      ],
+      "mappedSmiles": "[C:1]1([CH2:2][C@@H:3]([CH2:4][C@:10]2([CH2:5][CH:6]=[CH:7][CH2:8][C@@:9]12[H:44])[H:45])[CH3:12])=[O:13].[N:14]([H:33])([H:34])[OH:15].[OH-:90].[OH:91][H:35]",
+      "learnerPrompt": "Hydroxylamine is added slowly to the cis-octalone in methanolic potassium hydroxide. Draw the first step.",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O15 -> σ O15-C1",
+          "feedbackMessage": "Nitrogen is the better nucleophile of hydroxylamine: it is less electronegative than oxygen, so its lone pair is higher in energy and more available. Attack through nitrogen leads to the oxime, C=N–OH.",
+          "misconceptionId": "oxygen-attacks",
+          "misconceptionTag": "hydroxylamine-attacks-through-oxygen"
+        },
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O90 -> σ O90-C1",
+          "feedbackMessage": "Hydroxide can add to a ketone, but the hydrate it gives simply falls apart again. The productive reaction is with hydroxylamine's nitrogen, which goes on to the stable oxime.",
+          "misconceptionId": "hydroxide-adds",
+          "misconceptionTag": "hydroxide-adds-to-ketone"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "3-12": "dash",
+        "9-44": "dash",
+        "10-45": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          1.5
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          1.3,
+          -0.75
+        ],
+        "4": [
+          0,
+          -1.5
+        ],
+        "5": [
+          -2.6,
+          -1.5
+        ],
+        "6": [
+          -3.9,
+          -0.75
+        ],
+        "7": [
+          -3.9,
+          0.75
+        ],
+        "8": [
+          -2.6,
+          1.5
+        ],
+        "9": [
+          -1.3,
+          0.75
+        ],
+        "10": [
+          -1.3,
+          -0.75
+        ],
+        "12": [
+          2.6,
+          -1.5
+        ],
+        "13": [
+          0,
+          3
+        ],
+        "14": [
+          2,
+          3.5
+        ],
+        "15": [
+          3.3,
+          2.8
+        ],
+        "33": [
+          2.6,
+          4.4
+        ],
+        "34": [
+          1.1,
+          4.2
+        ],
+        "35": [
+          -0.95,
+          5.04
+        ],
+        "44": [
+          -1.56,
+          1.72
+        ],
+        "45": [
+          -1.56,
+          -1.72
+        ],
+        "90": [
+          3.6,
+          5.3
+        ],
+        "91": [
+          -2.25,
+          4.3
+        ]
+      }
+    },
+    "carbinolamine-and-hydroxide": {
+      "hintTiers": [
+        "The N–H proton is the one a base can remove, and the C–OH can leave as hydroxide when a C=N bond forms.",
+        "Hydroxide takes the remaining N–H proton, the N–H electrons form the C=N π bond, and the C–O bond breaks onto its oxygen. Three arrows.",
+        "Arrow 1: from a lone pair on the hydroxide oxygen (O92) to the N–H hydrogen (H34). Arrow 2: from the N–H bond (N14–H34) to the bond between nitrogen and the former carbonyl carbon (N14–C1), the new π bond. Arrow 3: from the C1–O13 bond onto O13."
+      ],
+      "mappedSmiles": "[C:1]1([CH2:2][C@@H:3]([CH2:4][C@:10]2([CH2:5][CH:6]=[CH:7][CH2:8][C@@:9]12[H:44])[H:45])[CH3:12])([O:13][H:35])[N:14]([OH:15])[H:34].[OH-:92]",
+      "learnerPrompt": "Draw how the carbinolamine loses water to give the oxime.",
+      "bondToWedgeStyle": {
+        "3-12": "dash",
+        "9-44": "dash",
+        "10-45": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          1.5
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          1.3,
+          -0.75
+        ],
+        "4": [
+          0,
+          -1.5
+        ],
+        "5": [
+          -2.6,
+          -1.5
+        ],
+        "6": [
+          -3.9,
+          -0.75
+        ],
+        "7": [
+          -3.9,
+          0.75
+        ],
+        "8": [
+          -2.6,
+          1.5
+        ],
+        "9": [
+          -1.3,
+          0.75
+        ],
+        "10": [
+          -1.3,
+          -0.75
+        ],
+        "12": [
+          2.6,
+          -1.5
+        ],
+        "13": [
+          -0.3,
+          2.97
+        ],
+        "14": [
+          1.31,
+          2.65
+        ],
+        "15": [
+          2.79,
+          2.39
+        ],
+        "34": [
+          0.98,
+          4.11
+        ],
+        "35": [
+          0.03,
+          4.43
+        ],
+        "44": [
+          -1.56,
+          1.72
+        ],
+        "45": [
+          -1.56,
+          -1.72
+        ],
+        "92": [
+          1.7,
+          5.01
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "NH₂OH·HCl, KOH, MeOH, 25 °C, 17.5 h (pH 13)",
+  "reactionClasses": [
+    "carbonyl",
+    "addition",
+    "elimination",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Hydroxylamine (NH₂OH, set free from its hydrochloride by the potassium hydroxide, which also forms some water, drawn as the proton source) condenses with the ketone to give an oxime, C=N–OH. Its nitrogen adds to the carbonyl carbon; proton transfers give the neutral carbinolamine (a carbon bearing both OH and NHOH); then hydroxide removes the N–H proton as the C=N bond forms and hydroxide leaves from carbon: overall, water is lost. The clever part is what Oppolzer did with the unwanted trans-octalone 13b. The cis isomer 13a reacts with hydroxylamine faster, while in strongly basic methanol the two ketones interconvert through their enolate (epimerisation next to the ketone, not drawn). By adding the hydroxylamine very slowly (17.5 h, by syringe pump), 13a was trapped as its oxime as fast as it was regenerated from 13b, and the 1:2.5 mixture gave the cis oxime 14 in 60% (with 12% of the trans oxime). Footnote 4 of the paper shows the oximes do not interconvert under these conditions, so the selection is kinetic. The geometry of the new C=N bond is not shown: the paper does not give it, and the next step removes it.",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "acid": [
+      91
+    ],
+    "base": [
+      90,
+      92
+    ],
+    "nitrogen": [
+      14
+    ],
+    "carbonylCarbon": [
+      1
+    ],
+    "carbonylOxygen": [
+      13
+    ]
+  },
+  "previousReactionVersion": null
+}

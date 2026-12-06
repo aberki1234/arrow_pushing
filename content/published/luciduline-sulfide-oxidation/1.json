@@ -1,0 +1,549 @@
+{
+  "steps": [
+    {
+      "stepKey": "oxygen-transfer",
+      "stepKind": "polar",
+      "toStateId": "hydroxysulfonium",
+      "fromStateId": "sulfide-and-mcpba",
+      "canonicalArrows": [
+        "lp S60 -> σ S60-O75",
+        "σ O75-O77 -> lp O77"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Sulfur attacks the terminal oxygen of the peracid and the weak O–O bond breaks, leaving as m-chlorobenzoate. Sulfur now carries an OH and a positive charge."
+    },
+    {
+      "stepKey": "proton-transfer",
+      "stepKind": "polar",
+      "toStateId": "sulfoxide-and-acid",
+      "fromStateId": "hydroxysulfonium",
+      "canonicalArrows": [
+        "lp O77 -> σ O77-H76",
+        "σ O75-H76 -> lp O75"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "A proton transfer gives the sulfoxide, S⁺–O⁻, and m-chlorobenzoic acid."
+    },
+    {
+      "caption": "The m-chlorobenzoic acid is set aside.",
+      "stepKey": "acid-set-aside",
+      "stepKind": "change",
+      "toStateId": "sulfoxide",
+      "fromStateId": "sulfoxide-and-acid",
+      "routePreference": "preferred",
+      "removedFragmentMapNumbers": [
+        78
+      ]
+    }
+  ],
+  "title": "Oxidation of the sulfide to the sulfoxide with m-CPBA",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Oppolzer's luciduline: the phenylthio ketone 10 is readied for its syn elimination",
+  "baseLabel": "m-ClC₆H₄CO₂⁻",
+  "references": [
+    "W. Oppolzer and M. Petrzilka, Helv. Chim. Acta, 1978, 61, 2755–2762 (doi:10.1002/hlca.19780610802), p 2760: a solution of m-chloroperbenzoic acid (85%, 5.08 g, 25 mmol) in CH₂Cl₂ (150 ml) was added dropwise during 40 min to a stirred solution of the sulfides 10 (5.5 g, 25 mmol) in CH₂Cl₂ (250 ml) at −78°; after 30 min at −78° usual work-up gave crude 11 (5.6 g, 95% yield) as a viscous oil",
+    "The paper gives no mechanism; drawn as oxygen transfer then proton transfer, as in the approved sulfide oxidation of the endiandric acids drafts (Clayden, Greeves and Warren, Organic Chemistry, 2nd edn, 2012, ch. 27): for the owner to check"
+  ],
+  "reactionSlug": "luciduline-sulfide-oxidation",
+  "startStateId": "sulfide-and-mcpba",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "sulfoxide": {
+      "mappedSmiles": "[C:1]1([CH2:2][C@@H:3]([CH2:4][CH2:10][CH:9]1[S+:60]([C:61]1=[CH:62][CH:63]=[CH:64][CH:65]=[CH:66]1)[O-:75])[CH3:12])=[O:13]",
+      "bondToWedgeStyle": {
+        "3-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          1.5
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          1.3,
+          -0.75
+        ],
+        "4": [
+          0,
+          -1.5
+        ],
+        "9": [
+          -1.3,
+          0.75
+        ],
+        "10": [
+          -1.3,
+          -0.75
+        ],
+        "12": [
+          2.6,
+          -1.5
+        ],
+        "13": [
+          0,
+          3
+        ],
+        "60": [
+          -2.6,
+          1.5
+        ],
+        "61": [
+          -3.9,
+          0.75
+        ],
+        "62": [
+          -5.2,
+          1.5
+        ],
+        "63": [
+          -6.5,
+          0.75
+        ],
+        "64": [
+          -6.5,
+          -0.75
+        ],
+        "65": [
+          -5.2,
+          -1.5
+        ],
+        "66": [
+          -3.9,
+          -0.75
+        ],
+        "75": [
+          -2.6,
+          3
+        ]
+      }
+    },
+    "hydroxysulfonium": {
+      "hintTiers": [
+        "The S⁺–OH proton is acidic, and there is a base right next to it.",
+        "The carboxylate oxygen takes the proton from the S–OH. Two arrows.",
+        "Arrow 1: from a lone pair on the carboxylate oxygen (O77) to the S–OH hydrogen (H76). Arrow 2: from the O–H bond (O75–H76) onto the oxygen on sulfur (O75)."
+      ],
+      "mappedSmiles": "[C:1]1([CH2:2][C@@H:3]([CH2:4][CH2:10][CH:9]1[S+:60]([C:61]1=[CH:62][CH:63]=[CH:64][CH:65]=[CH:66]1)[O:75][H:76])[CH3:12])=[O:13].[O-:77][C:78](=[O:79])[C:80]1=[CH:81][C:82](=[CH:83][CH:84]=[CH:85]1)[Cl:86]",
+      "learnerPrompt": "The carboxylate is now free. Draw the next step.",
+      "bondToWedgeStyle": {
+        "3-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          1.5
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          1.3,
+          -0.75
+        ],
+        "4": [
+          0,
+          -1.5
+        ],
+        "9": [
+          -1.3,
+          0.75
+        ],
+        "10": [
+          -1.3,
+          -0.75
+        ],
+        "12": [
+          2.6,
+          -1.5
+        ],
+        "13": [
+          0,
+          3
+        ],
+        "60": [
+          -2.6,
+          1.5
+        ],
+        "61": [
+          -3.9,
+          0.75
+        ],
+        "62": [
+          -5.2,
+          1.5
+        ],
+        "63": [
+          -6.5,
+          0.75
+        ],
+        "64": [
+          -6.5,
+          -0.75
+        ],
+        "65": [
+          -5.2,
+          -1.5
+        ],
+        "66": [
+          -3.9,
+          -0.75
+        ],
+        "75": [
+          -2.6,
+          3
+        ],
+        "76": [
+          -1.7,
+          3.9
+        ],
+        "77": [
+          -3.9,
+          4
+        ],
+        "78": [
+          -5,
+          3
+        ],
+        "79": [
+          -5.3,
+          4.45
+        ],
+        "80": [
+          -6.4,
+          2.5
+        ],
+        "81": [
+          -7.15,
+          3.8
+        ],
+        "82": [
+          -8.65,
+          3.8
+        ],
+        "83": [
+          -9.4,
+          2.5
+        ],
+        "84": [
+          -8.65,
+          1.2
+        ],
+        "85": [
+          -7.15,
+          1.2
+        ],
+        "86": [
+          -9.4,
+          5.1
+        ]
+      }
+    },
+    "sulfide-and-mcpba": {
+      "caption": "Phenylthio ketone 10 with m-CPBA (CH₂Cl₂, −78 °C)",
+      "hintTiers": [
+        "Which atom of 10 is the best nucleophile? Sulfur is large and polarisable. Which oxygen of the peracid is electrophilic?",
+        "Sulfur attacks the terminal OH oxygen of the peracid, and the O–O bond breaks. Two arrows.",
+        "Arrow 1: from a lone pair on sulfur (S60) to the terminal OH oxygen of the peracid (O75). Arrow 2: from the O–O bond (O75–O77) onto the other peroxide oxygen (O77)."
+      ],
+      "mappedSmiles": "[C:1]1([CH2:2]([C@@H:3]([CH2:4][CH2:10][CH:9]1[S:60][C:61]1=[CH:62][CH:63]=[CH:64][CH:65]=[CH:66]1)[CH3:12]))=[O:13].[O:75]([H:76])[O:77][C:78](=[O:79])[C:80]1=[CH:81][C:82]([Cl:86])=[CH:83][CH:84]=[CH:85]1",
+      "learnerPrompt": "m-CPBA is added to the phenylthio ketone at −78 °C. Draw the first step.",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O75 -> σ O75-C1",
+          "feedbackMessage": "A peracid can attack a ketone (the Baeyer–Villiger reaction), but that is slow. The sulfide's sulfur is far more nucleophilic, and with one equivalent at −78 °C only the sulfur is oxidised.",
+          "misconceptionId": "baeyer-villiger",
+          "misconceptionTag": "peracid-oxidises-ketone-instead-of-sulfide"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "3-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          1.5
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          1.3,
+          -0.75
+        ],
+        "4": [
+          0,
+          -1.5
+        ],
+        "9": [
+          -1.3,
+          0.75
+        ],
+        "10": [
+          -1.3,
+          -0.75
+        ],
+        "12": [
+          2.6,
+          -1.5
+        ],
+        "13": [
+          0,
+          3
+        ],
+        "60": [
+          -2.6,
+          1.5
+        ],
+        "61": [
+          -3.9,
+          0.75
+        ],
+        "62": [
+          -5.2,
+          1.5
+        ],
+        "63": [
+          -6.5,
+          0.75
+        ],
+        "64": [
+          -6.5,
+          -0.75
+        ],
+        "65": [
+          -5.2,
+          -1.5
+        ],
+        "66": [
+          -3.9,
+          -0.75
+        ],
+        "75": [
+          -2.2,
+          3.4
+        ],
+        "76": [
+          -1.2,
+          4.1
+        ],
+        "77": [
+          -3.6,
+          3.9
+        ],
+        "78": [
+          -4.7,
+          2.9
+        ],
+        "79": [
+          -5,
+          4.35
+        ],
+        "80": [
+          -6.1,
+          2.4
+        ],
+        "81": [
+          -6.85,
+          3.7
+        ],
+        "82": [
+          -8.35,
+          3.7
+        ],
+        "83": [
+          -9.1,
+          2.4
+        ],
+        "84": [
+          -8.35,
+          1.1
+        ],
+        "85": [
+          -6.85,
+          1.1
+        ],
+        "86": [
+          -9.1,
+          5
+        ]
+      }
+    },
+    "sulfoxide-and-acid": {
+      "mappedSmiles": "[C:1]1([CH2:2][C@@H:3]([CH2:4][CH2:10][CH:9]1[S+:60]([C:61]1=[CH:62][CH:63]=[CH:64][CH:65]=[CH:66]1)[O-:75])[CH3:12])=[O:13].[H:76][O:77][C:78](=[O:79])[C:80]1=[CH:81][C:82](=[CH:83][CH:84]=[CH:85]1)[Cl:86]",
+      "bondToWedgeStyle": {
+        "3-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          1.5
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          1.3,
+          -0.75
+        ],
+        "4": [
+          0,
+          -1.5
+        ],
+        "9": [
+          -1.3,
+          0.75
+        ],
+        "10": [
+          -1.3,
+          -0.75
+        ],
+        "12": [
+          2.6,
+          -1.5
+        ],
+        "13": [
+          0,
+          3
+        ],
+        "60": [
+          -2.6,
+          1.5
+        ],
+        "61": [
+          -3.9,
+          0.75
+        ],
+        "62": [
+          -5.2,
+          1.5
+        ],
+        "63": [
+          -6.5,
+          0.75
+        ],
+        "64": [
+          -6.5,
+          -0.75
+        ],
+        "65": [
+          -5.2,
+          -1.5
+        ],
+        "66": [
+          -3.9,
+          -0.75
+        ],
+        "75": [
+          -2.6,
+          3
+        ],
+        "76": [
+          -3.4,
+          5
+        ],
+        "77": [
+          -3.9,
+          4
+        ],
+        "78": [
+          -5,
+          3
+        ],
+        "79": [
+          -5.3,
+          4.45
+        ],
+        "80": [
+          -6.4,
+          2.5
+        ],
+        "81": [
+          -7.15,
+          3.8
+        ],
+        "82": [
+          -8.65,
+          3.8
+        ],
+        "83": [
+          -9.4,
+          2.5
+        ],
+        "84": [
+          -8.65,
+          1.2
+        ],
+        "85": [
+          -7.15,
+          1.2
+        ],
+        "86": [
+          -9.4,
+          5.1
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "m-CPBA (85%), CH₂Cl₂, −78 °C, 30 min",
+  "reactionClasses": [
+    "substitution",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "m-CPBA (meta-chloroperoxybenzoic acid, ArCO₃H with Ar = 3-chlorophenyl) is an electrophilic source of oxygen: its O–O bond is weak and the carboxylate is a good leaving group. The sulfur of the α-phenylthio ketone 10, soft and nucleophilic, attacks the terminal OH oxygen of the peracid and the O–O bond breaks; the carboxylate then takes the proton from the S–OH. The product is the keto sulfoxide 11, written S⁺–O⁻, and m-chlorobenzoic acid. One equivalent of peracid at −78 °C oxidises the sulfur and nothing else (crude 11, 95%). Sulfur becomes a stereocentre, so 11 is a mixture of stereoisomers, which does not matter: sulfur leaves in the next step.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "Ph",
+      "mapNumbers": [
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "attachmentMapNumber": 61
+    },
+    {
+      "groupLabel": "Ar",
+      "mapNumbers": [
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86
+      ],
+      "attachmentMapNumber": 80
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "sulfur": [
+      60
+    ],
+    "peroxideOxygen": [
+      77
+    ],
+    "transferredOxygen": [
+      75
+    ]
+  },
+  "previousReactionVersion": null
+}

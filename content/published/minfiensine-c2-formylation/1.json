@@ -1,0 +1,910 @@
+{
+  "steps": [
+    {
+      "stepKey": "carbamate-deprotonation",
+      "stepKind": "polar",
+      "toStateId": "carbamate-anion",
+      "fromStateId": "carbamate-and-reagents",
+      "canonicalArrows": [
+        "lp C60 -> σ C60-H70",
+        "σ N4-H70 -> lp N4"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The butyl carbanion takes the carbamate N–H proton, the most acidic hydrogen in the molecule (the negative charge is shared with the carbonyl oxygen of the Boc group). Butane is formed. So two equivalents of n-BuLi are needed (the paper prints no amount)."
+    },
+    {
+      "stepKey": "c2-lithiation",
+      "stepKind": "polar",
+      "toStateId": "c2-anion",
+      "fromStateId": "carbamate-anion",
+      "canonicalArrows": [
+        "lp C65 -> σ C65-H71",
+        "σ C2-H71 -> lp C2"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The second butyl carbanion removes the C2–H. The C2 carbanion is in an sp² orbital in the plane of the ring, held close to the electronegative indole nitrogen and to lithium; this is why N-protected indoles lithiate at C2 and not at the benzene ring."
+    },
+    {
+      "stepKey": "addition-to-dmf",
+      "stepKind": "polar",
+      "toStateId": "tetrahedral-intermediate",
+      "fromStateId": "c2-anion",
+      "canonicalArrows": [
+        "lp C2 -> σ C2-C14",
+        "π C14-O26 -> lp O26"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The C2 carbanion adds to the carbonyl carbon of DMF, giving a tetrahedral lithium alkoxide that still carries the NMe₂ group. Unlike the tetrahedral intermediate from an ester, it does not collapse at −78 °C, because Me₂N⁻ is a very poor leaving group; so no second carbanion can add. Only on aqueous work-up does it lose dimethylamine to give the aldehyde 13 (not drawn)."
+    }
+  ],
+  "title": "C2 lithiation and formylation of the indole",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "MacMillan's minfiensine: butyllithium removes the indole C2–H and DMF puts a formyl group there",
+  "baseLabel": "n-BuLi",
+  "references": [
+    "S. B. Jones, B. Simmons and D. W. C. MacMillan, J. Am. Chem. Soc., 2009, 131, 13606–13607 (doi:10.1021/ja906472m), p 13607, Scheme 3, footnote a: \"(a) NaH, PMBCl, DMF, 0 °C. (b) n-BuLi, THF, −78 °C; then DMF, −78 °C to rt\"; 12 → 13, 73% over a and b. Equivalents, times and the work-up: not in the paper (Supporting Information not available)",
+    "Not in the paper: the mechanism (N–H then C2–H deprotonation, addition to DMF, the tetrahedral intermediate collapsing on work-up) is the standard one for lithiation and Bouveault formylation; J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012 (the chapters on organolithium reagents and on tetrahedral intermediates); owner to check"
+  ],
+  "reactionSlug": "minfiensine-c2-formylation",
+  "startStateId": "carbamate-and-reagents",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "c2-anion": {
+      "caption": "The C2-lithio indole (drawn as the carbanion) + DMF",
+      "hintTiers": [
+        "DMF is an amide with a carbonyl carbon. What does a carbanion do to a carbonyl carbon?",
+        "C2 bonds to the DMF carbonyl carbon and the C=O π electrons go onto oxygen. Two arrows.",
+        "Arrow 1: from the lone pair on C2 to the DMF carbonyl carbon (C14). Arrow 2: from the C=O π bond (C14=O26) onto the oxygen (O26)."
+      ],
+      "mappedSmiles": "[N:1]1([C-:2]=[C:7]([CH2:6][CH2:5][N-:4][C:44](=[O:45])[O:46][C:47]([CH3:48])([CH3:49])[CH3:50])[C:8]2=[CH:9][CH:10]=[CH:11][CH:12]=[C:13]12)[CH2:30][C:31]1=[CH:32][CH:33]=[C:34]([CH:35]=[CH:36]1)[O:37][CH3:38].[CH:14](=[O:26])[N:27]([CH3:28])[CH3:29].[CH2:60]([CH2:61][CH2:62][CH3:63])[H:70].[Li+:64].[CH2:65]([CH2:66][CH2:67][CH3:68])[H:71].[Li+:69]",
+      "learnerPrompt": "DMF is added. Draw how the C2 carbanion reacts with it.",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "σ C14-N27 -> lp N27",
+          "feedbackMessage": "Breaking the C–N bond first would make Me₂N⁻, a very poor leaving group, and leave nothing to bond to C2. The carbanion adds first, giving a tetrahedral intermediate.",
+          "misconceptionId": "dimethylamide-leaves-at-once",
+          "misconceptionTag": "tetrahedral-intermediate-skipped"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.79,
+          -2.21
+        ],
+        "2": [
+          0.44,
+          -1.5
+        ],
+        "4": [
+          2.71,
+          2.8
+        ],
+        "5": [
+          1.96,
+          1.5
+        ],
+        "6": [
+          0.46,
+          1.43
+        ],
+        "7": [
+          0,
+          0
+        ],
+        "8": [
+          -1.59,
+          0
+        ],
+        "9": [
+          -2.56,
+          1.36
+        ],
+        "10": [
+          -4.15,
+          1.01
+        ],
+        "11": [
+          -4.68,
+          -0.53
+        ],
+        "12": [
+          -3.62,
+          -1.68
+        ],
+        "13": [
+          -2.03,
+          -1.5
+        ],
+        "14": [
+          5.59,
+          2.45
+        ],
+        "26": [
+          4.51,
+          3.49
+        ],
+        "27": [
+          6.89,
+          3.2
+        ],
+        "28": [
+          8.19,
+          2.45
+        ],
+        "29": [
+          6.89,
+          4.7
+        ],
+        "30": [
+          -0.79,
+          -3.71
+        ],
+        "31": [
+          -1.18,
+          -4.17
+        ],
+        "32": [
+          -1.08,
+          -4.24
+        ],
+        "33": [
+          -0.97,
+          -4.28
+        ],
+        "34": [
+          -0.85,
+          -4.31
+        ],
+        "35": [
+          -0.73,
+          -4.31
+        ],
+        "36": [
+          -0.61,
+          -4.28
+        ],
+        "37": [
+          -0.5,
+          -4.24
+        ],
+        "38": [
+          -0.4,
+          -4.17
+        ],
+        "44": [
+          1.96,
+          4.1
+        ],
+        "45": [
+          2.06,
+          4.69
+        ],
+        "46": [
+          1.9,
+          4.7
+        ],
+        "47": [
+          1.74,
+          4.66
+        ],
+        "48": [
+          1.59,
+          4.57
+        ],
+        "49": [
+          1.47,
+          4.45
+        ],
+        "50": [
+          1.4,
+          4.31
+        ],
+        "60": [
+          5.46,
+          0.5
+        ],
+        "61": [
+          5.46,
+          -1
+        ],
+        "62": [
+          6.76,
+          -1.75
+        ],
+        "63": [
+          8.05,
+          -1
+        ],
+        "64": [
+          10.45,
+          -1.37
+        ],
+        "65": [
+          5.46,
+          -3.71
+        ],
+        "66": [
+          5.45,
+          -5.21
+        ],
+        "67": [
+          6.75,
+          -5.97
+        ],
+        "68": [
+          8.05,
+          -5.22
+        ],
+        "69": [
+          10.45,
+          -5.59
+        ],
+        "70": [
+          4.51,
+          1.05
+        ],
+        "71": [
+          4.51,
+          -3.15
+        ]
+      }
+    },
+    "carbamate-anion": {
+      "caption": "The lithium carbamate anion + a second n-BuLi + DMF",
+      "hintTiers": [
+        "The indole nitrogen carries PMB, so it has no N–H. Which ring C–H is the most acidic, and why?",
+        "The second butyl carbanion takes the hydrogen on C2, the carbon next to the ring nitrogen; the C–H pair stays on C2. Two arrows.",
+        "Arrow 1: from the lone pair on the second butyl carbanion (C65) to the C2 hydrogen (H71). Arrow 2: from the C2–H bond (C2–H71) onto C2."
+      ],
+      "mappedSmiles": "[N:1]1([C:2](=[C:7]([CH2:6][CH2:5][N-:4][C:44](=[O:45])[O:46][C:47]([CH3:48])([CH3:49])[CH3:50])[C:8]2=[CH:9][CH:10]=[CH:11][CH:12]=[C:13]12)[H:71])[CH2:30][C:31]1=[CH:32][CH:33]=[C:34]([CH:35]=[CH:36]1)[O:37][CH3:38].[CH:14](=[O:26])[N:27]([CH3:28])[CH3:29].[CH2:60]([CH2:61][CH2:62][CH3:63])[H:70].[Li+:64].[CH2-:65][CH2:66][CH2:67][CH3:68].[Li+:69]",
+      "learnerPrompt": "A second butyllithium is still in the flask. Draw what it does to the indole.",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp C65 -> σ C65-C14",
+          "feedbackMessage": "Butyllithium would add to DMF (that is how ketones and aldehydes are made from organolithiums), but in the paper DMF is added only after the lithiation at −78 °C. Here butyllithium acts as a base on the indole first.",
+          "misconceptionId": "butyl-adds-to-dmf",
+          "misconceptionTag": "nucleophile-before-base"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.79,
+          -2.21
+        ],
+        "2": [
+          0.44,
+          -1.5
+        ],
+        "4": [
+          2.71,
+          2.8
+        ],
+        "5": [
+          1.96,
+          1.5
+        ],
+        "6": [
+          0.46,
+          1.43
+        ],
+        "7": [
+          0,
+          0
+        ],
+        "8": [
+          -1.59,
+          0
+        ],
+        "9": [
+          -2.56,
+          1.36
+        ],
+        "10": [
+          -4.15,
+          1.01
+        ],
+        "11": [
+          -4.68,
+          -0.53
+        ],
+        "12": [
+          -3.62,
+          -1.68
+        ],
+        "13": [
+          -2.03,
+          -1.5
+        ],
+        "14": [
+          5.59,
+          2.45
+        ],
+        "26": [
+          4.51,
+          3.49
+        ],
+        "27": [
+          6.89,
+          3.2
+        ],
+        "28": [
+          8.19,
+          2.45
+        ],
+        "29": [
+          6.89,
+          4.7
+        ],
+        "30": [
+          -0.79,
+          -3.71
+        ],
+        "31": [
+          -1.18,
+          -4.17
+        ],
+        "32": [
+          -1.08,
+          -4.24
+        ],
+        "33": [
+          -0.97,
+          -4.28
+        ],
+        "34": [
+          -0.85,
+          -4.31
+        ],
+        "35": [
+          -0.73,
+          -4.31
+        ],
+        "36": [
+          -0.61,
+          -4.28
+        ],
+        "37": [
+          -0.5,
+          -4.24
+        ],
+        "38": [
+          -0.4,
+          -4.17
+        ],
+        "44": [
+          1.96,
+          4.1
+        ],
+        "45": [
+          2.06,
+          4.69
+        ],
+        "46": [
+          1.9,
+          4.7
+        ],
+        "47": [
+          1.74,
+          4.66
+        ],
+        "48": [
+          1.59,
+          4.57
+        ],
+        "49": [
+          1.47,
+          4.45
+        ],
+        "50": [
+          1.4,
+          4.31
+        ],
+        "60": [
+          5.46,
+          0.5
+        ],
+        "61": [
+          5.46,
+          -1
+        ],
+        "62": [
+          6.76,
+          -1.75
+        ],
+        "63": [
+          8.05,
+          -1
+        ],
+        "64": [
+          10.45,
+          -1.37
+        ],
+        "65": [
+          4.51,
+          -3.9
+        ],
+        "66": [
+          5.81,
+          -3.15
+        ],
+        "67": [
+          7.11,
+          -3.91
+        ],
+        "68": [
+          8.41,
+          -3.16
+        ],
+        "69": [
+          10.81,
+          -3.53
+        ],
+        "70": [
+          4.51,
+          1.05
+        ],
+        "71": [
+          1.48,
+          -1.87
+        ]
+      }
+    },
+    "carbamate-and-reagents": {
+      "caption": "The N-PMB tryptamine carbamate + two n-BuLi (drawn as Bu⁻ Li⁺) + DMF",
+      "hintTiers": [
+        "Compare the acidic hydrogens: an N–H next to a carbonyl group, or a C–H on the indole ring?",
+        "The first butyl carbanion takes the N–H of the carbamate; the N–H pair stays on nitrogen. Two arrows.",
+        "Arrow 1: from the lone pair on the first butyl carbanion (C60) to the carbamate hydrogen (H70). Arrow 2: from the N–H bond (N4–H70) onto the nitrogen (N4)."
+      ],
+      "mappedSmiles": "[N:1]1([CH2:30][C:31]5=[CH:32][CH:33]=[C:34]([O:37][CH3:38])[CH:35]=[CH:36]5)[C:2]([H:71])=[C:7]([CH2:6][CH2:5][N:4]([H:70])[C:44](=[O:45])[O:46][C:47]([CH3:48])([CH3:49])[CH3:50])[C:8]2=[CH:9][CH:10]=[CH:11][CH:12]=[C:13]12.[CH2-:60][CH2:61][CH2:62][CH3:63].[Li+:64].[CH2-:65][CH2:66][CH2:67][CH3:68].[Li+:69].[CH:14](=[O:26])[N:27]([CH3:28])[CH3:29]",
+      "learnerPrompt": "n-Butyllithium is a strong base, drawn as the butyl carbanion with Li⁺. Draw the first proton it removes.",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp C60 -> σ C60-H71",
+          "feedbackMessage": "C2–H is removed in the end, but it is far less acidic (pKa about 38) than the carbamate N–H (pKa about 24), whose anion is stabilised by the carbonyl group. A strong base takes the most acidic proton first.",
+          "misconceptionId": "c2-before-nh",
+          "misconceptionTag": "less-acidic-proton-first"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.79,
+          -2.21
+        ],
+        "2": [
+          0.44,
+          -1.5
+        ],
+        "4": [
+          2.71,
+          2.8
+        ],
+        "5": [
+          1.96,
+          1.5
+        ],
+        "6": [
+          0.46,
+          1.43
+        ],
+        "7": [
+          0,
+          0
+        ],
+        "8": [
+          -1.59,
+          0
+        ],
+        "9": [
+          -2.56,
+          1.36
+        ],
+        "10": [
+          -4.15,
+          1.01
+        ],
+        "11": [
+          -4.68,
+          -0.53
+        ],
+        "12": [
+          -3.62,
+          -1.68
+        ],
+        "13": [
+          -2.03,
+          -1.5
+        ],
+        "14": [
+          6.69,
+          2.45
+        ],
+        "26": [
+          5.61,
+          3.49
+        ],
+        "27": [
+          7.99,
+          3.2
+        ],
+        "28": [
+          9.29,
+          2.45
+        ],
+        "29": [
+          7.99,
+          4.7
+        ],
+        "30": [
+          -0.79,
+          -3.71
+        ],
+        "31": [
+          -1.18,
+          -4.17
+        ],
+        "32": [
+          -1.08,
+          -4.24
+        ],
+        "33": [
+          -0.97,
+          -4.28
+        ],
+        "34": [
+          -0.85,
+          -4.31
+        ],
+        "35": [
+          -0.73,
+          -4.31
+        ],
+        "36": [
+          -0.61,
+          -4.28
+        ],
+        "37": [
+          -0.5,
+          -4.24
+        ],
+        "38": [
+          -0.4,
+          -4.17
+        ],
+        "44": [
+          1.96,
+          4.1
+        ],
+        "45": [
+          2.06,
+          4.69
+        ],
+        "46": [
+          1.9,
+          4.7
+        ],
+        "47": [
+          1.74,
+          4.66
+        ],
+        "48": [
+          1.59,
+          4.57
+        ],
+        "49": [
+          1.47,
+          4.45
+        ],
+        "50": [
+          1.4,
+          4.31
+        ],
+        "60": [
+          5.61,
+          0.31
+        ],
+        "61": [
+          6.91,
+          1.05
+        ],
+        "62": [
+          8.21,
+          0.3
+        ],
+        "63": [
+          9.5,
+          1.05
+        ],
+        "64": [
+          11.9,
+          0.68
+        ],
+        "65": [
+          5.61,
+          -1.85
+        ],
+        "66": [
+          6.91,
+          -1.1
+        ],
+        "67": [
+          8.21,
+          -1.86
+        ],
+        "68": [
+          9.51,
+          -1.11
+        ],
+        "69": [
+          11.91,
+          -1.48
+        ],
+        "70": [
+          3.81,
+          2.8
+        ],
+        "71": [
+          1.48,
+          -1.87
+        ]
+      }
+    },
+    "tetrahedral-intermediate": {
+      "mappedSmiles": "[N:1]1([C:2](=[C:7]([CH2:6][CH2:5][N-:4][C:44](=[O:45])[O:46][C:47]([CH3:48])([CH3:49])[CH3:50])[C:8]2=[CH:9][CH:10]=[CH:11][CH:12]=[C:13]12)[CH:14]([O-:26])[N:27]([CH3:28])[CH3:29])[CH2:30][C:31]1=[CH:32][CH:33]=[C:34]([CH:35]=[CH:36]1)[O:37][CH3:38].[CH2:60]([CH2:61][CH2:62][CH3:63])[H:70].[Li+:64].[CH2:65]([CH2:66][CH2:67][CH3:68])[H:71].[Li+:69]",
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.79,
+          -2.21
+        ],
+        "2": [
+          0.44,
+          -1.5
+        ],
+        "4": [
+          2.71,
+          2.8
+        ],
+        "5": [
+          1.96,
+          1.5
+        ],
+        "6": [
+          0.46,
+          1.43
+        ],
+        "7": [
+          0,
+          0
+        ],
+        "8": [
+          -1.59,
+          0
+        ],
+        "9": [
+          -2.56,
+          1.36
+        ],
+        "10": [
+          -4.15,
+          1.01
+        ],
+        "11": [
+          -4.68,
+          -0.53
+        ],
+        "12": [
+          -3.62,
+          -1.68
+        ],
+        "13": [
+          -2.03,
+          -1.5
+        ],
+        "14": [
+          1.7,
+          -3.04
+        ],
+        "26": [
+          3.18,
+          -2.8
+        ],
+        "27": [
+          1.17,
+          -4.44
+        ],
+        "28": [
+          2.12,
+          -5.61
+        ],
+        "29": [
+          -0.31,
+          -4.69
+        ],
+        "30": [
+          -0.79,
+          -3.71
+        ],
+        "31": [
+          -1.18,
+          -4.17
+        ],
+        "32": [
+          -1.08,
+          -4.24
+        ],
+        "33": [
+          -0.97,
+          -4.28
+        ],
+        "34": [
+          -0.85,
+          -4.31
+        ],
+        "35": [
+          -0.73,
+          -4.31
+        ],
+        "36": [
+          -0.61,
+          -4.28
+        ],
+        "37": [
+          -0.5,
+          -4.24
+        ],
+        "38": [
+          -0.4,
+          -4.17
+        ],
+        "44": [
+          1.96,
+          4.1
+        ],
+        "45": [
+          2.06,
+          4.69
+        ],
+        "46": [
+          1.9,
+          4.7
+        ],
+        "47": [
+          1.74,
+          4.66
+        ],
+        "48": [
+          1.59,
+          4.57
+        ],
+        "49": [
+          1.47,
+          4.45
+        ],
+        "50": [
+          1.4,
+          4.31
+        ],
+        "60": [
+          5.93,
+          4.15
+        ],
+        "61": [
+          5.93,
+          2.65
+        ],
+        "62": [
+          7.23,
+          1.9
+        ],
+        "63": [
+          8.52,
+          2.65
+        ],
+        "64": [
+          10.92,
+          2.28
+        ],
+        "65": [
+          5.93,
+          -0.06
+        ],
+        "66": [
+          5.92,
+          -1.56
+        ],
+        "67": [
+          7.22,
+          -2.32
+        ],
+        "68": [
+          8.52,
+          -1.57
+        ],
+        "69": [
+          10.92,
+          -1.94
+        ],
+        "70": [
+          4.98,
+          4.7
+        ],
+        "71": [
+          4.98,
+          0.5
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "n-BuLi, THF, −78 °C · then DMF, −78 °C to rt",
+  "reactionClasses": [
+    "acid-base",
+    "carbonyl",
+    "addition"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "The route starts from commercial Nb-Boc-tryptamine 12 (Boc = tert-butoxycarbonyl, a carbamate protecting group on the side-chain nitrogen), whose indole nitrogen has first been protected as its PMB derivative (PMB = para-methoxybenzyl; NaH, PMBCl, DMF, 0 °C; not drawn). n-Butyllithium, drawn as the butyl carbanion with Li⁺, is a very strong base. It first removes the most acidic proton, the carbamate N–H (pKa about 24). A second butyllithium removes the C2–H of the indole (pKa about 38): with the nitrogen protected, C2 is the most acidic C–H, because the carbanion sits in an sp² orbital next to the electronegative ring nitrogen. DMF (dimethylformamide, HCONMe₂) is then added: the C2 carbanion adds to its carbonyl carbon, giving a tetrahedral lithium alkoxide. That intermediate is stable at low temperature; it only loses dimethylamine to give the aldehyde 13 on aqueous work-up, which the paper does not print (not drawn). PMB protection and formylation give 13 in 73% over the two steps.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "PMB",
+      "mapNumbers": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "attachmentMapNumber": 30
+    },
+    {
+      "groupLabel": "Boc",
+      "mapNumbers": [
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "attachmentMapNumber": 44
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    64,
+    69
+  ],
+  "atomRoleToMapNumbers": {
+    "indoleC2": [
+      2
+    ],
+    "dmfOxygen": [
+      26
+    ],
+    "butylCarbanion": [
+      60,
+      65
+    ],
+    "carbamateNitrogen": [
+      4
+    ],
+    "dmfCarbonylCarbon": [
+      14
+    ]
+  },
+  "previousReactionVersion": null
+}

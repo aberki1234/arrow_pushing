@@ -1,0 +1,725 @@
+{
+  "steps": [
+    {
+      "stepKey": "enolate-formation",
+      "stepKind": "polar",
+      "toStateId": "enolate",
+      "fromStateId": "keto-aldehyde-and-base",
+      "canonicalArrows": [
+        "lp O72 -> σ O72-H86",
+        "σ C4-H86 -> π C4-C5",
+        "π C5-O21 -> lp O21"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "tert-Butoxide removes a proton from the α carbon, α to the ketone: the potassium enolate, with C=C and the negative charge shared with the oxygen."
+    },
+    {
+      "stepKey": "aldol-ring-closure",
+      "stepKind": "polar",
+      "toStateId": "alkoxide",
+      "fromStateId": "enolate",
+      "canonicalArrows": [
+        "lp O21 -> π O21-C5",
+        "π C5-C4 -> σ C4-C3",
+        "π C3-O24 -> lp O24"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The enolate carbon bonds to the aldehyde carbon and the last ring closes (six-membered): an alkoxide on the carbon that was the aldehyde, β to the ketone. All four rings of lycopodine are now in place."
+    },
+    {
+      "stepKey": "alkoxide-protonation",
+      "stepKind": "polar",
+      "toStateId": "aldol",
+      "fromStateId": "alkoxide",
+      "canonicalArrows": [
+        "lp O24 -> σ O24-H87",
+        "σ O77-H87 -> lp O77"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Protonation gives the β-hydroxy ketone, the aldol. With a hydrogen still on the α carbon between the ketone and the new alcohol, it is set up to lose water."
+    }
+  ],
+  "title": "Intramolecular aldol addition closes the last ring",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Heathcock's lycopodine: the ketone enolate meets the new aldehyde",
+  "acidLabel": "t-BuOH",
+  "baseLabel": "t-BuO⁻",
+  "references": [
+    "C. H. Heathcock, E. F. Kleinman and E. S. Binkley, J. Am. Chem. Soc., 1982, 104, 1054–1068 (doi:10.1021/ja00368a024), Scheme II (g) and text p 1057 (19 → 20 in one operation: t-BuOK, benzophenone, refluxing benzene; 72%); experimental for 20, pp 1063–1064 (reflux 40 min)",
+    "C. H. Heathcock, E. Kleinman and E. S. Binkley, J. Am. Chem. Soc., 1978, 100, 8036–8037 (doi:10.1021/ja00493a057), p 8036: \"Oppenauer oxidation … with subsequent intramolecular aldolization and dehydration to afford racemic dehydrolycopodine\"",
+    "Mechanism not drawn in the paper: base-catalysed aldol addition, standard (e.g. J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch. 26); t-BuOH (formed in the Oppenauer step) drawn as the proton source: for the owner to check"
+  ],
+  "reactionSlug": "lycopodine-aldol-addition",
+  "startStateId": "keto-aldehyde-and-base",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "aldol": {
+      "mappedSmiles": "[CH2:1]1[CH2:2][CH:3]([CH:4]2[C:5]([CH:6]([C@@H:7]3[CH2:8][C@H:15]([CH2:14][C@@:13]22[C@@H:12]3[CH2:11][CH2:10][CH2:9][N:17]12)[CH3:16])[H:88])=[O:21])[O:24][H:87].[O:72]([C:73]([CH3:74])([CH3:75])[CH3:76])[H:86].[O-:77][C:78]([CH3:79])([CH3:80])[CH3:81].[K+:82]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-8": "wedge",
+        "12-11": "dash",
+        "13-14": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -1.3,
+          -2.25
+        ],
+        "2": [
+          0,
+          -3
+        ],
+        "3": [
+          1.3,
+          -2.25
+        ],
+        "4": [
+          1.3,
+          -0.75
+        ],
+        "5": [
+          2.6,
+          0
+        ],
+        "6": [
+          2.6,
+          1.5
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          1.95,
+          4
+        ],
+        "9": [
+          -2.6,
+          0
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          0.9,
+          1.05
+        ],
+        "15": [
+          0.55,
+          3.65
+        ],
+        "16": [
+          -0.75,
+          4.4
+        ],
+        "17": [
+          -1.3,
+          -0.75
+        ],
+        "21": [
+          3.9,
+          -0.75
+        ],
+        "24": [
+          2.6,
+          -3
+        ],
+        "72": [
+          6.6,
+          3.2
+        ],
+        "73": [
+          7.9,
+          3.95
+        ],
+        "74": [
+          6.6,
+          3.2
+        ],
+        "75": [
+          9.200000000000001,
+          4.7
+        ],
+        "76": [
+          8.65,
+          2.6500000000000004
+        ],
+        "77": [
+          6.6,
+          -1.2
+        ],
+        "78": [
+          7.9,
+          -1.95
+        ],
+        "79": [
+          6.600000000000001,
+          -2.6999999999999997
+        ],
+        "80": [
+          9.200000000000003,
+          -1.2
+        ],
+        "81": [
+          8.649999999999999,
+          -3.2499999999999996
+        ],
+        "82": [
+          9.2,
+          2
+        ],
+        "86": [
+          7.6,
+          2.6
+        ],
+        "87": [
+          3.4661855860486006,
+          -3.4997224534895772
+        ],
+        "88": [
+          3.4661855860486006,
+          1.9997224534895772
+        ]
+      }
+    },
+    "enolate": {
+      "hintTiers": [
+        "The enolate is a carbon nucleophile. Which electrophile is in reach, and what ring would form?",
+        "The enolate carbon adds to the aldehyde carbon; the oxygen lone pair re-forms the C=O and the aldehyde's C=O π electrons go onto its oxygen. Three arrows.",
+        "Arrow 1: from a lone pair on the ketone oxygen (O21) to make a new O=C π bond (O21=C5). Arrow 2: from the C=C (C4=C5) π bond to the aldehyde carbon (C3) (forming C4–C3). Arrow 3: from the C=O (C3=O24) π bond onto the aldehyde oxygen (O24)."
+      ],
+      "mappedSmiles": "[CH2:1]([CH2:2][CH:3]=[O:24])[N:17]1[CH2:9][CH2:10][CH2:11][C@@H:12]2[C@@H:7]3[CH:6]([C:5](=[CH:4][C@@:13]21[CH2:14][C@@H:15]([CH2:8]3)[CH3:16])[O-:21])[H:88].[O:72]([C:73]([CH3:74])([CH3:75])[CH3:76])[H:86].[O:77]([C:78]([CH3:79])([CH3:80])[CH3:81])[H:87].[K+:82]",
+      "learnerPrompt": "Draw the ring closure.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-8": "wedge",
+        "12-11": "dash",
+        "13-14": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -1.3,
+          -2.25
+        ],
+        "2": [
+          0,
+          -3
+        ],
+        "3": [
+          1.75,
+          -2.65
+        ],
+        "4": [
+          1.3,
+          -0.75
+        ],
+        "5": [
+          2.6,
+          0
+        ],
+        "6": [
+          2.6,
+          1.5
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          1.95,
+          4
+        ],
+        "9": [
+          -2.6,
+          0
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          0.9,
+          1.05
+        ],
+        "15": [
+          0.55,
+          3.65
+        ],
+        "16": [
+          -0.75,
+          4.4
+        ],
+        "17": [
+          -1.3,
+          -0.75
+        ],
+        "21": [
+          3.9,
+          -0.75
+        ],
+        "24": [
+          3.1,
+          -3.3
+        ],
+        "72": [
+          6.6,
+          3.2
+        ],
+        "73": [
+          7.9,
+          3.95
+        ],
+        "74": [
+          6.6,
+          3.2
+        ],
+        "75": [
+          9.200000000000001,
+          4.7
+        ],
+        "76": [
+          8.65,
+          2.6500000000000004
+        ],
+        "77": [
+          6.6,
+          -1.2
+        ],
+        "78": [
+          7.9,
+          -1.95
+        ],
+        "79": [
+          6.600000000000001,
+          -2.6999999999999997
+        ],
+        "80": [
+          9.200000000000003,
+          -1.2
+        ],
+        "81": [
+          8.649999999999999,
+          -3.2499999999999996
+        ],
+        "82": [
+          9.2,
+          2
+        ],
+        "86": [
+          7.6,
+          2.6
+        ],
+        "87": [
+          5.6,
+          -1.6
+        ],
+        "88": [
+          3.4661855860486006,
+          1.9997224534895772
+        ]
+      }
+    },
+    "alkoxide": {
+      "hintTiers": [
+        "Which proton source is in the flask?",
+        "tert-Butanol protonates the alkoxide oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on the aldehyde oxygen (O24) to the tert-butanol proton (H87) (forming O24–H87). Arrow 2: from the O–H (O77–H87) bond onto the tert-butanol oxygen (O77)."
+      ],
+      "mappedSmiles": "[CH2:1]1[CH2:2][CH:3]([CH:4]2[C:5]([CH:6]([C@@H:7]3[CH2:8][C@H:15]([CH2:14][C@@:13]22[C@@H:12]3[CH2:11][CH2:10][CH2:9][N:17]12)[CH3:16])[H:88])=[O:21])[O-:24].[O:72]([C:73]([CH3:74])([CH3:75])[CH3:76])[H:86].[O:77]([C:78]([CH3:79])([CH3:80])[CH3:81])[H:87].[K+:82]",
+      "learnerPrompt": "Draw the protonation of the alkoxide.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-8": "wedge",
+        "12-11": "dash",
+        "13-14": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -1.3,
+          -2.25
+        ],
+        "2": [
+          0,
+          -3
+        ],
+        "3": [
+          1.3,
+          -2.25
+        ],
+        "4": [
+          1.3,
+          -0.75
+        ],
+        "5": [
+          2.6,
+          0
+        ],
+        "6": [
+          2.6,
+          1.5
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          1.95,
+          4
+        ],
+        "9": [
+          -2.6,
+          0
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          0.9,
+          1.05
+        ],
+        "15": [
+          0.55,
+          3.65
+        ],
+        "16": [
+          -0.75,
+          4.4
+        ],
+        "17": [
+          -1.3,
+          -0.75
+        ],
+        "21": [
+          3.9,
+          -0.75
+        ],
+        "24": [
+          2.6,
+          -3
+        ],
+        "72": [
+          6.6,
+          3.2
+        ],
+        "73": [
+          7.9,
+          3.95
+        ],
+        "74": [
+          6.6,
+          3.2
+        ],
+        "75": [
+          9.200000000000001,
+          4.7
+        ],
+        "76": [
+          8.65,
+          2.6500000000000004
+        ],
+        "77": [
+          6.6,
+          -1.2
+        ],
+        "78": [
+          7.9,
+          -1.95
+        ],
+        "79": [
+          6.600000000000001,
+          -2.6999999999999997
+        ],
+        "80": [
+          9.200000000000003,
+          -1.2
+        ],
+        "81": [
+          8.649999999999999,
+          -3.2499999999999996
+        ],
+        "82": [
+          9.2,
+          2
+        ],
+        "86": [
+          7.6,
+          2.6
+        ],
+        "87": [
+          5.6,
+          -1.6
+        ],
+        "88": [
+          3.4661855860486006,
+          1.9997224534895772
+        ]
+      }
+    },
+    "keto-aldehyde-and-base": {
+      "caption": "Keto aldehyde (from the Oppenauer step) with t-BuO⁻ and t-BuOH, benzene, reflux",
+      "hintTiers": [
+        "Which protons are acidic in the keto aldehyde, and which enolate could reach the aldehyde carbon?",
+        "tert-Butoxide removes a proton from the ketone's α carbon next to the quaternary carbon; the C–H electrons make a C=C and the C=O π electrons go onto oxygen. Three arrows.",
+        "Arrow 1: from a lone pair on the tert-butoxide oxygen (O72) to the α hydrogen (H86) (forming O72–H86). Arrow 2: from the C–H (C4–H86) bond to make a new C=C π bond (C4=C5). Arrow 3: from the C=O (C5=O21) π bond onto the ketone oxygen (O21)."
+      ],
+      "mappedSmiles": "[CH2:1]([CH2:2][CH:3]=[O:24])[N:17]1[CH2:9][CH2:10][CH2:11][C@@H:12]2[C@@H:7]3[CH:6]([H:88])[C:5](=[O:21])[CH:4]([H:86])[C@@:13]21[CH2:14][C@H:15]([CH3:16])[CH2:8]3.[O-:72][C:73]([CH3:74])([CH3:75])[CH3:76].[K+:82].[H:87][O:77][C:78]([CH3:79])([CH3:80])[CH3:81]",
+      "learnerPrompt": "The aldehyde is formed in the presence of excess tert-butoxide. Draw the first step towards closing the last ring.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O72 -> σ O72-H88",
+          "feedbackMessage": "That enolate (on the CH₂ next to the other ring carbon) forms too, reversibly, but its carbon cannot reach the aldehyde: the ring would be eight-membered. Only the enolate on the α carbon next to the quaternary carbon closes a six-membered ring onto the aldehyde.",
+          "misconceptionId": "enolate-on-far-side",
+          "misconceptionTag": "aldol-unproductive-enolate"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "7-8": "wedge",
+        "12-11": "dash",
+        "13-14": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -1.3,
+          -2.25
+        ],
+        "2": [
+          0,
+          -3
+        ],
+        "3": [
+          1.75,
+          -2.65
+        ],
+        "4": [
+          1.3,
+          -0.75
+        ],
+        "5": [
+          2.6,
+          0
+        ],
+        "6": [
+          2.6,
+          1.5
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          1.95,
+          4
+        ],
+        "9": [
+          -2.6,
+          0
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          0.9,
+          1.05
+        ],
+        "15": [
+          0.55,
+          3.65
+        ],
+        "16": [
+          -0.75,
+          4.4
+        ],
+        "17": [
+          -1.3,
+          -0.75
+        ],
+        "21": [
+          3.9,
+          -0.75
+        ],
+        "24": [
+          3.1,
+          -3.3
+        ],
+        "72": [
+          6.6,
+          3.2
+        ],
+        "73": [
+          7.9,
+          3.95
+        ],
+        "74": [
+          6.6,
+          3.2
+        ],
+        "75": [
+          9.200000000000001,
+          4.7
+        ],
+        "76": [
+          8.65,
+          2.6500000000000004
+        ],
+        "77": [
+          6.6,
+          -1.2
+        ],
+        "78": [
+          7.9,
+          -1.95
+        ],
+        "79": [
+          6.600000000000001,
+          -2.6999999999999997
+        ],
+        "80": [
+          9.200000000000003,
+          -1.2
+        ],
+        "81": [
+          8.649999999999999,
+          -3.2499999999999996
+        ],
+        "82": [
+          9.2,
+          2
+        ],
+        "86": [
+          2.25,
+          -1.55
+        ],
+        "87": [
+          5.6,
+          -1.6
+        ],
+        "88": [
+          3.6,
+          2
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "KOt-Bu, Ph₂C=O, benzene, reflux, 40 min (same flask)",
+  "reactionClasses": [
+    "carbonyl",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "The aldehyde made by the Oppenauer oxidation sits on a chain from the nitrogen, within reach of the ring ketone. tert-Butoxide removes a proton from the ketone's α carbon next to the quaternary carbon, giving an enolate; the enolate carbon adds to the aldehyde carbon, closing a six-membered ring (the last of lycopodine's four rings); the alkoxide is protonated by tert-butanol. The ketone has a second α carbon, on its other side, and that enolate surely forms too, but from there the aldehyde could only be reached through an eight-membered ring, so only the first enolate leads on. The aldol product is not isolated: it dehydrates in the same flask (next step). Its two new stereocentres are lost in the dehydration, so they are not marked.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "t-Bu",
+      "mapNumbers": [
+        73,
+        74,
+        75,
+        76
+      ],
+      "attachmentMapNumber": 73
+    },
+    {
+      "groupLabel": "t-Bu",
+      "mapNumbers": [
+        78,
+        79,
+        80,
+        81
+      ],
+      "attachmentMapNumber": 78
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    82
+  ],
+  "atomRoleToMapNumbers": {
+    "acid": [
+      77
+    ],
+    "base": [
+      72
+    ],
+    "alphaCarbon": [
+      4
+    ],
+    "ketoneCarbon": [
+      5
+    ],
+    "enolateOxygen": [
+      21
+    ],
+    "aldehydeCarbon": [
+      3
+    ],
+    "aldehydeOxygen": [
+      24
+    ]
+  },
+  "previousReactionVersion": null
+}

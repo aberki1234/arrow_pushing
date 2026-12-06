@@ -1,0 +1,1072 @@
+{
+  "steps": [
+    {
+      "stepKey": "ketone-protonation",
+      "stepKind": "polar",
+      "toStateId": "oxonium",
+      "fromStateId": "diketone-in-acid",
+      "canonicalArrows": [
+        "lp O22 -> σ O22-H71",
+        "σ O70-H71 -> lp O70"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The acid protonates the ring ketone's oxygen, making its carbon much more electrophilic."
+    },
+    {
+      "stepKey": "ring-closure",
+      "stepKind": "polar",
+      "toStateId": "ammonium-alcohol",
+      "fromStateId": "oxonium",
+      "canonicalArrows": [
+        "lp N17 -> σ N17-C13",
+        "π C13-O22 -> lp O22"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The nitrogen adds to the activated carbonyl carbon and closes a six-membered ring (the one containing the nitrogen): a protonated hemiaminal, with N⁺–H and C–OH on neighbouring atoms."
+    },
+    {
+      "stepKey": "nitrogen-deprotonation",
+      "stepKind": "polar",
+      "toStateId": "hemiaminal",
+      "fromStateId": "ammonium-alcohol",
+      "canonicalArrows": [
+        "lp O72 -> σ O72-H82",
+        "σ N17-H82 -> lp N17"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Loss of the proton from nitrogen gives the neutral hemiaminal (a carbinolamine): a tertiary amine and an OH on the same carbon."
+    },
+    {
+      "stepKey": "hydroxyl-protonation",
+      "stepKind": "polar",
+      "toStateId": "protonated-hemiaminal",
+      "fromStateId": "hemiaminal",
+      "canonicalArrows": [
+        "lp O22 -> σ O22-H76",
+        "σ O75-H76 -> lp O75"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The OH is protonated: it can now leave as water."
+    },
+    {
+      "stepKey": "water-leaves",
+      "stepKind": "polar",
+      "toStateId": "iminium",
+      "fromStateId": "protonated-hemiaminal",
+      "canonicalArrows": [
+        "lp N17 -> π N17-C13",
+        "σ C13-O22 -> lp O22"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Pushed by the nitrogen lone pair, water leaves: a bicyclic iminium ion, C=N⁺, a strong electrophile. The ring carbon next to it, bearing the ring-fusion hydrogen, can lose that proton to the enamine and gain it back, so both of its configurations are present."
+    }
+  ],
+  "title": "The amine closes a ring onto the ketone: an iminium ion",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Heathcock's lycopodine: the amine closes the first new ring, and the Mannich electrophile forms with it",
+  "acidLabel": "H₃O⁺",
+  "baseLabel": "H₂O",
+  "references": [
+    "C. H. Heathcock, E. F. Kleinman and E. S. Binkley, J. Am. Chem. Soc., 1982, 104, 1054–1068 (doi:10.1021/ja00368a024), Scheme II (e) \"3 N HCl, MeOH, 65°, 14 days\", p 1057; experimental for 18, p 1063: amine 17 (12.3 mmol), 220 mL of 3.2 M methanolic HCl (HCl gas bubbled into methanol) and 10 mL of water, reflux 14 days under N₂; 60% of 18 (+3% of a 4:1 mixture of 19 and 18). p 1057, eq 5: the cyclisation goes through bicyclic iminium ions 14a and 14b",
+    "C. H. Heathcock, E. Kleinman and E. S. Binkley, J. Am. Chem. Soc., 1978, 100, 8036–8037 (doi:10.1021/ja00493a057), p 8036: \"Treatment of amino diketal 8 with HCl in methanol results in slow intramolecular Mannich cyclization (3.2 M HCl, reflux, 14 days)\"",
+    "Mechanism of iminium formation not drawn in the paper; standard acid-catalysed condensation (e.g. J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch. 11), drawn like the published reaction mannich-reaction: for the owner to check"
+  ],
+  "reactionSlug": "lycopodine-iminium-formation",
+  "startStateId": "diketone-in-acid",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "iminium": {
+      "mappedSmiles": "[CH2:1]([CH2:2][CH2:3][O:24][CH2:25][C:40]1=[CH:41][CH:42]=[CH:43][CH:44]=[CH:45]1)[N+:17]1[CH2:9][CH2:10][CH2:11][CH:12]2[C@@H:7]([CH2:6][C:5]([CH3:4])=[O:21])[CH2:8][C@@H:15]([CH2:14][C:13]2=1)[CH3:16].[O:22]([H:71])[H:76].[OH2:70].[OH2+:72][H:82].[OH2:75].[Cl-:77].[Cl-:78]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -2.6,
+          -1.5
+        ],
+        "2": [
+          -2.6,
+          -3
+        ],
+        "3": [
+          -3.9,
+          -3.75
+        ],
+        "4": [
+          3.9,
+          3.75
+        ],
+        "5": [
+          2.6,
+          4.5
+        ],
+        "6": [
+          1.3,
+          3.75
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          2.6,
+          1.5
+        ],
+        "9": [
+          -2.6,
+          0
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          1.3,
+          -0.75
+        ],
+        "15": [
+          2.6,
+          0
+        ],
+        "16": [
+          3.9,
+          -0.75
+        ],
+        "17": [
+          -1.3,
+          -0.75
+        ],
+        "21": [
+          2.6,
+          6
+        ],
+        "22": [
+          8,
+          -2.9
+        ],
+        "24": [
+          -3.9,
+          -5.25
+        ],
+        "25": [
+          -5.2,
+          -6
+        ],
+        "40": [
+          -6.5,
+          -5.25
+        ],
+        "41": [
+          -6.5,
+          -3.75
+        ],
+        "42": [
+          -7.8,
+          -3
+        ],
+        "43": [
+          -9.1,
+          -3.75
+        ],
+        "44": [
+          -9.1,
+          -5.25
+        ],
+        "45": [
+          -7.8,
+          -6
+        ],
+        "70": [
+          6.6,
+          2.6
+        ],
+        "71": [
+          8.909064822894285,
+          -3.3166547104932134
+        ],
+        "72": [
+          6.6,
+          0.6
+        ],
+        "75": [
+          6.6,
+          -1.4
+        ],
+        "76": [
+          7.090935177105716,
+          -2.483345289506787
+        ],
+        "77": [
+          8.2,
+          1.8
+        ],
+        "78": [
+          8.2,
+          -0.6
+        ],
+        "82": [
+          7.6,
+          0.6
+        ]
+      }
+    },
+    "oxonium": {
+      "hintTiers": [
+        "Which nucleophile in the molecule can reach the activated carbonyl carbon, and what size of ring would it make?",
+        "The amine nitrogen adds to the protonated ring ketone carbon; the C=O π electrons go onto oxygen. Two arrows.",
+        "Arrow 1: from the lone pair on the nitrogen (N17) to the ring ketone carbon (C13) (forming N17–C13). Arrow 2: from the C=O (C13=O22) π bond onto the ring ketone oxygen (O22)."
+      ],
+      "mappedSmiles": "[CH2:1]([CH2:2][CH2:3][O:24][CH2:25][C:40]1=[CH:41][CH:42]=[CH:43][CH:44]=[CH:45]1)[N:17]([CH2:9][CH2:10][CH2:11][CH:12]1[C@@H:7]([CH2:6][C:5]([CH3:4])=[O:21])[CH2:8][C@@H:15]([CH2:14][C:13]1=[O+:22][H:71])[CH3:16])[H:82].[OH2:70].[OH2:72].[OH2+:75][H:76].[Cl-:77].[Cl-:78]",
+      "learnerPrompt": "Draw the ring closure.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp N17 -> σ N17-C5",
+          "feedbackMessage": "The side-chain methyl ketone is too far away: bonding the nitrogen to it would close an eight-membered ring. The nitrogen reaches the ring ketone through a six-membered ring, which is also the ketone that has just been protonated.",
+          "misconceptionId": "amine-attacks-methyl-ketone",
+          "misconceptionTag": "ring-size-in-cyclisation"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -3.1,
+          -2.05
+        ],
+        "2": [
+          -3.1,
+          -3.55
+        ],
+        "3": [
+          -4.4,
+          -4.3
+        ],
+        "4": [
+          3.9,
+          3.75
+        ],
+        "5": [
+          2.6,
+          4.5
+        ],
+        "6": [
+          1.3,
+          3.75
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          2.6,
+          1.5
+        ],
+        "9": [
+          -2.6,
+          0
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          1.3,
+          -0.75
+        ],
+        "15": [
+          2.6,
+          0
+        ],
+        "16": [
+          3.9,
+          -0.75
+        ],
+        "17": [
+          -1.8,
+          -1.3
+        ],
+        "21": [
+          2.6,
+          6
+        ],
+        "22": [
+          0,
+          -1.5
+        ],
+        "24": [
+          -4.4,
+          -5.8
+        ],
+        "25": [
+          -5.7,
+          -6.55
+        ],
+        "40": [
+          -7,
+          -5.8
+        ],
+        "41": [
+          -7,
+          -4.3
+        ],
+        "42": [
+          -8.3,
+          -3.55
+        ],
+        "43": [
+          -9.6,
+          -4.3
+        ],
+        "44": [
+          -9.6,
+          -5.8
+        ],
+        "45": [
+          -8.3,
+          -6.55
+        ],
+        "70": [
+          6.6,
+          2.6
+        ],
+        "71": [
+          0.65,
+          -2.35
+        ],
+        "72": [
+          6.6,
+          0.6
+        ],
+        "75": [
+          6.6,
+          -1.4
+        ],
+        "76": [
+          5.6,
+          -1.8
+        ],
+        "77": [
+          8.2,
+          1.8
+        ],
+        "78": [
+          8.2,
+          -0.6
+        ],
+        "82": [
+          -1.75,
+          -2.45
+        ]
+      }
+    },
+    "hemiaminal": {
+      "hintTiers": [
+        "Hydroxide is a poor leaving group; water is a good one.",
+        "A second H₃O⁺ protonates the OH oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on the ring ketone oxygen (O22) to a proton of the second H₃O⁺ (H76) (forming O22–H76). Arrow 2: from the O–H (O75–H76) bond onto its oxygen (O75)."
+      ],
+      "mappedSmiles": "[CH2:1]([CH2:2][CH2:3][O:24][CH2:25][C:40]1=[CH:41][CH:42]=[CH:43][CH:44]=[CH:45]1)[N:17]1[CH2:9][CH2:10][CH2:11][CH:12]2[C@@H:7]([CH2:6][C:5]([CH3:4])=[O:21])[CH2:8][C@@H:15]([CH2:14][C:13]21[O:22][H:71])[CH3:16].[OH2:70].[OH2+:72][H:82].[OH2+:75][H:76].[Cl-:77].[Cl-:78]",
+      "learnerPrompt": "Draw the protonation that turns the OH into a leaving group.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -2.6,
+          -1.5
+        ],
+        "2": [
+          -2.6,
+          -3
+        ],
+        "3": [
+          -3.9,
+          -3.75
+        ],
+        "4": [
+          3.9,
+          3.75
+        ],
+        "5": [
+          2.6,
+          4.5
+        ],
+        "6": [
+          1.3,
+          3.75
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          2.6,
+          1.5
+        ],
+        "9": [
+          -2.6,
+          0
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          1.3,
+          -0.75
+        ],
+        "15": [
+          2.6,
+          0
+        ],
+        "16": [
+          3.9,
+          -0.75
+        ],
+        "17": [
+          -1.3,
+          -0.75
+        ],
+        "21": [
+          2.6,
+          6
+        ],
+        "22": [
+          0,
+          -1.5
+        ],
+        "24": [
+          -3.9,
+          -5.25
+        ],
+        "25": [
+          -5.2,
+          -6
+        ],
+        "40": [
+          -6.5,
+          -5.25
+        ],
+        "41": [
+          -6.5,
+          -3.75
+        ],
+        "42": [
+          -7.8,
+          -3
+        ],
+        "43": [
+          -9.1,
+          -3.75
+        ],
+        "44": [
+          -9.1,
+          -5.25
+        ],
+        "45": [
+          -7.8,
+          -6
+        ],
+        "70": [
+          6.6,
+          2.6
+        ],
+        "71": [
+          0.7,
+          -2.35
+        ],
+        "72": [
+          6.6,
+          0.6
+        ],
+        "75": [
+          6.6,
+          -1.4
+        ],
+        "76": [
+          5.6,
+          -1.8
+        ],
+        "77": [
+          8.2,
+          1.8
+        ],
+        "78": [
+          8.2,
+          -0.6
+        ],
+        "82": [
+          7.6,
+          0.6
+        ]
+      }
+    },
+    "ammonium-alcohol": {
+      "hintTiers": [
+        "The nitrogen now carries a positive charge and an N–H proton.",
+        "Water takes the N–H proton. Two arrows.",
+        "Arrow 1: from a lone pair on the water oxygen (O72) to the N–H proton (H82) (forming O72–H82). Arrow 2: from the N–H (N17–H82) bond onto the nitrogen (N17)."
+      ],
+      "mappedSmiles": "[CH2:1]([CH2:2][CH2:3][O:24][CH2:25][C:40]1=[CH:41][CH:42]=[CH:43][CH:44]=[CH:45]1)[N+:17]1([CH2:9][CH2:10][CH2:11][CH:12]2[C@@H:7]([CH2:6][C:5]([CH3:4])=[O:21])[CH2:8][C@@H:15]([CH2:14][C:13]21[O:22][H:71])[CH3:16])[H:82].[OH2:70].[OH2:72].[OH2+:75][H:76].[Cl-:77].[Cl-:78]",
+      "learnerPrompt": "Draw the next step: water acts as a base.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -2.6,
+          -1.5
+        ],
+        "2": [
+          -2.6,
+          -3
+        ],
+        "3": [
+          -3.9,
+          -3.75
+        ],
+        "4": [
+          3.9,
+          3.75
+        ],
+        "5": [
+          2.6,
+          4.5
+        ],
+        "6": [
+          1.3,
+          3.75
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          2.6,
+          1.5
+        ],
+        "9": [
+          -2.6,
+          0
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          1.3,
+          -0.75
+        ],
+        "15": [
+          2.6,
+          0
+        ],
+        "16": [
+          3.9,
+          -0.75
+        ],
+        "17": [
+          -1.3,
+          -0.75
+        ],
+        "21": [
+          2.6,
+          6
+        ],
+        "22": [
+          0,
+          -1.5
+        ],
+        "24": [
+          -3.9,
+          -5.25
+        ],
+        "25": [
+          -5.2,
+          -6
+        ],
+        "40": [
+          -6.5,
+          -5.25
+        ],
+        "41": [
+          -6.5,
+          -3.75
+        ],
+        "42": [
+          -7.8,
+          -3
+        ],
+        "43": [
+          -9.1,
+          -3.75
+        ],
+        "44": [
+          -9.1,
+          -5.25
+        ],
+        "45": [
+          -7.8,
+          -6
+        ],
+        "70": [
+          6.6,
+          2.6
+        ],
+        "71": [
+          0.7,
+          -2.35
+        ],
+        "72": [
+          6.6,
+          0.6
+        ],
+        "75": [
+          6.6,
+          -1.4
+        ],
+        "76": [
+          5.6,
+          -1.8
+        ],
+        "77": [
+          8.2,
+          1.8
+        ],
+        "78": [
+          8.2,
+          -0.6
+        ],
+        "82": [
+          -1.65,
+          -1.85
+        ]
+      }
+    },
+    "diketone-in-acid": {
+      "caption": "Diketone amine (ketals removed by the acid) in 3.2 M methanolic HCl, reflux",
+      "hintTiers": [
+        "The amine will add to a ketone. How does the acid help first?",
+        "H₃O⁺ protonates the ring ketone oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on the ring ketone oxygen (O22) to a proton of H₃O⁺ (H71) (forming O22–H71). Arrow 2: from the O–H (O70–H71) bond onto the H₃O⁺ oxygen (O70)."
+      ],
+      "mappedSmiles": "[CH2:1]([CH2:2][CH2:3][O:24][CH2:25][C:40]1=[CH:41][CH:42]=[CH:43][CH:44]=[CH:45]1)[N:17]([CH2:9][CH2:10][CH2:11][CH:12]1[C@@H:7]([CH2:6][C:5]([CH3:4])=[O:21])[CH2:8][C@H:15]([CH3:16])[CH2:14][C:13]1=[O:22])[H:82].[H:71][OH2+:70].[OH2:72].[H:76][OH2+:75].[Cl-:77].[Cl-:78]",
+      "learnerPrompt": "With the ketals gone, the amine and two ketones are heated in methanolic HCl. Draw the first step towards the new ring.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -3.1,
+          -2.05
+        ],
+        "2": [
+          -3.1,
+          -3.55
+        ],
+        "3": [
+          -4.4,
+          -4.3
+        ],
+        "4": [
+          3.9,
+          3.75
+        ],
+        "5": [
+          2.6,
+          4.5
+        ],
+        "6": [
+          1.3,
+          3.75
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          2.6,
+          1.5
+        ],
+        "9": [
+          -2.6,
+          0
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          1.3,
+          -0.75
+        ],
+        "15": [
+          2.6,
+          0
+        ],
+        "16": [
+          3.9,
+          -0.75
+        ],
+        "17": [
+          -1.8,
+          -1.3
+        ],
+        "21": [
+          2.6,
+          6
+        ],
+        "22": [
+          0,
+          -1.5
+        ],
+        "24": [
+          -4.4,
+          -5.8
+        ],
+        "25": [
+          -5.7,
+          -6.55
+        ],
+        "40": [
+          -7,
+          -5.8
+        ],
+        "41": [
+          -7,
+          -4.3
+        ],
+        "42": [
+          -8.3,
+          -3.55
+        ],
+        "43": [
+          -9.6,
+          -4.3
+        ],
+        "44": [
+          -9.6,
+          -5.8
+        ],
+        "45": [
+          -8.3,
+          -6.55
+        ],
+        "70": [
+          6.6,
+          2.6
+        ],
+        "71": [
+          5.6,
+          2.2
+        ],
+        "72": [
+          6.6,
+          0.6
+        ],
+        "75": [
+          6.6,
+          -1.4
+        ],
+        "76": [
+          5.6,
+          -1.8
+        ],
+        "77": [
+          8.2,
+          1.8
+        ],
+        "78": [
+          8.2,
+          -0.6
+        ],
+        "82": [
+          -1.21,
+          -2.38
+        ]
+      }
+    },
+    "protonated-hemiaminal": {
+      "hintTiers": [
+        "Which lone pair can push the water out?",
+        "The nitrogen lone pair forms a C=N π bond as the C–O bond breaks and water leaves. Two arrows.",
+        "Arrow 1: from the lone pair on the nitrogen (N17) to make a new N=C π bond (N17=C13). Arrow 2: from the C–O (C13–O22) bond onto the ring ketone oxygen (O22)."
+      ],
+      "mappedSmiles": "[CH2:1]([CH2:2][CH2:3][O:24][CH2:25][C:40]1=[CH:41][CH:42]=[CH:43][CH:44]=[CH:45]1)[N:17]1[CH2:9][CH2:10][CH2:11][CH:12]2[C@@H:7]([CH2:6][C:5]([CH3:4])=[O:21])[CH2:8][C@@H:15]([CH2:14][C:13]21[O+:22]([H:71])[H:76])[CH3:16].[OH2:70].[OH2+:72][H:82].[OH2:75].[Cl-:77].[Cl-:78]",
+      "learnerPrompt": "Draw the loss of water.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -2.6,
+          -1.5
+        ],
+        "2": [
+          -2.6,
+          -3
+        ],
+        "3": [
+          -3.9,
+          -3.75
+        ],
+        "4": [
+          3.9,
+          3.75
+        ],
+        "5": [
+          2.6,
+          4.5
+        ],
+        "6": [
+          1.3,
+          3.75
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          2.6,
+          1.5
+        ],
+        "9": [
+          -2.6,
+          0
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          1.3,
+          -0.75
+        ],
+        "15": [
+          2.6,
+          0
+        ],
+        "16": [
+          3.9,
+          -0.75
+        ],
+        "17": [
+          -1.3,
+          -0.75
+        ],
+        "21": [
+          2.6,
+          6
+        ],
+        "22": [
+          0,
+          -1.5
+        ],
+        "24": [
+          -3.9,
+          -5.25
+        ],
+        "25": [
+          -5.2,
+          -6
+        ],
+        "40": [
+          -6.5,
+          -5.25
+        ],
+        "41": [
+          -6.5,
+          -3.75
+        ],
+        "42": [
+          -7.8,
+          -3
+        ],
+        "43": [
+          -9.1,
+          -3.75
+        ],
+        "44": [
+          -9.1,
+          -5.25
+        ],
+        "45": [
+          -7.8,
+          -6
+        ],
+        "70": [
+          6.6,
+          2.6
+        ],
+        "71": [
+          -0.65,
+          -2.3
+        ],
+        "72": [
+          6.6,
+          0.6
+        ],
+        "75": [
+          6.6,
+          -1.4
+        ],
+        "76": [
+          0.7,
+          -2.35
+        ],
+        "77": [
+          8.2,
+          1.8
+        ],
+        "78": [
+          8.2,
+          -0.6
+        ],
+        "82": [
+          7.6,
+          0.6
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "3.2 M methanolic HCl, H₂O, reflux, 14 days",
+  "reactionClasses": [
+    "carbonyl",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Amine 17 is heated in methanolic HCl with a little water for 14 days. First (not drawn) the acid removes both ketal protecting groups, giving back the two ketones. The secondary amine then condenses with the ring ketone, drawn here by the standard mechanism of iminium formation: the ketone oxygen is protonated, the nitrogen adds to the carbonyl carbon (closing a six-membered ring), a proton leaves nitrogen, the OH is protonated, and water leaves, pushed out by the nitrogen lone pair. The product is a bicyclic iminium ion, the electrophile of the Mannich cyclisation that follows. In 3 M acid most of the amine is protonated at any moment; only the small amount of free amine can react (our reading; the paper puts the slowness of the whole reaction down to the dication of the next file). The amine adds to the ring ketone, not to the side-chain methyl ketone: that ring would be eight-membered. H₃O⁺ stands for the acid (HCl in methanol and water).",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "Bn",
+      "mapNumbers": [
+        25,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "attachmentMapNumber": 25
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    77,
+    78
+  ],
+  "atomRoleToMapNumbers": {
+    "acid": [
+      70,
+      75
+    ],
+    "base": [
+      72
+    ],
+    "amineNitrogen": [
+      17
+    ],
+    "ringKetoneCarbon": [
+      13
+    ],
+    "ringKetoneOxygen": [
+      22
+    ]
+  },
+  "previousReactionVersion": null
+}

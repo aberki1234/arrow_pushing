@@ -1,0 +1,269 @@
+{
+  "steps": [
+    {
+      "stepKey": "sn2-methylation",
+      "stepKind": "polar",
+      "toStateId": "ammonium-salt",
+      "fromStateId": "isoxazolidine-and-meoso2f",
+      "canonicalArrows": [
+        "lp N14 -> σ N14-C18",
+        "σ C18-O94 -> lp O94"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The nitrogen lone pair attacks the methyl carbon from the side opposite the leaving group, and fluorosulfonate leaves: an SN2 reaction. Nitrogen now has four bonds and a positive charge: the N-methyl isoxazolidinium fluorosulfonate 15, which precipitates from the ether."
+    }
+  ],
+  "title": "N-Methylation of the isoxazolidine",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Oppolzer's luciduline: methyl fluorosulfonate turns the isoxazolidine 6 into the N-methyl salt 15",
+  "references": [
+    "W. Oppolzer and M. Petrzilka, Helv. Chim. Acta, 1978, 61, 2755–2762 (doi:10.1002/hlca.19780610802), p 2761: methyl fluorosulfonate (155 µl, 1.9 mmol) was added in one portion to a stirred solution of (−)-6 (245 mg, 1.27 mmol) in dry ether (20 ml); immediately a colourless precipitate was formed which, after stirring of the mixture for an additional 30 min at 0°, was separated by filtration, washed with ether and dried to yield the salt 15 (374 mg, 96% yield)",
+    "SN2 at a methyl carbon: Clayden, Greeves and Warren, Organic Chemistry, 2nd edn, 2012, ch. 15 (not drawn in the paper)"
+  ],
+  "reactionSlug": "luciduline-n-methylation",
+  "startStateId": "isoxazolidine-and-meoso2f",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "ammonium-salt": {
+      "mappedSmiles": "[C@H:1]12[CH2:2][C@H:3]([CH3:12])[CH2:4][C@H:10]3[CH2:5][C@@H:6]4[C@H:7]([CH2:8][C@@H:9]13)[CH2:16][N+:14]2([CH3:18])[O:15]4.[O-:94][S:95](=[O:96])(=[O:97])[F:98]",
+      "bondToWedgeStyle": {
+        "1-2": "wedge",
+        "6-5": "wedge",
+        "7-8": "wedge",
+        "9-8": "dash",
+        "10-4": "wedge",
+        "3-12": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          1.84,
+          0.68
+        ],
+        "3": [
+          0.92,
+          -0.44
+        ],
+        "4": [
+          0.92,
+          -1.99
+        ],
+        "5": [
+          -2.33,
+          -2.86
+        ],
+        "6": [
+          -3.54,
+          -2.04
+        ],
+        "7": [
+          -2.64,
+          -1.12
+        ],
+        "8": [
+          -1.55,
+          -1.8
+        ],
+        "9": [
+          -0.05,
+          -1.5
+        ],
+        "10": [
+          -0.92,
+          -2.62
+        ],
+        "12": [
+          2.43,
+          -0.53
+        ],
+        "14": [
+          -1.55,
+          -0.05
+        ],
+        "15": [
+          -3.5,
+          -0.53
+        ],
+        "16": [
+          -2.67,
+          1.17
+        ],
+        "18": [
+          -1.17,
+          0.92
+        ],
+        "94": [
+          1,
+          2
+        ],
+        "95": [
+          2.3,
+          2.6
+        ],
+        "96": [
+          8.73,
+          -0.75
+        ],
+        "97": [
+          8.18,
+          1.3
+        ],
+        "98": [
+          6.68,
+          -1.3
+        ]
+      }
+    },
+    "isoxazolidine-and-meoso2f": {
+      "caption": "Isoxazolidine 6 with methyl fluorosulfonate in ether",
+      "hintTiers": [
+        "Which atom of 6 has a lone pair that is a good nucleophile? Which carbon of the reagent is electrophilic?",
+        "The nitrogen attacks the methyl carbon and fluorosulfonate leaves. Two arrows.",
+        "Arrow 1: from the lone pair on nitrogen (N14) to the methyl carbon (C18). Arrow 2: from the C18–O94 bond onto the oxygen (O94)."
+      ],
+      "mappedSmiles": "[C@H:1]12[CH2:2][C@H:3]([CH3:12])[CH2:4][C@H:10]3[CH2:5][C@@H:6]4[C@H:7]([CH2:8][C@@H:9]13)[CH2:16][N:14]2[O:15]4.[CH3:18][O:94][S:95](=[O:96])(=[O:97])[F:98]",
+      "learnerPrompt": "Methyl fluorosulfonate is added to the isoxazolidine in ether. Draw the reaction.",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O15 -> σ O15-C18",
+          "feedbackMessage": "The ring oxygen has lone pairs too, but an ether-type oxygen is a much weaker nucleophile than an amine nitrogen. The nitrogen is methylated.",
+          "misconceptionId": "oxygen-methylated",
+          "misconceptionTag": "isoxazolidine-methylated-on-oxygen"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "1-2": "wedge",
+        "6-5": "wedge",
+        "7-8": "wedge",
+        "9-8": "dash",
+        "10-4": "wedge",
+        "3-12": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          1.84,
+          0.68
+        ],
+        "3": [
+          0.92,
+          -0.44
+        ],
+        "4": [
+          0.92,
+          -1.99
+        ],
+        "5": [
+          -2.33,
+          -2.86
+        ],
+        "6": [
+          -3.54,
+          -2.04
+        ],
+        "7": [
+          -2.64,
+          -1.12
+        ],
+        "8": [
+          -1.55,
+          -1.8
+        ],
+        "9": [
+          -0.05,
+          -1.5
+        ],
+        "10": [
+          -0.92,
+          -2.62
+        ],
+        "12": [
+          2.43,
+          -0.53
+        ],
+        "14": [
+          -1.55,
+          -0.05
+        ],
+        "15": [
+          -3.5,
+          -0.53
+        ],
+        "16": [
+          -2.67,
+          1.17
+        ],
+        "18": [
+          -1,
+          1.85
+        ],
+        "94": [
+          0.4,
+          2.3
+        ],
+        "95": [
+          1.7,
+          2.9
+        ],
+        "96": [
+          8.73,
+          -0.75
+        ],
+        "97": [
+          8.18,
+          1.3
+        ],
+        "98": [
+          6.68,
+          -1.3
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "MeOSO₂F, Et₂O · 0 °C, 30 min",
+  "reactionClasses": [
+    "substitution"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Luciduline carries a methyl group on nitrogen, and Oppolzer added it before cutting the N–O bond. Methyl fluorosulfonate (MeOSO₂F, 'magic methyl') is one of the most powerful methylating agents: fluorosulfonate, FSO₃⁻, is an extremely weak base and so an excellent leaving group. The nitrogen lone pair of the isoxazolidine attacks the methyl carbon in an SN2 reaction and fluorosulfonate leaves. The N-alkoxyammonium (isoxazolidinium) salt 15 is insoluble in ether and precipitated at once (96%). Making nitrogen positive also prepares the next step: the N–O bond of an N,N-dialkyl isoxazolidinium ion is weak and easily cut, because nitrogen leaves as a neutral amine.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "SO₂F",
+      "mapNumbers": [
+        95,
+        96,
+        97,
+        98
+      ],
+      "attachmentMapNumber": 95
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "nitrogen": [
+      14
+    ],
+    "methylCarbon": [
+      18
+    ],
+    "leavingOxygen": [
+      94
+    ]
+  },
+  "previousReactionVersion": null
+}

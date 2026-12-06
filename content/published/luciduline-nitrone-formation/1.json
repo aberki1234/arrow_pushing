@@ -1,0 +1,528 @@
+{
+  "steps": [
+    {
+      "stepKey": "nitrogen-adds",
+      "stepKind": "polar",
+      "toStateId": "zwitterion",
+      "fromStateId": "hydroxylamine-and-formaldehyde",
+      "canonicalArrows": [
+        "lp N14 -> σ N14-C16",
+        "π C16-O17 -> lp O17"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The nitrogen lone pair adds to the formaldehyde carbon and the C=O π electrons move onto oxygen: a zwitterion with N⁺ and O⁻."
+    },
+    {
+      "stepKey": "proton-shift",
+      "stepKind": "polar",
+      "toStateId": "hydroxymethyl",
+      "fromStateId": "zwitterion",
+      "canonicalArrows": [
+        "lp O17 -> σ O17-H36",
+        "σ N14-H36 -> lp N14"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The proton moves from nitrogen to oxygen: a neutral N-hydroxymethyl hydroxylamine. (The shift is drawn in one step for clarity; in solution other molecules relay the proton.)"
+    },
+    {
+      "stepKey": "hydroxide-leaves",
+      "stepKind": "polar",
+      "toStateId": "hydroxyiminium",
+      "fromStateId": "hydroxymethyl",
+      "canonicalArrows": [
+        "lp N14 -> π N14-C16",
+        "σ C16-O17 -> lp O17"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The nitrogen lone pair pushes out hydroxide: an N-hydroxyiminium ion, with a C=N⁺ double bond. Free hydroxide is drawn for simplicity; the paper gives no mechanism, and in hot toluene the water is more likely relayed by other molecules."
+    },
+    {
+      "stepKey": "o-deprotonation",
+      "stepKind": "polar",
+      "toStateId": "nitrone",
+      "fromStateId": "hydroxyiminium",
+      "canonicalArrows": [
+        "lp O17 -> σ O17-H37",
+        "σ O15-H37 -> lp O15"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Hydroxide takes the proton and leaves as water: the nitrone 5, R–N⁺(O⁻)=CH₂, a 1,3-dipole. Its other ring carries a C=C bond, held close to it."
+    }
+  ],
+  "title": "Nitrone formation from the hydroxylamine and formaldehyde",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Oppolzer's luciduline: hydroxylamine 4 condenses with formaldehyde to the N-alkenyl nitrone 5",
+  "baseLabel": "HO⁻",
+  "references": [
+    "W. Oppolzer and M. Petrzilka, Helv. Chim. Acta, 1978, 61, 2755–2762 (doi:10.1002/hlca.19780610802), p 2761: a mixture of (−)-4 (320 mg, 1.77 mmol), paraformaldehyde (300 mg, 5.7 equiv), dry molecular sieves (4 Å, 10 g) and dry toluene (30 ml) was heated in a sealed Pyrex tube at 115° for 4 h; subsequent filtration (Celite), washing of the molecular sieves with ethyl acetate, evaporation of the filtrate and chromatography (Al₂O₃, neutral, activity III, CHCl₃) furnished the bridged isoxazolidine 6 as a colourless oil (298 mg, 87% yield)",
+    "W. Oppolzer and M. Petrzilka, Helv. Chim. Acta, 1978, 61, 2755–2762 (doi:10.1002/hlca.19780610802), p 2758: \"the crucial conversion of (−)-4 to the transient nitrone 5 which should spontaneously undergo an intramolecular thermal cycloaddition reaction to yield 6. Indeed, heating 4 with an excess of paraformaldehyde in the presence of molecular sieves in refluxing toluene gave directly the bridged isoxazolidine 6 in 87% yield\"",
+    "The paper gives no mechanism for the condensation; drawn as a standard carbonyl addition then elimination (Clayden, Greeves and Warren, Organic Chemistry, 2nd edn, 2012, ch. 11; nitrones from N-substituted hydroxylamines and aldehydes): for the owner to check"
+  ],
+  "reactionSlug": "luciduline-nitrone-formation",
+  "startStateId": "hydroxylamine-and-formaldehyde",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "nitrone": {
+      "mappedSmiles": "[C@@H:1]1([CH2:2][C@@H:3]([CH2:4][C@H:10]2[CH2:5][CH:6]=[CH:7][CH2:8][C@@H:9]12)[CH3:12])[N+:14]([O-:15])=[CH2:16].[O:17]([H:36])[H:37]",
+      "bondToWedgeStyle": {
+        "9-8": "dash",
+        "1-14": "wedge",
+        "10-4": "wedge",
+        "3-12": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          1.82,
+          0.59
+        ],
+        "3": [
+          1.14,
+          -0.59
+        ],
+        "4": [
+          0.82,
+          -2
+        ],
+        "5": [
+          -2.36,
+          -2.77
+        ],
+        "6": [
+          -3.55,
+          -1.91
+        ],
+        "7": [
+          -2.77,
+          -0.95
+        ],
+        "8": [
+          -1.59,
+          -1.64
+        ],
+        "9": [
+          -0.09,
+          -1.5
+        ],
+        "10": [
+          -0.82,
+          -2.55
+        ],
+        "12": [
+          3,
+          -0.09
+        ],
+        "14": [
+          -1.41,
+          0.36
+        ],
+        "15": [
+          -2.64,
+          0.14
+        ],
+        "16": [
+          -2.05,
+          1.32
+        ],
+        "17": [
+          1.09,
+          3.01
+        ],
+        "36": [
+          0.01,
+          1.97
+        ],
+        "37": [
+          0.83,
+          3.98
+        ]
+      }
+    },
+    "zwitterion": {
+      "hintTiers": [
+        "The positively charged nitrogen carries a hydrogen, and there is an alkoxide two atoms away.",
+        "The alkoxide oxygen takes the N–H proton. Two arrows.",
+        "Arrow 1: from a lone pair on the alkoxide oxygen (O17) to the N–H hydrogen (H36). Arrow 2: from the N14–H36 bond onto the nitrogen (N14)."
+      ],
+      "mappedSmiles": "[C@@H:1]1([CH2:2][C@@H:3]([CH2:4][C@H:10]2[CH2:5][CH:6]=[CH:7][CH2:8][C@@H:9]12)[CH3:12])[N+:14]([O:15][H:37])([CH2:16][O-:17])[H:36]",
+      "learnerPrompt": "Draw the next step: a proton moves within the zwitterion.",
+      "bondToWedgeStyle": {
+        "9-8": "dash",
+        "1-14": "wedge",
+        "10-4": "wedge",
+        "3-12": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          1.82,
+          0.59
+        ],
+        "3": [
+          1.14,
+          -0.59
+        ],
+        "4": [
+          0.82,
+          -2
+        ],
+        "5": [
+          -2.36,
+          -2.77
+        ],
+        "6": [
+          -3.55,
+          -1.91
+        ],
+        "7": [
+          -2.77,
+          -0.95
+        ],
+        "8": [
+          -1.59,
+          -1.64
+        ],
+        "9": [
+          -0.09,
+          -1.5
+        ],
+        "10": [
+          -0.82,
+          -2.55
+        ],
+        "12": [
+          3,
+          -0.09
+        ],
+        "14": [
+          -1.41,
+          0.36
+        ],
+        "15": [
+          -2.64,
+          0.14
+        ],
+        "16": [
+          -2.05,
+          1.32
+        ],
+        "17": [
+          -3.35,
+          1.92
+        ],
+        "36": [
+          -0.77,
+          1.13
+        ],
+        "37": [
+          -3.61,
+          0.4
+        ]
+      }
+    },
+    "hydroxymethyl": {
+      "hintTiers": [
+        "The nitrogen has a lone pair next to a carbon that carries an OH. What can that lone pair push out?",
+        "The nitrogen lone pair forms a C=N π bond and the C–O bond breaks onto oxygen, which leaves as hydroxide. Two arrows.",
+        "Arrow 1: from the lone pair on nitrogen (N14) to the N14–C16 bond (the new π bond). Arrow 2: from the C16–O17 bond onto O17."
+      ],
+      "mappedSmiles": "[C@@H:1]1([CH2:2][C@@H:3]([CH2:4][C@H:10]2[CH2:5][CH:6]=[CH:7][CH2:8][C@@H:9]12)[CH3:12])[N:14]([O:15][H:37])[CH2:16][O:17][H:36]",
+      "learnerPrompt": "Draw how the C–OH group leaves.",
+      "bondToWedgeStyle": {
+        "9-8": "dash",
+        "1-14": "wedge",
+        "10-4": "wedge",
+        "3-12": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          1.82,
+          0.59
+        ],
+        "3": [
+          1.14,
+          -0.59
+        ],
+        "4": [
+          0.82,
+          -2
+        ],
+        "5": [
+          -2.36,
+          -2.77
+        ],
+        "6": [
+          -3.55,
+          -1.91
+        ],
+        "7": [
+          -2.77,
+          -0.95
+        ],
+        "8": [
+          -1.59,
+          -1.64
+        ],
+        "9": [
+          -0.09,
+          -1.5
+        ],
+        "10": [
+          -0.82,
+          -2.55
+        ],
+        "12": [
+          3,
+          -0.09
+        ],
+        "14": [
+          -1.41,
+          0.36
+        ],
+        "15": [
+          -2.64,
+          0.14
+        ],
+        "16": [
+          -2.05,
+          1.32
+        ],
+        "17": [
+          -3.35,
+          1.92
+        ],
+        "36": [
+          -3.92,
+          2.74
+        ],
+        "37": [
+          -3.61,
+          0.4
+        ]
+      }
+    },
+    "hydroxyiminium": {
+      "hintTiers": [
+        "The O–H on the positively charged nitrogen is acidic. Which base has just been released?",
+        "The hydroxide takes the O–H proton on the oxygen bonded to nitrogen. Two arrows.",
+        "Arrow 1: from a lone pair on the hydroxide oxygen (O17) to the O–H hydrogen (H37). Arrow 2: from the O15–H37 bond onto O15."
+      ],
+      "mappedSmiles": "[C@@H:1]1([CH2:2][C@@H:3]([CH2:4][C@H:10]2[CH2:5][CH:6]=[CH:7][CH2:8][C@@H:9]12)[CH3:12])[N+:14]([O:15][H:37])=[CH2:16].[O-:17][H:36]",
+      "learnerPrompt": "Draw the step that gives the nitrone.",
+      "bondToWedgeStyle": {
+        "9-8": "dash",
+        "1-14": "wedge",
+        "10-4": "wedge",
+        "3-12": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          1.82,
+          0.59
+        ],
+        "3": [
+          1.14,
+          -0.59
+        ],
+        "4": [
+          0.82,
+          -2
+        ],
+        "5": [
+          -2.36,
+          -2.77
+        ],
+        "6": [
+          -3.55,
+          -1.91
+        ],
+        "7": [
+          -2.77,
+          -0.95
+        ],
+        "8": [
+          -1.59,
+          -1.64
+        ],
+        "9": [
+          -0.09,
+          -1.5
+        ],
+        "10": [
+          -0.82,
+          -2.55
+        ],
+        "12": [
+          3,
+          -0.09
+        ],
+        "14": [
+          -1.41,
+          0.36
+        ],
+        "15": [
+          -2.64,
+          0.14
+        ],
+        "16": [
+          -2.05,
+          1.32
+        ],
+        "17": [
+          -5.13,
+          0.84
+        ],
+        "36": [
+          -3.83,
+          1.58
+        ],
+        "37": [
+          -3.55,
+          0.56
+        ]
+      }
+    },
+    "hydroxylamine-and-formaldehyde": {
+      "caption": "Hydroxylamine 4, redrawn in 3D as in the paper's scheme, with formaldehyde (from paraformaldehyde) in toluene at 115 °C",
+      "hintTiers": [
+        "Formaldehyde is a very reactive electrophile. Which atom of the hydroxylamine is the best nucleophile?",
+        "The nitrogen adds to the formaldehyde carbon and the C=O π electrons move onto oxygen. Two arrows.",
+        "Arrow 1: from the lone pair on nitrogen (N14) to the formaldehyde carbon (C16). Arrow 2: from the C16=O17 π bond onto O17."
+      ],
+      "mappedSmiles": "[C@H:1]1([N:14]([O:15][H:37])[H:36])[CH2:2][C@H:3]([CH3:12])[CH2:4][C@H:10]2[CH2:5][CH:6]=[CH:7][CH2:8][C@@H:9]12.[CH2:16]=[O:17]",
+      "learnerPrompt": "The hydroxylamine is heated with paraformaldehyde, which gives formaldehyde, in toluene. Draw the first step.",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O15 -> σ O15-C16",
+          "feedbackMessage": "The nitrogen, less electronegative than oxygen, is the better nucleophile of a hydroxylamine. Addition through nitrogen leads to the nitrone; addition through oxygen would only give an unstable hemiacetal.",
+          "misconceptionId": "oxygen-attacks",
+          "misconceptionTag": "hydroxylamine-attacks-through-oxygen"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "9-8": "dash",
+        "1-14": "wedge",
+        "10-4": "wedge",
+        "3-12": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          1.82,
+          0.59
+        ],
+        "3": [
+          1.14,
+          -0.59
+        ],
+        "4": [
+          0.82,
+          -2
+        ],
+        "5": [
+          -2.36,
+          -2.77
+        ],
+        "6": [
+          -3.55,
+          -1.91
+        ],
+        "7": [
+          -2.77,
+          -0.95
+        ],
+        "8": [
+          -1.59,
+          -1.64
+        ],
+        "9": [
+          -0.09,
+          -1.5
+        ],
+        "10": [
+          -0.82,
+          -2.55
+        ],
+        "12": [
+          3,
+          -0.09
+        ],
+        "14": [
+          -1.41,
+          0.36
+        ],
+        "15": [
+          -2.64,
+          0.14
+        ],
+        "16": [
+          -2.65,
+          2.22
+        ],
+        "17": [
+          -3.95,
+          2.92
+        ],
+        "36": [
+          -1.15,
+          1.33
+        ],
+        "37": [
+          -3.51,
+          0.64
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "(CH₂O)ₙ (5.7 equiv), 4 Å MS, toluene, 115 °C (sealed tube), 4 h",
+  "reactionClasses": [
+    "carbonyl",
+    "addition",
+    "elimination",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Heated in toluene, paraformaldehyde ((CH₂O)ₙ, a solid polymer) releases monomeric formaldehyde, CH₂=O, drawn here as the monomer. The nitrogen of the hydroxylamine 4 adds to it; the N–H proton moves to the new alkoxide; the nitrogen lone pair then pushes out hydroxide, giving an N-hydroxyiminium ion; and hydroxide takes the O–H proton. The product is a nitrone, R–N⁺(O⁻)=CH₂: a 1,3-dipole, like an azomethine oxide, with C, N and O sharing four π electrons. Overall, formaldehyde and the hydroxylamine have condensed with loss of water; the molecular sieves (4 Å MS, a zeolite that traps small molecules) take up that water. Nitrone 5 is never isolated: at 115 °C it reacts at once with the alkene of its own other ring (next file). The paper gives no mechanism for this condensation.",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "nitrogen": [
+      14
+    ],
+    "hydroxylOxygen": [
+      15
+    ],
+    "formaldehydeCarbon": [
+      16
+    ],
+    "formaldehydeOxygen": [
+      17
+    ]
+  },
+  "previousReactionVersion": null
+}

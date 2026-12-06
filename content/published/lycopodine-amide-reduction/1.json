@@ -1,0 +1,1001 @@
+{
+  "steps": [
+    {
+      "stepKey": "first-hydride",
+      "stepKind": "polar",
+      "toStateId": "alkoxide",
+      "fromStateId": "amide-and-lialh4",
+      "canonicalArrows": [
+        "σ Al94-H95 -> σ C9-H95",
+        "π C9-O38 -> lp O38"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "A hydride moves from aluminium to the amide carbonyl carbon and the C=O π electrons go onto oxygen: a tetrahedral alkoxide, with AlH₃ left behind."
+    },
+    {
+      "stepKey": "oxygen-binds-aluminium",
+      "stepKind": "polar",
+      "toStateId": "aluminate",
+      "fromStateId": "alkoxide",
+      "canonicalArrows": [
+        "lp O38 -> σ O38-Al94"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The alkoxide oxygen bonds to the Lewis acidic aluminium: an O–AlH₃⁻ group, which can leave as an aluminate."
+    },
+    {
+      "stepKey": "oxygen-leaves",
+      "stepKind": "polar",
+      "toStateId": "iminium",
+      "fromStateId": "aluminate",
+      "canonicalArrows": [
+        "lp N17 -> π N17-C9",
+        "σ C9-O38 -> lp O38"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Pushed by the nitrogen lone pair, the oxygen leaves as an aluminate: an iminium ion, C=N⁺. All of the carbonyl oxygen is now gone from the substrate."
+    },
+    {
+      "stepKey": "second-hydride",
+      "stepKind": "polar",
+      "toStateId": "amine",
+      "fromStateId": "iminium",
+      "canonicalArrows": [
+        "σ Al96-H97 -> σ C9-H97",
+        "π C9-N17 -> lp N17"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The second hydride reduces the iminium ion: the secondary amine 17, with a CH₂ where the carbonyl was. Nitrogen is now a nucleophile again, ready for the Mannich cyclisation."
+    }
+  ],
+  "title": "Lithium aluminium hydride reduces the amide to the amine",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Heathcock's lycopodine: the secondary amine for the Mannich cyclisation",
+  "references": [
+    "C. H. Heathcock, E. F. Kleinman and E. S. Binkley, J. Am. Chem. Soc., 1982, 104, 1054–1068 (doi:10.1021/ja00368a024), Scheme II (d) \"LiAlH₄, THF\", p 1057; experimental for 17, p 1063: amide (12.4 mmol), LiAlH₄ (37.2 mmol), THF, reflux 16 h under N₂; then H₂O (1.4 mL), 15% NaOH (1.41 mL), H₂O (4.5 mL); 99% of 17 (Scheme II, c + d: 87%)",
+    "C. H. Heathcock, E. Kleinman and E. S. Binkley, J. Am. Chem. Soc., 1978, 100, 8036–8037 (doi:10.1021/ja00493a057), p 8036: \"secondary amine 8 (LiAlH₄, THF, reflux, 16 h; 99%)\"",
+    "Mechanism not drawn in the paper: amide reduction by LiAlH₄ through an iminium ion, standard (e.g. J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch. 10). The N–H of a secondary amide is probably deprotonated by hydride first; that step is left out here, as in the textbook drawing: for the owner to check"
+  ],
+  "reactionSlug": "lycopodine-amide-reduction",
+  "startStateId": "amide-and-lialh4",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "amine": {
+      "mappedSmiles": "[CH2:1]([CH2:2][CH2:3][O:24][CH2:25][C:40]1=[CH:41][CH:42]=[CH:43][CH:44]=[CH:45]1)[NH:17][C:9]([CH2:10][CH2:11][CH:12]1[C@@H:7]([CH2:6][C:5]2([CH3:4])[O:34][CH2:35][CH2:36][O:37]2)[CH2:8][C@@H:15]([CH2:14][C:13]11[O:30][CH2:31][CH2:32][O:33]1)[CH3:16])([H:95])[H:97].[O-:38][AlH3-:94].[AlH3:96].[Li+:98].[Li+:99]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -6.5,
+          2.25
+        ],
+        "2": [
+          -7.8,
+          1.5
+        ],
+        "3": [
+          -9.1,
+          2.25
+        ],
+        "4": [
+          3.9,
+          3.75
+        ],
+        "5": [
+          2.6,
+          4.5
+        ],
+        "6": [
+          1.3,
+          3.75
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          2.6,
+          1.5
+        ],
+        "9": [
+          -3.9,
+          2.25
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          1.3,
+          -0.75
+        ],
+        "15": [
+          2.6,
+          0
+        ],
+        "16": [
+          3.9,
+          -0.75
+        ],
+        "17": [
+          -5.2,
+          1.5
+        ],
+        "24": [
+          -10.4,
+          1.5
+        ],
+        "25": [
+          -11.7,
+          2.25
+        ],
+        "30": [
+          -1.3,
+          -0.75
+        ],
+        "31": [
+          -2,
+          -2
+        ],
+        "32": [
+          -1,
+          -2.75
+        ],
+        "33": [
+          -0.25,
+          -1.48
+        ],
+        "34": [
+          1.65,
+          5.6
+        ],
+        "35": [
+          2.15,
+          7
+        ],
+        "36": [
+          3.65,
+          7
+        ],
+        "37": [
+          3.55,
+          5.6
+        ],
+        "38": [
+          7.4,
+          0.7
+        ],
+        "40": [
+          -11.7,
+          3.75
+        ],
+        "41": [
+          -10.4,
+          4.5
+        ],
+        "42": [
+          -10.4,
+          6
+        ],
+        "43": [
+          -11.7,
+          6.75
+        ],
+        "44": [
+          -13,
+          6
+        ],
+        "45": [
+          -13,
+          4.5
+        ],
+        "94": [
+          7.4,
+          -0.8
+        ],
+        "95": [
+          -3.9,
+          1.2
+        ],
+        "96": [
+          7,
+          3
+        ],
+        "97": [
+          -4.6,
+          3
+        ],
+        "98": [
+          8.4,
+          4
+        ],
+        "99": [
+          8.4,
+          1.6
+        ]
+      }
+    },
+    "iminium": {
+      "hintTiers": [
+        "An iminium ion is even more electrophilic than a carbonyl group.",
+        "A hydride from the second AlH₄⁻ adds to the iminium carbon; the C=N π electrons go onto nitrogen. Two arrows.",
+        "Arrow 1: from the Al–H (Al96–H97) bond to the amide carbon (C9) (forming C9–H97). Arrow 2: from the C=N (C9=N17) π bond onto the nitrogen (N17)."
+      ],
+      "mappedSmiles": "[CH2:1]([CH2:2][CH2:3][O:24][CH2:25][C:40]1=[CH:41][CH:42]=[CH:43][CH:44]=[CH:45]1)[NH+:17]=[C:9]([CH2:10][CH2:11][CH:12]1[C@@H:7]([CH2:6][C:5]2([CH3:4])[O:34][CH2:35][CH2:36][O:37]2)[CH2:8][C@@H:15]([CH2:14][C:13]11[O:30][CH2:31][CH2:32][O:33]1)[CH3:16])[H:95].[O-:38][AlH3-:94].[AlH3-:96][H:97].[Li+:98].[Li+:99]",
+      "learnerPrompt": "Draw the second hydride transfer.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -6.5,
+          2.25
+        ],
+        "2": [
+          -7.8,
+          1.5
+        ],
+        "3": [
+          -9.1,
+          2.25
+        ],
+        "4": [
+          3.9,
+          3.75
+        ],
+        "5": [
+          2.6,
+          4.5
+        ],
+        "6": [
+          1.3,
+          3.75
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          2.6,
+          1.5
+        ],
+        "9": [
+          -3.9,
+          2.25
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          1.3,
+          -0.75
+        ],
+        "15": [
+          2.6,
+          0
+        ],
+        "16": [
+          3.9,
+          -0.75
+        ],
+        "17": [
+          -5.2,
+          1.5
+        ],
+        "24": [
+          -10.4,
+          1.5
+        ],
+        "25": [
+          -11.7,
+          2.25
+        ],
+        "30": [
+          -1.3,
+          -0.75
+        ],
+        "31": [
+          -2,
+          -2
+        ],
+        "32": [
+          -1,
+          -2.75
+        ],
+        "33": [
+          -0.25,
+          -1.48
+        ],
+        "34": [
+          1.65,
+          5.6
+        ],
+        "35": [
+          2.15,
+          7
+        ],
+        "36": [
+          3.65,
+          7
+        ],
+        "37": [
+          3.55,
+          5.6
+        ],
+        "38": [
+          7.4,
+          0.7
+        ],
+        "40": [
+          -11.7,
+          3.75
+        ],
+        "41": [
+          -10.4,
+          4.5
+        ],
+        "42": [
+          -10.4,
+          6
+        ],
+        "43": [
+          -11.7,
+          6.75
+        ],
+        "44": [
+          -13,
+          6
+        ],
+        "45": [
+          -13,
+          4.5
+        ],
+        "94": [
+          7.4,
+          -0.8
+        ],
+        "95": [
+          -3.9,
+          1.2
+        ],
+        "96": [
+          7,
+          3
+        ],
+        "97": [
+          6,
+          2.6
+        ],
+        "98": [
+          8.4,
+          4
+        ],
+        "99": [
+          8.4,
+          1.6
+        ]
+      }
+    },
+    "alkoxide": {
+      "hintTiers": [
+        "AlH₃ has only six electrons around aluminium. What is it?",
+        "The alkoxide oxygen gives a lone pair to aluminium. One arrow.",
+        "Arrow 1: from a lone pair on the amide oxygen (O38) to aluminium (Al94) (forming O38–Al94)."
+      ],
+      "mappedSmiles": "[CH2:1]([CH2:2][CH2:3][O:24][CH2:25][C:40]1=[CH:41][CH:42]=[CH:43][CH:44]=[CH:45]1)[NH:17][C:9]([CH2:10][CH2:11][CH:12]1[C@@H:7]([CH2:6][C:5]2([CH3:4])[O:34][CH2:35][CH2:36][O:37]2)[CH2:8][C@@H:15]([CH2:14][C:13]11[O:30][CH2:31][CH2:32][O:33]1)[CH3:16])([O-:38])[H:95].[AlH3:94].[AlH3-:96][H:97].[Li+:98].[Li+:99]",
+      "learnerPrompt": "Draw the next step: the alkoxide meets the AlH₃ just formed.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -6.5,
+          2.25
+        ],
+        "2": [
+          -7.8,
+          1.5
+        ],
+        "3": [
+          -9.1,
+          2.25
+        ],
+        "4": [
+          3.9,
+          3.75
+        ],
+        "5": [
+          2.6,
+          4.5
+        ],
+        "6": [
+          1.3,
+          3.75
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          2.6,
+          1.5
+        ],
+        "9": [
+          -3.9,
+          2.25
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          1.3,
+          -0.75
+        ],
+        "15": [
+          2.6,
+          0
+        ],
+        "16": [
+          3.9,
+          -0.75
+        ],
+        "17": [
+          -5.2,
+          1.5
+        ],
+        "24": [
+          -10.4,
+          1.5
+        ],
+        "25": [
+          -11.7,
+          2.25
+        ],
+        "30": [
+          -1.3,
+          -0.75
+        ],
+        "31": [
+          -2,
+          -2
+        ],
+        "32": [
+          -1,
+          -2.75
+        ],
+        "33": [
+          -0.25,
+          -1.48
+        ],
+        "34": [
+          1.65,
+          5.6
+        ],
+        "35": [
+          2.15,
+          7
+        ],
+        "36": [
+          3.65,
+          7
+        ],
+        "37": [
+          3.55,
+          5.6
+        ],
+        "38": [
+          -3.9,
+          3.75
+        ],
+        "40": [
+          -11.7,
+          3.75
+        ],
+        "41": [
+          -10.4,
+          4.5
+        ],
+        "42": [
+          -10.4,
+          6
+        ],
+        "43": [
+          -11.7,
+          6.75
+        ],
+        "44": [
+          -13,
+          6
+        ],
+        "45": [
+          -13,
+          4.5
+        ],
+        "94": [
+          -5.9,
+          4.5
+        ],
+        "95": [
+          -3.9,
+          1.2
+        ],
+        "96": [
+          7,
+          3
+        ],
+        "97": [
+          6,
+          2.6
+        ],
+        "98": [
+          8.4,
+          4
+        ],
+        "99": [
+          8.4,
+          1.6
+        ]
+      }
+    },
+    "aluminate": {
+      "hintTiers": [
+        "Nitrogen is a better electron donor than oxygen. Which group on the tetrahedral carbon can leave?",
+        "The nitrogen lone pair forms a C=N π bond as the C–O bond breaks onto oxygen, which leaves with aluminium. Two arrows.",
+        "Arrow 1: from the lone pair on the nitrogen (N17) to make a new N=C π bond (N17=C9). Arrow 2: from the C–O (C9–O38) bond onto the amide oxygen (O38)."
+      ],
+      "mappedSmiles": "[CH2:1]([CH2:2][CH2:3][O:24][CH2:25][C:40]1=[CH:41][CH:42]=[CH:43][CH:44]=[CH:45]1)[NH:17][C:9]([CH2:10][CH2:11][CH:12]1[C@@H:7]([CH2:6][C:5]2([CH3:4])[O:34][CH2:35][CH2:36][O:37]2)[CH2:8][C@@H:15]([CH2:14][C:13]11[O:30][CH2:31][CH2:32][O:33]1)[CH3:16])([O:38][AlH3-:94])[H:95].[AlH3-:96][H:97].[Li+:98].[Li+:99]",
+      "learnerPrompt": "Draw how an amide's tetrahedral intermediate differs from an ester's: which lone pair pushes, and what leaves?",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "σ C9-N17 -> lp N17",
+          "feedbackMessage": "Losing the nitrogen would give an aldehyde (then an alcohol): that is what an ester does. In an amide the nitrogen stays: an amide anion is a far worse leaving group than the oxygen bound to aluminium, and the nitrogen lone pair pushes the oxygen out instead, giving an iminium ion.",
+          "misconceptionId": "amine-leaves-not-oxygen",
+          "misconceptionTag": "amide-reduction-cn-cleavage"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -6.5,
+          2.25
+        ],
+        "2": [
+          -7.8,
+          1.5
+        ],
+        "3": [
+          -9.1,
+          2.25
+        ],
+        "4": [
+          3.9,
+          3.75
+        ],
+        "5": [
+          2.6,
+          4.5
+        ],
+        "6": [
+          1.3,
+          3.75
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          2.6,
+          1.5
+        ],
+        "9": [
+          -3.9,
+          2.25
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          1.3,
+          -0.75
+        ],
+        "15": [
+          2.6,
+          0
+        ],
+        "16": [
+          3.9,
+          -0.75
+        ],
+        "17": [
+          -5.2,
+          1.5
+        ],
+        "24": [
+          -10.4,
+          1.5
+        ],
+        "25": [
+          -11.7,
+          2.25
+        ],
+        "30": [
+          -1.3,
+          -0.75
+        ],
+        "31": [
+          -2,
+          -2
+        ],
+        "32": [
+          -1,
+          -2.75
+        ],
+        "33": [
+          -0.25,
+          -1.48
+        ],
+        "34": [
+          1.65,
+          5.6
+        ],
+        "35": [
+          2.15,
+          7
+        ],
+        "36": [
+          3.65,
+          7
+        ],
+        "37": [
+          3.55,
+          5.6
+        ],
+        "38": [
+          -3.9,
+          3.75
+        ],
+        "40": [
+          -11.7,
+          3.75
+        ],
+        "41": [
+          -10.4,
+          4.5
+        ],
+        "42": [
+          -10.4,
+          6
+        ],
+        "43": [
+          -11.7,
+          6.75
+        ],
+        "44": [
+          -13,
+          6
+        ],
+        "45": [
+          -13,
+          4.5
+        ],
+        "94": [
+          -2.6,
+          4.5
+        ],
+        "95": [
+          -3.9,
+          1.2
+        ],
+        "96": [
+          7,
+          3
+        ],
+        "97": [
+          6,
+          2.6
+        ],
+        "98": [
+          8.4,
+          4
+        ],
+        "99": [
+          8.4,
+          1.6
+        ]
+      }
+    },
+    "amide-and-lialh4": {
+      "caption": "Diketal amide with LiAlH₄, THF, reflux",
+      "hintTiers": [
+        "LiAlH₄ delivers hydride (H⁻). Which carbon of the amide is electrophilic?",
+        "A hydride moves from aluminium to the amide carbonyl carbon; the C=O π electrons go onto oxygen. Two arrows.",
+        "Arrow 1: from the Al–H (Al94–H95) bond to the amide carbonyl carbon (C9) (forming C9–H95). Arrow 2: from the C=O (C9=O38) π bond onto the amide oxygen (O38)."
+      ],
+      "mappedSmiles": "[CH2:1]([CH2:2][CH2:3][O:24][CH2:25][C:40]1=[CH:41][CH:42]=[CH:43][CH:44]=[CH:45]1)[NH:17][C:9]([CH2:10][CH2:11][CH:12]1[C@@H:7]([CH2:6][C:5]2([CH3:4])[O:34][CH2:35][CH2:36][O:37]2)[CH2:8][C@H:15]([CH3:16])[CH2:14][C:13]12[O:30][CH2:31][CH2:32][O:33]2)=[O:38].[H:95][AlH3-:94].[H:97][AlH3-:96].[Li+:98].[Li+:99]",
+      "learnerPrompt": "The amide is heated with lithium aluminium hydride in THF. Draw the first step.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -6.5,
+          2.25
+        ],
+        "2": [
+          -7.8,
+          1.5
+        ],
+        "3": [
+          -9.1,
+          2.25
+        ],
+        "4": [
+          3.9,
+          3.75
+        ],
+        "5": [
+          2.6,
+          4.5
+        ],
+        "6": [
+          1.3,
+          3.75
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          2.6,
+          1.5
+        ],
+        "9": [
+          -3.9,
+          2.25
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          1.3,
+          -0.75
+        ],
+        "15": [
+          2.6,
+          0
+        ],
+        "16": [
+          3.9,
+          -0.75
+        ],
+        "17": [
+          -5.2,
+          1.5
+        ],
+        "24": [
+          -10.4,
+          1.5
+        ],
+        "25": [
+          -11.7,
+          2.25
+        ],
+        "30": [
+          -1.3,
+          -0.75
+        ],
+        "31": [
+          -2,
+          -2
+        ],
+        "32": [
+          -1,
+          -2.75
+        ],
+        "33": [
+          -0.25,
+          -1.48
+        ],
+        "34": [
+          1.65,
+          5.6
+        ],
+        "35": [
+          2.15,
+          7
+        ],
+        "36": [
+          3.65,
+          7
+        ],
+        "37": [
+          3.55,
+          5.6
+        ],
+        "38": [
+          -3.9,
+          3.75
+        ],
+        "40": [
+          -11.7,
+          3.75
+        ],
+        "41": [
+          -10.4,
+          4.5
+        ],
+        "42": [
+          -10.4,
+          6
+        ],
+        "43": [
+          -11.7,
+          6.75
+        ],
+        "44": [
+          -13,
+          6
+        ],
+        "45": [
+          -13,
+          4.5
+        ],
+        "94": [
+          -5.9,
+          4.5
+        ],
+        "95": [
+          -4.9,
+          3.7
+        ],
+        "96": [
+          7,
+          3
+        ],
+        "97": [
+          6,
+          2.6
+        ],
+        "98": [
+          8.4,
+          4
+        ],
+        "99": [
+          8.4,
+          1.6
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "LiAlH₄ (3.0 equiv), THF, reflux, 16 h",
+  "reactionClasses": [
+    "carbonyl"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Lithium aluminium hydride (LiAlH₄) reduces an amide all the way to the amine, not to the alcohol. The first hydride adds to the amide carbonyl carbon, and the alkoxide oxygen bonds to aluminium. Then the difference from an ester shows: nitrogen, a better electron donor than oxygen, pushes out the oxygen (as an aluminate) to give an iminium ion, and a second hydride reduces the iminium ion to the amine. The C=O becomes CH₂, giving secondary amine 17 (99%) after the aqueous workup (water, 15% NaOH, water). The ketals and the benzyl ether survive.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "Bn",
+      "mapNumbers": [
+        25,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "attachmentMapNumber": 25
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    98,
+    99
+  ],
+  "atomRoleToMapNumbers": {
+    "hydride": [
+      95,
+      97
+    ],
+    "aluminium": [
+      94,
+      96
+    ],
+    "amideCarbon": [
+      9
+    ],
+    "amideOxygen": [
+      38
+    ],
+    "amideNitrogen": [
+      17
+    ]
+  },
+  "previousReactionVersion": null
+}

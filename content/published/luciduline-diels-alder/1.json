@@ -1,0 +1,485 @@
+{
+  "steps": [
+    {
+      "stepKey": "lewis-acid-complexation",
+      "stepKind": "polar",
+      "toStateId": "activated-enone",
+      "fromStateId": "enone-and-butadiene",
+      "canonicalArrows": [
+        "lp O13 -> σ O13-Sn46"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The ketone oxygen gives a lone pair to tin: C=O⁺–SnCl₄⁻. The positive oxygen pulls electrons from the C=O, and through the conjugated system from the C=C: the alkene carbon C10, at the far end, becomes much more electron-poor, so the enone is a much better dienophile and reacts at 25 °C."
+    },
+    {
+      "stepKey": "cycloaddition",
+      "stepKind": "polar",
+      "toStateId": "octalone-complex",
+      "fromStateId": "activated-enone",
+      "stereoQuestion": {
+        "acceptEnantiomer": false,
+        "otherArrangements": [
+          {
+            "severity": "wrong",
+            "mappedSmiles": "[C:1]1(=[O+:13][Sn-:46]([Cl:47])([Cl:48])([Cl:49])[Cl:58])[CH2:2][C@H:3]([CH3:12])[CH2:4][C@:10]2([H:45])[CH2:5][CH:6]=[CH:7][CH2:8][C@:9]12[H:44]",
+            "feedbackMessage": "This is the cis-fused adduct from the face of the enone that carries the methyl group: the ring-fusion hydrogens point away from the methyl. The diene approaches the less hindered face, anti to the ring substituent, so the ring-fusion hydrogens end up on the same side as the methyl."
+          },
+          {
+            "severity": "wrong",
+            "mappedSmiles": "[C:1]1(=[O+:13][Sn-:46]([Cl:47])([Cl:48])([Cl:49])[Cl:58])[CH2:2][C@H:3]([CH3:12])[CH2:4][C@@:10]2([H:45])[CH2:5][CH:6]=[CH:7][CH2:8][C@:9]12[H:44]",
+            "feedbackMessage": "This is a trans-fused octalone, like 13b. A concerted Diels–Alder reaction adds both new bonds to the same face of the alkene (suprafacially), so it can only give the cis ring fusion: the two ring-fusion hydrogens on the same side. Oppolzer's 13b forms afterwards, when the Lewis acid epimerises 13a next to the ketone."
+          },
+          {
+            "severity": "wrong",
+            "mappedSmiles": "[C:1]1(=[O+:13][Sn-:46]([Cl:47])([Cl:48])([Cl:49])[Cl:58])[CH2:2][C@H:3]([CH3:12])[CH2:4][C@:10]2([H:45])[CH2:5][CH:6]=[CH:7][CH2:8][C@@:9]12[H:44]",
+            "feedbackMessage": "This is a trans ring fusion. A concerted Diels–Alder reaction adds both new bonds to the same face of the alkene (suprafacially), so the two ring-fusion hydrogens must be on the same side."
+          }
+        ]
+      },
+      "canonicalArrows": [
+        "π C5-C6 -> π C6-C7",
+        "π C7-C8 -> σ C8-C9",
+        "π C9-C10 -> σ C10-C5"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "In one concerted step the diene's ends bond to the two alkene carbons of the enone and a new C=C bond forms in the middle of the diene: a cyclohexene ring fused to the cyclohexanone. Both new bonds form on the same face of the enone (suprafacial), so the ring fusion is cis, and that face is the one away from the methyl group. The two ring-fusion hydrogens are therefore cis to each other and on the same side as the methyl: the cis-octalone 13a, still bound to tin."
+    },
+    {
+      "stepKey": "lewis-acid-release",
+      "stepKind": "polar",
+      "toStateId": "cis-octalone",
+      "fromStateId": "octalone-complex",
+      "canonicalArrows": [
+        "σ O13-Sn46 -> lp O13"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The O–Sn bond breaks, its electrons going back to oxygen: the ketone 13a and free SnCl₄, which can bind another enone."
+    }
+  ],
+  "title": "Lewis acid-promoted Diels–Alder reaction with butadiene",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Oppolzer's luciduline: butadiene adds to the enone 12 anti to the methyl group, giving the cis-fused octalone 13a",
+  "acidLabel": "SnCl₄",
+  "references": [
+    "W. Oppolzer and M. Petrzilka, Helv. Chim. Acta, 1978, 61, 2755–2762 (doi:10.1002/hlca.19780610802), p 2760: freshly distilled SnCl₄ (0.91 ml, 7.7 mmol) was added at −78° to a solution of (R)-12 (770 mg, 7.0 mmol) in dry acetonitrile (0.5 ml) in a silylated Pyrex tube; slowly warmed to 25°, diluted with dry acetonitrile (3 ml) and recooled to −78°; after addition of butadiene (1.5 ml) the tube was sealed under argon and kept at 25° for 3 days; usual work-up, chromatography (toluene/ethyl acetate 9:1) and bulb-to-bulb distillation: a 1:2.5 mixture of the cis- and trans-fused adducts 13a and 13b (774 mg, 67% yield)",
+    "W. Oppolzer and M. Petrzilka, Helv. Chim. Acta, 1978, 61, 2755–2762 (doi:10.1002/hlca.19780610802), pp 2757–2758: \"(R)-12 … was subjected to a Diels-Alder reaction with an excess of butadiene in the presence of SnCl₄ at 25°. Under these conditions the addition of butadiene took place exclusively from the side opposite to the methyl substituent to give the octalones 13 in 67% yield … during the transformation 12 → 13 Lewis acid-promoted epimerization of 13a at C(8a) could not be avoided\"",
+    "Diels–Alder mechanism and the suprafacial rule: Clayden, Greeves and Warren, Organic Chemistry, 2nd edn, 2012, ch. 34 (not drawn in the paper)"
+  ],
+  "reactionSlug": "luciduline-diels-alder",
+  "startStateId": "enone-and-butadiene",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "cis-octalone": {
+      "mappedSmiles": "[C:1]1([CH2:2][C@@H:3]([CH2:4][C@:10]2([CH2:5][CH:6]=[CH:7][CH2:8][C@@:9]12[H:44])[H:45])[CH3:12])=[O:13].[Sn:46]([Cl:47])([Cl:48])([Cl:49])[Cl:58]",
+      "bondToWedgeStyle": {
+        "3-12": "dash",
+        "9-44": "dash",
+        "10-45": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          1.5
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          1.3,
+          -0.75
+        ],
+        "4": [
+          0,
+          -1.5
+        ],
+        "5": [
+          -2.6,
+          -1.5
+        ],
+        "6": [
+          -3.9,
+          -0.75
+        ],
+        "7": [
+          -3.9,
+          0.75
+        ],
+        "8": [
+          -2.6,
+          1.5
+        ],
+        "9": [
+          -1.3,
+          0.75
+        ],
+        "10": [
+          -1.3,
+          -0.75
+        ],
+        "12": [
+          2.6,
+          -1.5
+        ],
+        "13": [
+          0,
+          3
+        ],
+        "44": [
+          -1.3,
+          2.25
+        ],
+        "45": [
+          -1.3,
+          -2.25
+        ],
+        "46": [
+          2.4,
+          4.4
+        ],
+        "47": [
+          0.9,
+          4.4
+        ],
+        "48": [
+          3.9,
+          4.4
+        ],
+        "49": [
+          1.65,
+          5.7
+        ],
+        "58": [
+          3.15,
+          5.7
+        ]
+      }
+    },
+    "activated-enone": {
+      "hintTiers": [
+        "The enone's C=C bond is now very electron-poor: a dienophile. Which ends of the diene bond to it?",
+        "A Diels–Alder reaction: one concerted step with three arrows round a six-membered ring. The diene's end carbons bond to the two alkene carbons of the enone, and a new π bond forms between the diene's middle carbons.",
+        "Arrow 1: from one π bond of butadiene (C5=C6) to the diene's central bond (C6–C7), the new π bond. Arrow 2: from the other π bond of butadiene (C7=C8) to a new σ bond from its end carbon to the alkene carbon next to the ketone (C8–C9). Arrow 3: from the enone's C=C π bond (C9=C10) to a new σ bond from its far carbon to the first end of the diene (C10–C5)."
+      ],
+      "mappedSmiles": "[C:1]1([CH2:2][C@@H:3]([CH2:4][C:10](=[C:9]1[H:44])[H:45])[CH3:12])=[O+:13][Sn-:46]([Cl:47])([Cl:48])([Cl:49])[Cl:58].[CH2:5]=[CH:6][CH:7]=[CH2:8]",
+      "learnerPrompt": "The enone is now activated. Draw the cycloaddition.",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "π C1-O13 -> lp O13",
+          "feedbackMessage": "Even with the Lewis acid bound, the Diels–Alder reaction is drawn as one concerted step: the C=O⁺ keeps its π bond. Draw the three π bonds of the diene and the dienophile moving together round the six-membered ring, each arrow ending in a new bond.",
+          "misconceptionId": "michael-addition",
+          "misconceptionTag": "diels-alder-drawn-as-polar-addition"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "3-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          1.5
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          1.3,
+          -0.75
+        ],
+        "4": [
+          0,
+          -1.5
+        ],
+        "5": [
+          -4.6,
+          -1.5
+        ],
+        "6": [
+          -5.9,
+          -0.75
+        ],
+        "7": [
+          -5.9,
+          0.75
+        ],
+        "8": [
+          -4.6,
+          1.5
+        ],
+        "9": [
+          -1.3,
+          0.75
+        ],
+        "10": [
+          -1.3,
+          -0.75
+        ],
+        "12": [
+          2.6,
+          -1.5
+        ],
+        "13": [
+          0,
+          3
+        ],
+        "44": [
+          -1.8,
+          1.62
+        ],
+        "45": [
+          -1.8,
+          -1.62
+        ],
+        "46": [
+          0,
+          4.6
+        ],
+        "47": [
+          -1.5,
+          4.6
+        ],
+        "48": [
+          1.5,
+          4.6
+        ],
+        "49": [
+          -0.75,
+          5.9
+        ],
+        "58": [
+          0.75,
+          5.9
+        ]
+      }
+    },
+    "octalone-complex": {
+      "hintTiers": [
+        "The product's oxygen is still bonded to tin. How does SnCl₄ come off?",
+        "The O–Sn bond breaks and its electrons go back onto the oxygen, as a lone pair. One arrow.",
+        "Arrow 1: from the O–Sn bond (O13–Sn46) onto the oxygen (O13)."
+      ],
+      "mappedSmiles": "[C:1]1(=[O+:13][Sn-:46]([Cl:47])([Cl:48])([Cl:49])[Cl:58])[CH2:2][C@H:3]([CH3:12])[CH2:4][C@@:10]2([H:45])[CH2:5][CH:6]=[CH:7][CH2:8][C@@:9]12[H:44]",
+      "learnerPrompt": "Draw the last step: the product lets go of the Lewis acid.",
+      "bondToWedgeStyle": {
+        "3-12": "dash",
+        "9-44": "dash",
+        "10-45": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          1.5
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          1.3,
+          -0.75
+        ],
+        "4": [
+          0,
+          -1.5
+        ],
+        "5": [
+          -2.6,
+          -1.5
+        ],
+        "6": [
+          -3.9,
+          -0.75
+        ],
+        "7": [
+          -3.9,
+          0.75
+        ],
+        "8": [
+          -2.6,
+          1.5
+        ],
+        "9": [
+          -1.3,
+          0.75
+        ],
+        "10": [
+          -1.3,
+          -0.75
+        ],
+        "12": [
+          2.6,
+          -1.5
+        ],
+        "13": [
+          0,
+          3
+        ],
+        "44": [
+          -1.3,
+          2.25
+        ],
+        "45": [
+          -1.3,
+          -2.25
+        ],
+        "46": [
+          0,
+          4.6
+        ],
+        "47": [
+          -1.5,
+          4.6
+        ],
+        "48": [
+          1.5,
+          4.6
+        ],
+        "49": [
+          -0.75,
+          5.9
+        ],
+        "58": [
+          0.75,
+          5.9
+        ]
+      }
+    },
+    "enone-and-butadiene": {
+      "caption": "Enone 12 with butadiene and SnCl₄ in acetonitrile at 25 °C",
+      "hintTiers": [
+        "Tin in SnCl₄ can accept a pair of electrons. Which atom of the enone has a lone pair to give?",
+        "The ketone oxygen gives a lone pair to tin, forming an O–Sn bond. One arrow.",
+        "Arrow 1: from a lone pair on the ketone oxygen (O13) to tin (Sn46), forming the O13–Sn46 bond."
+      ],
+      "mappedSmiles": "[C:1]1(=[O:13])[CH2:2][C@H:3]([CH3:12])[CH2:4][C:10]([H:45])=[C:9]1[H:44].[CH2:5]=[CH:6][CH:7]=[CH2:8].[Sn:46]([Cl:47])([Cl:48])([Cl:49])[Cl:58]",
+      "learnerPrompt": "SnCl₄ is a Lewis acid. Draw how it activates the enone towards butadiene: the first step.",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "π C5-C6 -> π C6-C7",
+          "feedbackMessage": "This is the right cycloaddition, but at 25 °C the enone is not a good enough dienophile on its own. First draw SnCl₄ binding the ketone oxygen: that makes the C=C much more electron-poor.",
+          "misconceptionId": "diels-alder-before-activation",
+          "misconceptionTag": "lewis-acid-ignored"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "3-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          1.5
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          1.3,
+          -0.75
+        ],
+        "4": [
+          0,
+          -1.5
+        ],
+        "5": [
+          -4.6,
+          -1.5
+        ],
+        "6": [
+          -5.9,
+          -0.75
+        ],
+        "7": [
+          -5.9,
+          0.75
+        ],
+        "8": [
+          -4.6,
+          1.5
+        ],
+        "9": [
+          -1.3,
+          0.75
+        ],
+        "10": [
+          -1.3,
+          -0.75
+        ],
+        "12": [
+          2.6,
+          -1.5
+        ],
+        "13": [
+          0,
+          3
+        ],
+        "44": [
+          -1.8,
+          1.62
+        ],
+        "45": [
+          -1.8,
+          -1.62
+        ],
+        "46": [
+          2.4,
+          4.4
+        ],
+        "47": [
+          0.9,
+          4.4
+        ],
+        "48": [
+          3.9,
+          4.4
+        ],
+        "49": [
+          1.65,
+          5.7
+        ],
+        "58": [
+          3.15,
+          5.7
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "butadiene, SnCl₄, MeCN · 25 °C, 3 days",
+  "reactionClasses": [
+    "pericyclic",
+    "addition"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "The enone 12 is a dienophile: its C=C bond is made electron-poor by the conjugated ketone. Tin(IV) chloride (SnCl₄), a Lewis acid, first binds the carbonyl oxygen: the C=O becomes C=O⁺–Sn⁻, which pulls electron density out of the conjugated C=C and makes it far more electron-poor (it lowers the dienophile's LUMO). The activated enone then reacts with butadiene at 25 °C in a Diels–Alder reaction: three π bonds become two new σ bonds and one new π bond, in one concerted step through a six-membered ring. Two stereochemical rules decide the product. The diene adds to one face of the dienophile (suprafacially), so the two new C–C bonds are cis and the ring fusion is cis: the two ring-fusion hydrogens point the same way. And the diene approaches the face away from the methyl group of the ring (anti to the ring substituent), so the ring-fusion hydrogens end up on the same side as the methyl. The product is the cis-fused octalone 13a with two new stereocentres set by the one in 12. Oppolzer obtained 13a together with its trans-fused isomer 13b (67%, 1:2.5): the Lewis acid epimerises 13a at the carbon next to the ketone (the paper does not say how; through its enol is the textbook route) into the more stable trans isomer. That loss was recovered in the next step, which pulls 13b back to 13a. Finally the tin lets go of the product's oxygen, free to activate another enone (1.1 equiv were used).",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "diene": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "lewisAcid": [
+      46
+    ],
+    "dienophile": [
+      9,
+      10
+    ],
+    "methylBearingCarbon": [
+      3
+    ]
+  },
+  "previousReactionVersion": null
+}

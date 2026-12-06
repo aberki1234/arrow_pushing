@@ -1,0 +1,720 @@
+{
+  "steps": [
+    {
+      "stepKey": "ozone-cycloaddition",
+      "stepKind": "polar",
+      "toStateId": "molozonide",
+      "fromStateId": "alkene-and-ozone",
+      "canonicalArrows": [
+        "lp O28 -> σ O28-C26",
+        "π C5-C26 -> σ C5-O21",
+        "π O21-O27 -> lp O27"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Ozone adds to both alkene carbons at once, a concerted [3+2] cycloaddition of a 1,3-dipole: the five-membered primary ozonide (molozonide), with three oxygens in a row. Its weak O–O bonds make it unstable even at −78 °C."
+    },
+    {
+      "stepKey": "retro-cycloaddition",
+      "stepKind": "polar",
+      "toStateId": "carbonyl-oxide",
+      "fromStateId": "molozonide",
+      "canonicalArrows": [
+        "lp O21 -> π C5-O21",
+        "σ C5-C26 -> π C26-O28",
+        "σ O27-O28 -> lp O27"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The molozonide splits in a retro-[3+2]: formaldehyde (from the CH₂ end) and a carbonyl oxide on the substituted alkene carbon, a 1,3-dipole with O⁺ next to the carbon and O⁻ at the end. In dichloromethane the two would recombine to the ozonide, but here methanol, the solvent, traps the carbonyl oxide first."
+    },
+    {
+      "caption": "Formaldehyde set aside",
+      "stepKey": "formaldehyde-set-aside",
+      "stepKind": "change",
+      "toStateId": "carbonyl-oxide-alone",
+      "fromStateId": "carbonyl-oxide",
+      "routePreference": "preferred",
+      "removedFragmentMapNumbers": [
+        26,
+        28
+      ]
+    },
+    {
+      "stepKey": "methanol-addition",
+      "stepKind": "polar",
+      "toStateId": "oxonium",
+      "fromStateId": "carbonyl-oxide-alone",
+      "canonicalArrows": [
+        "lp O55 -> σ O55-C5",
+        "π C5-O21 -> lp O21"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Methanol adds to the carbonyl oxide's carbon: an oxonium ion (the methanol oxygen now carries three bonds and a positive charge) with a peroxide anion on the same carbon."
+    },
+    {
+      "stepKey": "proton-transfer",
+      "stepKind": "polar",
+      "toStateId": "methoxy-hydroperoxide",
+      "fromStateId": "oxonium",
+      "canonicalArrows": [
+        "lp O27 -> σ O27-H57",
+        "σ O55-H57 -> lp O55"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The proton moves to the peroxide oxygen (in methanol, probably by way of solvent molecules): a neutral methoxy hydroperoxide. It is stable in the cold; dimethyl sulfide, added next, reduces the O–O bond, and the hemiketal that results loses methanol to give the methyl ketone."
+    }
+  ],
+  "title": "Ozonolysis of the methallyl group in methanol",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Heathcock's lycopodine: the alkene is cut to the methyl ketone of the acetonyl side chain",
+  "references": [
+    "C. H. Heathcock, E. F. Kleinman and E. S. Binkley, J. Am. Chem. Soc., 1982, 104, 1054–1068 (doi:10.1021/ja00368a024), Scheme I (b) \"O₃, MeOH\", p 1055; experimental (Method A), p 1062: adduct (4.56 mmol) in MeOH, −78 °C; O₃ (5.0 mmol, 16.65 min at 0.3 mmol/min); N₂ flush; Me₂S (6.85 mmol); −10 °C, 1 h; 0 °C, 1 h; rt, 1 h; 83% of 8",
+    "C. H. Heathcock, E. Kleinman and E. S. Binkley, J. Am. Chem. Soc., 1978, 100, 8036–8037 (doi:10.1021/ja00493a057), p 8036: \"followed by ozonolysis (O₃, CH₃OH, −78 °C; 87%)\"",
+    "Mechanism not drawn in the paper: the Criegee mechanism (R. Criegee, Angew. Chem. Int. Ed. Engl., 1975, 14, 745), with the carbonyl oxide trapped by methanol; drawn as the published reaction ozonolysis-of-an-alkene for the cycloaddition steps. Which way the molozonide splits is not determined for this alkene: the other way gives the ketone directly (see the misconception); for the owner to check"
+  ],
+  "reactionSlug": "lycopodine-ozonolysis",
+  "startStateId": "alkene-and-ozone",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "oxonium": {
+      "hintTiers": [
+        "The positive oxygen carries an acidic O–H; the peroxide oxygen is basic.",
+        "The terminal peroxide oxygen takes the proton from the oxonium oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on the terminal peroxide oxygen (O27) to the methanol O–H proton (H57) (forming O27–H57). Arrow 2: from the O–H (O55–H57) bond onto the methanol oxygen (O55)."
+      ],
+      "mappedSmiles": "[CH3:4][C:5]([CH2:6][C@H:7]1[CH2:8][C@@H:15]([CH2:14][C:13]([CH:12]1[CH2:11][CH2:10][C:9]#[N:23])=[O:22])[CH3:16])([O:21][O-:27])[O+:55]([CH3:56])[H:57]",
+      "learnerPrompt": "Draw the proton transfer that neutralises both charges.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "4": [
+          3.9,
+          3.75
+        ],
+        "5": [
+          2.6,
+          4.5
+        ],
+        "6": [
+          1.3,
+          3.75
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          2.6,
+          1.5
+        ],
+        "9": [
+          -3.9,
+          2.25
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          1.3,
+          -0.75
+        ],
+        "15": [
+          2.6,
+          0
+        ],
+        "16": [
+          3.9,
+          -0.75
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          -1.3,
+          -0.75
+        ],
+        "23": [
+          -5.2,
+          3
+        ],
+        "27": [
+          1.3,
+          6.75
+        ],
+        "55": [
+          3.9,
+          5.25
+        ],
+        "56": [
+          5.2,
+          6
+        ],
+        "57": [
+          4.94,
+          4.17
+        ]
+      }
+    },
+    "molozonide": {
+      "hintTiers": [
+        "Which bonds of the five-membered ring are weakest? The ring breaks in a reverse cycloaddition.",
+        "The C–C bond and the O–O bond break; the oxygen bonded to the substituted carbon stays bonded to the substituted alkene carbon and to the central oxygen and becomes the positive oxygen of a carbonyl oxide. Three arrows.",
+        "Arrow 1: from a lone pair on the oxygen bonded to the substituted carbon (O21) to make a new O=C π bond (O21=C5). Arrow 2: from the C–C (C5–C26) bond to make a new C=O π bond (C26=O28). Arrow 3: from the O–O (O27–O28) bond onto the central oxygen (O27)."
+      ],
+      "mappedSmiles": "[CH3:4][C:5]1([CH2:6][C@H:7]2[CH2:8][C@@H:15]([CH2:14][C:13]([CH:12]2[CH2:11][CH2:10][C:9]#[N:23])=[O:22])[CH3:16])[O:21][O:27][O:28][CH2:26]1.[O:55]([CH3:56])[H:57]",
+      "learnerPrompt": "The molozonide falls apart at once. Draw how it splits.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O28 -> π C26-O28",
+          "feedbackMessage": "Splitting this way gives the ketone at once and formaldehyde O-oxide (CH₂=O⁺–O⁻), and some of the molozonide surely does this. But a carbonyl oxide is better stabilised on the more substituted carbon (its positive end is carbocation-like), so here the ring is drawn splitting the other way: formaldehyde leaves, and the carbonyl oxide sits on the substituted alkene carbon.",
+          "misconceptionId": "molozonide-splits-to-ketone",
+          "misconceptionTag": "molozonide-cleavage-direction"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "4": [
+          3.9,
+          3.75
+        ],
+        "5": [
+          2.6,
+          4.5
+        ],
+        "6": [
+          1.3,
+          3.75
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          2.6,
+          1.5
+        ],
+        "9": [
+          -3.9,
+          2.25
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          1.3,
+          -0.75
+        ],
+        "15": [
+          2.6,
+          0
+        ],
+        "16": [
+          3.9,
+          -0.75
+        ],
+        "21": [
+          1.4,
+          5.4
+        ],
+        "22": [
+          -1.3,
+          -0.75
+        ],
+        "23": [
+          -5.2,
+          3
+        ],
+        "26": [
+          3.8,
+          5.4
+        ],
+        "27": [
+          1.85,
+          6.85
+        ],
+        "28": [
+          3.35,
+          6.85
+        ],
+        "55": [
+          7.6,
+          -0.5
+        ],
+        "56": [
+          8.9,
+          0.25
+        ],
+        "57": [
+          6.3,
+          0.25
+        ]
+      }
+    },
+    "carbonyl-oxide": {
+      "mappedSmiles": "[CH3:4][C:5]([CH2:6][C@H:7]1[CH2:8][C@@H:15]([CH2:14][C:13]([CH:12]1[CH2:11][CH2:10][C:9]#[N:23])=[O:22])[CH3:16])=[O+:21][O-:27].[CH2:26]=[O:28].[O:55]([CH3:56])[H:57]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "4": [
+          3.9,
+          3.75
+        ],
+        "5": [
+          2.6,
+          4.5
+        ],
+        "6": [
+          1.3,
+          3.75
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          2.6,
+          1.5
+        ],
+        "9": [
+          -3.9,
+          2.25
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          1.3,
+          -0.75
+        ],
+        "15": [
+          2.6,
+          0
+        ],
+        "16": [
+          3.9,
+          -0.75
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          -1.3,
+          -0.75
+        ],
+        "23": [
+          -5.2,
+          3
+        ],
+        "26": [
+          2.6,
+          6
+        ],
+        "27": [
+          1.3,
+          6.75
+        ],
+        "28": [
+          3.35,
+          6.85
+        ],
+        "55": [
+          7.38,
+          -0.6
+        ],
+        "56": [
+          8.68,
+          0.15
+        ],
+        "57": [
+          6.3,
+          0.44
+        ]
+      }
+    },
+    "alkene-and-ozone": {
+      "caption": "Methallyl adduct in methanol at −78 °C, ozone bubbled in",
+      "hintTiers": [
+        "Ozone is a 1,3-dipole: a positive central oxygen between two terminal oxygens, one negative. Which reaction does a 1,3-dipole undergo with an alkene?",
+        "A concerted [3+2] cycloaddition: each terminal oxygen bonds to one alkene carbon. Three arrows.",
+        "Arrow 1: from a lone pair on the negative terminal oxygen (O28) to the CH₂ end of the alkene (C26) (forming O28–C26). Arrow 2: from the C=C (C5=C26) π bond to the oxygen bonded to the substituted carbon (O21) (forming C5–O21). Arrow 3: from the O=O (O21=O27) π bond onto the central oxygen (O27)."
+      ],
+      "mappedSmiles": "[CH3:4][C:5]([CH2:6][C@H:7]1[CH2:8][C@H:15]([CH3:16])[CH2:14][C:13](=[O:22])[CH:12]1[CH2:11][CH2:10][C:9]#[N:23])=[CH2:26].[O:21]=[O+:27][O-:28].[CH3:56][O:55][H:57]",
+      "learnerPrompt": "Ozone is bubbled through the methanol solution at −78 °C. Draw its reaction with the alkene.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp O28 -> σ O28-C13",
+          "feedbackMessage": "Ozone does not add to a ketone carbonyl. It is a 1,3-dipole and reacts with electron-rich C=C π bonds in a cycloaddition; the ketone and the nitrile are untouched.",
+          "misconceptionId": "ozone-attacks-ketone",
+          "misconceptionTag": "ozone-as-nucleophile"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "4": [
+          3.9,
+          3.75
+        ],
+        "5": [
+          2.6,
+          4.5
+        ],
+        "6": [
+          1.3,
+          3.75
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          2.6,
+          1.5
+        ],
+        "9": [
+          -3.9,
+          2.25
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          1.3,
+          -0.75
+        ],
+        "15": [
+          2.6,
+          0
+        ],
+        "16": [
+          3.9,
+          -0.75
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          -1.3,
+          -0.75
+        ],
+        "23": [
+          -5.2,
+          3
+        ],
+        "26": [
+          2.6,
+          6
+        ],
+        "27": [
+          1.3,
+          6.75
+        ],
+        "28": [
+          2.6,
+          7.5
+        ],
+        "55": [
+          7.38,
+          -0.6
+        ],
+        "56": [
+          8.68,
+          0.15
+        ],
+        "57": [
+          6.3,
+          0.44
+        ]
+      }
+    },
+    "carbonyl-oxide-alone": {
+      "caption": "The carbonyl oxide in methanol (formaldehyde set aside)",
+      "hintTiers": [
+        "The carbonyl oxide's carbon is electrophilic, like a protonated ketone. What can methanol give it?",
+        "The methanol oxygen adds to the substituted alkene carbon; the C=O π electrons go onto the oxygen bonded to the substituted carbon. Two arrows.",
+        "Arrow 1: from a lone pair on the methanol oxygen (O55) to the substituted alkene carbon (C5) (forming O55–C5). Arrow 2: from the C=O (C5=O21) π bond onto the oxygen bonded to the substituted carbon (O21)."
+      ],
+      "mappedSmiles": "[CH3:4][C:5]([CH2:6][C@H:7]1[CH2:8][C@@H:15]([CH2:14][C:13]([CH:12]1[CH2:11][CH2:10][C:9]#[N:23])=[O:22])[CH3:16])=[O+:21][O-:27].[O:55]([CH3:56])[H:57]",
+      "learnerPrompt": "Methanol is the solvent. Draw how it traps the carbonyl oxide.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "4": [
+          3.9,
+          3.75
+        ],
+        "5": [
+          2.6,
+          4.5
+        ],
+        "6": [
+          1.3,
+          3.75
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          2.6,
+          1.5
+        ],
+        "9": [
+          -3.9,
+          2.25
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          1.3,
+          -0.75
+        ],
+        "15": [
+          2.6,
+          0
+        ],
+        "16": [
+          3.9,
+          -0.75
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          -1.3,
+          -0.75
+        ],
+        "23": [
+          -5.2,
+          3
+        ],
+        "27": [
+          1.3,
+          6.75
+        ],
+        "55": [
+          3.9,
+          5.25
+        ],
+        "56": [
+          5.2,
+          6
+        ],
+        "57": [
+          2.6,
+          6
+        ]
+      }
+    },
+    "methoxy-hydroperoxide": {
+      "mappedSmiles": "[CH3:4][C:5]([CH2:6][C@H:7]1[CH2:8][C@@H:15]([CH2:14][C:13]([CH:12]1[CH2:11][CH2:10][C:9]#[N:23])=[O:22])[CH3:16])([O:21][O:27][H:57])[O:55][CH3:56]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "4": [
+          3.9,
+          3.75
+        ],
+        "5": [
+          2.6,
+          4.5
+        ],
+        "6": [
+          1.3,
+          3.75
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          2.6,
+          1.5
+        ],
+        "9": [
+          -3.9,
+          2.25
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          1.3,
+          -0.75
+        ],
+        "15": [
+          2.6,
+          0
+        ],
+        "16": [
+          3.9,
+          -0.75
+        ],
+        "21": [
+          1.3,
+          5.25
+        ],
+        "22": [
+          -1.3,
+          -0.75
+        ],
+        "23": [
+          -5.2,
+          3
+        ],
+        "27": [
+          1.3,
+          6.75
+        ],
+        "55": [
+          3.9,
+          5.25
+        ],
+        "56": [
+          5.2,
+          6
+        ],
+        "57": [
+          2.6,
+          7.5
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "O₃ (1.1 equiv), MeOH, −78 °C",
+  "reactionClasses": [
+    "pericyclic",
+    "addition"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Ozone (O₃) is a 1,3-dipole. At −78 °C in methanol it adds across the C=C double bond of the methallyl group in one concerted step (a [3+2] cycloaddition), giving the unstable primary ozonide (molozonide, a 1,2,3-trioxolane). This at once splits the other way (a retro-[3+2]): the C–C bond and the O–O bond next to the CH₂ end of the alkene break, giving formaldehyde (from the CH₂ end of the alkene) and a carbonyl oxide (a Criegee intermediate) on the substituted alkene carbon. Methanol, the solvent, adds to the carbonyl oxide's carbon, and a proton transfer gives a methoxy hydroperoxide. Dimethyl sulfide (Me₂S), added next (not drawn), reduces the hydroperoxide; the resulting hemiketal loses methanol, giving the methyl ketone of cyano dione 8.",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "ozone": [
+      21,
+      27,
+      28
+    ],
+    "alkeneCarbon": [
+      5
+    ],
+    "methanolOxygen": [
+      55
+    ],
+    "terminalCarbon": [
+      26
+    ]
+  },
+  "previousReactionVersion": null
+}

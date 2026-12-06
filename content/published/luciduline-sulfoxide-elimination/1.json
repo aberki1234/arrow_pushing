@@ -1,0 +1,244 @@
+{
+  "steps": [
+    {
+      "stepKey": "syn-elimination",
+      "stepKind": "polar",
+      "toStateId": "enone",
+      "fromStateId": "sulfoxide",
+      "canonicalArrows": [
+        "lp O75 -> σ O75-H32",
+        "σ C10-H32 -> π C9-C10",
+        "σ C9-S60 -> lp S60"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "A concerted syn elimination: the hydrogen and the sulfur leave from the same side, through a five-membered cyclic transition state. The only β hydrogens are on the ring CH₂ next to the carbon bearing sulfur, so the new C=C bond forms there, conjugated with the ketone: (R)-5-methylcyclohex-2-en-1-one (12). The methyl-bearing stereocentre is untouched."
+    }
+  ],
+  "title": "Sulfoxide syn elimination to the enone",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Oppolzer's luciduline: warming the keto sulfoxide 11 gives (R)-5-methylcyclohex-2-en-1-one (12)",
+  "references": [
+    "W. Oppolzer and M. Petrzilka, Helv. Chim. Acta, 1978, 61, 2755–2762 (doi:10.1002/hlca.19780610802), p 2760: a solution of the crude ketosulfoxides 11 (4.87 g, 20.8 mmol) in CCl₄ (150 ml) was heated in the presence of CaCO₃ (2.0 g, 20 mmol) at 65° for 21 h; filtered (Celite) and evaporated (4.68 g); chromatography (hexane/ether 2:3) and bulb-to-bulb distillation (60–70°/12 Torr): optically pure (R)-12 (1.17 g, 49% yield from 9); footnote 9: GC showed 12 and 3-methylcyclohex-2-en-1-one in a ratio of 10:1",
+    "W. Oppolzer and M. Petrzilka, Helv. Chim. Acta, 1978, 61, 2755–2762 (doi:10.1002/hlca.19780610802), p 2757: \"Oxidation of 10 to the sulfoxides 11 (m-chloroperbenzoic acid) and subsequent heating of 11 in refluxing carbon tetrachloride at 65° furnished the pure cyclohexenone (R)-12 in 49% overall yield from 9\"; the bromination–dehydrobromination route (ref. 9) gave insufficient site selectivity",
+    "B. M. Trost and T. N. Salzmann, J. Am. Chem. Soc., 1973, 95, 6840 (doi:10.1021/ja00801a066): sulfoxide syn elimination; the paper gives no mechanism (owner to check the DOI)"
+  ],
+  "reactionSlug": "luciduline-sulfoxide-elimination",
+  "startStateId": "sulfoxide",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "enone": {
+      "mappedSmiles": "[C:1]1([CH2:2][C@@H:3]([CH2:4][CH:10]=[CH:9]1)[CH3:12])=[O:13].[H:32][O:75][S:60][C:61]1=[CH:62][CH:63]=[CH:64][CH:65]=[CH:66]1",
+      "bondToWedgeStyle": {
+        "3-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          3.48,
+          1.31
+        ],
+        "2": [
+          4.78,
+          0.56
+        ],
+        "3": [
+          4.78,
+          -0.94
+        ],
+        "4": [
+          3.48,
+          -1.69
+        ],
+        "9": [
+          2.18,
+          0.56
+        ],
+        "10": [
+          2.18,
+          -0.94
+        ],
+        "12": [
+          6.08,
+          -1.69
+        ],
+        "13": [
+          3.48,
+          2.81
+        ],
+        "32": [
+          -0.22,
+          1.79
+        ],
+        "60": [
+          -2.6,
+          1.5
+        ],
+        "61": [
+          -3.9,
+          0.75
+        ],
+        "62": [
+          -5.2,
+          1.5
+        ],
+        "63": [
+          -6.5,
+          0.75
+        ],
+        "64": [
+          -6.5,
+          -0.75
+        ],
+        "65": [
+          -5.2,
+          -1.5
+        ],
+        "66": [
+          -3.9,
+          -0.75
+        ],
+        "75": [
+          -1.3,
+          0.75
+        ]
+      }
+    },
+    "sulfoxide": {
+      "caption": "Keto sulfoxide 11 with CaCO₃ in CCl₄ at 65 °C",
+      "hintTiers": [
+        "The sulfoxide oxygen is basic, and it can reach a hydrogen on a carbon next to the one bearing sulfur. Which neighbour has hydrogens?",
+        "A syn elimination through a five-membered ring of atoms: the sulfoxide oxygen takes a hydrogen from the ring CH₂ next to the carbon bearing sulfur, that C–H bond becomes the new C=C π bond, and the C–S bond goes to sulfur. Three arrows.",
+        "Arrow 1: from a lone pair on the sulfoxide oxygen (O75) to the ring hydrogen (H32). Arrow 2: from that C–H bond (C10–H32) to the bond between the CH₂ carbon and the carbon bearing sulfur (C9–C10). Arrow 3: from the C–S bond (C9–S60) onto sulfur (S60)."
+      ],
+      "mappedSmiles": "[C:1]1([CH2:2][C@@H:3]([CH2:4][CH:10]([H:32])[CH:9]1[S+:60]([C:61]1=[CH:62][CH:63]=[CH:64][CH:65]=[CH:66]1)[O-:75])[CH3:12])=[O:13]",
+      "learnerPrompt": "The keto sulfoxide is heated in CCl₄ at 65 °C. Draw the elimination.",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "σ C9-S60 -> lp C9",
+          "feedbackMessage": "The C–S bond breaks with its electrons going to sulfur, not to carbon: sulfur leaves as PhSOH, and the carbon that bore sulfur becomes part of the new C=C bond made from the C–H electrons. No carbanion forms.",
+          "misconceptionId": "c-s-electrons-to-carbon",
+          "misconceptionTag": "sulfoxide-elimination-carbanion"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "3-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          1.5
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          1.3,
+          -0.75
+        ],
+        "4": [
+          0,
+          -1.5
+        ],
+        "9": [
+          -1.3,
+          0.75
+        ],
+        "10": [
+          -1.3,
+          -0.75
+        ],
+        "12": [
+          2.6,
+          -1.5
+        ],
+        "13": [
+          0,
+          3
+        ],
+        "32": [
+          -2.01,
+          -1.46
+        ],
+        "60": [
+          -2.6,
+          1.5
+        ],
+        "61": [
+          -3.9,
+          0.75
+        ],
+        "62": [
+          -5.2,
+          1.5
+        ],
+        "63": [
+          -6.5,
+          0.75
+        ],
+        "64": [
+          -6.5,
+          -0.75
+        ],
+        "65": [
+          -5.2,
+          -1.5
+        ],
+        "66": [
+          -3.9,
+          -0.75
+        ],
+        "75": [
+          -2.6,
+          3
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "CaCO₃, CCl₄, 65 °C, 21 h",
+  "reactionClasses": [
+    "elimination",
+    "pericyclic"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Sulfoxides with a hydrogen on the β carbon eliminate on gentle heating, in a concerted syn elimination through a five-membered ring of atoms (O, S, C, C, H): the sulfoxide oxygen takes the β hydrogen, the C–H electrons form the new C=C bond and the C–S electrons go to sulfur, which leaves as benzenesulfenic acid, PhSOH. Here the carbon bearing sulfur has only one neighbour with hydrogens, the ring CH₂ away from the ketone (the carbonyl carbon has none), so the new C=C bond can only form there, conjugated with the ketone: the enone (R)-12. Calcium carbonate is added to the hot CCl₄ (the paper does not say why; it is usually there to neutralise the acidic PhSOH and its by-products). This two-step sulfenylation–elimination places the double bond much more selectively than bromination–dehydrobromination had given a mixture of regioisomers. (R)-12 was obtained in 49% from 9, optically pure, containing about 9% of 3-methylcyclohex-2-en-1-one.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "Ph",
+      "mapNumbers": [
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "attachmentMapNumber": 61
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "sulfur": [
+      60
+    ],
+    "newAlkene": [
+      9,
+      10
+    ],
+    "betaHydrogen": [
+      32
+    ],
+    "sulfoxideOxygen": [
+      75
+    ]
+  },
+  "previousReactionVersion": null
+}

@@ -1,0 +1,653 @@
+{
+  "steps": [
+    {
+      "stepKey": "alcohol-attacks-chromium",
+      "stepKind": "polar",
+      "toStateId": "chromium-adduct",
+      "fromStateId": "alcohol-and-chromic-acid",
+      "canonicalArrows": [
+        "lp O15 -> σ O15-Cr80",
+        "σ Cr80-O83 -> lp O83"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The alcohol oxygen attacks chromium and displaces water from protonated chromic acid: a substitution at chromium. The alcohol oxygen now carries a positive charge."
+    },
+    {
+      "stepKey": "oxonium-deprotonation",
+      "stepKind": "polar",
+      "toStateId": "chromate-ester",
+      "fromStateId": "chromium-adduct",
+      "canonicalArrows": [
+        "lp O85 -> σ O85-H43",
+        "σ O15-H43 -> lp O15"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Water removes the proton: the chromate ester, R₂CH–O–CrO₂(OH), with chromium still Cr(VI), d⁰."
+    },
+    {
+      "stepKey": "elimination",
+      "stepKind": "polar",
+      "toStateId": "luciduline-salt",
+      "fromStateId": "chromate-ester",
+      "canonicalArrows": [
+        "lp O83 -> σ O83-H42",
+        "σ C6-H42 -> π C6-O15",
+        "σ O15-Cr80 -> lp Cr80"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Water takes the carbinol hydrogen as the C=O bond forms, and the O–Cr bond's electrons go onto chromium: the ketone, and chromium(IV), d². This is luciduline as its ammonium salt; the NaOH work-up frees the amine, (+)-luciduline 1."
+    },
+    {
+      "stepKey": "intramolecular-elimination",
+      "stepKind": "polar",
+      "toStateId": "intramolecular-elimination-product",
+      "fromStateId": "chromate-ester",
+      "canonicalArrows": [
+        "lp O81 -> σ O81-H42",
+        "σ C6-H42 -> π C6-O15",
+        "σ O15-Cr80 -> lp Cr80"
+      ],
+      "routePreference": "accepted",
+      "explanationAfterStep": "Also correct: an oxygen of the chromate takes the hydrogen, through a cyclic arrangement, as the C=O bond forms and chromium takes the O–Cr electrons. Both pictures appear in textbooks; in aqueous acid, water is the base usually drawn."
+    }
+  ],
+  "title": "Jones oxidation to (+)-luciduline",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Oppolzer's luciduline: chromic acid oxidises dihydroluciduline 16 to the ketone, (+)-luciduline",
+  "baseLabel": "H₂O",
+  "references": [
+    "W. Oppolzer and M. Petrzilka, Helv. Chim. Acta, 1978, 61, 2755–2762 (doi:10.1002/hlca.19780610802), p 2762: 1.23 M Jones reagent (0.864 ml, 1.07 mmol) was added at 0° to a stirred solution of (+)-16 (74 mg, 0.354 mmol) in acetone (5 ml) and the mixture was stirred at 25° for 1 h; addition of 10% aq. NaHSO₃-solution (15 ml) and 4 N NaOH (5 ml) followed by the usual work-up and distillation (80–100° (bath)/0.5 Torr) furnished 1 as a colorless oil (73 mg, 99%); [α]D²² +87° (natural: +87°)",
+    "Mechanism not drawn in the paper; drawn as the standard chromate-ester mechanism of chromic acid oxidation, as in the approved Jones oxidation of the methyl homosecodaphniphyllate drafts (F. H. Westheimer, Chem. Rev., 1949, 45, 419, doi:10.1021/cr60142a003; Clayden, Greeves and Warren, Organic Chemistry, 2nd edn, 2012, ch. 23): for the owner to check"
+  ],
+  "reactionSlug": "luciduline-jones-oxidation",
+  "startStateId": "alcohol-and-chromic-acid",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "chromate-ester": {
+      "hintTiers": [
+        "Chromium(VI) is an electron sink. Which C–H bond must break to make a C=O bond?",
+        "The released water removes the hydrogen on the carbinol carbon; the C–H electrons form the C=O π bond; the O–Cr bond breaks onto chromium. Three arrows.",
+        "Arrow 1: from a lone pair on the released water (O83) to the carbinol hydrogen (H42). Arrow 2: from the C6–H42 bond to the C6–O15 bond. Arrow 3: from the O15–Cr80 bond onto chromium (Cr80)."
+      ],
+      "mappedSmiles": "[C@H:1]12[CH2:2][C@@H:3]([CH2:4][C@H:10]3[CH2:5][C@:6]([C@H:7]([CH2:8][C@@H:9]13)[CH2:16][NH+:14]2[CH3:18])([O:15][Cr:80](=[O:81])(=[O:82])[OH:84])[H:42])[CH3:12].[H:43][OH2+:85].[OH2:83]",
+      "learnerPrompt": "Draw the step that forms the ketone.",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "σ O15-Cr80 -> lp O15",
+          "feedbackMessage": "If the O–Cr electrons went to the alcohol oxygen, the C–H electrons would have nowhere to go: that oxygen cannot take a second π bond. Chromium is the oxidant, so it takes the electrons and is reduced from Cr(VI), d⁰, to Cr(IV), d².",
+          "misconceptionId": "electrons-to-oxygen",
+          "misconceptionTag": "chromate-electrons-to-oxygen"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "1-2": "wedge",
+        "9-8": "dash",
+        "10-4": "wedge",
+        "3-12": "wedge",
+        "6-42": "dash",
+        "7-16": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          1.65,
+          0.52
+        ],
+        "3": [
+          0.72,
+          -0.88
+        ],
+        "4": [
+          0.52,
+          -2.38
+        ],
+        "5": [
+          -2.69,
+          -2.53
+        ],
+        "6": [
+          -4.03,
+          -2.64
+        ],
+        "7": [
+          -2.9,
+          -1.5
+        ],
+        "8": [
+          -1.55,
+          -1.91
+        ],
+        "9": [
+          -0.16,
+          -1.6
+        ],
+        "10": [
+          -1.24,
+          -2.95
+        ],
+        "12": [
+          2.38,
+          -0.78
+        ],
+        "14": [
+          -1.34,
+          0.52
+        ],
+        "15": [
+          -5.17,
+          -2.33
+        ],
+        "16": [
+          -2.79,
+          0.05
+        ],
+        "18": [
+          -1.34,
+          1.71
+        ],
+        "42": [
+          -4.12,
+          -1.64
+        ],
+        "43": [
+          -5.99,
+          -3.69
+        ],
+        "80": [
+          -6.47,
+          -1.43
+        ],
+        "81": [
+          -6.47,
+          -0.03
+        ],
+        "82": [
+          -7.87,
+          -1.43
+        ],
+        "83": [
+          -4.67,
+          -0.14
+        ],
+        "84": [
+          -7.47,
+          -0.43
+        ],
+        "85": [
+          -7.29,
+          -4.45
+        ]
+      }
+    },
+    "chromium-adduct": {
+      "hintTiers": [
+        "The alcohol oxygen carries a positive charge and a hydrogen. What base is present?",
+        "A water molecule takes the O–H proton. Two arrows.",
+        "Arrow 1: from a lone pair on the water oxygen (O85) to the O–H hydrogen (H43). Arrow 2: from the O15–H43 bond onto the alcohol oxygen (O15)."
+      ],
+      "mappedSmiles": "[C@H:1]12[CH2:2][C@@H:3]([CH2:4][C@H:10]3[CH2:5][C@:6]([C@H:7]([CH2:8][C@@H:9]13)[CH2:16][NH+:14]2[CH3:18])([O+:15]([H:43])[Cr:80](=[O:81])(=[O:82])[OH:84])[H:42])[CH3:12].[OH2:83].[OH2:85]",
+      "learnerPrompt": "Draw the next step: water takes a proton.",
+      "bondToWedgeStyle": {
+        "1-2": "wedge",
+        "9-8": "dash",
+        "10-4": "wedge",
+        "3-12": "wedge",
+        "6-42": "dash",
+        "7-16": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          1.65,
+          0.52
+        ],
+        "3": [
+          0.72,
+          -0.88
+        ],
+        "4": [
+          0.52,
+          -2.38
+        ],
+        "5": [
+          -2.69,
+          -2.53
+        ],
+        "6": [
+          -4.03,
+          -2.64
+        ],
+        "7": [
+          -2.9,
+          -1.5
+        ],
+        "8": [
+          -1.55,
+          -1.91
+        ],
+        "9": [
+          -0.16,
+          -1.6
+        ],
+        "10": [
+          -1.24,
+          -2.95
+        ],
+        "12": [
+          2.38,
+          -0.78
+        ],
+        "14": [
+          -1.34,
+          0.52
+        ],
+        "15": [
+          -5.17,
+          -2.33
+        ],
+        "16": [
+          -2.79,
+          0.05
+        ],
+        "18": [
+          -1.34,
+          1.71
+        ],
+        "42": [
+          -4.12,
+          -1.64
+        ],
+        "43": [
+          -5.81,
+          -3.1
+        ],
+        "80": [
+          -6.47,
+          -1.43
+        ],
+        "81": [
+          -6.47,
+          -0.03
+        ],
+        "82": [
+          -7.87,
+          -1.43
+        ],
+        "83": [
+          -4.67,
+          -0.14
+        ],
+        "84": [
+          -7.47,
+          -0.43
+        ],
+        "85": [
+          -6.77,
+          -4.25
+        ]
+      }
+    },
+    "luciduline-salt": {
+      "mappedSmiles": "[C@H:1]12[CH2:2][C@@H:3]([CH2:4][C@H:10]3[CH2:5][C:6]([C@H:7]([CH2:8][C@@H:9]13)[CH2:16][NH+:14]2[CH3:18])=[O:15])[CH3:12].[H:42][OH2+:83].[H:43][OH2+:85].[Cr-:80](=[O:81])(=[O:82])[OH:84]",
+      "bondToWedgeStyle": {
+        "1-2": "wedge",
+        "9-8": "dash",
+        "10-4": "wedge",
+        "3-12": "wedge",
+        "7-16": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          1.65,
+          0.52
+        ],
+        "3": [
+          0.72,
+          -0.88
+        ],
+        "4": [
+          0.52,
+          -2.38
+        ],
+        "5": [
+          -2.69,
+          -2.53
+        ],
+        "6": [
+          -4.03,
+          -2.64
+        ],
+        "7": [
+          -2.9,
+          -1.5
+        ],
+        "8": [
+          -1.55,
+          -1.91
+        ],
+        "9": [
+          -0.16,
+          -1.6
+        ],
+        "10": [
+          -1.24,
+          -2.95
+        ],
+        "12": [
+          2.38,
+          -0.78
+        ],
+        "14": [
+          -1.34,
+          0.52
+        ],
+        "15": [
+          -5.17,
+          -2.33
+        ],
+        "16": [
+          -2.79,
+          0.05
+        ],
+        "18": [
+          -1.34,
+          1.71
+        ],
+        "42": [
+          -6.44,
+          -5.22
+        ],
+        "43": [
+          -2.71,
+          -4.76
+        ],
+        "80": [
+          -6.77,
+          -0.93
+        ],
+        "81": [
+          -6.77,
+          0.47
+        ],
+        "82": [
+          -8.17,
+          -0.93
+        ],
+        "83": [
+          -6.02,
+          -4.31
+        ],
+        "84": [
+          -7.77,
+          0.07
+        ],
+        "85": [
+          -4.01,
+          -5.52
+        ]
+      }
+    },
+    "alcohol-and-chromic-acid": {
+      "caption": "Dihydroluciduline 16 (protonated on nitrogen) with Jones reagent in acetone",
+      "hintTiers": [
+        "Chromium(VI) is electrophilic. Which atom of 16 is the nucleophile? (The nitrogen is protonated and has no lone pair.)",
+        "The alcohol oxygen attacks chromium and water leaves from chromium. Two arrows.",
+        "Arrow 1: from a lone pair on the alcohol oxygen (O15) to chromium (Cr80), forming O15–Cr80. Arrow 2: from the Cr80–O83 bond onto O83."
+      ],
+      "mappedSmiles": "[C@H:1]12[CH2:2][C@H:3]([CH3:12])[CH2:4][C@H:10]3[CH2:5][C@@:6]([H:42])([O:15][H:43])[C@H:7]([CH2:8][C@@H:9]13)[CH2:16][NH+:14]2[CH3:18].[O:81]=[Cr:80](=[O:82])([OH:84])[OH2+:83].[OH2:85]",
+      "learnerPrompt": "Jones reagent is added to dihydroluciduline in acetone; in the strong acid the amine is protonated and some chromic acid is protonated on an OH (drawn). Draw the first step.",
+      "bondToWedgeStyle": {
+        "1-2": "wedge",
+        "9-8": "dash",
+        "10-4": "wedge",
+        "3-12": "wedge",
+        "6-42": "dash",
+        "7-16": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          1.65,
+          0.52
+        ],
+        "3": [
+          0.72,
+          -0.88
+        ],
+        "4": [
+          0.52,
+          -2.38
+        ],
+        "5": [
+          -2.69,
+          -2.53
+        ],
+        "6": [
+          -4.03,
+          -2.64
+        ],
+        "7": [
+          -2.9,
+          -1.5
+        ],
+        "8": [
+          -1.55,
+          -1.91
+        ],
+        "9": [
+          -0.16,
+          -1.6
+        ],
+        "10": [
+          -1.24,
+          -2.95
+        ],
+        "12": [
+          2.38,
+          -0.78
+        ],
+        "14": [
+          -1.34,
+          0.52
+        ],
+        "15": [
+          -5.17,
+          -2.33
+        ],
+        "16": [
+          -2.79,
+          0.05
+        ],
+        "18": [
+          -1.34,
+          1.71
+        ],
+        "42": [
+          -4.03,
+          -3.64
+        ],
+        "43": [
+          -6.11,
+          -2.67
+        ],
+        "80": [
+          -6.77,
+          -0.73
+        ],
+        "81": [
+          -6.77,
+          0.67
+        ],
+        "82": [
+          -8.17,
+          -0.73
+        ],
+        "83": [
+          -5.57,
+          0.07
+        ],
+        "84": [
+          -7.77,
+          0.27
+        ],
+        "85": [
+          -7.52,
+          -3.18
+        ]
+      }
+    },
+    "intramolecular-elimination-product": {
+      "caption": "The same ketone; the chromate's own oxygen took the hydrogen",
+      "mappedSmiles": "[C@H:1]12[CH2:2][C@@H:3]([CH2:4][C@H:10]3[CH2:5][C:6]([C@H:7]([CH2:8][C@@H:9]13)[CH2:16][NH+:14]2[CH3:18])=[O:15])[CH3:12].[H:42][O+:81]=[Cr-:80](=[O:82])[OH:84].[H:43][OH2+:85].[OH2:83]",
+      "bondToWedgeStyle": {
+        "1-2": "wedge",
+        "9-8": "dash",
+        "10-4": "wedge",
+        "3-12": "wedge",
+        "7-16": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          1.65,
+          0.52
+        ],
+        "3": [
+          0.72,
+          -0.88
+        ],
+        "4": [
+          0.52,
+          -2.38
+        ],
+        "5": [
+          -2.69,
+          -2.53
+        ],
+        "6": [
+          -4.03,
+          -2.64
+        ],
+        "7": [
+          -2.9,
+          -1.5
+        ],
+        "8": [
+          -1.55,
+          -1.91
+        ],
+        "9": [
+          -0.16,
+          -1.6
+        ],
+        "10": [
+          -1.24,
+          -2.95
+        ],
+        "12": [
+          2.38,
+          -0.78
+        ],
+        "14": [
+          -1.34,
+          0.52
+        ],
+        "15": [
+          -5.17,
+          -2.33
+        ],
+        "16": [
+          -2.79,
+          0.05
+        ],
+        "18": [
+          -1.34,
+          1.71
+        ],
+        "42": [
+          -5.888761806280903,
+          0.7837334712067349
+        ],
+        "43": [
+          -6.29,
+          -4.45
+        ],
+        "80": [
+          -6.47,
+          -1.43
+        ],
+        "81": [
+          -6.47,
+          -0.03
+        ],
+        "82": [
+          -7.87,
+          -1.43
+        ],
+        "83": [
+          -4.67,
+          -0.14
+        ],
+        "84": [
+          -7.47,
+          -0.43
+        ],
+        "85": [
+          -7.29,
+          -4.45
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "Jones reagent (1.23 M), acetone, 0 → 25 °C, 1 h",
+  "reactionClasses": [
+    "elimination",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Jones reagent is chromium(VI) oxide in aqueous sulfuric acid, which contains chromic acid, H₂CrO₄, partly protonated in the strong acid (drawn with a protonated OH). In this acid the amine nitrogen of dihydroluciduline 16 is protonated (drawn as N⁺–H), so it cannot be oxidised. The secondary alcohol attacks chromium and displaces water, and water takes the O–H proton: a chromate ester. Water then removes the hydrogen on the carbinol carbon as the C=O bond forms and the O–Cr bond's electrons go onto chromium, which is reduced from Cr(VI), d⁰, to Cr(IV), d². The ketone is luciduline, as its ammonium salt; the sodium hydroxide work-up gives the free base (+)-luciduline 1 (99%), identical with the natural alkaloid by IR, ¹H-NMR, mass spectra, GC and optical rotation ([α]D +87°).",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "base": [
+      85
+    ],
+    "chromium": [
+      80
+    ],
+    "alcoholOxygen": [
+      15
+    ],
+    "carbinolCarbon": [
+      6
+    ],
+    "carbinolHydrogen": [
+      42
+    ]
+  },
+  "previousReactionVersion": null
+}

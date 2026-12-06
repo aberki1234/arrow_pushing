@@ -1,0 +1,879 @@
+{
+  "steps": [
+    {
+      "stepKey": "ketone-protonation",
+      "stepKind": "polar",
+      "toStateId": "dication",
+      "fromStateId": "iminium-in-acid",
+      "canonicalArrows": [
+        "lp O21 -> σ O21-H71",
+        "σ O70-H71 -> lp O70"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The acid protonates the methyl ketone's oxygen. The molecule now carries two positive charges, the iminium ion and the protonated ketone: Heathcock's reason for the very slow reaction."
+    },
+    {
+      "stepKey": "enolisation",
+      "stepKind": "polar",
+      "toStateId": "enol",
+      "fromStateId": "dication",
+      "canonicalArrows": [
+        "lp O72 -> σ O72-H83",
+        "σ C4-H83 -> π C4-C5",
+        "π C5-O21 -> lp O21"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Loss of a proton from the methyl group gives the enol, with its C=C at the end of the chain. Only this enol can reach the iminium carbon (through a six-membered ring); the one towards the CH₂ next to the cyclohexane ring cannot."
+    },
+    {
+      "stepKey": "carbon-carbon-bond",
+      "stepKind": "polar",
+      "toStateId": "oxocarbenium",
+      "fromStateId": "enol",
+      "canonicalArrows": [
+        "lp O21 -> π O21-C5",
+        "π C5-C4 -> σ C4-C13",
+        "π C13-N17 -> lp N17"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The enol carbon bonds to the iminium carbon and a second new six-membered ring closes: the iminium carbon becomes a quaternary carbon bonded to nitrogen, and the nitrogen a neutral amine. The new bond forms on the face the axial chain reaches, so the ring-fusion hydrogen and the new ring have lycopodine's arrangement."
+    },
+    {
+      "stepKey": "deprotonation",
+      "stepKind": "polar",
+      "toStateId": "amino-ketone",
+      "fromStateId": "oxocarbenium",
+      "canonicalArrows": [
+        "lp O75 -> σ O75-H71",
+        "σ O21-H71 -> lp O21"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Loss of the proton gives tricyclic amino ketone 18, a β-amino ketone: the product of a Mannich reaction. In the acid its nitrogen is protonated; the sodium bicarbonate workup gives the free amine."
+    }
+  ],
+  "title": "Intramolecular Mannich cyclisation",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Heathcock's lycopodine: the enol attacks the iminium ion and the tricyclic amino ketone forms",
+  "acidLabel": "H₃O⁺",
+  "baseLabel": "H₂O",
+  "references": [
+    "C. H. Heathcock, E. F. Kleinman and E. S. Binkley, J. Am. Chem. Soc., 1982, 104, 1054–1068 (doi:10.1021/ja00368a024), p 1057, eq 5 and text: iminium ions 14a/14b, \"ions 14a and 14b are each constrained to a single conformation … the acetonyl appendage is axial in isomer 14a and equatorial in 14b. The former ion can readily cyclize … 14b cannot cyclize\"; \"The sluggishness of the Mannich cyclization is probably due to the fact that enolization of immonium ion 14a (see eq 5) requires that this intermediate accept a proton and thus become a dication\"; Scheme II (e) 3 N HCl, MeOH, 65°, 14 days (64%); experimental for 18, p 1063 (3.2 M methanolic HCl, 10 mL water, reflux 14 days; 60%); each diastereomer of 17 gave 18 (50 ± 5%, 10 days)",
+    "C. H. Heathcock, E. Kleinman and E. S. Binkley, J. Am. Chem. Soc., 1978, 100, 8036–8037 (doi:10.1021/ja00493a057), p 8036: \"slow intramolecular Mannich cyclization (3.2 M HCl, reflux, 14 days), affording a single tricyclic amino ketone (10) in 65% yield\"",
+    "Enolisation and C–C bond formation drawn as the standard acid-catalysed Mannich mechanism (e.g. J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch. 26), as in the published reaction mannich-reaction: for the owner to check"
+  ],
+  "reactionSlug": "lycopodine-mannich-cyclisation",
+  "startStateId": "iminium-in-acid",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "enol": {
+      "hintTiers": [
+        "An enol is a carbon nucleophile at the carbon away from the OH. Which electrophile is in reach?",
+        "The enol's C=C attacks the iminium carbon, pushed by the OH lone pair; the C=N π electrons go onto nitrogen. Three arrows.",
+        "Arrow 1: from a lone pair on the ketone oxygen (O21) to make a new O=C π bond (O21=C5). Arrow 2: from the C=C (C4=C5) π bond to the iminium carbon (C13) (forming C4–C13). Arrow 3: from the C=N (C13=N17) π bond onto the iminium nitrogen (N17)."
+      ],
+      "mappedSmiles": "[CH2:1]([CH2:2][CH2:3][O:24][CH2:25][C:40]1=[CH:41][CH:42]=[CH:43][CH:44]=[CH:45]1)[N+:17]1[CH2:9][CH2:10][CH2:11][C@@H:12]2[C@H:7]([CH2:6][C:5](=[CH2:4])[O:21][H:71])[CH2:8][C@H:15]([CH2:14][C:13]2=1)[CH3:16].[OH2:70].[OH2+:72][H:83].[OH2:75].[Cl-:77].[Cl-:78]",
+      "learnerPrompt": "Draw the carbon–carbon bond formation.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O21 -> σ O21-C13",
+          "feedbackMessage": "The enol oxygen could add to the iminium carbon (an N,O-acetal), but that is reversible and goes nowhere. An enol reacts through carbon: the C=C attacks, the oxygen lone pair pushes to re-form the C=O, and a strong C–C bond results.",
+          "misconceptionId": "enol-oxygen-attacks",
+          "misconceptionTag": "enol-o-attack"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "12-11": "dash",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -1.3,
+          -2.25
+        ],
+        "2": [
+          0,
+          -3
+        ],
+        "3": [
+          1.75,
+          -2.65
+        ],
+        "4": [
+          1.75,
+          -1.15
+        ],
+        "5": [
+          2.6,
+          0
+        ],
+        "6": [
+          2.6,
+          1.5
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          1.95,
+          4
+        ],
+        "9": [
+          -2.6,
+          0
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          0.9,
+          1.05
+        ],
+        "15": [
+          0.55,
+          3.65
+        ],
+        "16": [
+          -0.75,
+          4.4
+        ],
+        "17": [
+          -1.3,
+          -0.75
+        ],
+        "21": [
+          3.9,
+          -0.75
+        ],
+        "24": [
+          3.1,
+          -3.3
+        ],
+        "25": [
+          3.9,
+          -2.25
+        ],
+        "40": [
+          5.39,
+          -2.44
+        ],
+        "41": [
+          5.97,
+          -3.82
+        ],
+        "42": [
+          7.45,
+          -4.02
+        ],
+        "43": [
+          8.36,
+          -2.82
+        ],
+        "44": [
+          7.78,
+          -1.44
+        ],
+        "45": [
+          6.3,
+          -1.25
+        ],
+        "70": [
+          6.8,
+          2.6
+        ],
+        "71": [
+          4.61,
+          -0.04
+        ],
+        "72": [
+          6.8,
+          0.6
+        ],
+        "75": [
+          6.8,
+          -1.4
+        ],
+        "77": [
+          8.4,
+          1.8
+        ],
+        "78": [
+          8.4,
+          -0.6
+        ],
+        "83": [
+          7.8,
+          0.6
+        ]
+      }
+    },
+    "dication": {
+      "hintTiers": [
+        "Which C–H next to the protonated ketone can be removed to make a C=C, and where does the enol need to be to reach the iminium carbon?",
+        "Water removes a proton from the methyl group; the C–H electrons make the C=C and the C=O π electrons go onto oxygen. Three arrows.",
+        "Arrow 1: from a lone pair on the water oxygen (O72) to a methyl hydrogen (H83) (forming O72–H83). Arrow 2: from the C–H (C4–H83) bond to make a new C=C π bond (C4=C5). Arrow 3: from the C=O (C5=O21) π bond onto the ketone oxygen (O21)."
+      ],
+      "mappedSmiles": "[CH2:1]([CH2:2][CH2:3][O:24][CH2:25][C:40]1=[CH:41][CH:42]=[CH:43][CH:44]=[CH:45]1)[N+:17]1[CH2:9][CH2:10][CH2:11][C@@H:12]2[C@H:7]([CH2:6][C:5]([CH2:4][H:83])=[O+:21][H:71])[CH2:8][C@H:15]([CH2:14][C:13]2=1)[CH3:16].[OH2:70].[OH2:72].[OH2:75].[Cl-:77].[Cl-:78]",
+      "learnerPrompt": "Draw the formation of the enol.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "12-11": "dash",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -1.3,
+          -2.25
+        ],
+        "2": [
+          0,
+          -3
+        ],
+        "3": [
+          1.75,
+          -2.65
+        ],
+        "4": [
+          1.75,
+          -1.15
+        ],
+        "5": [
+          2.6,
+          0
+        ],
+        "6": [
+          2.6,
+          1.5
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          1.95,
+          4
+        ],
+        "9": [
+          -2.6,
+          0
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          0.9,
+          1.05
+        ],
+        "15": [
+          0.55,
+          3.65
+        ],
+        "16": [
+          -0.75,
+          4.4
+        ],
+        "17": [
+          -1.3,
+          -0.75
+        ],
+        "21": [
+          3.9,
+          -0.75
+        ],
+        "24": [
+          3.1,
+          -3.3
+        ],
+        "25": [
+          3.9,
+          -2.25
+        ],
+        "40": [
+          5.39,
+          -2.44
+        ],
+        "41": [
+          5.97,
+          -3.82
+        ],
+        "42": [
+          7.45,
+          -4.02
+        ],
+        "43": [
+          8.36,
+          -2.82
+        ],
+        "44": [
+          7.78,
+          -1.44
+        ],
+        "45": [
+          6.3,
+          -1.25
+        ],
+        "70": [
+          6.8,
+          2.6
+        ],
+        "71": [
+          4.61,
+          -0.04
+        ],
+        "72": [
+          6.8,
+          0.6
+        ],
+        "75": [
+          6.8,
+          -1.4
+        ],
+        "77": [
+          8.4,
+          1.8
+        ],
+        "78": [
+          8.4,
+          -0.6
+        ],
+        "83": [
+          2.9,
+          -1.4
+        ]
+      }
+    },
+    "amino-ketone": {
+      "mappedSmiles": "[CH2:1]([CH2:2][CH2:3][O:24][CH2:25][C:40]1=[CH:41][CH:42]=[CH:43][CH:44]=[CH:45]1)[N:17]1[CH2:9][CH2:10][CH2:11][C@@H:12]2[C@@H:7]3[CH2:6][C:5]([CH2:4][C@@:13]21[CH2:14][C@@H:15]([CH2:8]3)[CH3:16])=[O:21].[OH2:70].[H:71][OH2+:75].[OH2+:72][H:83].[Cl-:77].[Cl-:78]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "13-4": "dash",
+        "12-11": "dash",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -1.3,
+          -2.25
+        ],
+        "2": [
+          0,
+          -3
+        ],
+        "3": [
+          1.75,
+          -2.65
+        ],
+        "4": [
+          1.3,
+          -0.75
+        ],
+        "5": [
+          2.6,
+          0
+        ],
+        "6": [
+          2.6,
+          1.5
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          1.95,
+          4
+        ],
+        "9": [
+          -2.6,
+          0
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          0.9,
+          1.05
+        ],
+        "15": [
+          0.55,
+          3.65
+        ],
+        "16": [
+          -0.75,
+          4.4
+        ],
+        "17": [
+          -1.3,
+          -0.75
+        ],
+        "21": [
+          3.9,
+          -0.75
+        ],
+        "24": [
+          3.1,
+          -3.3
+        ],
+        "25": [
+          3.9,
+          -2.25
+        ],
+        "40": [
+          5.39,
+          -2.44
+        ],
+        "41": [
+          5.97,
+          -3.82
+        ],
+        "42": [
+          7.45,
+          -4.02
+        ],
+        "43": [
+          8.36,
+          -2.82
+        ],
+        "44": [
+          7.78,
+          -1.44
+        ],
+        "45": [
+          6.3,
+          -1.25
+        ],
+        "70": [
+          6.8,
+          2.6
+        ],
+        "71": [
+          7.8,
+          -1.4
+        ],
+        "72": [
+          6.8,
+          0.6
+        ],
+        "75": [
+          6.8,
+          -1.4
+        ],
+        "77": [
+          8.4,
+          1.8
+        ],
+        "78": [
+          8.4,
+          -0.6
+        ],
+        "83": [
+          7.8,
+          0.6
+        ]
+      }
+    },
+    "oxocarbenium": {
+      "hintTiers": [
+        "The ketone is still protonated.",
+        "Water takes the O–H proton. Two arrows.",
+        "Arrow 1: from a lone pair on the second water's oxygen (O75) to a proton of H₃O⁺ (H71) (forming O75–H71). Arrow 2: from the O–H (O21–H71) bond onto the ketone oxygen (O21)."
+      ],
+      "mappedSmiles": "[CH2:1]([CH2:2][CH2:3][O:24][CH2:25][C:40]1=[CH:41][CH:42]=[CH:43][CH:44]=[CH:45]1)[N:17]1[CH2:9][CH2:10][CH2:11][C@@H:12]2[C@@H:7]3[CH2:6][C:5]([CH2:4][C@@:13]21[CH2:14][C@@H:15]([CH2:8]3)[CH3:16])=[O+:21][H:71].[OH2:70].[OH2+:72][H:83].[OH2:75].[Cl-:77].[Cl-:78]",
+      "learnerPrompt": "Draw the last step.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "13-4": "dash",
+        "12-11": "dash",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -1.3,
+          -2.25
+        ],
+        "2": [
+          0,
+          -3
+        ],
+        "3": [
+          1.75,
+          -2.65
+        ],
+        "4": [
+          1.3,
+          -0.75
+        ],
+        "5": [
+          2.6,
+          0
+        ],
+        "6": [
+          2.6,
+          1.5
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          1.95,
+          4
+        ],
+        "9": [
+          -2.6,
+          0
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          0.9,
+          1.05
+        ],
+        "15": [
+          0.55,
+          3.65
+        ],
+        "16": [
+          -0.75,
+          4.4
+        ],
+        "17": [
+          -1.3,
+          -0.75
+        ],
+        "21": [
+          3.9,
+          -0.75
+        ],
+        "24": [
+          3.1,
+          -3.3
+        ],
+        "25": [
+          3.9,
+          -2.25
+        ],
+        "40": [
+          5.39,
+          -2.44
+        ],
+        "41": [
+          5.97,
+          -3.82
+        ],
+        "42": [
+          7.45,
+          -4.02
+        ],
+        "43": [
+          8.36,
+          -2.82
+        ],
+        "44": [
+          7.78,
+          -1.44
+        ],
+        "45": [
+          6.3,
+          -1.25
+        ],
+        "70": [
+          6.8,
+          2.6
+        ],
+        "71": [
+          4.61,
+          -0.04
+        ],
+        "72": [
+          6.8,
+          0.6
+        ],
+        "75": [
+          6.8,
+          -1.4
+        ],
+        "77": [
+          8.4,
+          1.8
+        ],
+        "78": [
+          8.4,
+          -0.6
+        ],
+        "83": [
+          7.8,
+          0.6
+        ]
+      }
+    },
+    "iminium-in-acid": {
+      "caption": "Bicyclic iminium ion (the epimer with the acetonyl chain axial) in 3.2 M methanolic HCl, reflux",
+      "hintTiers": [
+        "Enols form from ketones by acid catalysis. What does the acid do first?",
+        "H₃O⁺ protonates the methyl ketone oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on the ketone oxygen (O21) to a proton of H₃O⁺ (H71) (forming O21–H71). Arrow 2: from the O–H (O70–H71) bond onto the H₃O⁺ oxygen (O70)."
+      ],
+      "mappedSmiles": "[CH2:1]([CH2:2][CH2:3][O:24][CH2:25][C:40]1=[CH:41][CH:42]=[CH:43][CH:44]=[CH:45]1)[N+:17]1=[C:13]2[C@@H:12]([C@H:7]([CH2:6][C:5]([CH2:4][H:83])=[O:21])[CH2:8][C@@H:15]([CH3:16])[CH2:14]2)[CH2:11][CH2:10][CH2:9]1.[H:71][OH2+:70].[OH2:72].[OH2:75].[Cl-:77].[Cl-:78]",
+      "learnerPrompt": "The iminium ion is the electrophile. Draw the first step towards the nucleophile, the enol of the side-chain ketone.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "7-6": "wedge",
+        "12-11": "dash",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -1.3,
+          -2.25
+        ],
+        "2": [
+          0,
+          -3
+        ],
+        "3": [
+          1.75,
+          -2.65
+        ],
+        "4": [
+          1.75,
+          -1.15
+        ],
+        "5": [
+          2.6,
+          0
+        ],
+        "6": [
+          2.6,
+          1.5
+        ],
+        "7": [
+          1.3,
+          2.25
+        ],
+        "8": [
+          1.95,
+          4
+        ],
+        "9": [
+          -2.6,
+          0
+        ],
+        "10": [
+          -2.6,
+          1.5
+        ],
+        "11": [
+          -1.3,
+          2.25
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "14": [
+          0.9,
+          1.05
+        ],
+        "15": [
+          0.55,
+          3.65
+        ],
+        "16": [
+          -0.75,
+          4.4
+        ],
+        "17": [
+          -1.3,
+          -0.75
+        ],
+        "21": [
+          3.9,
+          -0.75
+        ],
+        "24": [
+          3.1,
+          -3.3
+        ],
+        "25": [
+          3.9,
+          -2.25
+        ],
+        "40": [
+          5.39,
+          -2.44
+        ],
+        "41": [
+          5.97,
+          -3.82
+        ],
+        "42": [
+          7.45,
+          -4.02
+        ],
+        "43": [
+          8.36,
+          -2.82
+        ],
+        "44": [
+          7.78,
+          -1.44
+        ],
+        "45": [
+          6.3,
+          -1.25
+        ],
+        "70": [
+          6.8,
+          2.6
+        ],
+        "71": [
+          5.8,
+          2.2
+        ],
+        "72": [
+          6.8,
+          0.6
+        ],
+        "75": [
+          6.8,
+          -1.4
+        ],
+        "77": [
+          8.4,
+          1.8
+        ],
+        "78": [
+          8.4,
+          -0.6
+        ],
+        "83": [
+          2.9,
+          -1.4
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "3.2 M methanolic HCl, H₂O, reflux, 14 days (60%)",
+  "reactionClasses": [
+    "carbonyl",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "This is the key step of the synthesis: a Mannich reaction, in which an enol (the nucleophile) adds to an iminium ion (the electrophile), here within one molecule. The side-chain methyl ketone is protonated on oxygen and loses a proton from its methyl group, giving the enol; the enol's C=C attacks the iminium carbon, closing a six-membered ring and making a quaternary carbon bonded to nitrogen; loss of the proton from oxygen gives back the ketone. The product is tricyclic amino ketone 18, the β-amino ketone at the heart of lycopodine, as a single diastereomer. Heathcock explains the slowness (14 days in strong acid): the iminium ion must enolise its ketone, so a molecule that is already a cation must take on a second positive charge (a dication). He explains the stereochemistry with an argument of Stork's: of the two iminium epimers, only the one with the acetonyl chain axial can reach the iminium carbon, and that one gives the lycopodine configuration; the epimers interconvert through the enamine.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "Bn",
+      "mapNumbers": [
+        25,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "attachmentMapNumber": 25
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    77,
+    78
+  ],
+  "atomRoleToMapNumbers": {
+    "acid": [
+      70
+    ],
+    "base": [
+      72,
+      75
+    ],
+    "enolCarbon": [
+      4
+    ],
+    "ketoneCarbon": [
+      5
+    ],
+    "ketoneOxygen": [
+      21
+    ],
+    "iminiumCarbon": [
+      13
+    ],
+    "iminiumNitrogen": [
+      17
+    ]
+  },
+  "previousReactionVersion": null
+}

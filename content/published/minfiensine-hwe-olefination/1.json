@@ -1,0 +1,847 @@
+{
+  "steps": [
+    {
+      "stepKey": "addition",
+      "stepKind": "polar",
+      "toStateId": "alkoxide",
+      "fromStateId": "aldehyde-and-anion",
+      "canonicalArrows": [
+        "lp C15 -> σ C15-C14",
+        "π C14-O26 -> lp O26"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The phosphonate carbanion adds to the aldehyde carbon, and the C=O π electrons go onto oxygen: an alkoxide on the carbon next to the phosphonate. This addition is reversible."
+    },
+    {
+      "stepKey": "oxaphosphetane-formation",
+      "stepKind": "polar",
+      "toStateId": "oxaphosphetane",
+      "fromStateId": "alkoxide",
+      "canonicalArrows": [
+        "lp O26 -> σ O26-P72"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The alkoxide closes onto phosphorus: the oxaphosphetane, a four-membered ring of P, O and two carbons."
+    },
+    {
+      "stepKey": "cycloreversion",
+      "stepKind": "polar",
+      "toStateId": "vinyl-sulfide",
+      "fromStateId": "oxaphosphetane",
+      "stereoQuestion": {
+        "acceptEnantiomer": false,
+        "otherArrangements": [
+          {
+            "severity": "plausible",
+            "mappedSmiles": "[N:1]1([CH2:30][C:31]5=[CH:32][CH:33]=[C:34]([O:37][CH3:38])[CH:35]=[CH:36]5)[C:2](/[CH:14]=[CH:15]\\[S:22][CH3:23])=[C:7]([CH2:6][CH2:5][NH:4][C:44](=[O:45])[O:46][C:47]([CH3:48])([CH3:49])[CH3:50])[C:8]2=[CH:9][CH:10]=[CH:11][CH:12]=[C:13]12.[O:26]=[P:72]([O-:73])([O:74][CH2:75][CH3:76])[O:77][CH2:78][CH3:79].[Na+:80]",
+            "feedbackMessage": "The Z isomer does form, but as the minor product (6:1 E:Z). The addition step is reversible, and the oxaphosphetane with the two large groups (the indole and SMe) on opposite sides is lower in energy and collapses faster, so the E alkene wins, as usual for HWE reactions."
+          }
+        ],
+        "otherArrangementMessage": "HWE reactions usually give mainly the E alkene: the indole and the SMe group end up on opposite sides."
+      },
+      "canonicalArrows": [
+        "σ P72-C15 -> π C14-C15",
+        "σ C14-O26 -> π O26-P72"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The ring breaks into sodium diethyl phosphate, whose strong P=O bond drives the reaction, and the vinyl sulfide 8, mainly E (6:1). The new diene (the indole C2=C3 bond and the vinyl group) is the Diels–Alder partner of the next steps."
+    }
+  ],
+  "title": "Horner–Wadsworth–Emmons olefination to the vinyl sulfide",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "MacMillan's minfiensine: a phosphonate carbanion turns aldehyde 13 into the 2-vinylindole diene 8",
+  "references": [
+    "S. B. Jones, B. Simmons and D. W. C. MacMillan, J. Am. Chem. Soc., 2009, 131, 13606–13607 (doi:10.1021/ja906472m), p 13607, Scheme 3, footnote a: \"(c) (EtO)₂P(O)CH₂SMe, NaH, THF, 0 °C to rt\"; 13 → 8, \"87%, 6:1 E:Z\" (Scheme 3 arrow). Equivalents and time: not in the paper (Supporting Information not available)",
+    "Not in the paper: the HWE mechanism (addition, oxaphosphetane, cycloreversion) and its E selectivity are the textbook ones: J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch. 27; drawn as the published endiandric acids HWE file"
+  ],
+  "reactionSlug": "minfiensine-hwe-olefination",
+  "startStateId": "aldehyde-and-anion",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "alkoxide": {
+      "caption": "The β-alkoxy phosphonate",
+      "hintTiers": [
+        "Phosphorus carries a positive charge in this drawing. What can a negative oxygen nearby do?",
+        "The alkoxide oxygen bonds to phosphorus, closing a four-membered ring. One arrow.",
+        "Arrow: from a lone pair on the alkoxide oxygen (O26) to phosphorus (P72), forming the new bond (O26–P72)."
+      ],
+      "mappedSmiles": "[N:1]1([C:2](=[C:7]([CH2:6][CH2:5][NH:4][C:44](=[O:45])[O:46][C:47]([CH3:48])([CH3:49])[CH3:50])[C:8]2=[CH:9][CH:10]=[CH:11][CH:12]=[C:13]12)[CH:14]([CH:15]([S:22][CH3:23])[P+:72]([O-:73])([O:74][CH2:75][CH3:76])[O:77][CH2:78][CH3:79])[O-:26])[CH2:30][C:31]1=[CH:32][CH:33]=[C:34]([CH:35]=[CH:36]1)[O:37][CH3:38].[Na+:80]",
+      "learnerPrompt": "The alkoxide oxygen is three bonds from phosphorus. Draw the next step.",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O26 -> σ O26-C15",
+          "feedbackMessage": "Closing a three-membered ring onto the carbon next door and pushing the phosphonate out would make an epoxide (as a sulfur ylide does). In the HWE reaction the oxygen goes to phosphorus instead: phosphorus is positive and makes a very strong bond to oxygen.",
+          "misconceptionId": "epoxide-closure",
+          "misconceptionTag": "wrong-ring-closure"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.79,
+          -2.21
+        ],
+        "2": [
+          0.44,
+          -1.5
+        ],
+        "4": [
+          2.71,
+          2.8
+        ],
+        "5": [
+          1.96,
+          1.5
+        ],
+        "6": [
+          0.46,
+          1.43
+        ],
+        "7": [
+          0,
+          0
+        ],
+        "8": [
+          -1.59,
+          0
+        ],
+        "9": [
+          -2.56,
+          1.36
+        ],
+        "10": [
+          -4.15,
+          1.01
+        ],
+        "11": [
+          -4.68,
+          -0.53
+        ],
+        "12": [
+          -3.62,
+          -1.68
+        ],
+        "13": [
+          -2.03,
+          -1.5
+        ],
+        "14": [
+          1.7,
+          -3.04
+        ],
+        "15": [
+          3.3,
+          -1.88
+        ],
+        "22": [
+          4.3,
+          -0.76
+        ],
+        "23": [
+          5.8,
+          -0.68
+        ],
+        "26": [
+          2.58,
+          -4.25
+        ],
+        "30": [
+          -0.79,
+          -3.71
+        ],
+        "31": [
+          -1.18,
+          -4.17
+        ],
+        "32": [
+          -1.08,
+          -4.24
+        ],
+        "33": [
+          -0.97,
+          -4.28
+        ],
+        "34": [
+          -0.85,
+          -4.31
+        ],
+        "35": [
+          -0.73,
+          -4.31
+        ],
+        "36": [
+          -0.61,
+          -4.28
+        ],
+        "37": [
+          -0.5,
+          -4.24
+        ],
+        "38": [
+          -0.4,
+          -4.17
+        ],
+        "44": [
+          4.21,
+          2.8
+        ],
+        "45": [
+          4.67,
+          2.41
+        ],
+        "46": [
+          4.76,
+          2.56
+        ],
+        "47": [
+          4.8,
+          2.72
+        ],
+        "48": [
+          4.8,
+          2.88
+        ],
+        "49": [
+          4.76,
+          3.04
+        ],
+        "50": [
+          4.67,
+          3.19
+        ],
+        "72": [
+          4.18,
+          -3.09
+        ],
+        "73": [
+          4.72,
+          -1.7
+        ],
+        "74": [
+          5.68,
+          -3.13
+        ],
+        "75": [
+          7.18,
+          -3.17
+        ],
+        "76": [
+          8.68,
+          -3.21
+        ],
+        "77": [
+          4.66,
+          -4.51
+        ],
+        "78": [
+          5.14,
+          -5.93
+        ],
+        "79": [
+          5.62,
+          -7.35
+        ],
+        "80": [
+          18.03,
+          0
+        ]
+      }
+    },
+    "vinyl-sulfide": {
+      "mappedSmiles": "[N:1]1([CH2:30][C:31]5=[CH:32][CH:33]=[C:34]([O:37][CH3:38])[CH:35]=[CH:36]5)[C:2](/[CH:14]=[CH:15]/[S:22][CH3:23])=[C:7]([CH2:6][CH2:5][NH:4][C:44](=[O:45])[O:46][C:47]([CH3:48])([CH3:49])[CH3:50])[C:8]2=[CH:9][CH:10]=[CH:11][CH:12]=[C:13]12.[O:26]=[P:72]([O-:73])([O:74][CH2:75][CH3:76])[O:77][CH2:78][CH3:79].[Na+:80]",
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.79,
+          -2.21
+        ],
+        "2": [
+          0.44,
+          -1.5
+        ],
+        "4": [
+          2.71,
+          2.8
+        ],
+        "5": [
+          1.96,
+          1.5
+        ],
+        "6": [
+          0.46,
+          1.43
+        ],
+        "7": [
+          0,
+          0
+        ],
+        "8": [
+          -1.59,
+          0
+        ],
+        "9": [
+          -2.56,
+          1.36
+        ],
+        "10": [
+          -4.15,
+          1.01
+        ],
+        "11": [
+          -4.68,
+          -0.53
+        ],
+        "12": [
+          -3.62,
+          -1.68
+        ],
+        "13": [
+          -2.03,
+          -1.5
+        ],
+        "14": [
+          1.7,
+          -3.04
+        ],
+        "15": [
+          3.3,
+          -1.88
+        ],
+        "22": [
+          3.72,
+          -3.19
+        ],
+        "23": [
+          5.26,
+          -2.83
+        ],
+        "26": [
+          13.87,
+          0.79
+        ],
+        "30": [
+          -0.79,
+          -3.71
+        ],
+        "31": [
+          -1.18,
+          -4.17
+        ],
+        "32": [
+          -1.08,
+          -4.24
+        ],
+        "33": [
+          -0.97,
+          -4.28
+        ],
+        "34": [
+          -0.85,
+          -4.31
+        ],
+        "35": [
+          -0.73,
+          -4.31
+        ],
+        "36": [
+          -0.61,
+          -4.28
+        ],
+        "37": [
+          -0.5,
+          -4.24
+        ],
+        "38": [
+          -0.4,
+          -4.17
+        ],
+        "44": [
+          4.21,
+          2.8
+        ],
+        "45": [
+          4.67,
+          2.41
+        ],
+        "46": [
+          4.76,
+          2.56
+        ],
+        "47": [
+          4.8,
+          2.72
+        ],
+        "48": [
+          4.8,
+          2.88
+        ],
+        "49": [
+          4.76,
+          3.04
+        ],
+        "50": [
+          4.67,
+          3.19
+        ],
+        "72": [
+          14.33,
+          -0.64
+        ],
+        "73": [
+          14.78,
+          -2.07
+        ],
+        "74": [
+          15.76,
+          -0.18
+        ],
+        "75": [
+          16.08,
+          1.28
+        ],
+        "76": [
+          15.25,
+          2.53
+        ],
+        "77": [
+          12.9,
+          -1.09
+        ],
+        "78": [
+          11.79,
+          -0.08
+        ],
+        "79": [
+          10.36,
+          -0.54
+        ],
+        "80": [
+          18.03,
+          0
+        ]
+      }
+    },
+    "oxaphosphetane": {
+      "caption": "The oxaphosphetane",
+      "hintTiers": [
+        "Phosphorus and oxygen make a very strong double bond. Which ring bonds must break for it to form?",
+        "The P–C bond becomes the new C=C and the C–O bond becomes the P=O. Two arrows.",
+        "Arrow 1: from the phosphorus–carbon ring bond (P72–C15) to the carbon–carbon ring bond (C14–C15), making it double. Arrow 2: from the carbon–oxygen ring bond (C14–O26) to the oxygen–phosphorus bond (O26–P72), making it double."
+      ],
+      "mappedSmiles": "[N:1]1([C:2](=[C:7]([CH2:6][CH2:5][NH:4][C:44](=[O:45])[O:46][C:47]([CH3:48])([CH3:49])[CH3:50])[C:8]2=[CH:9][CH:10]=[CH:11][CH:12]=[C:13]12)[CH:14]1[CH:15]([S:22][CH3:23])[P:72]([O:26]1)([O-:73])([O:74][CH2:75][CH3:76])[O:77][CH2:78][CH3:79])[CH2:30][C:31]1=[CH:32][CH:33]=[C:34]([CH:35]=[CH:36]1)[O:37][CH3:38].[Na+:80]",
+      "learnerPrompt": "Draw how the oxaphosphetane falls apart.",
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.79,
+          -2.21
+        ],
+        "2": [
+          0.44,
+          -1.5
+        ],
+        "4": [
+          2.71,
+          2.8
+        ],
+        "5": [
+          1.96,
+          1.5
+        ],
+        "6": [
+          0.46,
+          1.43
+        ],
+        "7": [
+          0,
+          0
+        ],
+        "8": [
+          -1.59,
+          0
+        ],
+        "9": [
+          -2.56,
+          1.36
+        ],
+        "10": [
+          -4.15,
+          1.01
+        ],
+        "11": [
+          -4.68,
+          -0.53
+        ],
+        "12": [
+          -3.62,
+          -1.68
+        ],
+        "13": [
+          -2.03,
+          -1.5
+        ],
+        "14": [
+          1.7,
+          -3.04
+        ],
+        "15": [
+          3.3,
+          -1.88
+        ],
+        "22": [
+          4.3,
+          -0.76
+        ],
+        "23": [
+          5.8,
+          -0.68
+        ],
+        "26": [
+          2.58,
+          -4.25
+        ],
+        "30": [
+          -0.79,
+          -3.71
+        ],
+        "31": [
+          -1.18,
+          -4.17
+        ],
+        "32": [
+          -1.08,
+          -4.24
+        ],
+        "33": [
+          -0.97,
+          -4.28
+        ],
+        "34": [
+          -0.85,
+          -4.31
+        ],
+        "35": [
+          -0.73,
+          -4.31
+        ],
+        "36": [
+          -0.61,
+          -4.28
+        ],
+        "37": [
+          -0.5,
+          -4.24
+        ],
+        "38": [
+          -0.4,
+          -4.17
+        ],
+        "44": [
+          4.21,
+          2.8
+        ],
+        "45": [
+          4.67,
+          2.41
+        ],
+        "46": [
+          4.76,
+          2.56
+        ],
+        "47": [
+          4.8,
+          2.72
+        ],
+        "48": [
+          4.8,
+          2.88
+        ],
+        "49": [
+          4.76,
+          3.04
+        ],
+        "50": [
+          4.67,
+          3.19
+        ],
+        "72": [
+          4.18,
+          -3.09
+        ],
+        "73": [
+          4.72,
+          -1.7
+        ],
+        "74": [
+          5.68,
+          -3.13
+        ],
+        "75": [
+          7.18,
+          -3.17
+        ],
+        "76": [
+          8.68,
+          -3.21
+        ],
+        "77": [
+          4.66,
+          -4.51
+        ],
+        "78": [
+          5.14,
+          -5.93
+        ],
+        "79": [
+          5.62,
+          -7.35
+        ],
+        "80": [
+          18.03,
+          0
+        ]
+      }
+    },
+    "aldehyde-and-anion": {
+      "caption": "Aldehyde 13 + the sodium salt of (EtO)₂P(O)CH₂SMe (made with NaH)",
+      "hintTiers": [
+        "Which carbon of 13 is electrophilic, and which atom of the reagent carries the negative charge?",
+        "The carbanion carbon bonds to the aldehyde carbon, and the C=O π electrons go onto oxygen. Two arrows.",
+        "Arrow 1: from the lone pair on the carbanion carbon (C15) to the aldehyde carbon (C14). Arrow 2: from the C=O π bond (C14=O26) onto the oxygen (O26)."
+      ],
+      "mappedSmiles": "[N:1]1([CH2:30][C:31]5=[CH:32][CH:33]=[C:34]([O:37][CH3:38])[CH:35]=[CH:36]5)[C:2]([CH:14]=[O:26])=[C:7]([CH2:6][CH2:5][NH:4][C:44](=[O:45])[O:46][C:47]([CH3:48])([CH3:49])[CH3:50])[C:8]2=[CH:9][CH:10]=[CH:11][CH:12]=[C:13]12.[CH-:15]([S:22][CH3:23])[P+:72]([O-:73])([O:74][CH2:75][CH3:76])[O:77][CH2:78][CH3:79].[Na+:80]",
+      "learnerPrompt": "The phosphonate carbanion, made with sodium hydride, meets aldehyde 13. Draw the first step.",
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.79,
+          -2.21
+        ],
+        "2": [
+          0.44,
+          -1.5
+        ],
+        "4": [
+          2.71,
+          2.8
+        ],
+        "5": [
+          1.96,
+          1.5
+        ],
+        "6": [
+          0.46,
+          1.43
+        ],
+        "7": [
+          0,
+          0
+        ],
+        "8": [
+          -1.59,
+          0
+        ],
+        "9": [
+          -2.56,
+          1.36
+        ],
+        "10": [
+          -4.15,
+          1.01
+        ],
+        "11": [
+          -4.68,
+          -0.53
+        ],
+        "12": [
+          -3.62,
+          -1.68
+        ],
+        "13": [
+          -2.03,
+          -1.5
+        ],
+        "14": [
+          1.7,
+          -3.04
+        ],
+        "15": [
+          10.98,
+          -1.07
+        ],
+        "22": [
+          11.4,
+          -2.39
+        ],
+        "23": [
+          12.93,
+          -2.03
+        ],
+        "26": [
+          3.18,
+          -2.8
+        ],
+        "30": [
+          -0.79,
+          -3.71
+        ],
+        "31": [
+          -1.18,
+          -4.17
+        ],
+        "32": [
+          -1.08,
+          -4.24
+        ],
+        "33": [
+          -0.97,
+          -4.28
+        ],
+        "34": [
+          -0.85,
+          -4.31
+        ],
+        "35": [
+          -0.73,
+          -4.31
+        ],
+        "36": [
+          -0.61,
+          -4.28
+        ],
+        "37": [
+          -0.5,
+          -4.24
+        ],
+        "38": [
+          -0.4,
+          -4.17
+        ],
+        "44": [
+          4.21,
+          2.8
+        ],
+        "45": [
+          4.67,
+          2.41
+        ],
+        "46": [
+          4.76,
+          2.56
+        ],
+        "47": [
+          4.8,
+          2.72
+        ],
+        "48": [
+          4.8,
+          2.88
+        ],
+        "49": [
+          4.76,
+          3.04
+        ],
+        "50": [
+          4.67,
+          3.19
+        ],
+        "72": [
+          11.98,
+          0.04
+        ],
+        "73": [
+          12.99,
+          1.15
+        ],
+        "74": [
+          10.87,
+          1.05
+        ],
+        "75": [
+          11.19,
+          2.51
+        ],
+        "76": [
+          10.36,
+          3.76
+        ],
+        "77": [
+          13.09,
+          -0.97
+        ],
+        "78": [
+          14.52,
+          -0.52
+        ],
+        "79": [
+          15.63,
+          -1.52
+        ],
+        "80": [
+          18.03,
+          0
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "(EtO)₂P(O)CH₂SMe, NaH, THF, 0 °C to rt",
+  "reactionClasses": [
+    "carbonyl",
+    "elimination"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Sodium hydride removes a proton from diethyl (methylthio)methylphosphonate, (EtO)₂P(O)CH₂SMe, giving the carbanion drawn here (the P=O is written P⁺–O⁻). In the Horner–Wadsworth–Emmons (HWE) reaction the carbanion adds to the aldehyde carbon of 13, the alkoxide closes a four-membered ring onto phosphorus (an oxaphosphetane), and the ring breaks the other way: the strong P=O bond of diethyl phosphate forms and the C=C of the vinyl sulfide 8. The addition is reversible, and the oxaphosphetane that puts the indole and the SMe group on opposite sides breaks down faster, so the E alkene is the major isomer (6:1 E:Z, 87%). The SMe group has two jobs later: it makes the diene more electron-rich for the Diels–Alder reaction, and it is the handle from which the radical of the last ring-forming step is made.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "PMB",
+      "mapNumbers": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "attachmentMapNumber": 30
+    },
+    {
+      "groupLabel": "Boc",
+      "mapNumbers": [
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "attachmentMapNumber": 44
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    80
+  ],
+  "atomRoleToMapNumbers": {
+    "carbanion": [
+      15
+    ],
+    "phosphorus": [
+      72
+    ],
+    "carbonylCarbon": [
+      14
+    ],
+    "carbonylOxygen": [
+      26
+    ]
+  },
+  "previousReactionVersion": null
+}

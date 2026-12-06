@@ -1,0 +1,545 @@
+{
+  "steps": [
+    {
+      "stepKey": "deprotonation",
+      "stepKind": "polar",
+      "toStateId": "lithium-enolate",
+      "fromStateId": "ketone-and-lda",
+      "canonicalArrows": [
+        "lp N50 -> σ N50-H30",
+        "σ C9-H30 -> π C9-C1",
+        "π C1-O13 -> lp O13"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The LDA nitrogen takes a proton from the α carbon on the side away from the methyl group, the less hindered side, and the C–H electrons form the enolate's C=C bond as the C=O π electrons move onto oxygen. Diisopropylamine (pKa about 36) is formed; the lithium enolate is stable at −78 °C."
+    },
+    {
+      "caption": "Diisopropylamine is set aside; the enolate is run into diphenyl disulfide at 25 °C.",
+      "stepKey": "disulfide-added",
+      "stepKind": "change",
+      "toStateId": "enolate-and-disulfide",
+      "fromStateId": "lithium-enolate",
+      "addedSpecies": "[S:60]([C:61]1=[CH:62][CH:63]=[CH:64][CH:65]=[CH:66]1)[S:67][C:68]1=[CH:69][CH:70]=[CH:71][CH:72]=[CH:73]1",
+      "routePreference": "preferred",
+      "removedFragmentMapNumbers": [
+        50
+      ]
+    },
+    {
+      "stepKey": "sulfenylation",
+      "stepKind": "polar",
+      "toStateId": "phenylthio-ketone",
+      "fromStateId": "enolate-and-disulfide",
+      "canonicalArrows": [
+        "lp O13 -> π C1-O13",
+        "π C1-C9 -> σ C9-S60",
+        "σ S60-S67 -> lp S67"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The enolate carbon attacks sulfur and thiophenoxide leaves: an SN2 reaction at sulfur, with the C=O bond re-formed. The new C–S carbon is a stereocentre, made as a 2:1 mixture; it does not matter, because the sulfur is removed two steps later."
+    }
+  ],
+  "title": "Enolate sulfenylation with diphenyl disulfide",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Oppolzer's luciduline: LDA and PhSSPh put a phenylthio group next to the ketone of (R)-3-methylcyclohexanone",
+  "baseLabel": "LDA",
+  "references": [
+    "W. Oppolzer and M. Petrzilka, Helv. Chim. Acta, 1978, 61, 2755–2762 (doi:10.1002/hlca.19780610802), p 2760: 1.2 N BuLi in hexane (160 ml, 192 mmol) added to diisopropylamine (28.3 ml, 200 mmol) in dry THF (290 ml) at −78°; after 15 min at −78° (+)-(R)-3-methylcyclohexanone (11.5 ml, 96 mmol) added dropwise during 20 min; stirred 0.5 h at −78°, then transferred by argon pressure through a steel tube during 0.5 h into a stirred solution (25°) of diphenyldisulfide (43.6 g, 200 mmol) in dry THF (200 ml); 25° for 1 h; usual work-up including washing with 10% aq. HCl; chromatography (ether/hexane): thioethers 10 (16.8 g, 80% yield, 2:1 mixture of stereoisomers)",
+    "W. Oppolzer and M. Petrzilka, Helv. Chim. Acta, 1978, 61, 2755–2762 (doi:10.1002/hlca.19780610802), p 2757: \"we observed a highly regioselective sulfenylation [10] on sequential treatment of 9 with lithium diisopropylamide and diphenyldisulfide\" (ref. 10: B. M. Trost, T. N. Salzmann and K. Hiroi, J. Am. Chem. Soc., 1976, 98, 4887)",
+    "The paper gives no mechanism; drawn as the standard enolate formation and SN2 attack at sulfur (Clayden, Greeves and Warren, Organic Chemistry, 2nd edn, 2012, ch. 20 and 27): for the owner to check"
+  ],
+  "reactionSlug": "luciduline-alpha-sulfenylation",
+  "startStateId": "ketone-and-lda",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "ketone-and-lda": {
+      "caption": "(R)-3-Methylcyclohexanone (9) with LDA in THF at −78 °C",
+      "hintTiers": [
+        "LDA is a strong, hindered base. Which protons are acidic, and which of them can it reach most easily?",
+        "The LDA nitrogen takes an α proton from the CH₂ away from the methyl-bearing carbon; the C=O π electrons move onto oxygen. Three arrows.",
+        "Arrow 1: from the lone pair on the LDA nitrogen (N50) to the α hydrogen (H30). Arrow 2: from the α C–H bond (C9–H30) to the bond between the α carbon and the carbonyl carbon (C9–C1). Arrow 3: from the C=O π bond (C1=O13) onto the oxygen (O13)."
+      ],
+      "mappedSmiles": "[C:1]1(=[O:13])[CH:2]([H:31])[C@H:3]([CH3:12])[CH2:4][CH2:10][CH:9]1[H:30].[N-:50]([CH:51]([CH3:52])[CH3:53])[CH:54]([CH3:55])[CH3:56].[Li+:57]",
+      "learnerPrompt": "LDA is added to (R)-3-methylcyclohexanone at −78 °C. Draw the first step.",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp N50 -> σ N50-H31",
+          "feedbackMessage": "That proton is acidic too, but it sits on the CH₂ next to the methyl-bearing carbon, the more hindered side. Oppolzer found the sulfenylation highly regioselective for the other α CH₂; the textbook reason is that bulky LDA at −78 °C removes the less hindered proton.",
+          "misconceptionId": "deprotonation-next-to-methyl",
+          "misconceptionTag": "kinetic-enolate-more-hindered-side"
+        },
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp N50 -> σ N50-C1",
+          "feedbackMessage": "LDA is too hindered to add to a ketone: its two isopropyl groups block the nitrogen. It acts only as a base, taking an α proton.",
+          "misconceptionId": "lda-adds-to-carbonyl",
+          "misconceptionTag": "lda-as-nucleophile"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "3-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          1.5
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          1.3,
+          -0.75
+        ],
+        "4": [
+          0,
+          -1.5
+        ],
+        "9": [
+          -1.3,
+          0.75
+        ],
+        "10": [
+          -1.3,
+          -0.75
+        ],
+        "12": [
+          2.6,
+          -1.5
+        ],
+        "13": [
+          0,
+          3
+        ],
+        "30": [
+          -2.05,
+          1.4
+        ],
+        "31": [
+          2.6,
+          1.5
+        ],
+        "50": [
+          5,
+          0.4
+        ],
+        "51": [
+          5,
+          -1.1
+        ],
+        "52": [
+          3.7,
+          -1.85
+        ],
+        "53": [
+          6.3,
+          -1.85
+        ],
+        "54": [
+          6.3,
+          1.15
+        ],
+        "55": [
+          6.3,
+          2.65
+        ],
+        "56": [
+          7.6,
+          0.4
+        ],
+        "57": [
+          2.4,
+          3.4
+        ]
+      }
+    },
+    "lithium-enolate": {
+      "mappedSmiles": "[C:1]1([CH:2]([C@@H:3]([CH2:4][CH2:10][CH:9]=1)[CH3:12])[H:31])[O-:13].[H:30][N:50]([CH:51]([CH3:52])[CH3:53])[CH:54]([CH3:55])[CH3:56].[Li+:57]",
+      "bondToWedgeStyle": {
+        "3-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          1.5
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          1.3,
+          -0.75
+        ],
+        "4": [
+          0,
+          -1.5
+        ],
+        "9": [
+          -1.3,
+          0.75
+        ],
+        "10": [
+          -1.3,
+          -0.75
+        ],
+        "12": [
+          2.6,
+          -1.5
+        ],
+        "13": [
+          0,
+          3
+        ],
+        "30": [
+          7.3,
+          1.15
+        ],
+        "31": [
+          2.6,
+          1.5
+        ],
+        "50": [
+          6,
+          0.4
+        ],
+        "51": [
+          6,
+          -1.1
+        ],
+        "52": [
+          4.7,
+          -1.85
+        ],
+        "53": [
+          7.3,
+          -1.85
+        ],
+        "54": [
+          4.7,
+          1.15
+        ],
+        "55": [
+          4.7,
+          2.65
+        ],
+        "56": [
+          3.4,
+          0.4
+        ],
+        "57": [
+          2.4,
+          3.4
+        ]
+      }
+    },
+    "phenylthio-ketone": {
+      "mappedSmiles": "[C:1]1([CH:2]([C@@H:3]([CH2:4][CH2:10][CH:9]1[S:60][C:61]1=[CH:62][CH:63]=[CH:64][CH:65]=[CH:66]1)[CH3:12])[H:31])=[O:13].[Li+:57].[S-:67][C:68]1=[CH:69][CH:70]=[CH:71][CH:72]=[CH:73]1",
+      "bondToWedgeStyle": {
+        "3-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          1.5
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          1.3,
+          -0.75
+        ],
+        "4": [
+          0,
+          -1.5
+        ],
+        "9": [
+          -1.3,
+          0.75
+        ],
+        "10": [
+          -1.3,
+          -0.75
+        ],
+        "12": [
+          2.6,
+          -1.5
+        ],
+        "13": [
+          0,
+          3
+        ],
+        "31": [
+          2.6,
+          1.5
+        ],
+        "57": [
+          2.4,
+          3.4
+        ],
+        "60": [
+          -2.6,
+          1.5
+        ],
+        "61": [
+          -3.9,
+          0.75
+        ],
+        "62": [
+          -5.2,
+          1.5
+        ],
+        "63": [
+          -6.5,
+          0.75
+        ],
+        "64": [
+          -6.5,
+          -0.75
+        ],
+        "65": [
+          -5.2,
+          -1.5
+        ],
+        "66": [
+          -3.9,
+          -0.75
+        ],
+        "67": [
+          4.6,
+          0.6
+        ],
+        "68": [
+          6.1,
+          0.6
+        ],
+        "69": [
+          6.85,
+          -0.7
+        ],
+        "70": [
+          8.35,
+          -0.7
+        ],
+        "71": [
+          9.1,
+          0.6
+        ],
+        "72": [
+          8.35,
+          1.9
+        ],
+        "73": [
+          6.85,
+          1.9
+        ]
+      }
+    },
+    "enolate-and-disulfide": {
+      "hintTiers": [
+        "The S–S bond is weak, and thiophenoxide (PhS⁻) is a good leaving group. Which atom of the enolate is the nucleophile?",
+        "The enolate's α carbon attacks one sulfur while the S–S bond breaks; the oxygen's lone pair re-forms the C=O. Three arrows.",
+        "Arrow 1: from a lone pair on the enolate oxygen (O13) to the C1–O13 bond. Arrow 2: from the enolate C=C bond (C1–C9) to the first sulfur (forming C9–S60). Arrow 3: from the S–S bond (S60–S67) onto the other sulfur (S67)."
+      ],
+      "mappedSmiles": "[C:1]1([CH:2]([C@@H:3]([CH2:4][CH2:10][CH:9]=1)[CH3:12])[H:31])[O-:13].[Li+:57].[S:60]([C:61]1=[CH:62][CH:63]=[CH:64][CH:65]=[CH:66]1)[S:67][C:68]1=[CH:69][CH:70]=[CH:71][CH:72]=[CH:73]1",
+      "learnerPrompt": "The enolate meets diphenyl disulfide. Draw the next step.",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O13 -> σ O13-S60",
+          "feedbackMessage": "An enolate can react at oxygen, but sulfur is a soft electrophile and prefers the soft carbon end of the enolate. Attack at carbon also keeps the strong C=O bond, so the α-phenylthio ketone forms, not an O–S compound.",
+          "misconceptionId": "o-sulfenylation",
+          "misconceptionTag": "enolate-reacts-at-oxygen-with-soft-electrophile"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "3-12": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          1.5
+        ],
+        "2": [
+          1.3,
+          0.75
+        ],
+        "3": [
+          1.3,
+          -0.75
+        ],
+        "4": [
+          0,
+          -1.5
+        ],
+        "9": [
+          -1.3,
+          0.75
+        ],
+        "10": [
+          -1.3,
+          -0.75
+        ],
+        "12": [
+          2.6,
+          -1.5
+        ],
+        "13": [
+          0,
+          3
+        ],
+        "31": [
+          2.6,
+          1.5
+        ],
+        "57": [
+          2.4,
+          3.4
+        ],
+        "60": [
+          -3.1,
+          1.7
+        ],
+        "61": [
+          -3.1,
+          3.2
+        ],
+        "62": [
+          -3.85,
+          4.5
+        ],
+        "63": [
+          -5.35,
+          4.5
+        ],
+        "64": [
+          -6.1,
+          3.2
+        ],
+        "65": [
+          -5.35,
+          1.9
+        ],
+        "66": [
+          -3.85,
+          1.9
+        ],
+        "67": [
+          -4.4,
+          0.95
+        ],
+        "68": [
+          -5.7,
+          1.7
+        ],
+        "69": [
+          -4.95,
+          0.4
+        ],
+        "70": [
+          -3.45,
+          0.4
+        ],
+        "71": [
+          -2.7,
+          1.7
+        ],
+        "72": [
+          -3.45,
+          3
+        ],
+        "73": [
+          -4.95,
+          3
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "LDA, THF, −78 °C, 0.5 h · then PhSSPh, THF, 25 °C, 1 h",
+  "reactionClasses": [
+    "acid-base",
+    "substitution"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "The route starts from (R)-3-methylcyclohexanone (9), bought optically pure; its one stereocentre, the carbon bearing the methyl, will decide the configuration of every later stereocentre. LDA (lithium diisopropylamide, iPr₂N⁻ Li⁺, a strong, hindered base that does not add to ketones) removes a proton from an α carbon at −78 °C. Of the two α CH₂ groups, it takes one from the carbon away from the methyl-bearing carbon. Oppolzer reports the sulfenylation as highly regioselective without giving a reason; the usual textbook explanation is that the hindered base removes the proton on the less hindered side. The lithium enolate is then run into diphenyl disulfide (PhSSPh) at 25 °C: the enolate's α carbon attacks one sulfur and thiophenoxide (PhS⁻) leaves, an SN2 reaction at sulfur. The product, the α-phenylthio ketones 10 (80%), is a 2:1 mixture of stereoisomers at the new C–S carbon, which does not matter: that centre is removed two steps later.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "iPr",
+      "mapNumbers": [
+        51,
+        52,
+        53
+      ],
+      "attachmentMapNumber": 51
+    },
+    {
+      "groupLabel": "iPr",
+      "mapNumbers": [
+        54,
+        55,
+        56
+      ],
+      "attachmentMapNumber": 54
+    },
+    {
+      "groupLabel": "Ph",
+      "mapNumbers": [
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "attachmentMapNumber": 61
+    },
+    {
+      "groupLabel": "Ph",
+      "mapNumbers": [
+        68,
+        69,
+        70,
+        71,
+        72,
+        73
+      ],
+      "attachmentMapNumber": 68
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    57
+  ],
+  "atomRoleToMapNumbers": {
+    "base": [
+      50
+    ],
+    "sulfur": [
+      60
+    ],
+    "enolateCarbon": [
+      9
+    ],
+    "leavingSulfur": [
+      67
+    ],
+    "acidicHydrogen": [
+      30
+    ],
+    "carbonylOxygen": [
+      13
+    ]
+  },
+  "previousReactionVersion": null
+}

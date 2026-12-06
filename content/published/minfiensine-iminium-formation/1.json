@@ -1,0 +1,918 @@
+{
+  "steps": [
+    {
+      "stepKey": "amine-addition",
+      "stepKind": "polar",
+      "toStateId": "ammonium-adduct",
+      "fromStateId": "reagents",
+      "canonicalArrows": [
+        "lp N51 -> σ N51-C17",
+        "π C17-O25 -> σ O25-H74",
+        "σ O73-H74 -> lp O73"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The secondary amine of the catalyst adds to the aldehyde carbon while tribromoacetic acid protonates the carbonyl oxygen, so no alkoxide forms."
+    },
+    {
+      "stepKey": "nitrogen-deprotonation",
+      "stepKind": "polar",
+      "toStateId": "carbinolamine",
+      "fromStateId": "ammonium-adduct",
+      "canonicalArrows": [
+        "lp O73 -> σ O73-H89",
+        "σ N51-H89 -> lp N51"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Tribromoacetate takes the N–H proton, giving the neutral carbinolamine and the acid back."
+    },
+    {
+      "stepKey": "loss-of-water",
+      "stepKind": "polar",
+      "toStateId": "iminium",
+      "fromStateId": "carbinolamine",
+      "canonicalArrows": [
+        "lp O25 -> σ O25-H82",
+        "σ O81-H82 -> lp O81",
+        "lp N51 -> π N51-C17",
+        "σ C17-O25 -> lp O25"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Water leaves as the nitrogen lone pair forms the C=N⁺ bond: the alkynyl iminium ion. The alkyne lies on the side away from the tert-butyl group, so the naphthylmethyl group sits over one face of it; that shields one face of the dienophile in the next step."
+    }
+  ],
+  "title": "Iminium ion formation from propynal and the imidazolidinone",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "MacMillan's minfiensine: the amine catalyst turns propynal into a far more reactive dienophile",
+  "acidLabel": "Br₃CCO₂H (TBA)",
+  "baseLabel": "Br₃CCO₂⁻",
+  "references": [
+    "S. B. Jones, B. Simmons and D. W. C. MacMillan, J. Am. Chem. Soc., 2009, 131, 13606–13607 (doi:10.1021/ja906472m), p 13606 L (Design Plan): \"condensation of secondary amine catalyst 7 with propynal should generate an activated iminium ion with the acetylenic group being partitioned away from the bulky t-butyl substituent\"; p 13607 L and Table 1, entry 3: 8, propynal (3 equiv), 14·TBA (15 mol %), Et₂O, −50 °C (footnote c), 24 h. The paper does not draw the condensation mechanism",
+    "Not in the paper: the condensation steps follow the published reaction macmillan-iminium-diels-alder (K. A. Ahrendt, C. J. Borths and D. W. C. MacMillan, J. Am. Chem. Soc., 2000, 122, 4243, doi:10.1021/ja000092s); owner to check"
+  ],
+  "reactionSlug": "minfiensine-iminium-formation",
+  "startStateId": "reagents",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "iminium": {
+      "mappedSmiles": "[CH:3]#[C:16][CH:17]=[N+:51]1[C@H:52]([C:53]([CH3:54])([CH3:55])[CH3:56])[N:57]([CH3:58])[C:59](=[O:60])[C@@H:61]1[CH2:62][C:63]1=[CH:64][CH:65]=[CH:66][C:67]2=[CH:68][CH:69]=[CH:70][CH:71]=[C:72]12.[O:25]([H:74])[H:82].[O:73]([C:76](=[O:75])[C:77]([Br:78])([Br:79])[Br:80])[H:89].[O-:81][C:84](=[O:83])[C:85]([Br:86])([Br:87])[Br:88]",
+      "bondToWedgeStyle": {
+        "52-53": "wedge",
+        "61-62": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "3": [
+          6.27,
+          -0.39
+        ],
+        "16": [
+          7.28,
+          -1.5
+        ],
+        "17": [
+          8.29,
+          -2.62
+        ],
+        "25": [
+          10.2,
+          -9.26
+        ],
+        "51": [
+          9.75,
+          -2.3
+        ],
+        "52": [
+          10.87,
+          -3.3
+        ],
+        "53": [
+          10.71,
+          -4.79
+        ],
+        "54": [
+          10.28,
+          -5.21
+        ],
+        "55": [
+          10.65,
+          -5.39
+        ],
+        "56": [
+          11.04,
+          -5.29
+        ],
+        "57": [
+          12.16,
+          -2.55
+        ],
+        "58": [
+          13.53,
+          -3.16
+        ],
+        "59": [
+          11.85,
+          -1.08
+        ],
+        "60": [
+          12.86,
+          0.03
+        ],
+        "61": [
+          10.36,
+          -0.93
+        ],
+        "62": [
+          9.61,
+          0.37
+        ],
+        "63": [
+          10.36,
+          1.67
+        ],
+        "64": [
+          10.92,
+          1.88
+        ],
+        "65": [
+          10.88,
+          1.97
+        ],
+        "66": [
+          10.82,
+          2.06
+        ],
+        "67": [
+          10.75,
+          2.13
+        ],
+        "68": [
+          10.66,
+          2.19
+        ],
+        "69": [
+          10.57,
+          2.23
+        ],
+        "70": [
+          10.46,
+          2.26
+        ],
+        "71": [
+          10.36,
+          2.27
+        ],
+        "72": [
+          10.26,
+          2.26
+        ],
+        "73": [
+          5.5,
+          -7.01
+        ],
+        "74": [
+          9.25,
+          -9.81
+        ],
+        "75": [
+          6.8,
+          -9.25
+        ],
+        "76": [
+          6.8,
+          -7.76
+        ],
+        "77": [
+          8.1,
+          -7.01
+        ],
+        "78": [
+          8.69,
+          -7.11
+        ],
+        "79": [
+          8.62,
+          -6.71
+        ],
+        "80": [
+          8.31,
+          -6.45
+        ],
+        "81": [
+          11.5,
+          -7
+        ],
+        "82": [
+          10.2,
+          -8.16
+        ],
+        "83": [
+          12.8,
+          -9.26
+        ],
+        "84": [
+          12.8,
+          -7.76
+        ],
+        "85": [
+          14.1,
+          -7
+        ],
+        "86": [
+          14.69,
+          -7.1
+        ],
+        "87": [
+          14.62,
+          -6.7
+        ],
+        "88": [
+          14.3,
+          -6.44
+        ],
+        "89": [
+          4.55,
+          -7.56
+        ]
+      }
+    },
+    "reagents": {
+      "caption": "Catalyst 14, propynal and tribromoacetic acid (TBA) in ether at −50 °C (diene 8, also in the flask, not drawn)",
+      "hintTiers": [
+        "The secondary amine (N–H) of the catalyst is the nucleophile. What does the acid do to the aldehyde?",
+        "The amine nitrogen bonds to the aldehyde carbon; the C=O π electrons take the proton of the acid; the acid's O–H pair stays on its oxygen. Three arrows.",
+        "Arrow 1: from the lone pair on the amine nitrogen (N51) to the aldehyde carbon (C17). Arrow 2: from the C=O π bond (C17=O25) to the acid hydrogen (H74). Arrow 3: from the O–H bond of the acid (O73–H74) onto its oxygen (O73)."
+      ],
+      "mappedSmiles": "[N:51]8([H:89])[C@H:52]([C:53]([CH3:54])([CH3:55])[CH3:56])[N:57]([CH3:58])[C:59](=[O:60])[C@@H:61]8[CH2:62][C:63]6=[CH:64][CH:65]=[CH:66][C:67]7=[CH:68][CH:69]=[CH:70][CH:71]=[C:72]67.[CH:3]#[C:16][CH:17]=[O:25].[Br:78][C:77]([Br:79])([Br:80])[C:76](=[O:75])[O:73][H:74].[Br:86][C:85]([Br:87])([Br:88])[C:84](=[O:83])[O:81][H:82]",
+      "learnerPrompt": "Before any ring forms, the catalyst activates propynal. Draw the first step.",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp N57 -> *",
+          "feedbackMessage": "That is the amide nitrogen of the catalyst: its lone pair is delocalised into the C=O and is not nucleophilic. The N–H amine is the nucleophile.",
+          "misconceptionId": "amide-nitrogen-attacks",
+          "misconceptionTag": "wrong-nucleophile"
+        },
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp N51 -> σ N51-C3",
+          "feedbackMessage": "Amines can add to the end of an ynal (conjugate addition), but that would use up the alkyne. The catalyst condenses with the C=O to make the iminium ion.",
+          "misconceptionId": "conjugate-addition-of-amine",
+          "misconceptionTag": "1-4-addition"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "52-53": "wedge",
+        "61-62": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "3": [
+          5.07,
+          0.51
+        ],
+        "16": [
+          6.08,
+          -0.6
+        ],
+        "17": [
+          7.09,
+          -1.72
+        ],
+        "25": [
+          6.63,
+          -3.14
+        ],
+        "51": [
+          9.75,
+          -2.3
+        ],
+        "52": [
+          10.87,
+          -3.3
+        ],
+        "53": [
+          10.71,
+          -4.79
+        ],
+        "54": [
+          10.28,
+          -5.21
+        ],
+        "55": [
+          10.65,
+          -5.39
+        ],
+        "56": [
+          11.04,
+          -5.29
+        ],
+        "57": [
+          12.16,
+          -2.55
+        ],
+        "58": [
+          13.53,
+          -3.16
+        ],
+        "59": [
+          11.85,
+          -1.08
+        ],
+        "60": [
+          12.86,
+          0.03
+        ],
+        "61": [
+          10.36,
+          -0.93
+        ],
+        "62": [
+          9.61,
+          0.37
+        ],
+        "63": [
+          10.36,
+          1.67
+        ],
+        "64": [
+          10.92,
+          1.88
+        ],
+        "65": [
+          10.88,
+          1.97
+        ],
+        "66": [
+          10.82,
+          2.06
+        ],
+        "67": [
+          10.75,
+          2.13
+        ],
+        "68": [
+          10.66,
+          2.19
+        ],
+        "69": [
+          10.57,
+          2.23
+        ],
+        "70": [
+          10.46,
+          2.26
+        ],
+        "71": [
+          10.36,
+          2.27
+        ],
+        "72": [
+          10.26,
+          2.26
+        ],
+        "73": [
+          5.5,
+          -7
+        ],
+        "74": [
+          4.55,
+          -7.55
+        ],
+        "75": [
+          6.8,
+          -9.25
+        ],
+        "76": [
+          6.8,
+          -7.76
+        ],
+        "77": [
+          8.1,
+          -7.01
+        ],
+        "78": [
+          8.69,
+          -7.11
+        ],
+        "79": [
+          8.62,
+          -6.71
+        ],
+        "80": [
+          8.31,
+          -6.45
+        ],
+        "81": [
+          11.5,
+          -7
+        ],
+        "82": [
+          10.55,
+          -7.56
+        ],
+        "83": [
+          12.8,
+          -9.26
+        ],
+        "84": [
+          12.8,
+          -7.76
+        ],
+        "85": [
+          14.1,
+          -7
+        ],
+        "86": [
+          14.69,
+          -7.1
+        ],
+        "87": [
+          14.62,
+          -6.7
+        ],
+        "88": [
+          14.3,
+          -6.44
+        ],
+        "89": [
+          8.67,
+          -2.53
+        ]
+      }
+    },
+    "carbinolamine": {
+      "caption": "The carbinolamine + tribromoacetic acid",
+      "hintTiers": [
+        "Water is a good leaving group; hydroxide is not. What must happen to the OH, and what pushes it out?",
+        "The OH takes the proton of the second acid molecule, the nitrogen lone pair forms C=N⁺, and the C–O bond breaks. Four arrows.",
+        "Arrow 1: from a lone pair on the OH oxygen (O25) to the hydrogen of the second acid (H82). Arrow 2: from that O–H bond (O81–H82) onto its oxygen (O81). Arrow 3: from the nitrogen lone pair (N51) to the C17–N51 bond, making it double. Arrow 4: from the C17–O25 bond onto O25."
+      ],
+      "mappedSmiles": "[CH:3]#[C:16][CH:17]([O:25][H:74])[N:51]1[C@H:52]([C:53]([CH3:54])([CH3:55])[CH3:56])[N:57]([CH3:58])[C:59](=[O:60])[C@@H:61]1[CH2:62][C:63]1=[CH:64][CH:65]=[CH:66][C:67]2=[CH:68][CH:69]=[CH:70][CH:71]=[C:72]12.[O:73]([C:76](=[O:75])[C:77]([Br:78])([Br:79])[Br:80])[H:89].[O:81]([H:82])[C:84](=[O:83])[C:85]([Br:86])([Br:87])[Br:88]",
+      "learnerPrompt": "Make the iminium ion: water has to leave.",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp N51 -> σ N51-H82",
+          "feedbackMessage": "Protonating the nitrogen takes away the lone pair that must push water out. Protonate the OH.",
+          "misconceptionId": "nitrogen-protonated",
+          "misconceptionTag": "unproductive-protonation"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "52-53": "wedge",
+        "61-62": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "3": [
+          6.27,
+          -0.39
+        ],
+        "16": [
+          7.28,
+          -1.5
+        ],
+        "17": [
+          8.29,
+          -2.62
+        ],
+        "25": [
+          7.83,
+          -4.04
+        ],
+        "51": [
+          9.75,
+          -2.3
+        ],
+        "52": [
+          10.87,
+          -3.3
+        ],
+        "53": [
+          10.71,
+          -4.79
+        ],
+        "54": [
+          10.28,
+          -5.21
+        ],
+        "55": [
+          10.65,
+          -5.39
+        ],
+        "56": [
+          11.04,
+          -5.29
+        ],
+        "57": [
+          12.16,
+          -2.55
+        ],
+        "58": [
+          13.53,
+          -3.16
+        ],
+        "59": [
+          11.85,
+          -1.08
+        ],
+        "60": [
+          12.86,
+          0.03
+        ],
+        "61": [
+          10.36,
+          -0.93
+        ],
+        "62": [
+          9.61,
+          0.37
+        ],
+        "63": [
+          10.36,
+          1.67
+        ],
+        "64": [
+          10.92,
+          1.88
+        ],
+        "65": [
+          10.88,
+          1.97
+        ],
+        "66": [
+          10.82,
+          2.06
+        ],
+        "67": [
+          10.75,
+          2.13
+        ],
+        "68": [
+          10.66,
+          2.19
+        ],
+        "69": [
+          10.57,
+          2.23
+        ],
+        "70": [
+          10.46,
+          2.26
+        ],
+        "71": [
+          10.36,
+          2.27
+        ],
+        "72": [
+          10.26,
+          2.26
+        ],
+        "73": [
+          5.5,
+          -7.01
+        ],
+        "74": [
+          6.75,
+          -4.27
+        ],
+        "75": [
+          6.8,
+          -9.25
+        ],
+        "76": [
+          6.8,
+          -7.76
+        ],
+        "77": [
+          8.1,
+          -7.01
+        ],
+        "78": [
+          8.69,
+          -7.11
+        ],
+        "79": [
+          8.62,
+          -6.71
+        ],
+        "80": [
+          8.31,
+          -6.45
+        ],
+        "81": [
+          11.5,
+          -7
+        ],
+        "82": [
+          10.55,
+          -7.56
+        ],
+        "83": [
+          12.8,
+          -9.26
+        ],
+        "84": [
+          12.8,
+          -7.76
+        ],
+        "85": [
+          14.1,
+          -7
+        ],
+        "86": [
+          14.69,
+          -7.1
+        ],
+        "87": [
+          14.62,
+          -6.7
+        ],
+        "88": [
+          14.3,
+          -6.44
+        ],
+        "89": [
+          4.55,
+          -7.56
+        ]
+      }
+    },
+    "ammonium-adduct": {
+      "caption": "The N-protonated carbinolamine + tribromoacetate",
+      "hintTiers": [
+        "The nitrogen will need its lone pair back to push water out later. Which base is in the flask?",
+        "Tribromoacetate takes the proton on nitrogen; the N–H pair stays on nitrogen. Two arrows.",
+        "Arrow 1: from a lone pair on the tribromoacetate oxygen (O73) to the hydrogen on nitrogen (H89). Arrow 2: from the N–H bond (N51–H89) onto nitrogen (N51)."
+      ],
+      "mappedSmiles": "[CH:3]#[C:16][CH:17]([O:25][H:74])[N+:51]1([C@H:52]([C:53]([CH3:54])([CH3:55])[CH3:56])[N:57]([CH3:58])[C:59](=[O:60])[C@@H:61]1[CH2:62][C:63]1=[CH:64][CH:65]=[CH:66][C:67]2=[CH:68][CH:69]=[CH:70][CH:71]=[C:72]12)[H:89].[O-:73][C:76](=[O:75])[C:77]([Br:78])([Br:79])[Br:80].[O:81]([H:82])[C:84](=[O:83])[C:85]([Br:86])([Br:87])[Br:88]",
+      "learnerPrompt": "The nitrogen now carries a proton and a positive charge. Draw the next step.",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "σ C17-O25 -> lp O25",
+          "feedbackMessage": "Hydroxide is a poor leaving group, and the nitrogen has no lone pair to push it out yet. Deprotonate the nitrogen first.",
+          "misconceptionId": "hydroxide-leaves",
+          "misconceptionTag": "poor-leaving-group"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "52-53": "wedge",
+        "61-62": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "3": [
+          6.27,
+          -0.39
+        ],
+        "16": [
+          7.28,
+          -1.5
+        ],
+        "17": [
+          8.29,
+          -2.62
+        ],
+        "25": [
+          7.83,
+          -4.04
+        ],
+        "51": [
+          9.75,
+          -2.3
+        ],
+        "52": [
+          10.87,
+          -3.3
+        ],
+        "53": [
+          10.71,
+          -4.79
+        ],
+        "54": [
+          10.28,
+          -5.21
+        ],
+        "55": [
+          10.65,
+          -5.39
+        ],
+        "56": [
+          11.04,
+          -5.29
+        ],
+        "57": [
+          12.16,
+          -2.55
+        ],
+        "58": [
+          13.53,
+          -3.16
+        ],
+        "59": [
+          11.85,
+          -1.08
+        ],
+        "60": [
+          12.86,
+          0.03
+        ],
+        "61": [
+          10.36,
+          -0.93
+        ],
+        "62": [
+          9.61,
+          0.37
+        ],
+        "63": [
+          10.36,
+          1.67
+        ],
+        "64": [
+          10.92,
+          1.88
+        ],
+        "65": [
+          10.88,
+          1.97
+        ],
+        "66": [
+          10.82,
+          2.06
+        ],
+        "67": [
+          10.75,
+          2.13
+        ],
+        "68": [
+          10.66,
+          2.19
+        ],
+        "69": [
+          10.57,
+          2.23
+        ],
+        "70": [
+          10.46,
+          2.26
+        ],
+        "71": [
+          10.36,
+          2.27
+        ],
+        "72": [
+          10.26,
+          2.26
+        ],
+        "73": [
+          5.5,
+          -7
+        ],
+        "74": [
+          6.75,
+          -4.27
+        ],
+        "75": [
+          6.8,
+          -9.25
+        ],
+        "76": [
+          6.8,
+          -7.76
+        ],
+        "77": [
+          8.1,
+          -7.01
+        ],
+        "78": [
+          8.69,
+          -7.11
+        ],
+        "79": [
+          8.62,
+          -6.71
+        ],
+        "80": [
+          8.31,
+          -6.45
+        ],
+        "81": [
+          11.5,
+          -7
+        ],
+        "82": [
+          10.55,
+          -7.56
+        ],
+        "83": [
+          12.8,
+          -9.26
+        ],
+        "84": [
+          12.8,
+          -7.76
+        ],
+        "85": [
+          14.1,
+          -7
+        ],
+        "86": [
+          14.69,
+          -7.1
+        ],
+        "87": [
+          14.62,
+          -6.7
+        ],
+        "88": [
+          14.3,
+          -6.44
+        ],
+        "89": [
+          9.11,
+          -3.19
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "propynal (3 equiv), 14·TBA (15 mol %), Et₂O, −50 °C, 24 h",
+  "reactionClasses": [
+    "carbonyl",
+    "acid-base",
+    "addition",
+    "elimination"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "The cascade that builds three rings of minfiensine in one flask starts here. Catalyst 14 is a chiral secondary amine, an imidazolidinone made from an amino acid (tBu = tert-butyl; Np = 1-naphthyl), used as its salt with tribromoacetic acid (TBA, Br₃CCO₂H). The amine adds to the aldehyde carbon of propynal as the acid protonates the carbonyl oxygen; tribromoacetate takes the N–H proton back; a second molecule of acid protonates the OH, and the nitrogen lone pair pushes water out. The product is an alkynyl iminium ion. Its positive nitrogen pulls electron density out of the C≡C, lowering its LUMO as a Lewis acid would: this is iminium catalysis, and the iminium ion is a far better dienophile than propynal itself. The amide nitrogen of the catalyst is not nucleophilic, its lone pair being delocalised into the C=O. The diene 8 is in the flask too but takes no part here, so it is not drawn; it reacts in the next step.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "Np",
+      "mapNumbers": [
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72
+      ],
+      "attachmentMapNumber": 63
+    },
+    {
+      "groupLabel": "tBu",
+      "mapNumbers": [
+        53,
+        54,
+        55,
+        56
+      ],
+      "attachmentMapNumber": 53
+    },
+    {
+      "groupLabel": "CBr₃",
+      "mapNumbers": [
+        77,
+        78,
+        79,
+        80
+      ],
+      "attachmentMapNumber": 77
+    },
+    {
+      "groupLabel": "CBr₃",
+      "mapNumbers": [
+        85,
+        86,
+        87,
+        88
+      ],
+      "attachmentMapNumber": 85
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "acid": [
+      74,
+      82
+    ],
+    "aminium": [
+      51
+    ],
+    "aldehydeCarbon": [
+      17
+    ],
+    "aldehydeOxygen": [
+      25
+    ]
+  },
+  "previousReactionVersion": null
+}
