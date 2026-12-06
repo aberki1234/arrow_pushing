@@ -170,6 +170,27 @@ it("an explicit hydrogen on a carbon is left out, as skeletal formulas do", () =
   expect(species.lines).toHaveLength(2);
 });
 
+it("an explicit hydrogen on a wedged or dashed bond is drawn, so its stereo mark shows", () => {
+  // A ring-fusion H drawn with a dash (a cis-octalone): folding it away would lose the mark.
+  const species = onlySpecies(
+    drawSchemeState({
+      mappedSmiles: "[CH3:1][C@@:2]([H:4])([Cl:6])[CH2:3][OH:5]",
+      mapNumberToCoordinates: {
+        "1": [0, 0],
+        "2": [1.299, 0.75],
+        "3": [2.598, 0],
+        "4": [1.299, 2.25],
+        "5": [3.897, 0.75],
+        "6": [1.299, -0.75],
+      },
+      bondToWedgeStyle: { "2-4": "dash" },
+    }).species,
+  );
+  expect(species.labels.map(labelText).sort()).toEqual(["Cl", "H", "OH"]);
+  expect(species.wedges).toHaveLength(1);
+  expect(species.wedges[0]?.style).toBe("dash");
+});
+
 it("an explicit hydrogen on a heteroatom joins its label", () => {
   const drawing = drawSchemeState({
     mappedSmiles: "[H:2][Br:1].[CH3:3][O:4][H:5]",
