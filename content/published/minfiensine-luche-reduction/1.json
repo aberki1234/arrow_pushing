@@ -1,0 +1,683 @@
+{
+  "steps": [
+    {
+      "stepKey": "cerium-binds-oxygen",
+      "stepKind": "polar",
+      "toStateId": "cerium-complex",
+      "fromStateId": "aldehyde-and-reagents",
+      "canonicalArrows": [
+        "lp O25 -> σ O25-Ce60"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "A lone pair on the aldehyde oxygen bonds to cerium(III), a hard Lewis acid. The C=O becomes more polarised, and its carbon, the hard end of the enal, more electrophilic."
+    },
+    {
+      "stepKey": "hydride-transfer",
+      "stepKind": "polar",
+      "toStateId": "cerium-alkoxide",
+      "fromStateId": "cerium-complex",
+      "canonicalArrows": [
+        "σ B65-H66 -> σ C17-H66",
+        "π C17-O25 -> lp O25"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The hydride moves from boron to the aldehyde carbon and the C=O π electrons go onto oxygen, which stays on cerium: the cerium alkoxide of the primary allylic alcohol 15. No new stereocentre forms (C17 is a CH₂)."
+    }
+  ],
+  "title": "Luche reduction of the enal",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "MacMillan's minfiensine: NaBH₄ and CeCl₃ reduce the aldehyde of 11 to the allylic alcohol 15 in the same flask",
+  "references": [
+    "S. B. Jones, B. Simmons and D. W. C. MacMillan, J. Am. Chem. Soc., 2009, 131, 13606–13607 (doi:10.1021/ja906472m), p 13607 L, Table 1: \"−40 °C, Et₂O; NaBH₄, CeCl₃ MeOH\" (entry 3 at −50 °C); 8 → 15, 87% isolated yield, 96% ee; Scheme 3, step d. Equivalents of NaBH₄ and CeCl₃, the temperature and time of the reduction and the work-up: not in the paper (Supporting Information not available)",
+    "Not in the paper: the mechanism (cerium on the carbonyl oxygen, then hydride) is the standard one for the Luche reduction, J.-L. Luche, J. Am. Chem. Soc., 1978, 100, 2226 (doi:10.1021/ja00475a040); drawn as the hirsutene Luche draft"
+  ],
+  "reactionSlug": "minfiensine-luche-reduction",
+  "startStateId": "aldehyde-and-reagents",
+  "formatVersion": 1,
+  "difficultyTier": 2,
+  "stateIdToState": {
+    "cerium-complex": {
+      "caption": "The cerium-bound enal + NaBH₄",
+      "hintTiers": [
+        "Which carbon of the activated enal does a hard nucleophile like hydride attack: the carbonyl carbon or the far end of the C=C?",
+        "A B–H bond of borohydride gives its hydride to the aldehyde carbon, and the C=O π electrons go onto oxygen. Two arrows.",
+        "Arrow 1: from the B–H bond (B65–H66) to the aldehyde carbon (C17), forming the new bond (C17–H66). Arrow 2: from the C=O π bond (C17=O25) onto the oxygen (O25)."
+      ],
+      "mappedSmiles": "[N:1]1([C@@:2]23[N:4]([CH2:5][CH2:6][C@@:7]2([CH:3]=[C:16]([C@H:15]([CH2:14]3)[S:22][CH3:23])[CH:17]=[O+:25][Ce-:60]([Cl:61])([Cl:62])[Cl:63])[C:8]2=[CH:9][CH:10]=[CH:11][CH:12]=[C:13]12)[C:44](=[O:45])[O:46][C:47]([CH3:48])([CH3:49])[CH3:50])[CH2:30][C:31]1=[CH:32][CH:33]=[C:34]([CH:35]=[CH:36]1)[O:37][CH3:38].[Na+:64].[BH3-:65][H:66]",
+      "learnerPrompt": "Now draw the hydride delivery.",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "σ B65-H66 -> σ C3-H66",
+          "feedbackMessage": "Hydride at the far end of the C=C is 1,4-addition, which would destroy the ring alkene minfiensine needs. With cerium on the oxygen, hydride attacks the carbonyl carbon (1,2-addition).",
+          "misconceptionId": "hydride-to-beta-carbon",
+          "misconceptionTag": "conjugate-addition"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "2-4": "dash",
+        "7-6": "dash",
+        "15-22": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.79,
+          -2.26
+        ],
+        "2": [
+          0.44,
+          -1.5
+        ],
+        "3": [
+          0.35,
+          1.27
+        ],
+        "4": [
+          2.21,
+          -1.47
+        ],
+        "5": [
+          2.95,
+          -0.11
+        ],
+        "6": [
+          1.5,
+          0.92
+        ],
+        "7": [
+          0,
+          0
+        ],
+        "8": [
+          -1.59,
+          -0.14
+        ],
+        "9": [
+          -2.56,
+          1.22
+        ],
+        "10": [
+          -4.15,
+          0.86
+        ],
+        "11": [
+          -4.68,
+          -0.67
+        ],
+        "12": [
+          -3.62,
+          -1.82
+        ],
+        "13": [
+          -2.03,
+          -1.64
+        ],
+        "14": [
+          0.18,
+          -2.96
+        ],
+        "15": [
+          1.32,
+          -2.17
+        ],
+        "16": [
+          1.32,
+          -0.35
+        ],
+        "17": [
+          2.59,
+          0.9
+        ],
+        "22": [
+          2.12,
+          -3.05
+        ],
+        "23": [
+          1.76,
+          -4.46
+        ],
+        "25": [
+          3.9,
+          1.61
+        ],
+        "30": [
+          -0.79,
+          -3.76
+        ],
+        "31": [
+          -1.18,
+          -4.22
+        ],
+        "32": [
+          -1.08,
+          -4.29
+        ],
+        "33": [
+          -0.97,
+          -4.33
+        ],
+        "34": [
+          -0.85,
+          -4.36
+        ],
+        "35": [
+          -0.73,
+          -4.36
+        ],
+        "36": [
+          -0.61,
+          -4.33
+        ],
+        "37": [
+          -0.5,
+          -4.29
+        ],
+        "38": [
+          -0.4,
+          -4.22
+        ],
+        "44": [
+          3.74,
+          -1.15
+        ],
+        "45": [
+          4.27,
+          -1.43
+        ],
+        "46": [
+          4.33,
+          -1.28
+        ],
+        "47": [
+          4.34,
+          -1.11
+        ],
+        "48": [
+          4.3,
+          -0.95
+        ],
+        "49": [
+          4.23,
+          -0.8
+        ],
+        "50": [
+          4.11,
+          -0.68
+        ],
+        "60": [
+          5.24,
+          0.93
+        ],
+        "61": [
+          3.98,
+          0.11
+        ],
+        "62": [
+          6.58,
+          0.25
+        ],
+        "63": [
+          5.16,
+          2.43
+        ],
+        "64": [
+          14.55,
+          0
+        ],
+        "65": [
+          16.95,
+          -0.37
+        ],
+        "66": [
+          17.9,
+          0.18
+        ]
+      }
+    },
+    "cerium-alkoxide": {
+      "mappedSmiles": "[N:1]1([C@@:2]23[N:4]([CH2:5][CH2:6][C@@:7]2([CH:3]=[C:16]([C@H:15]([CH2:14]3)[S:22][CH3:23])[CH:17]([O:25][Ce-:60]([Cl:61])([Cl:62])[Cl:63])[H:66])[C:8]2=[CH:9][CH:10]=[CH:11][CH:12]=[C:13]12)[C:44](=[O:45])[O:46][C:47]([CH3:48])([CH3:49])[CH3:50])[CH2:30][C:31]1=[CH:32][CH:33]=[C:34]([CH:35]=[CH:36]1)[O:37][CH3:38].[Na+:64].[BH3:65]",
+      "bondToWedgeStyle": {
+        "2-4": "dash",
+        "7-6": "dash",
+        "15-22": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.79,
+          -2.26
+        ],
+        "2": [
+          0.44,
+          -1.5
+        ],
+        "3": [
+          0.35,
+          1.27
+        ],
+        "4": [
+          2.21,
+          -1.47
+        ],
+        "5": [
+          2.95,
+          -0.11
+        ],
+        "6": [
+          1.5,
+          0.92
+        ],
+        "7": [
+          0,
+          0
+        ],
+        "8": [
+          -1.59,
+          -0.14
+        ],
+        "9": [
+          -2.56,
+          1.22
+        ],
+        "10": [
+          -4.15,
+          0.86
+        ],
+        "11": [
+          -4.68,
+          -0.67
+        ],
+        "12": [
+          -3.62,
+          -1.82
+        ],
+        "13": [
+          -2.03,
+          -1.64
+        ],
+        "14": [
+          0.18,
+          -2.96
+        ],
+        "15": [
+          1.32,
+          -2.17
+        ],
+        "16": [
+          1.32,
+          -0.35
+        ],
+        "17": [
+          2.59,
+          0.9
+        ],
+        "22": [
+          2.12,
+          -3.05
+        ],
+        "23": [
+          1.76,
+          -4.46
+        ],
+        "25": [
+          3.9,
+          1.61
+        ],
+        "30": [
+          -0.79,
+          -3.76
+        ],
+        "31": [
+          -1.18,
+          -4.22
+        ],
+        "32": [
+          -1.08,
+          -4.29
+        ],
+        "33": [
+          -0.97,
+          -4.33
+        ],
+        "34": [
+          -0.85,
+          -4.36
+        ],
+        "35": [
+          -0.73,
+          -4.36
+        ],
+        "36": [
+          -0.61,
+          -4.33
+        ],
+        "37": [
+          -0.5,
+          -4.29
+        ],
+        "38": [
+          -0.4,
+          -4.22
+        ],
+        "44": [
+          3.74,
+          -1.15
+        ],
+        "45": [
+          4.27,
+          -1.43
+        ],
+        "46": [
+          4.33,
+          -1.28
+        ],
+        "47": [
+          4.34,
+          -1.11
+        ],
+        "48": [
+          4.3,
+          -0.95
+        ],
+        "49": [
+          4.23,
+          -0.8
+        ],
+        "50": [
+          4.11,
+          -0.68
+        ],
+        "60": [
+          5.24,
+          0.93
+        ],
+        "61": [
+          3.98,
+          0.11
+        ],
+        "62": [
+          6.58,
+          0.25
+        ],
+        "63": [
+          5.16,
+          2.43
+        ],
+        "64": [
+          14.55,
+          0
+        ],
+        "65": [
+          16.95,
+          -0.37
+        ],
+        "66": [
+          1.94,
+          1.78
+        ]
+      }
+    },
+    "aldehyde-and-reagents": {
+      "caption": "Aldehyde 11 (catalyst released) with CeCl₃ and NaBH₄ in MeOH",
+      "hintTiers": [
+        "Cerium(III) is a Lewis acid, and the aldehyde is to be reduced. What does each reagent do first?",
+        "The aldehyde oxygen gives a lone pair to cerium. One arrow.",
+        "Arrow: from a lone pair on the aldehyde oxygen (O25) to cerium (Ce60), forming the new bond (O25–Ce60)."
+      ],
+      "mappedSmiles": "[N:1]1([CH2:30][C:31]2=[CH:32][CH:33]=[C:34]([O:37][CH3:38])[CH:35]=[CH:36]2)[C@@:2]23[N:4]([C:44](=[O:45])[O:46][C:47]([CH3:48])([CH3:49])[CH3:50])[CH2:5][CH2:6][C@@:7]2([CH:3]=[C:16]([CH:17]=[O:25])[C@@H:15]([S:22][CH3:23])[CH2:14]3)[C:8]2=[CH:9][CH:10]=[CH:11][CH:12]=[C:13]12.[Ce:60]([Cl:61])([Cl:62])[Cl:63].[Na+:64].[H:66][BH3-:65]",
+      "learnerPrompt": "Cerium(III) chloride, sodium borohydride and methanol are added to the cascade's aldehyde. Draw the first step.",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "σ B65-H66 -> σ C17-H66",
+          "feedbackMessage": "Borohydride can reduce the aldehyde on its own, but with an enal it can also add 1,4. In the picture drawn here cerium first binds the carbonyl oxygen, making the carbonyl carbon the more electrophilic end; start there.",
+          "misconceptionId": "hydride-before-cerium",
+          "misconceptionTag": "skip-activation"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "2-4": "dash",
+        "7-6": "dash",
+        "15-22": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.79,
+          -2.26
+        ],
+        "2": [
+          0.44,
+          -1.5
+        ],
+        "3": [
+          0.35,
+          1.27
+        ],
+        "4": [
+          2.21,
+          -1.47
+        ],
+        "5": [
+          2.95,
+          -0.11
+        ],
+        "6": [
+          1.5,
+          0.92
+        ],
+        "7": [
+          0,
+          0
+        ],
+        "8": [
+          -1.59,
+          -0.14
+        ],
+        "9": [
+          -2.56,
+          1.22
+        ],
+        "10": [
+          -4.15,
+          0.86
+        ],
+        "11": [
+          -4.68,
+          -0.67
+        ],
+        "12": [
+          -3.62,
+          -1.82
+        ],
+        "13": [
+          -2.03,
+          -1.64
+        ],
+        "14": [
+          0.18,
+          -2.96
+        ],
+        "15": [
+          1.32,
+          -2.17
+        ],
+        "16": [
+          1.32,
+          -0.35
+        ],
+        "17": [
+          2.59,
+          0.9
+        ],
+        "22": [
+          2.12,
+          -3.05
+        ],
+        "23": [
+          1.76,
+          -4.46
+        ],
+        "25": [
+          3.9,
+          1.61
+        ],
+        "30": [
+          -0.79,
+          -3.76
+        ],
+        "31": [
+          -1.18,
+          -4.22
+        ],
+        "32": [
+          -1.08,
+          -4.29
+        ],
+        "33": [
+          -0.97,
+          -4.33
+        ],
+        "34": [
+          -0.85,
+          -4.36
+        ],
+        "35": [
+          -0.73,
+          -4.36
+        ],
+        "36": [
+          -0.61,
+          -4.33
+        ],
+        "37": [
+          -0.5,
+          -4.29
+        ],
+        "38": [
+          -0.4,
+          -4.22
+        ],
+        "44": [
+          3.74,
+          -1.15
+        ],
+        "45": [
+          4.27,
+          -1.43
+        ],
+        "46": [
+          4.33,
+          -1.28
+        ],
+        "47": [
+          4.34,
+          -1.11
+        ],
+        "48": [
+          4.3,
+          -0.95
+        ],
+        "49": [
+          4.23,
+          -0.8
+        ],
+        "50": [
+          4.11,
+          -0.68
+        ],
+        "60": [
+          10.85,
+          0
+        ],
+        "61": [
+          9.55,
+          -0.75
+        ],
+        "62": [
+          12.15,
+          -0.75
+        ],
+        "63": [
+          10.85,
+          1.5
+        ],
+        "64": [
+          14.55,
+          0
+        ],
+        "65": [
+          16.95,
+          -0.37
+        ],
+        "66": [
+          17.9,
+          0.18
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "then NaBH₄, CeCl₃, MeOH",
+  "reactionClasses": [
+    "carbonyl",
+    "addition"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Once the cascade has made the tetracyclic aldehyde 11, sodium borohydride, cerium(III) chloride and methanol are added to the same flask (the Luche conditions). Cerium(III), a hard Lewis acid, binds the aldehyde oxygen; a B–H bond of borohydride then gives its hydride to the aldehyde carbon (1,2-addition) and the C=O π electrons go onto oxygen: a cerium alkoxide, which gives the primary allylic alcohol 15 on work-up (not drawn: the paper prints no work-up). Borohydride alone can also add to the far end of the C=C of an α,β-unsaturated carbonyl compound (1,4-addition); with CeCl₃ the hard carbonyl carbon is attacked. From 8, the whole one-pot sequence gives 15 in 87% yield and 96% ee.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "PMB",
+      "mapNumbers": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "attachmentMapNumber": 30
+    },
+    {
+      "groupLabel": "Boc",
+      "mapNumbers": [
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "attachmentMapNumber": 44
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    64
+  ],
+  "atomRoleToMapNumbers": {
+    "boron": [
+      65
+    ],
+    "cerium": [
+      60
+    ],
+    "hydride": [
+      66
+    ],
+    "carbonylCarbon": [
+      17
+    ],
+    "carbonylOxygen": [
+      25
+    ]
+  },
+  "previousReactionVersion": null
+}

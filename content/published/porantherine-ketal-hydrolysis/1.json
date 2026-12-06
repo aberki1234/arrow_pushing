@@ -1,0 +1,1362 @@
+{
+  "steps": [
+    {
+      "stepKey": "first-protonation",
+      "stepKind": "polar",
+      "toStateId": "protonated-ketal",
+      "fromStateId": "ammonium-and-acid",
+      "canonicalArrows": [
+        "lp O19 -> σ O19-H61",
+        "σ O60-H61 -> lp O60"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Hydronium protonates one ring oxygen of the ketal, turning that C–O bond into one that can break."
+    },
+    {
+      "stepKey": "ring-opening",
+      "stepKind": "polar",
+      "toStateId": "oxocarbenium",
+      "fromStateId": "protonated-ketal",
+      "canonicalArrows": [
+        "lp O22 -> π O22-C5",
+        "σ C5-O19 -> lp O19"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The ring opens: an oxocarbenium ion (C=O⁺), stabilised by the oxygen lone pair, with the glycol now hanging from one oxygen."
+    },
+    {
+      "stepKey": "water-addition",
+      "stepKind": "polar",
+      "toStateId": "oxonium",
+      "fromStateId": "oxocarbenium",
+      "canonicalArrows": [
+        "lp O31 -> σ O31-C5",
+        "π C5-O22 -> lp O22"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Water adds to the oxocarbenium carbon: an oxonium ion, O⁺H₂ on the former ketal carbon."
+    },
+    {
+      "stepKey": "deprotonation",
+      "stepKind": "polar",
+      "toStateId": "hemiketal",
+      "fromStateId": "oxonium",
+      "canonicalArrows": [
+        "lp O67 -> σ O67-H65",
+        "σ O31-H65 -> lp O31"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "A neutral hemiketal: the carbon carries OH and the OCH₂CH₂OH group."
+    },
+    {
+      "stepKey": "second-protonation",
+      "stepKind": "polar",
+      "toStateId": "protonated-hemiketal",
+      "fromStateId": "hemiketal",
+      "canonicalArrows": [
+        "lp O22 -> σ O22-H63",
+        "σ O62-H63 -> lp O62"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The ether oxygen is protonated: ethylene glycol can now leave."
+    },
+    {
+      "stepKey": "glycol-loss",
+      "stepKind": "polar",
+      "toStateId": "protonated-ketone",
+      "fromStateId": "protonated-hemiketal",
+      "canonicalArrows": [
+        "lp O31 -> π O31-C5",
+        "σ C5-O22 -> lp O22"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Ethylene glycol leaves: the protonated ketone."
+    },
+    {
+      "stepKey": "ketone-deprotonation",
+      "stepKind": "polar",
+      "toStateId": "ketone",
+      "fromStateId": "protonated-ketone",
+      "canonicalArrows": [
+        "lp O68 -> σ O68-H66",
+        "σ O31-H66 -> lp O31"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The methyl ketone is free. The other ketal, at the end of the second chain, is hydrolysed in exactly the same way (not drawn), giving the diketone, still as its ammonium salt."
+    }
+  ],
+  "title": "Acid hydrolysis of a ketal",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Corey's porantherine: dilute HCl unmasks the methyl ketones of 7, one ketal drawn",
+  "acidLabel": "H₃O⁺",
+  "baseLabel": "H₂O",
+  "references": [
+    "E. J. Corey and R. D. Balanson, J. Am. Chem. Soc., 1974, 96, 6516–6517 (doi:10.1021/ja00827a046), p 6516 R – 6517 L: \"Extraction of the tertiary carbinamine 7 into 10% HCl, neutralization, and back extraction into ether, resulted in the formation of the monocyclic enamine 11 in 90% yield\" (time and temperature not printed)",
+    "Mechanism not drawn in the paper; drawn as the standard acid-catalysed acetal hydrolysis (J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch 11): for the owner to check"
+  ],
+  "reactionSlug": "porantherine-ketal-hydrolysis",
+  "startStateId": "ammonium-and-acid",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "ketone": {
+      "mappedSmiles": "[C:1]([CH2:2][CH2:3][CH2:4][C:5]([CH3:6])=[O:31])([CH2:7][CH2:8][CH2:9][C:10]1([CH3:11])[O:23][CH2:24][CH2:25][O:26]1)([NH2+:12][CH3:13])[CH2:14][CH2:15][CH2:16][CH:17]=[CH2:18].[O:19]([CH2:20][CH2:21][O:22][H:63])[H:61].[OH2:60].[OH2:62].[H:65][OH2+:67].[H:66][OH2+:68]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          -2.6,
+          0
+        ],
+        "4": [
+          -3.9,
+          -0.75
+        ],
+        "5": [
+          -5.2,
+          0
+        ],
+        "6": [
+          -5.71,
+          -1.41
+        ],
+        "7": [
+          1.3,
+          -0.75
+        ],
+        "8": [
+          2.6,
+          0
+        ],
+        "9": [
+          3.9,
+          -0.75
+        ],
+        "10": [
+          5.2,
+          0
+        ],
+        "11": [
+          5.71,
+          -1.41
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          1.3,
+          2.25
+        ],
+        "14": [
+          0,
+          -1.5
+        ],
+        "15": [
+          1.3,
+          -2.25
+        ],
+        "16": [
+          1.3,
+          -3.75
+        ],
+        "17": [
+          2.6,
+          -4.5
+        ],
+        "18": [
+          2.6,
+          -6
+        ],
+        "19": [
+          -7.39,
+          4.86
+        ],
+        "20": [
+          -6.09,
+          4.11
+        ],
+        "21": [
+          -4.68,
+          4.63
+        ],
+        "22": [
+          -3.38,
+          5.38
+        ],
+        "23": [
+          4.36,
+          1.24
+        ],
+        "24": [
+          5.28,
+          2.43
+        ],
+        "25": [
+          6.69,
+          1.91
+        ],
+        "26": [
+          6.64,
+          0.41
+        ],
+        "31": [
+          -6.65,
+          0.39
+        ],
+        "60": [
+          -9.8,
+          1.6
+        ],
+        "61": [
+          -7.91,
+          5.77
+        ],
+        "62": [
+          -9.6,
+          4
+        ],
+        "63": [
+          -2.47,
+          5.9
+        ],
+        "65": [
+          -10.43,
+          -0.98
+        ],
+        "66": [
+          -8.24,
+          -3.79
+        ],
+        "67": [
+          -9.4,
+          -0.8
+        ],
+        "68": [
+          -8.6,
+          -2.8
+        ]
+      }
+    },
+    "oxonium": {
+      "hintTiers": [
+        "The oxygen that added carries two H and a positive charge.",
+        "A water molecule takes one of its protons. Two arrows.",
+        "Arrow 1: from a lone pair on a water oxygen (O67) to a proton on the added oxygen (H65). Arrow 2: from that O–H bond (O31–H65) onto the oxygen (O31)."
+      ],
+      "mappedSmiles": "[C:1]([CH2:2][CH2:3][CH2:4][C:5]([CH3:6])([O:22][CH2:21][CH2:20][O:19][H:61])[O+:31]([H:65])[H:66])([CH2:7][CH2:8][CH2:9][C:10]1([CH3:11])[O:23][CH2:24][CH2:25][O:26]1)([NH2+:12][CH3:13])[CH2:14][CH2:15][CH2:16][CH:17]=[CH2:18].[OH2:60].[OH2+:62][H:63].[OH2:67].[OH2:68]",
+      "learnerPrompt": "Draw the next step: water acts as a base.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          -2.6,
+          0
+        ],
+        "4": [
+          -3.9,
+          -0.75
+        ],
+        "5": [
+          -5.2,
+          0
+        ],
+        "6": [
+          -5.71,
+          -1.41
+        ],
+        "7": [
+          1.3,
+          -0.75
+        ],
+        "8": [
+          2.6,
+          0
+        ],
+        "9": [
+          3.9,
+          -0.75
+        ],
+        "10": [
+          5.2,
+          0
+        ],
+        "11": [
+          5.71,
+          -1.41
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          1.3,
+          2.25
+        ],
+        "14": [
+          0,
+          -1.5
+        ],
+        "15": [
+          1.3,
+          -2.25
+        ],
+        "16": [
+          1.3,
+          -3.75
+        ],
+        "17": [
+          2.6,
+          -4.5
+        ],
+        "18": [
+          2.6,
+          -6
+        ],
+        "19": [
+          -7.99,
+          2.66
+        ],
+        "20": [
+          -6.69,
+          1.91
+        ],
+        "21": [
+          -5.28,
+          2.43
+        ],
+        "22": [
+          -4.36,
+          1.24
+        ],
+        "23": [
+          4.36,
+          1.24
+        ],
+        "24": [
+          5.28,
+          2.43
+        ],
+        "25": [
+          6.69,
+          1.91
+        ],
+        "26": [
+          6.64,
+          0.41
+        ],
+        "31": [
+          -6.68,
+          -0.26
+        ],
+        "60": [
+          -9.8,
+          1.6
+        ],
+        "61": [
+          -7.63,
+          3.65
+        ],
+        "62": [
+          -9.6,
+          4
+        ],
+        "63": [
+          -10.51,
+          4.53
+        ],
+        "65": [
+          -7.63,
+          0.18
+        ],
+        "66": [
+          -7.12,
+          -1.21
+        ],
+        "67": [
+          -9.4,
+          -0.8
+        ],
+        "68": [
+          -8.6,
+          -2.8
+        ]
+      }
+    },
+    "hemiketal": {
+      "hintTiers": [
+        "To release the glycol, the other oxygen on this carbon must become a leaving group.",
+        "A second hydronium protonates the ether oxygen still bonded to the former ketal carbon. Two arrows.",
+        "Arrow 1: from a lone pair on the ether oxygen (O22) to a proton of the second hydronium (H63). Arrow 2: from that O–H bond (O62–H63) onto its oxygen (O62)."
+      ],
+      "mappedSmiles": "[C:1]([CH2:2][CH2:3][CH2:4][C:5]([CH3:6])([O:22][CH2:21][CH2:20][O:19][H:61])[O:31][H:66])([CH2:7][CH2:8][CH2:9][C:10]1([CH3:11])[O:23][CH2:24][CH2:25][O:26]1)([NH2+:12][CH3:13])[CH2:14][CH2:15][CH2:16][CH:17]=[CH2:18].[OH2:60].[OH2+:62][H:63].[H:65][OH2+:67].[OH2:68]",
+      "learnerPrompt": "Draw the next step: hydronium acts as an acid again.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          -2.6,
+          0
+        ],
+        "4": [
+          -3.9,
+          -0.75
+        ],
+        "5": [
+          -5.2,
+          0
+        ],
+        "6": [
+          -5.71,
+          -1.41
+        ],
+        "7": [
+          1.3,
+          -0.75
+        ],
+        "8": [
+          2.6,
+          0
+        ],
+        "9": [
+          3.9,
+          -0.75
+        ],
+        "10": [
+          5.2,
+          0
+        ],
+        "11": [
+          5.71,
+          -1.41
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          1.3,
+          2.25
+        ],
+        "14": [
+          0,
+          -1.5
+        ],
+        "15": [
+          1.3,
+          -2.25
+        ],
+        "16": [
+          1.3,
+          -3.75
+        ],
+        "17": [
+          2.6,
+          -4.5
+        ],
+        "18": [
+          2.6,
+          -6
+        ],
+        "19": [
+          -7.99,
+          2.66
+        ],
+        "20": [
+          -6.69,
+          1.91
+        ],
+        "21": [
+          -5.28,
+          2.43
+        ],
+        "22": [
+          -4.36,
+          1.24
+        ],
+        "23": [
+          4.36,
+          1.24
+        ],
+        "24": [
+          5.28,
+          2.43
+        ],
+        "25": [
+          6.69,
+          1.91
+        ],
+        "26": [
+          6.64,
+          0.41
+        ],
+        "31": [
+          -6.68,
+          -0.26
+        ],
+        "60": [
+          -9.8,
+          1.6
+        ],
+        "61": [
+          -7.63,
+          3.65
+        ],
+        "62": [
+          -9.6,
+          4
+        ],
+        "63": [
+          -10.51,
+          4.53
+        ],
+        "65": [
+          -10.43,
+          -0.98
+        ],
+        "66": [
+          -7.63,
+          0.18
+        ],
+        "67": [
+          -9.4,
+          -0.8
+        ],
+        "68": [
+          -8.6,
+          -2.8
+        ]
+      }
+    },
+    "oxocarbenium": {
+      "hintTiers": [
+        "The oxocarbenium carbon is a strong electrophile. Which nucleophile is all around it?",
+        "Water adds to the oxocarbenium carbon; the C=O⁺ π electrons go back onto oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on the water oxygen (O31) to the oxocarbenium carbon (C5). Arrow 2: from the C=O⁺ π bond (C5=O22) onto the oxygen (O22)."
+      ],
+      "mappedSmiles": "[C:1]([CH2:2][CH2:3][CH2:4][C:5]([CH3:6])=[O+:22][CH2:21][CH2:20][O:19][H:61])([CH2:7][CH2:8][CH2:9][C:10]1([CH3:11])[O:23][CH2:24][CH2:25][O:26]1)([NH2+:12][CH3:13])[CH2:14][CH2:15][CH2:16][CH:17]=[CH2:18].[O:31]([H:65])[H:66].[OH2:60].[OH2+:62][H:63].[OH2:67].[OH2:68]",
+      "learnerPrompt": "Draw the next step.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          -2.6,
+          0
+        ],
+        "4": [
+          -3.9,
+          -0.75
+        ],
+        "5": [
+          -5.2,
+          0
+        ],
+        "6": [
+          -5.71,
+          -1.41
+        ],
+        "7": [
+          1.3,
+          -0.75
+        ],
+        "8": [
+          2.6,
+          0
+        ],
+        "9": [
+          3.9,
+          -0.75
+        ],
+        "10": [
+          5.2,
+          0
+        ],
+        "11": [
+          5.71,
+          -1.41
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          1.3,
+          2.25
+        ],
+        "14": [
+          0,
+          -1.5
+        ],
+        "15": [
+          1.3,
+          -2.25
+        ],
+        "16": [
+          1.3,
+          -3.75
+        ],
+        "17": [
+          2.6,
+          -4.5
+        ],
+        "18": [
+          2.6,
+          -6
+        ],
+        "19": [
+          -7.99,
+          2.66
+        ],
+        "20": [
+          -6.69,
+          1.91
+        ],
+        "21": [
+          -5.28,
+          2.43
+        ],
+        "22": [
+          -4.36,
+          1.24
+        ],
+        "23": [
+          4.36,
+          1.24
+        ],
+        "24": [
+          5.28,
+          2.43
+        ],
+        "25": [
+          6.69,
+          1.91
+        ],
+        "26": [
+          6.64,
+          0.41
+        ],
+        "31": [
+          -7.64,
+          -0.89
+        ],
+        "60": [
+          -9.8,
+          1.6
+        ],
+        "61": [
+          -7.63,
+          3.65
+        ],
+        "62": [
+          -9.6,
+          4
+        ],
+        "63": [
+          -10.51,
+          4.53
+        ],
+        "65": [
+          -7.64,
+          0.16
+        ],
+        "66": [
+          -7.28,
+          -1.88
+        ],
+        "67": [
+          -9.4,
+          -0.8
+        ],
+        "68": [
+          -8.6,
+          -2.8
+        ]
+      }
+    },
+    "protonated-ketal": {
+      "hintTiers": [
+        "The protonated oxygen can leave. What on the ketal carbon helps push it out?",
+        "The other ring oxygen's lone pair forms a C=O⁺ π bond as the bond to the protonated oxygen breaks. Two arrows.",
+        "Arrow 1: from a lone pair on the other ring oxygen (O22) to the bond to the ketal carbon (O22–C5), making C=O⁺. Arrow 2: from the bond to the protonated oxygen (C5–O19) onto that oxygen (O19)."
+      ],
+      "mappedSmiles": "[C:1]([CH2:2][CH2:3][CH2:4][C:5]1([CH3:6])[O+:19]([CH2:20][CH2:21][O:22]1)[H:61])([CH2:7][CH2:8][CH2:9][C:10]1([CH3:11])[O:23][CH2:24][CH2:25][O:26]1)([NH2+:12][CH3:13])[CH2:14][CH2:15][CH2:16][CH:17]=[CH2:18].[O:31]([H:65])[H:66].[OH2:60].[OH2+:62][H:63].[OH2:67].[OH2:68]",
+      "learnerPrompt": "Draw how the protonated ketal opens.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp O31 -> σ O31-C5",
+          "feedbackMessage": "Water cannot push out the leaving group in an SN2 reaction here: the ketal carbon is fully substituted, and there is no room to attack from behind. Instead the neighbouring ring oxygen pushes the leaving group out with its lone pair, giving a stabilised oxocarbenium ion first; water adds to that.",
+          "misconceptionId": "sn2-by-water",
+          "misconceptionTag": "sn2-at-tertiary-ketal-carbon"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          -2.6,
+          0
+        ],
+        "4": [
+          -3.9,
+          -0.75
+        ],
+        "5": [
+          -5.2,
+          0
+        ],
+        "6": [
+          -5.71,
+          -1.41
+        ],
+        "7": [
+          1.3,
+          -0.75
+        ],
+        "8": [
+          2.6,
+          0
+        ],
+        "9": [
+          3.9,
+          -0.75
+        ],
+        "10": [
+          5.2,
+          0
+        ],
+        "11": [
+          5.71,
+          -1.41
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          1.3,
+          2.25
+        ],
+        "14": [
+          0,
+          -1.5
+        ],
+        "15": [
+          1.3,
+          -2.25
+        ],
+        "16": [
+          1.3,
+          -3.75
+        ],
+        "17": [
+          2.6,
+          -4.5
+        ],
+        "18": [
+          2.6,
+          -6
+        ],
+        "19": [
+          -6.64,
+          0.41
+        ],
+        "20": [
+          -6.69,
+          1.91
+        ],
+        "21": [
+          -5.28,
+          2.43
+        ],
+        "22": [
+          -4.36,
+          1.24
+        ],
+        "23": [
+          4.36,
+          1.24
+        ],
+        "24": [
+          5.28,
+          2.43
+        ],
+        "25": [
+          6.69,
+          1.91
+        ],
+        "26": [
+          6.64,
+          0.41
+        ],
+        "31": [
+          -7.64,
+          -0.89
+        ],
+        "60": [
+          -9.8,
+          1.6
+        ],
+        "61": [
+          -7.65,
+          0.68
+        ],
+        "62": [
+          -9.6,
+          4
+        ],
+        "63": [
+          -9.51,
+          5.05
+        ],
+        "65": [
+          -7.28,
+          -1.88
+        ],
+        "66": [
+          -8.44,
+          -1.56
+        ],
+        "67": [
+          -9.4,
+          -0.8
+        ],
+        "68": [
+          -8.6,
+          -2.8
+        ]
+      }
+    },
+    "ammonium-and-acid": {
+      "caption": "Carbinamine 7 extracted into 10% HCl (its ammonium ion)",
+      "hintTiers": [
+        "A ketal oxygen is a weak base. What protonates it in aqueous acid?",
+        "Hydronium gives a proton to one ring oxygen of the left ketal. Two arrows.",
+        "Arrow 1: from a lone pair on a ring oxygen (O19) to a proton of hydronium (H61). Arrow 2: from that O–H bond (O60–H61) onto the hydronium oxygen (O60)."
+      ],
+      "mappedSmiles": "[C:1]([NH2+:12][CH3:13])([CH2:2][CH2:3][CH2:4][C:5]1([CH3:6])[O:19][CH2:20][CH2:21][O:22]1)([CH2:7][CH2:8][CH2:9][C:10]2([CH3:11])[O:23][CH2:24][CH2:25][O:26]2)[CH2:14][CH2:15][CH2:16][CH:17]=[CH2:18].[H:61][OH2+:60].[H:65][O:31][H:66].[OH2:67].[H:63][OH2+:62].[OH2:68]",
+      "learnerPrompt": "In dilute aqueous acid the ketal falls apart. Draw the first step for the ketal on the left.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          -2.6,
+          0
+        ],
+        "4": [
+          -3.9,
+          -0.75
+        ],
+        "5": [
+          -5.2,
+          0
+        ],
+        "6": [
+          -5.71,
+          -1.41
+        ],
+        "7": [
+          1.3,
+          -0.75
+        ],
+        "8": [
+          2.6,
+          0
+        ],
+        "9": [
+          3.9,
+          -0.75
+        ],
+        "10": [
+          5.2,
+          0
+        ],
+        "11": [
+          5.71,
+          -1.41
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          1.3,
+          2.25
+        ],
+        "14": [
+          0,
+          -1.5
+        ],
+        "15": [
+          1.3,
+          -2.25
+        ],
+        "16": [
+          1.3,
+          -3.75
+        ],
+        "17": [
+          2.6,
+          -4.5
+        ],
+        "18": [
+          2.6,
+          -6
+        ],
+        "19": [
+          -6.64,
+          0.41
+        ],
+        "20": [
+          -6.69,
+          1.91
+        ],
+        "21": [
+          -5.28,
+          2.43
+        ],
+        "22": [
+          -4.36,
+          1.24
+        ],
+        "23": [
+          4.36,
+          1.24
+        ],
+        "24": [
+          5.28,
+          2.43
+        ],
+        "25": [
+          6.69,
+          1.91
+        ],
+        "26": [
+          6.64,
+          0.41
+        ],
+        "31": [
+          -7.64,
+          -0.89
+        ],
+        "60": [
+          -9.8,
+          1.6
+        ],
+        "61": [
+          -10.85,
+          1.51
+        ],
+        "62": [
+          -9.6,
+          4
+        ],
+        "63": [
+          -9.51,
+          5.05
+        ],
+        "65": [
+          -7.28,
+          -1.88
+        ],
+        "66": [
+          -8.08,
+          0.06
+        ],
+        "67": [
+          -9.4,
+          -0.8
+        ],
+        "68": [
+          -8.6,
+          -2.8
+        ]
+      }
+    },
+    "protonated-ketone": {
+      "hintTiers": [
+        "The carbonyl oxygen still carries a proton.",
+        "A second water molecule takes it. Two arrows.",
+        "Arrow 1: from a lone pair on the second water oxygen (O68) to the proton on the carbonyl oxygen (H66). Arrow 2: from that O–H bond (O31–H66) onto the oxygen (O31)."
+      ],
+      "mappedSmiles": "[C:1]([CH2:2][CH2:3][CH2:4][C:5]([CH3:6])=[O+:31][H:66])([CH2:7][CH2:8][CH2:9][C:10]1([CH3:11])[O:23][CH2:24][CH2:25][O:26]1)([NH2+:12][CH3:13])[CH2:14][CH2:15][CH2:16][CH:17]=[CH2:18].[O:19]([CH2:20][CH2:21][O:22][H:63])[H:61].[OH2:60].[OH2:62].[H:65][OH2+:67].[OH2:68]",
+      "learnerPrompt": "Draw the last step: water acts as a base again.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          -2.6,
+          0
+        ],
+        "4": [
+          -3.9,
+          -0.75
+        ],
+        "5": [
+          -5.2,
+          0
+        ],
+        "6": [
+          -5.71,
+          -1.41
+        ],
+        "7": [
+          1.3,
+          -0.75
+        ],
+        "8": [
+          2.6,
+          0
+        ],
+        "9": [
+          3.9,
+          -0.75
+        ],
+        "10": [
+          5.2,
+          0
+        ],
+        "11": [
+          5.71,
+          -1.41
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          1.3,
+          2.25
+        ],
+        "14": [
+          0,
+          -1.5
+        ],
+        "15": [
+          1.3,
+          -2.25
+        ],
+        "16": [
+          1.3,
+          -3.75
+        ],
+        "17": [
+          2.6,
+          -4.5
+        ],
+        "18": [
+          2.6,
+          -6
+        ],
+        "19": [
+          -7.39,
+          4.86
+        ],
+        "20": [
+          -6.09,
+          4.11
+        ],
+        "21": [
+          -4.68,
+          4.63
+        ],
+        "22": [
+          -3.38,
+          5.38
+        ],
+        "23": [
+          4.36,
+          1.24
+        ],
+        "24": [
+          5.28,
+          2.43
+        ],
+        "25": [
+          6.69,
+          1.91
+        ],
+        "26": [
+          6.64,
+          0.41
+        ],
+        "31": [
+          -6.65,
+          0.39
+        ],
+        "60": [
+          -9.8,
+          1.6
+        ],
+        "61": [
+          -7.91,
+          5.77
+        ],
+        "62": [
+          -9.6,
+          4
+        ],
+        "63": [
+          -2.47,
+          5.9
+        ],
+        "65": [
+          -10.43,
+          -0.98
+        ],
+        "66": [
+          -7.39,
+          1.13
+        ],
+        "67": [
+          -9.4,
+          -0.8
+        ],
+        "68": [
+          -8.6,
+          -2.8
+        ]
+      }
+    },
+    "protonated-hemiketal": {
+      "hintTiers": [
+        "Which lone pair pushes the glycol out?",
+        "The OH lone pair forms a C=O π bond as the bond to the protonated ether oxygen breaks. Two arrows.",
+        "Arrow 1: from a lone pair on the OH oxygen (O31) to the C–O bond (O31–C5), making C=O. Arrow 2: from the bond to the protonated oxygen (C5–O22) onto that oxygen (O22)."
+      ],
+      "mappedSmiles": "[C:1]([CH2:2][CH2:3][CH2:4][C:5]([CH3:6])([O+:22]([CH2:21][CH2:20][O:19][H:61])[H:63])[O:31][H:66])([CH2:7][CH2:8][CH2:9][C:10]1([CH3:11])[O:23][CH2:24][CH2:25][O:26]1)([NH2+:12][CH3:13])[CH2:14][CH2:15][CH2:16][CH:17]=[CH2:18].[OH2:60].[OH2:62].[H:65][OH2+:67].[OH2:68]",
+      "learnerPrompt": "Draw how ethylene glycol leaves.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          -2.6,
+          0
+        ],
+        "4": [
+          -3.9,
+          -0.75
+        ],
+        "5": [
+          -5.2,
+          0
+        ],
+        "6": [
+          -5.71,
+          -1.41
+        ],
+        "7": [
+          1.3,
+          -0.75
+        ],
+        "8": [
+          2.6,
+          0
+        ],
+        "9": [
+          3.9,
+          -0.75
+        ],
+        "10": [
+          5.2,
+          0
+        ],
+        "11": [
+          5.71,
+          -1.41
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          1.3,
+          2.25
+        ],
+        "14": [
+          0,
+          -1.5
+        ],
+        "15": [
+          1.3,
+          -2.25
+        ],
+        "16": [
+          1.3,
+          -3.75
+        ],
+        "17": [
+          2.6,
+          -4.5
+        ],
+        "18": [
+          2.6,
+          -6
+        ],
+        "19": [
+          -7.99,
+          2.66
+        ],
+        "20": [
+          -6.69,
+          1.91
+        ],
+        "21": [
+          -5.28,
+          2.43
+        ],
+        "22": [
+          -4.36,
+          1.24
+        ],
+        "23": [
+          4.36,
+          1.24
+        ],
+        "24": [
+          5.28,
+          2.43
+        ],
+        "25": [
+          6.69,
+          1.91
+        ],
+        "26": [
+          6.64,
+          0.41
+        ],
+        "31": [
+          -6.68,
+          -0.26
+        ],
+        "60": [
+          -9.8,
+          1.6
+        ],
+        "61": [
+          -7.63,
+          3.65
+        ],
+        "62": [
+          -9.6,
+          4
+        ],
+        "63": [
+          -3.45,
+          1.76
+        ],
+        "65": [
+          -10.43,
+          -0.98
+        ],
+        "66": [
+          -7.63,
+          0.18
+        ],
+        "67": [
+          -9.4,
+          -0.8
+        ],
+        "68": [
+          -8.6,
+          -2.8
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "10% HCl (extraction)",
+  "reactionClasses": [
+    "carbonyl",
+    "substitution",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "A ketal (here a 1,3-dioxolane, the cyclic ketal of ethylene glycol) is stable to bases and organometallics, which is why it protected the ketones through the Grignard and organolithium steps, but aqueous acid takes it apart. One ring oxygen is protonated and leaves, pushed out by the other oxygen's lone pair: an oxocarbenium ion. Water adds to it, and after a proton transfer the second ether oxygen is protonated and pushed out in the same way, releasing ethylene glycol and the protonated ketone, which loses its proton. Every step is reversible; a large excess of water pulls it towards the ketone. Corey simply extracted the amine 7 into 10% hydrochloric acid, which protonates the amine (drawn as its ammonium ion, N⁺H₂) and hydrolyses both ketals; the second is not drawn. On neutralisation the free amine then closes the ring (next step).",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "acid": [
+      60,
+      62
+    ],
+    "base": [
+      67,
+      68
+    ],
+    "ringOxygen": [
+      22
+    ],
+    "ketalCarbon": [
+      5
+    ],
+    "waterOxygen": [
+      31
+    ],
+    "leavingOxygen": [
+      19
+    ]
+  },
+  "previousReactionVersion": null
+}

@@ -1,0 +1,1168 @@
+{
+  "steps": [
+    {
+      "stepKey": "amine-addition",
+      "stepKind": "polar",
+      "toStateId": "zwitterion",
+      "fromStateId": "ketone-and-methylamine",
+      "canonicalArrows": [
+        "lp N12 -> σ N12-C1",
+        "π C1-O27 -> lp O27"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The nitrogen lone pair adds to the carbonyl carbon and the C=O π electrons go onto oxygen: a zwitterion, N⁺ and O⁻ on the same carbon."
+    },
+    {
+      "stepKey": "oxygen-protonation",
+      "stepKind": "polar",
+      "toStateId": "protonated-carbinolamine",
+      "fromStateId": "zwitterion",
+      "canonicalArrows": [
+        "lp O27 -> σ O27-H66",
+        "σ N64-H66 -> lp N64"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The alkoxide is protonated: the oxygen is now an OH, and the nitrogen still carries a positive charge."
+    },
+    {
+      "stepKey": "nitrogen-deprotonation",
+      "stepKind": "polar",
+      "toStateId": "carbinolamine",
+      "fromStateId": "protonated-carbinolamine",
+      "canonicalArrows": [
+        "lp N62 -> σ N62-H54",
+        "σ N12-H54 -> lp N12"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "A neutral carbinolamine: the carbon carries OH and NHMe. It could go back to the ketone, or lose water."
+    },
+    {
+      "stepKey": "hydroxyl-protonation",
+      "stepKind": "polar",
+      "toStateId": "oxonium",
+      "fromStateId": "carbinolamine",
+      "canonicalArrows": [
+        "lp O27 -> σ O27-H69",
+        "σ N67-H69 -> lp N67"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The OH is protonated: −OH₂⁺, a good leaving group (water)."
+    },
+    {
+      "stepKey": "water-loss",
+      "stepKind": "polar",
+      "toStateId": "iminium",
+      "fromStateId": "oxonium",
+      "canonicalArrows": [
+        "lp N12 -> π N12-C1",
+        "σ C1-O27 -> lp O27"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The nitrogen lone pair pushes out water: an iminium ion, C=N⁺. The molecular sieves take up the water, pulling the equilibrium towards the imine."
+    },
+    {
+      "stepKey": "iminium-deprotonation",
+      "stepKind": "polar",
+      "toStateId": "imine",
+      "fromStateId": "iminium",
+      "canonicalArrows": [
+        "lp N71 -> σ N71-H55",
+        "σ N12-H55 -> lp N12"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The imine 10: C=N–CH₃. Its carbon is the electrophile of the next step. The two chains on the central carbon (C1) are the same, so the imine has no E/Z isomers."
+    }
+  ],
+  "title": "Imine formation with methylamine",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Corey's porantherine: methylamine condenses with ketone 9, giving the N-methyl imine 10 and putting in porantherine's nitrogen",
+  "acidLabel": "MeNH₃⁺",
+  "baseLabel": "MeNH₂",
+  "references": [
+    "E. J. Corey and R. D. Balanson, J. Am. Chem. Soc., 1974, 96, 6516–6517 (doi:10.1021/ja00827a046), p 6516 R: \"Treatment of the ketone in a sealed tube with 2 equiv of methylamine in toluene containing molecular sieves 4 Å⁸ at 110° for 18 hr afforded a quantitative yield of the imine 10.\" (ref 8: J. Szmuszkovicz, Advan. Org. Chem., 1963, 4, 1)",
+    "Mechanism not drawn in the paper; drawn as the standard imine formation through a carbinolamine (J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch 11), with methylammonium as the acid and methylamine as the base: for the owner to check"
+  ],
+  "reactionSlug": "porantherine-imine-formation",
+  "startStateId": "ketone-and-methylamine",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "imine": {
+      "mappedSmiles": "[C:1]([CH2:2][CH2:3][CH2:4][C:5]1([CH3:6])[O:19][CH2:20][CH2:21][O:22]1)([CH2:7][CH2:8][CH2:9][C:10]1([CH3:11])[O:23][CH2:24][CH2:25][O:26]1)=[N:12][CH3:13].[O:27]([H:66])[H:69].[H:54][NH2+:62][CH3:63].[H:55][NH2+:71][CH3:72].[NH2:64][CH3:65].[NH2:67][CH3:68]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          -2.6,
+          0
+        ],
+        "4": [
+          -3.9,
+          -0.75
+        ],
+        "5": [
+          -5.2,
+          0
+        ],
+        "6": [
+          -5.71,
+          -1.41
+        ],
+        "7": [
+          1.3,
+          -0.75
+        ],
+        "8": [
+          2.6,
+          0
+        ],
+        "9": [
+          3.9,
+          -0.75
+        ],
+        "10": [
+          5.2,
+          0
+        ],
+        "11": [
+          5.71,
+          -1.41
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          1.3,
+          2.25
+        ],
+        "19": [
+          -6.64,
+          0.41
+        ],
+        "20": [
+          -6.69,
+          1.91
+        ],
+        "21": [
+          -5.28,
+          2.43
+        ],
+        "22": [
+          -4.36,
+          1.24
+        ],
+        "23": [
+          4.36,
+          1.24
+        ],
+        "24": [
+          5.28,
+          2.43
+        ],
+        "25": [
+          6.69,
+          1.91
+        ],
+        "26": [
+          6.64,
+          0.41
+        ],
+        "27": [
+          -1.5,
+          2.4
+        ],
+        "54": [
+          1.39,
+          4.67
+        ],
+        "55": [
+          5.33,
+          5.41
+        ],
+        "62": [
+          2.4,
+          4.4
+        ],
+        "63": [
+          3.7,
+          5.15
+        ],
+        "64": [
+          -2.2,
+          4
+        ],
+        "65": [
+          -3.5,
+          4.75
+        ],
+        "66": [
+          -2.49,
+          2.04
+        ],
+        "67": [
+          -5.6,
+          4.4
+        ],
+        "68": [
+          -6.9,
+          5.15
+        ],
+        "69": [
+          -0.7,
+          3.07
+        ],
+        "71": [
+          5.6,
+          4.4
+        ],
+        "72": [
+          6.9,
+          5.15
+        ]
+      }
+    },
+    "iminium": {
+      "hintTiers": [
+        "The iminium nitrogen still carries an H.",
+        "A second methylamine takes the N–H proton, and the N–H electrons stay on nitrogen as a lone pair. Two arrows.",
+        "Arrow 1: from the lone pair on the second methylamine nitrogen (N71) to the N–H proton (H55). Arrow 2: from the N–H bond (N12–H55) onto the nitrogen (N12)."
+      ],
+      "mappedSmiles": "[C:1]([CH2:2][CH2:3][CH2:4][C:5]1([CH3:6])[O:19][CH2:20][CH2:21][O:22]1)([CH2:7][CH2:8][CH2:9][C:10]1([CH3:11])[O:23][CH2:24][CH2:25][O:26]1)=[N+:12]([CH3:13])[H:55].[O:27]([H:66])[H:69].[H:54][NH2+:62][CH3:63].[NH2:64][CH3:65].[NH2:67][CH3:68].[NH2:71][CH3:72]",
+      "learnerPrompt": "Draw the last step: methylamine acts as a base again.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          -2.6,
+          0
+        ],
+        "4": [
+          -3.9,
+          -0.75
+        ],
+        "5": [
+          -5.2,
+          0
+        ],
+        "6": [
+          -5.71,
+          -1.41
+        ],
+        "7": [
+          1.3,
+          -0.75
+        ],
+        "8": [
+          2.6,
+          0
+        ],
+        "9": [
+          3.9,
+          -0.75
+        ],
+        "10": [
+          5.2,
+          0
+        ],
+        "11": [
+          5.71,
+          -1.41
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          1.3,
+          2.25
+        ],
+        "19": [
+          -6.64,
+          0.41
+        ],
+        "20": [
+          -6.69,
+          1.91
+        ],
+        "21": [
+          -5.28,
+          2.43
+        ],
+        "22": [
+          -4.36,
+          1.24
+        ],
+        "23": [
+          4.36,
+          1.24
+        ],
+        "24": [
+          5.28,
+          2.43
+        ],
+        "25": [
+          6.69,
+          1.91
+        ],
+        "26": [
+          6.64,
+          0.41
+        ],
+        "27": [
+          -1.5,
+          2.4
+        ],
+        "54": [
+          1.39,
+          4.67
+        ],
+        "55": [
+          -0.95,
+          1.06
+        ],
+        "62": [
+          2.4,
+          4.4
+        ],
+        "63": [
+          3.7,
+          5.15
+        ],
+        "64": [
+          -2.2,
+          4
+        ],
+        "65": [
+          -3.5,
+          4.75
+        ],
+        "66": [
+          -2.51,
+          2.13
+        ],
+        "67": [
+          -5.6,
+          4.4
+        ],
+        "68": [
+          -6.9,
+          5.15
+        ],
+        "69": [
+          -0.7,
+          3.07
+        ],
+        "71": [
+          5.6,
+          4.4
+        ],
+        "72": [
+          6.9,
+          5.15
+        ]
+      }
+    },
+    "oxonium": {
+      "hintTiers": [
+        "Which lone pair can push the water out?",
+        "The nitrogen lone pair forms a C=N π bond while the C–O bond breaks and water leaves. Two arrows.",
+        "Arrow 1: from the lone pair on the nitrogen (N12) to the C–N bond (N12–C1), making C=N. Arrow 2: from the C–O bond (C1–O27) onto the oxygen (O27)."
+      ],
+      "mappedSmiles": "[C:1]([CH2:2][CH2:3][CH2:4][C:5]1([CH3:6])[O:19][CH2:20][CH2:21][O:22]1)([CH2:7][CH2:8][CH2:9][C:10]1([CH3:11])[O:23][CH2:24][CH2:25][O:26]1)([N:12]([CH3:13])[H:55])[O+:27]([H:66])[H:69].[H:54][NH2+:62][CH3:63].[NH2:64][CH3:65].[NH2:67][CH3:68].[NH2:71][CH3:72]",
+      "learnerPrompt": "Draw the loss of water.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          -2.6,
+          0
+        ],
+        "4": [
+          -3.9,
+          -0.75
+        ],
+        "5": [
+          -5.2,
+          0
+        ],
+        "6": [
+          -5.71,
+          -1.41
+        ],
+        "7": [
+          1.3,
+          -0.75
+        ],
+        "8": [
+          2.6,
+          0
+        ],
+        "9": [
+          3.9,
+          -0.75
+        ],
+        "10": [
+          5.2,
+          0
+        ],
+        "11": [
+          5.71,
+          -1.41
+        ],
+        "12": [
+          0.75,
+          1.3
+        ],
+        "13": [
+          2.05,
+          2.05
+        ],
+        "19": [
+          -6.64,
+          0.41
+        ],
+        "20": [
+          -6.69,
+          1.91
+        ],
+        "21": [
+          -5.28,
+          2.43
+        ],
+        "22": [
+          -4.36,
+          1.24
+        ],
+        "23": [
+          4.36,
+          1.24
+        ],
+        "24": [
+          5.28,
+          2.43
+        ],
+        "25": [
+          6.69,
+          1.91
+        ],
+        "26": [
+          6.64,
+          0.41
+        ],
+        "27": [
+          -0.75,
+          1.3
+        ],
+        "54": [
+          1.37,
+          4.58
+        ],
+        "55": [
+          0.48,
+          2.31
+        ],
+        "62": [
+          2.4,
+          4.4
+        ],
+        "63": [
+          3.7,
+          5.15
+        ],
+        "64": [
+          -2.2,
+          4
+        ],
+        "65": [
+          -3.5,
+          4.75
+        ],
+        "66": [
+          -1.61,
+          1.9
+        ],
+        "67": [
+          -5.6,
+          4.4
+        ],
+        "68": [
+          -6.9,
+          5.15
+        ],
+        "69": [
+          -1.42,
+          0.5
+        ],
+        "71": [
+          5.6,
+          4.4
+        ],
+        "72": [
+          6.9,
+          5.15
+        ]
+      }
+    },
+    "zwitterion": {
+      "hintTiers": [
+        "Which atom of the zwitterion is basic?",
+        "Methylammonium gives a proton to the alkoxide oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on the alkoxide oxygen (O27) to a proton of methylammonium (H66). Arrow 2: from that N–H bond (N64–H66) onto its nitrogen (N64)."
+      ],
+      "mappedSmiles": "[C:1]([CH2:2][CH2:3][CH2:4][C:5]1([CH3:6])[O:19][CH2:20][CH2:21][O:22]1)([CH2:7][CH2:8][CH2:9][C:10]1([CH3:11])[O:23][CH2:24][CH2:25][O:26]1)([N+:12]([CH3:13])([H:54])[H:55])[O-:27].[NH2:62][CH3:63].[NH2+:64]([CH3:65])[H:66].[NH2+:67]([CH3:68])[H:69].[NH2:71][CH3:72]",
+      "learnerPrompt": "Draw the next step: methylammonium acts as an acid.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          -2.6,
+          0
+        ],
+        "4": [
+          -3.9,
+          -0.75
+        ],
+        "5": [
+          -5.2,
+          0
+        ],
+        "6": [
+          -5.71,
+          -1.41
+        ],
+        "7": [
+          1.3,
+          -0.75
+        ],
+        "8": [
+          2.6,
+          0
+        ],
+        "9": [
+          3.9,
+          -0.75
+        ],
+        "10": [
+          5.2,
+          0
+        ],
+        "11": [
+          5.71,
+          -1.41
+        ],
+        "12": [
+          0.75,
+          1.3
+        ],
+        "13": [
+          2.05,
+          2.05
+        ],
+        "19": [
+          -6.64,
+          0.41
+        ],
+        "20": [
+          -6.69,
+          1.91
+        ],
+        "21": [
+          -5.28,
+          2.43
+        ],
+        "22": [
+          -4.36,
+          1.24
+        ],
+        "23": [
+          4.36,
+          1.24
+        ],
+        "24": [
+          5.28,
+          2.43
+        ],
+        "25": [
+          6.69,
+          1.91
+        ],
+        "26": [
+          6.64,
+          0.41
+        ],
+        "27": [
+          -0.75,
+          1.3
+        ],
+        "54": [
+          0.48,
+          2.31
+        ],
+        "55": [
+          1.42,
+          0.5
+        ],
+        "62": [
+          2.4,
+          4.4
+        ],
+        "63": [
+          3.7,
+          5.15
+        ],
+        "64": [
+          -2.2,
+          4
+        ],
+        "65": [
+          -3.5,
+          4.75
+        ],
+        "66": [
+          -1.15,
+          4.09
+        ],
+        "67": [
+          -5.6,
+          4.4
+        ],
+        "68": [
+          -6.9,
+          5.15
+        ],
+        "69": [
+          -5.16,
+          5.35
+        ],
+        "71": [
+          5.6,
+          4.4
+        ],
+        "72": [
+          6.9,
+          5.15
+        ]
+      }
+    },
+    "carbinolamine": {
+      "hintTiers": [
+        "To leave, the OH must become a better leaving group.",
+        "A second methylammonium protonates the OH. Two arrows.",
+        "Arrow 1: from a lone pair on the OH oxygen (O27) to a proton of the second methylammonium (H69). Arrow 2: from that N–H bond (N67–H69) onto its nitrogen (N67)."
+      ],
+      "mappedSmiles": "[C:1]([CH2:2][CH2:3][CH2:4][C:5]1([CH3:6])[O:19][CH2:20][CH2:21][O:22]1)([CH2:7][CH2:8][CH2:9][C:10]1([CH3:11])[O:23][CH2:24][CH2:25][O:26]1)([N:12]([CH3:13])[H:55])[O:27][H:66].[H:54][NH2+:62][CH3:63].[NH2:64][CH3:65].[NH2+:67]([CH3:68])[H:69].[NH2:71][CH3:72]",
+      "learnerPrompt": "Draw the next step: methylammonium acts as an acid again.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp N12 -> σ N12-H69",
+          "feedbackMessage": "The nitrogen is the more basic atom, and it is protonated too, but that leads nowhere: it only reverses the addition. Protonating the OH is what lets the molecule move on, because water is a good leaving group and the nitrogen lone pair can push it out.",
+          "misconceptionId": "protonate-nitrogen",
+          "misconceptionTag": "carbinolamine-n-protonation"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          -2.6,
+          0
+        ],
+        "4": [
+          -3.9,
+          -0.75
+        ],
+        "5": [
+          -5.2,
+          0
+        ],
+        "6": [
+          -5.71,
+          -1.41
+        ],
+        "7": [
+          1.3,
+          -0.75
+        ],
+        "8": [
+          2.6,
+          0
+        ],
+        "9": [
+          3.9,
+          -0.75
+        ],
+        "10": [
+          5.2,
+          0
+        ],
+        "11": [
+          5.71,
+          -1.41
+        ],
+        "12": [
+          0.75,
+          1.3
+        ],
+        "13": [
+          2.05,
+          2.05
+        ],
+        "19": [
+          -6.64,
+          0.41
+        ],
+        "20": [
+          -6.69,
+          1.91
+        ],
+        "21": [
+          -5.28,
+          2.43
+        ],
+        "22": [
+          -4.36,
+          1.24
+        ],
+        "23": [
+          4.36,
+          1.24
+        ],
+        "24": [
+          5.28,
+          2.43
+        ],
+        "25": [
+          6.69,
+          1.91
+        ],
+        "26": [
+          6.64,
+          0.41
+        ],
+        "27": [
+          -0.75,
+          1.3
+        ],
+        "54": [
+          1.37,
+          4.58
+        ],
+        "55": [
+          0.48,
+          2.31
+        ],
+        "62": [
+          2.4,
+          4.4
+        ],
+        "63": [
+          3.7,
+          5.15
+        ],
+        "64": [
+          -2.2,
+          4
+        ],
+        "65": [
+          -3.5,
+          4.75
+        ],
+        "66": [
+          -1.61,
+          1.9
+        ],
+        "67": [
+          -5.6,
+          4.4
+        ],
+        "68": [
+          -6.9,
+          5.15
+        ],
+        "69": [
+          -5.16,
+          5.35
+        ],
+        "71": [
+          5.6,
+          4.4
+        ],
+        "72": [
+          6.9,
+          5.15
+        ]
+      }
+    },
+    "ketone-and-methylamine": {
+      "caption": "Ketone 9 with methylamine (2 equiv) and 4 Å sieves in toluene at 110 °C",
+      "hintTiers": [
+        "Methylamine is a nucleophile. Which atom of the ketone is electrophilic?",
+        "The amine nitrogen adds to the carbonyl carbon; the C=O π electrons go onto oxygen. Two arrows.",
+        "Arrow 1: from the lone pair on the amine nitrogen (N12) to the carbonyl carbon (C1). Arrow 2: from the C=O π bond (C1=O27) onto the oxygen (O27)."
+      ],
+      "mappedSmiles": "[C:1](=[O:27])([CH2:2][CH2:3][CH2:4][C:5]1([CH3:6])[O:19][CH2:20][CH2:21][O:22]1)([CH2:7][CH2:8][CH2:9][C:10]2([CH3:11])[O:23][CH2:24][CH2:25][O:26]2).[CH3:13][N:12]([H:54])[H:55].[CH3:65][NH2+:64][H:66].[CH3:63][NH2:62].[CH3:68][NH2+:67][H:69].[CH3:72][NH2:71]",
+      "learnerPrompt": "Ketone 9 is heated with methylamine. Draw the first step.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          -2.6,
+          0
+        ],
+        "4": [
+          -3.9,
+          -0.75
+        ],
+        "5": [
+          -5.2,
+          0
+        ],
+        "6": [
+          -5.71,
+          -1.41
+        ],
+        "7": [
+          1.3,
+          -0.75
+        ],
+        "8": [
+          2.6,
+          0
+        ],
+        "9": [
+          3.9,
+          -0.75
+        ],
+        "10": [
+          5.2,
+          0
+        ],
+        "11": [
+          5.71,
+          -1.41
+        ],
+        "12": [
+          1.3,
+          2.6
+        ],
+        "13": [
+          2.6,
+          2
+        ],
+        "19": [
+          -6.64,
+          0.41
+        ],
+        "20": [
+          -6.69,
+          1.91
+        ],
+        "21": [
+          -5.28,
+          2.43
+        ],
+        "22": [
+          -4.36,
+          1.24
+        ],
+        "23": [
+          4.36,
+          1.24
+        ],
+        "24": [
+          5.28,
+          2.43
+        ],
+        "25": [
+          6.69,
+          1.91
+        ],
+        "26": [
+          6.64,
+          0.41
+        ],
+        "27": [
+          0,
+          1.5
+        ],
+        "54": [
+          0.63,
+          3.4
+        ],
+        "55": [
+          1.3,
+          1.55
+        ],
+        "62": [
+          2.4,
+          4.4
+        ],
+        "63": [
+          3.7,
+          5.15
+        ],
+        "64": [
+          -2.2,
+          4
+        ],
+        "65": [
+          -3.5,
+          4.75
+        ],
+        "66": [
+          -1.84,
+          3.01
+        ],
+        "67": [
+          -5.6,
+          4.4
+        ],
+        "68": [
+          -6.9,
+          5.15
+        ],
+        "69": [
+          -5.16,
+          5.35
+        ],
+        "71": [
+          5.6,
+          4.4
+        ],
+        "72": [
+          6.9,
+          5.15
+        ]
+      }
+    },
+    "protonated-carbinolamine": {
+      "hintTiers": [
+        "The added nitrogen has four bonds, two of them to H, and a positive charge. What can a base do?",
+        "A methylamine takes one proton from the positively charged nitrogen. Two arrows.",
+        "Arrow 1: from the lone pair on a methylamine nitrogen (N62) to an N–H proton (H54). Arrow 2: from that N–H bond (N12–H54) onto the nitrogen (N12)."
+      ],
+      "mappedSmiles": "[C:1]([CH2:2][CH2:3][CH2:4][C:5]1([CH3:6])[O:19][CH2:20][CH2:21][O:22]1)([CH2:7][CH2:8][CH2:9][C:10]1([CH3:11])[O:23][CH2:24][CH2:25][O:26]1)([N+:12]([CH3:13])([H:54])[H:55])[O:27][H:66].[NH2:62][CH3:63].[NH2:64][CH3:65].[NH2+:67]([CH3:68])[H:69].[NH2:71][CH3:72]",
+      "learnerPrompt": "Draw the next step: methylamine acts as a base.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          -2.6,
+          0
+        ],
+        "4": [
+          -3.9,
+          -0.75
+        ],
+        "5": [
+          -5.2,
+          0
+        ],
+        "6": [
+          -5.71,
+          -1.41
+        ],
+        "7": [
+          1.3,
+          -0.75
+        ],
+        "8": [
+          2.6,
+          0
+        ],
+        "9": [
+          3.9,
+          -0.75
+        ],
+        "10": [
+          5.2,
+          0
+        ],
+        "11": [
+          5.71,
+          -1.41
+        ],
+        "12": [
+          0.75,
+          1.3
+        ],
+        "13": [
+          2.05,
+          2.05
+        ],
+        "19": [
+          -6.64,
+          0.41
+        ],
+        "20": [
+          -6.69,
+          1.91
+        ],
+        "21": [
+          -5.28,
+          2.43
+        ],
+        "22": [
+          -4.36,
+          1.24
+        ],
+        "23": [
+          4.36,
+          1.24
+        ],
+        "24": [
+          5.28,
+          2.43
+        ],
+        "25": [
+          6.69,
+          1.91
+        ],
+        "26": [
+          6.64,
+          0.41
+        ],
+        "27": [
+          -0.75,
+          1.3
+        ],
+        "54": [
+          0.48,
+          2.31
+        ],
+        "55": [
+          1.42,
+          0.5
+        ],
+        "62": [
+          2.4,
+          4.4
+        ],
+        "63": [
+          3.7,
+          5.15
+        ],
+        "64": [
+          -2.2,
+          4
+        ],
+        "65": [
+          -3.5,
+          4.75
+        ],
+        "66": [
+          -1.61,
+          1.9
+        ],
+        "67": [
+          -5.6,
+          4.4
+        ],
+        "68": [
+          -6.9,
+          5.15
+        ],
+        "69": [
+          -5.16,
+          5.35
+        ],
+        "71": [
+          5.6,
+          4.4
+        ],
+        "72": [
+          6.9,
+          5.15
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "MeNH₂ (2 equiv), toluene, 4 Å MS · sealed tube, 110 °C, 18 h",
+  "reactionClasses": [
+    "carbonyl",
+    "addition",
+    "elimination",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "No acid is printed; the proton transfers are drawn with methylammonium ions (methylamine with traces of acid) as the acid and methylamine as the base. Methylamine's nitrogen adds to the ketone carbon, and proton transfers give a carbinolamine (a hemiaminal: C bearing both OH and NHMe). Protonating the OH turns it into a good leaving group, water, which the nitrogen lone pair pushes out: an iminium ion, which loses its N–H proton to give the imine 10. Every step is reversible; the 4 Å molecular sieves soak up the water as it forms, so the equilibrium is pulled to the imine (quantitative). The acid and base are methylammonium and methylamine itself, both present with 2 equiv of the amine. This nitrogen (N12) is the nitrogen of porantherine, and its methyl group is removed much later.",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "acid": [
+      64,
+      67
+    ],
+    "base": [
+      62,
+      71
+    ],
+    "amineNitrogen": [
+      12
+    ],
+    "carbonylCarbon": [
+      1
+    ],
+    "carbonylOxygen": [
+      27
+    ]
+  },
+  "previousReactionVersion": null
+}

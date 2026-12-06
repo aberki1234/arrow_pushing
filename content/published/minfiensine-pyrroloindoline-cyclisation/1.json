@@ -1,0 +1,1303 @@
+{
+  "steps": [
+    {
+      "stepKey": "enamine-protonation",
+      "stepKind": "polar",
+      "toStateId": "indoleninium",
+      "fromStateId": "cycloadduct-and-acid",
+      "canonicalArrows": [
+        "lp N1 -> π N1-C2",
+        "π C2-C14 -> σ C14-H82",
+        "σ O81-H82 -> lp O81"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The acid protonates the enamine carbon while the indole nitrogen's lone pair forms the C=N⁺ bond: the indoleninium ion 10. C2 is now a strongly electrophilic iminium carbon, and the Boc-protected nitrogen at the end of the side chain can reach it by closing a five-membered ring."
+    },
+    {
+      "stepKey": "amine-cyclisation",
+      "stepKind": "polar",
+      "toStateId": "cyclised-ammonium",
+      "fromStateId": "indoleninium",
+      "stereoQuestion": {
+        "acceptEnantiomer": false,
+        "otherArrangements": [
+          {
+            "severity": "wrong",
+            "mappedSmiles": "[N:1]1([C@:2]23[N+:4]([CH2:5][CH2:6][C@@:7]2([CH:3]=[C:16]([C@H:15]([CH:14]3[H:82])[S:22][CH3:23])[CH:17]=[N+:51]2[CH:52]([C:53]([CH3:54])([CH3:55])[CH3:56])[N:57]([CH3:58])[C:59](=[O:60])[CH:61]2[CH2:62][C:63]2=[CH:64][CH:65]=[CH:66][C:67]3=[CH:68][CH:69]=[CH:70][CH:71]=[C:72]23)[C:8]2=[CH:9][CH:10]=[CH:11][CH:12]=[C:13]12)([C:44](=[O:45])[O:46][C:47]([CH3:48])([CH3:49])[CH3:50])[H:90])[CH2:30][C:31]1=[CH:32][CH:33]=[C:34]([CH:35]=[CH:36]1)[O:37][CH3:38].[O-:81][C:84](=[O:83])[C:85]([Br:86])([Br:87])[Br:88]",
+            "feedbackMessage": "This would join the new ring trans to the indoline ring. The side chain hangs from one face of the quaternary carbon C7, and its nitrogen, two carbons along, can only reach C2 from that same face; a trans-fused pair of five-membered rings (and here a cage) is far too strained to form. So the new C2–N bond is cis to the C7–CH₂ bond."
+          }
+        ],
+        "otherArrangementMessage": "The two five-membered rings sharing the C2–C7 bond must be cis-fused: the short tether on the quaternary carbon reaches C2 only from its own face."
+      },
+      "canonicalArrows": [
+        "lp N4 -> σ N4-C2",
+        "π N1-C2 -> lp N1"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The carbamate nitrogen adds to C2 (5-exo), closing the pyrrolidine ring cis-fused to the indoline; the indole nitrogen gets its lone pair back. The nitrogen now carries four bonds and a positive charge."
+    },
+    {
+      "stepKey": "deprotonation",
+      "stepKind": "polar",
+      "toStateId": "pyrroloindoline",
+      "fromStateId": "cyclised-ammonium",
+      "canonicalArrows": [
+        "lp O81 -> σ O81-H90",
+        "σ N4-H90 -> lp N4"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Tribromoacetate takes the proton: the tetracyclic pyrroloindoline, still bound to the catalyst as an iminium ion, and TBA is regenerated. Water released when the iminium formed now hydrolyses it, freeing aldehyde 11 and the catalyst (not drawn: the reverse of the iminium formation)."
+    }
+  ],
+  "title": "Enamine protonation and 5-exo amine cyclisation to the pyrroloindoline",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "MacMillan's minfiensine: the Boc-protected nitrogen closes the fourth ring onto the indoleninium ion",
+  "acidLabel": "Br₃CCO₂H (TBA)",
+  "baseLabel": "Br₃CCO₂⁻",
+  "references": [
+    "S. B. Jones, B. Simmons and D. W. C. MacMillan, J. Am. Chem. Soc., 2009, 131, 13606–13607 (doi:10.1021/ja906472m), p 13606 R and Scheme 2: \"Protonation of the enamine moiety would then give rise to an iminium ion 10, facilitating a 5-exo amine heterocyclization to deliver the tetracyclic pyrroloindoline 11\" (Scheme 2: 9 ⇌ 10 with \"H⁺\", 10 → 11 \"cyclization\"); conditions: Table 1, entry 3, p 13607 L",
+    "Not in the paper: which acid and base move the protons (the paper writes H⁺); TBA and its anion are the acids present"
+  ],
+  "reactionSlug": "minfiensine-pyrroloindoline-cyclisation",
+  "startStateId": "cycloadduct-and-acid",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "indoleninium": {
+      "caption": "The indoleninium ion 10 (still an iminium ion on the catalyst too)",
+      "hintTiers": [
+        "Which nitrogen has a lone pair and can reach the C=N⁺ carbon of the indoleninium ion? Count the ring size it would make.",
+        "The Boc-protected nitrogen bonds to C2, closing a five-membered ring, and the C=N⁺ π electrons go onto the indole nitrogen. Two arrows.",
+        "Arrow 1: from the lone pair on the carbamate nitrogen (N4) to C2. Arrow 2: from the C=N⁺ π bond (N1=C2) onto the indole nitrogen (N1)."
+      ],
+      "mappedSmiles": "[N+:1]1(=[C:2]2[C@@:7]([CH:3]=[C:16]([C@H:15]([CH:14]2[H:82])[S:22][CH3:23])[CH:17]=[N+:51]2[CH:52]([C:53]([CH3:54])([CH3:55])[CH3:56])[N:57]([CH3:58])[C:59](=[O:60])[CH:61]2[CH2:62][C:63]2=[CH:64][CH:65]=[CH:66][C:67]3=[CH:68][CH:69]=[CH:70][CH:71]=[C:72]23)([CH2:6][CH2:5][N:4]([C:44](=[O:45])[O:46][C:47]([CH3:48])([CH3:49])[CH3:50])[H:90])[C:8]2=[CH:9][CH:10]=[CH:11][CH:12]=[C:13]12)[CH2:30][C:31]1=[CH:32][CH:33]=[C:34]([CH:35]=[CH:36]1)[O:37][CH3:38].[O-:81][C:84](=[O:83])[C:85]([Br:86])([Br:87])[Br:88]",
+      "learnerPrompt": "An electrophilic carbon now sits close to the side chain. Draw the ring closure.",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp N4 -> σ N4-C17",
+          "feedbackMessage": "The catalyst's iminium carbon is electrophilic too, but it is far from the side chain nitrogen: that bond would make a large strained ring. Bonding to C2 closes a five-membered ring (5-exo), which forms fast.",
+          "misconceptionId": "attack-on-catalyst-iminium",
+          "misconceptionTag": "wrong-electrophile"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "7-6": "dash",
+        "15-22": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.79,
+          -2.21
+        ],
+        "2": [
+          0.44,
+          -1.5
+        ],
+        "3": [
+          1.08,
+          1.13
+        ],
+        "4": [
+          -0.6,
+          4.1
+        ],
+        "5": [
+          0.15,
+          2.8
+        ],
+        "6": [
+          -0.45,
+          1.43
+        ],
+        "7": [
+          0,
+          0
+        ],
+        "8": [
+          -1.59,
+          0
+        ],
+        "9": [
+          -2.56,
+          1.36
+        ],
+        "10": [
+          -4.15,
+          1.01
+        ],
+        "11": [
+          -4.68,
+          -0.53
+        ],
+        "12": [
+          -3.62,
+          -1.68
+        ],
+        "13": [
+          -2.03,
+          -1.5
+        ],
+        "14": [
+          1.96,
+          -1.87
+        ],
+        "15": [
+          3.04,
+          -0.74
+        ],
+        "16": [
+          2.6,
+          0.76
+        ],
+        "17": [
+          3.63,
+          1.85
+        ],
+        "22": [
+          4.5,
+          -1.09
+        ],
+        "23": [
+          4.92,
+          -2.53
+        ],
+        "30": [
+          -0.79,
+          -3.71
+        ],
+        "31": [
+          -1.18,
+          -4.17
+        ],
+        "32": [
+          -1.08,
+          -4.24
+        ],
+        "33": [
+          -0.97,
+          -4.28
+        ],
+        "34": [
+          -0.85,
+          -4.31
+        ],
+        "35": [
+          -0.73,
+          -4.31
+        ],
+        "36": [
+          -0.61,
+          -4.28
+        ],
+        "37": [
+          -0.5,
+          -4.24
+        ],
+        "38": [
+          -0.4,
+          -4.17
+        ],
+        "44": [
+          -2.1,
+          4.23
+        ],
+        "45": [
+          -2.52,
+          4.65
+        ],
+        "46": [
+          -2.63,
+          4.52
+        ],
+        "47": [
+          -2.68,
+          4.36
+        ],
+        "48": [
+          -2.7,
+          4.2
+        ],
+        "49": [
+          -2.67,
+          4.03
+        ],
+        "50": [
+          -2.59,
+          3.89
+        ],
+        "51": [
+          4.38,
+          3.15
+        ],
+        "52": [
+          5.8,
+          2.66
+        ],
+        "53": [
+          6.24,
+          1.23
+        ],
+        "54": [
+          6.01,
+          0.68
+        ],
+        "55": [
+          6.42,
+          0.66
+        ],
+        "56": [
+          6.74,
+          0.9
+        ],
+        "57": [
+          6.7,
+          3.86
+        ],
+        "58": [
+          8.2,
+          3.83
+        ],
+        "59": [
+          5.84,
+          5.09
+        ],
+        "60": [
+          6.33,
+          6.51
+        ],
+        "61": [
+          4.41,
+          4.65
+        ],
+        "62": [
+          3.7,
+          5.97
+        ],
+        "63": [
+          4.37,
+          7.31
+        ],
+        "64": [
+          4.92,
+          7.55
+        ],
+        "65": [
+          4.87,
+          7.64
+        ],
+        "66": [
+          4.81,
+          7.72
+        ],
+        "67": [
+          4.73,
+          7.79
+        ],
+        "68": [
+          4.64,
+          7.85
+        ],
+        "69": [
+          4.54,
+          7.89
+        ],
+        "70": [
+          4.44,
+          7.91
+        ],
+        "71": [
+          4.33,
+          7.91
+        ],
+        "72": [
+          4.23,
+          7.89
+        ],
+        "81": [
+          11.9,
+          0.38
+        ],
+        "82": [
+          2.27,
+          -2.93
+        ],
+        "83": [
+          13.2,
+          -1.87
+        ],
+        "84": [
+          13.2,
+          -0.38
+        ],
+        "85": [
+          14.5,
+          0.37
+        ],
+        "86": [
+          15.09,
+          0.27
+        ],
+        "87": [
+          15.02,
+          0.67
+        ],
+        "88": [
+          14.71,
+          0.93
+        ],
+        "90": [
+          -0.05,
+          5.05
+        ]
+      }
+    },
+    "pyrroloindoline": {
+      "mappedSmiles": "[N:1]1([C@@:2]23[N:4]([CH2:5][CH2:6][C@@:7]2([CH:3]=[C:16]([C@H:15]([CH:14]3[H:82])[S:22][CH3:23])[CH:17]=[N+:51]2[CH:52]([C:53]([CH3:54])([CH3:55])[CH3:56])[N:57]([CH3:58])[C:59](=[O:60])[CH:61]2[CH2:62][C:63]2=[CH:64][CH:65]=[CH:66][C:67]3=[CH:68][CH:69]=[CH:70][CH:71]=[C:72]23)[C:8]2=[CH:9][CH:10]=[CH:11][CH:12]=[C:13]12)[C:44](=[O:45])[O:46][C:47]([CH3:48])([CH3:49])[CH3:50])[CH2:30][C:31]1=[CH:32][CH:33]=[C:34]([CH:35]=[CH:36]1)[O:37][CH3:38].[O:81]([C:84](=[O:83])[C:85]([Br:86])([Br:87])[Br:88])[H:90]",
+      "bondToWedgeStyle": {
+        "7-6": "dash",
+        "2-14": "wedge",
+        "15-22": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.79,
+          -2.26
+        ],
+        "2": [
+          0.44,
+          -1.5
+        ],
+        "3": [
+          0.35,
+          1.27
+        ],
+        "4": [
+          2.21,
+          -1.47
+        ],
+        "5": [
+          2.95,
+          -0.11
+        ],
+        "6": [
+          1.5,
+          0.92
+        ],
+        "7": [
+          0,
+          0
+        ],
+        "8": [
+          -1.59,
+          -0.14
+        ],
+        "9": [
+          -2.56,
+          1.22
+        ],
+        "10": [
+          -4.15,
+          0.86
+        ],
+        "11": [
+          -4.68,
+          -0.67
+        ],
+        "12": [
+          -3.62,
+          -1.82
+        ],
+        "13": [
+          -2.03,
+          -1.64
+        ],
+        "14": [
+          0.18,
+          -2.96
+        ],
+        "15": [
+          1.32,
+          -2.17
+        ],
+        "16": [
+          1.32,
+          -0.35
+        ],
+        "17": [
+          2.59,
+          0.9
+        ],
+        "22": [
+          2.12,
+          -3.05
+        ],
+        "23": [
+          1.76,
+          -4.46
+        ],
+        "30": [
+          -0.79,
+          -3.76
+        ],
+        "31": [
+          -1.18,
+          -4.22
+        ],
+        "32": [
+          -1.08,
+          -4.29
+        ],
+        "33": [
+          -0.97,
+          -4.33
+        ],
+        "34": [
+          -0.85,
+          -4.36
+        ],
+        "35": [
+          -0.73,
+          -4.36
+        ],
+        "36": [
+          -0.61,
+          -4.33
+        ],
+        "37": [
+          -0.5,
+          -4.29
+        ],
+        "38": [
+          -0.4,
+          -4.22
+        ],
+        "44": [
+          3.74,
+          -1.15
+        ],
+        "45": [
+          4.27,
+          -1.43
+        ],
+        "46": [
+          4.33,
+          -1.28
+        ],
+        "47": [
+          4.34,
+          -1.11
+        ],
+        "48": [
+          4.3,
+          -0.95
+        ],
+        "49": [
+          4.23,
+          -0.8
+        ],
+        "50": [
+          4.11,
+          -0.68
+        ],
+        "51": [
+          3.9,
+          1.61
+        ],
+        "52": [
+          5.3,
+          1.08
+        ],
+        "53": [
+          5.69,
+          -0.37
+        ],
+        "54": [
+          5.44,
+          -0.91
+        ],
+        "55": [
+          5.85,
+          -0.95
+        ],
+        "56": [
+          6.18,
+          -0.71
+        ],
+        "57": [
+          6.24,
+          2.25
+        ],
+        "58": [
+          7.74,
+          2.18
+        ],
+        "59": [
+          5.41,
+          3.5
+        ],
+        "60": [
+          5.94,
+          4.91
+        ],
+        "61": [
+          3.97,
+          3.1
+        ],
+        "62": [
+          2.8,
+          4.04
+        ],
+        "63": [
+          3.02,
+          5.52
+        ],
+        "64": [
+          3.47,
+          5.92
+        ],
+        "65": [
+          3.39,
+          5.99
+        ],
+        "66": [
+          3.31,
+          6.05
+        ],
+        "67": [
+          3.21,
+          6.09
+        ],
+        "68": [
+          3.11,
+          6.11
+        ],
+        "69": [
+          3,
+          6.12
+        ],
+        "70": [
+          2.9,
+          6.11
+        ],
+        "71": [
+          2.8,
+          6.08
+        ],
+        "72": [
+          2.71,
+          6.03
+        ],
+        "81": [
+          11.9,
+          0.37
+        ],
+        "82": [
+          0.55,
+          -4
+        ],
+        "83": [
+          13.2,
+          -1.87
+        ],
+        "84": [
+          13.2,
+          -0.38
+        ],
+        "85": [
+          14.5,
+          0.37
+        ],
+        "86": [
+          15.09,
+          0.27
+        ],
+        "87": [
+          15.02,
+          0.67
+        ],
+        "88": [
+          14.71,
+          0.93
+        ],
+        "90": [
+          10.95,
+          -0.18
+        ]
+      }
+    },
+    "cyclised-ammonium": {
+      "caption": "The cyclised carbamate (N-protonated)",
+      "hintTiers": [
+        "Which base is in the flask?",
+        "Tribromoacetate takes the proton from the ring nitrogen. Two arrows.",
+        "Arrow 1: from a lone pair on the tribromoacetate oxygen (O81) to the N–H hydrogen (H90). Arrow 2: from the N–H bond (N4–H90) onto the nitrogen (N4)."
+      ],
+      "mappedSmiles": "[N:1]1([C@@:2]23[N+:4]([CH2:5][CH2:6][C@@:7]2([CH:3]=[C:16]([C@H:15]([CH:14]3[H:82])[S:22][CH3:23])[CH:17]=[N+:51]2[CH:52]([C:53]([CH3:54])([CH3:55])[CH3:56])[N:57]([CH3:58])[C:59](=[O:60])[CH:61]2[CH2:62][C:63]2=[CH:64][CH:65]=[CH:66][C:67]3=[CH:68][CH:69]=[CH:70][CH:71]=[C:72]23)[C:8]2=[CH:9][CH:10]=[CH:11][CH:12]=[C:13]12)([C:44](=[O:45])[O:46][C:47]([CH3:48])([CH3:49])[CH3:50])[H:90])[CH2:30][C:31]1=[CH:32][CH:33]=[C:34]([CH:35]=[CH:36]1)[O:37][CH3:38].[O-:81][C:84](=[O:83])[C:85]([Br:86])([Br:87])[Br:88]",
+      "learnerPrompt": "The ring nitrogen carries a proton and a positive charge. Draw the last step.",
+      "bondToWedgeStyle": {
+        "7-6": "dash",
+        "2-14": "wedge",
+        "15-22": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.79,
+          -2.26
+        ],
+        "2": [
+          0.44,
+          -1.5
+        ],
+        "3": [
+          0.35,
+          1.27
+        ],
+        "4": [
+          2.21,
+          -1.47
+        ],
+        "5": [
+          2.95,
+          -0.11
+        ],
+        "6": [
+          1.5,
+          0.92
+        ],
+        "7": [
+          0,
+          0
+        ],
+        "8": [
+          -1.59,
+          -0.14
+        ],
+        "9": [
+          -2.56,
+          1.22
+        ],
+        "10": [
+          -4.15,
+          0.86
+        ],
+        "11": [
+          -4.68,
+          -0.67
+        ],
+        "12": [
+          -3.62,
+          -1.82
+        ],
+        "13": [
+          -2.03,
+          -1.64
+        ],
+        "14": [
+          0.18,
+          -2.96
+        ],
+        "15": [
+          1.32,
+          -2.17
+        ],
+        "16": [
+          1.32,
+          -0.35
+        ],
+        "17": [
+          2.59,
+          0.9
+        ],
+        "22": [
+          2.12,
+          -3.05
+        ],
+        "23": [
+          1.76,
+          -4.46
+        ],
+        "30": [
+          -0.79,
+          -3.76
+        ],
+        "31": [
+          -1.18,
+          -4.22
+        ],
+        "32": [
+          -1.08,
+          -4.29
+        ],
+        "33": [
+          -0.97,
+          -4.33
+        ],
+        "34": [
+          -0.85,
+          -4.36
+        ],
+        "35": [
+          -0.73,
+          -4.36
+        ],
+        "36": [
+          -0.61,
+          -4.33
+        ],
+        "37": [
+          -0.5,
+          -4.29
+        ],
+        "38": [
+          -0.4,
+          -4.22
+        ],
+        "44": [
+          3.74,
+          -1.15
+        ],
+        "45": [
+          4.27,
+          -1.43
+        ],
+        "46": [
+          4.33,
+          -1.28
+        ],
+        "47": [
+          4.34,
+          -1.11
+        ],
+        "48": [
+          4.3,
+          -0.95
+        ],
+        "49": [
+          4.23,
+          -0.8
+        ],
+        "50": [
+          4.11,
+          -0.68
+        ],
+        "51": [
+          3.9,
+          1.61
+        ],
+        "52": [
+          5.3,
+          1.08
+        ],
+        "53": [
+          5.7,
+          -0.37
+        ],
+        "54": [
+          5.45,
+          -0.92
+        ],
+        "55": [
+          5.86,
+          -0.95
+        ],
+        "56": [
+          6.19,
+          -0.71
+        ],
+        "57": [
+          6.24,
+          2.25
+        ],
+        "58": [
+          7.74,
+          2.18
+        ],
+        "59": [
+          5.41,
+          3.5
+        ],
+        "60": [
+          5.94,
+          4.91
+        ],
+        "61": [
+          3.97,
+          3.1
+        ],
+        "62": [
+          2.8,
+          4.04
+        ],
+        "63": [
+          3.02,
+          5.52
+        ],
+        "64": [
+          3.47,
+          5.92
+        ],
+        "65": [
+          3.39,
+          5.99
+        ],
+        "66": [
+          3.31,
+          6.05
+        ],
+        "67": [
+          3.21,
+          6.09
+        ],
+        "68": [
+          3.11,
+          6.11
+        ],
+        "69": [
+          3,
+          6.12
+        ],
+        "70": [
+          2.9,
+          6.11
+        ],
+        "71": [
+          2.8,
+          6.08
+        ],
+        "72": [
+          2.71,
+          6.03
+        ],
+        "81": [
+          11.9,
+          0.38
+        ],
+        "82": [
+          0.55,
+          -4
+        ],
+        "83": [
+          13.2,
+          -1.87
+        ],
+        "84": [
+          13.2,
+          -0.38
+        ],
+        "85": [
+          14.5,
+          0.37
+        ],
+        "86": [
+          15.09,
+          0.27
+        ],
+        "87": [
+          15.02,
+          0.67
+        ],
+        "88": [
+          14.71,
+          0.93
+        ],
+        "90": [
+          3.06,
+          -2.17
+        ]
+      }
+    },
+    "cycloadduct-and-acid": {
+      "caption": "Cycloadduct 9 (iminium ion; its tribromoacetate counter-ion not shown) + tribromoacetic acid (TBA)",
+      "hintTiers": [
+        "An enamine reacts with acid at carbon, not at nitrogen: which carbon is the nucleophilic end of N–C=C?",
+        "The indole nitrogen's lone pair forms C=N⁺ while the C=C π electrons take the acid's proton at the far carbon; the acid's O–H pair stays on its oxygen. Three arrows.",
+        "Arrow 1: from the indole nitrogen lone pair (N1) to the N1–C2 bond, making it double. Arrow 2: from the C2=C14 π bond to the acid hydrogen (H82), forming C14–H82. Arrow 3: from the acid's O–H bond (O81–H82) onto its oxygen (O81)."
+      ],
+      "mappedSmiles": "[N:1]1([C:2]2[C@@:7]([CH:3]=[C:16]([C@H:15]([CH:14]=2)[S:22][CH3:23])[CH:17]=[N+:51]2[CH:52]([C:53]([CH3:54])([CH3:55])[CH3:56])[N:57]([CH3:58])[C:59](=[O:60])[CH:61]2[CH2:62][C:63]2=[CH:64][CH:65]=[CH:66][C:67]3=[CH:68][CH:69]=[CH:70][CH:71]=[C:72]23)([CH2:6][CH2:5][N:4]([H:90])[C:44](=[O:45])[O:46][C:47]([CH3:48])([CH3:49])[CH3:50])[C:8]2=[CH:9][CH:10]=[CH:11][CH:12]=[C:13]12)[CH2:30][C:31]1=[CH:32][CH:33]=[C:34]([CH:35]=[CH:36]1)[O:37][CH3:38].[Br:86][C:85]([Br:87])([Br:88])[C:84](=[O:83])[O:81][H:82]",
+      "learnerPrompt": "The cycloadduct contains an enamine (the indole nitrogen on a C=C). Draw what the acid does to it.",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp N1 -> σ N1-H82",
+          "feedbackMessage": "Protonating the nitrogen of an enamine is possible but leads nowhere; and here the indole nitrogen's lone pair is shared with the benzene ring and the C=C. C-protonation gives the indoleninium ion, with an electrophilic carbon for the side chain to attack.",
+          "misconceptionId": "n-protonation",
+          "misconceptionTag": "unproductive-protonation"
+        },
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp N4 -> σ N4-C2",
+          "feedbackMessage": "C2 is part of an electron-rich enamine now, not an electrophile: a nitrogen cannot attack it yet. Protonating the enamine carbon first turns C2 into an iminium carbon.",
+          "misconceptionId": "direct-attack-on-enamine",
+          "misconceptionTag": "nucleophile-on-nucleophile"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "7-6": "dash",
+        "15-22": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.79,
+          -2.21
+        ],
+        "2": [
+          0.44,
+          -1.5
+        ],
+        "3": [
+          1.08,
+          1.13
+        ],
+        "4": [
+          -0.6,
+          4.1
+        ],
+        "5": [
+          0.15,
+          2.8
+        ],
+        "6": [
+          -0.45,
+          1.43
+        ],
+        "7": [
+          0,
+          0
+        ],
+        "8": [
+          -1.59,
+          0
+        ],
+        "9": [
+          -2.56,
+          1.36
+        ],
+        "10": [
+          -4.15,
+          1.01
+        ],
+        "11": [
+          -4.68,
+          -0.53
+        ],
+        "12": [
+          -3.62,
+          -1.68
+        ],
+        "13": [
+          -2.03,
+          -1.5
+        ],
+        "14": [
+          1.96,
+          -1.87
+        ],
+        "15": [
+          3.04,
+          -0.74
+        ],
+        "16": [
+          2.6,
+          0.76
+        ],
+        "17": [
+          3.63,
+          1.85
+        ],
+        "22": [
+          4.5,
+          -1.09
+        ],
+        "23": [
+          4.92,
+          -2.53
+        ],
+        "30": [
+          -0.79,
+          -3.71
+        ],
+        "31": [
+          -1.18,
+          -4.17
+        ],
+        "32": [
+          -1.08,
+          -4.24
+        ],
+        "33": [
+          -0.97,
+          -4.28
+        ],
+        "34": [
+          -0.85,
+          -4.31
+        ],
+        "35": [
+          -0.73,
+          -4.31
+        ],
+        "36": [
+          -0.61,
+          -4.28
+        ],
+        "37": [
+          -0.5,
+          -4.24
+        ],
+        "38": [
+          -0.4,
+          -4.17
+        ],
+        "44": [
+          -2.09,
+          4.23
+        ],
+        "45": [
+          -2.51,
+          4.65
+        ],
+        "46": [
+          -2.61,
+          4.52
+        ],
+        "47": [
+          -2.67,
+          4.36
+        ],
+        "48": [
+          -2.69,
+          4.2
+        ],
+        "49": [
+          -2.66,
+          4.03
+        ],
+        "50": [
+          -2.58,
+          3.89
+        ],
+        "51": [
+          4.38,
+          3.15
+        ],
+        "52": [
+          5.8,
+          2.66
+        ],
+        "53": [
+          6.24,
+          1.23
+        ],
+        "54": [
+          6.01,
+          0.68
+        ],
+        "55": [
+          6.42,
+          0.66
+        ],
+        "56": [
+          6.74,
+          0.9
+        ],
+        "57": [
+          6.7,
+          3.86
+        ],
+        "58": [
+          8.2,
+          3.83
+        ],
+        "59": [
+          5.84,
+          5.09
+        ],
+        "60": [
+          6.33,
+          6.51
+        ],
+        "61": [
+          4.41,
+          4.65
+        ],
+        "62": [
+          3.7,
+          5.97
+        ],
+        "63": [
+          4.37,
+          7.31
+        ],
+        "64": [
+          4.92,
+          7.55
+        ],
+        "65": [
+          4.87,
+          7.64
+        ],
+        "66": [
+          4.81,
+          7.72
+        ],
+        "67": [
+          4.73,
+          7.79
+        ],
+        "68": [
+          4.64,
+          7.85
+        ],
+        "69": [
+          4.54,
+          7.89
+        ],
+        "70": [
+          4.44,
+          7.91
+        ],
+        "71": [
+          4.33,
+          7.91
+        ],
+        "72": [
+          4.23,
+          7.89
+        ],
+        "81": [
+          11.9,
+          0.38
+        ],
+        "82": [
+          10.95,
+          -0.17
+        ],
+        "83": [
+          13.2,
+          -1.87
+        ],
+        "84": [
+          13.2,
+          -0.38
+        ],
+        "85": [
+          14.5,
+          0.37
+        ],
+        "86": [
+          15.09,
+          0.27
+        ],
+        "87": [
+          15.02,
+          0.67
+        ],
+        "88": [
+          14.71,
+          0.93
+        ],
+        "90": [
+          -0.05,
+          5.05
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "propynal (3 equiv), 14·TBA (15 mol %), Et₂O, −50 °C, 24 h",
+  "reactionClasses": [
+    "acid-base",
+    "addition"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "After the Diels–Alder reaction the indole nitrogen sits on a C=C outside the benzene ring: an enamine. The acid co-catalyst (tribromoacetic acid, TBA) protonates its carbon, while the nitrogen lone pair forms C=N⁺: the indoleninium ion 10, an electrophilic carbon (C2) now sits right next to the Boc-protected nitrogen of the side chain. That nitrogen attacks C2, closing a five-membered ring (5-exo), and tribromoacetate takes its proton: the pyrroloindoline, with C2 bonded to two nitrogens. The two five-membered rings that share the C2–C7 bond must be cis-fused, because the two-carbon tether on C7 can reach C2 only from its own face. Four of minfiensine's five rings are now in place, all from 8 and propynal in one flask. (Catalyst 14, the (2S,5S) isomer, is drawn without wedges, as in the step before.)",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "PMB",
+      "mapNumbers": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "attachmentMapNumber": 30
+    },
+    {
+      "groupLabel": "Boc",
+      "mapNumbers": [
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "attachmentMapNumber": 44
+    },
+    {
+      "groupLabel": "Np",
+      "mapNumbers": [
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72
+      ],
+      "attachmentMapNumber": 63
+    },
+    {
+      "groupLabel": "tBu",
+      "mapNumbers": [
+        53,
+        54,
+        55,
+        56
+      ],
+      "attachmentMapNumber": 53
+    },
+    {
+      "groupLabel": "CBr₃",
+      "mapNumbers": [
+        85,
+        86,
+        87,
+        88
+      ],
+      "attachmentMapNumber": 85
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "acid": [
+      82
+    ],
+    "enamineCarbon": [
+      14
+    ],
+    "iminiumCarbon": [
+      2
+    ],
+    "carbamateNitrogen": [
+      4
+    ]
+  },
+  "previousReactionVersion": null
+}

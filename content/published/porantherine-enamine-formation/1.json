@@ -1,0 +1,1029 @@
+{
+  "steps": [
+    {
+      "stepKey": "amine-addition",
+      "stepKind": "polar",
+      "toStateId": "zwitterion",
+      "fromStateId": "diketone-and-water",
+      "canonicalArrows": [
+        "lp N12 -> σ N12-C5",
+        "π C5-O31 -> lp O31"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The nitrogen adds to the ketone carbon five bonds along the chain, closing a six-membered ring: a zwitterion with N⁺ in the ring and O⁻ on the former carbonyl carbon."
+    },
+    {
+      "stepKey": "oxygen-protonation",
+      "stepKind": "polar",
+      "toStateId": "protonated-carbinolamine",
+      "fromStateId": "zwitterion",
+      "canonicalArrows": [
+        "lp O31 -> σ O31-H61",
+        "σ O60-H61 -> lp O60"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The alkoxide is protonated; the ring nitrogen still carries an H and a positive charge."
+    },
+    {
+      "stepKey": "nitrogen-deprotonation",
+      "stepKind": "polar",
+      "toStateId": "carbinolamine",
+      "fromStateId": "protonated-carbinolamine",
+      "canonicalArrows": [
+        "lp O67 -> σ O67-H57",
+        "σ N12-H57 -> lp N12"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "A neutral cyclic carbinolamine: the ring carbon carries OH and the ring nitrogen."
+    },
+    {
+      "stepKey": "hydroxyl-protonation",
+      "stepKind": "polar",
+      "toStateId": "oxonium",
+      "fromStateId": "carbinolamine",
+      "canonicalArrows": [
+        "lp O31 -> σ O31-H63",
+        "σ O62-H63 -> lp O62"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The OH is protonated: −OH₂⁺, a good leaving group."
+    },
+    {
+      "stepKey": "water-loss",
+      "stepKind": "polar",
+      "toStateId": "iminium",
+      "fromStateId": "oxonium",
+      "canonicalArrows": [
+        "lp N12 -> π N12-C5",
+        "σ C5-O31 -> lp O31"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Water leaves: a cyclic iminium ion. Its nitrogen carries methyl and two ring carbons, so it has no N–H proton to lose."
+    },
+    {
+      "stepKey": "enamine-formation",
+      "stepKind": "polar",
+      "toStateId": "enamine",
+      "fromStateId": "iminium",
+      "canonicalArrows": [
+        "lp O68 -> σ O68-H58",
+        "σ C4-H58 -> π C4-C5",
+        "π C5-N12 -> lp N12"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Water removes the ring C–H proton: the enamine 11, N–C(CH₃)=CH in the ring. Its C=C carbon next to the CH₂ is nucleophilic, and protonated there it gives back the iminium ion, the electrophile of the next step."
+    }
+  ],
+  "title": "Intramolecular enamine formation: the first ring",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Corey's porantherine: the secondary amine condenses with one of its own methyl ketones, closing the six-membered ring of enamine 11",
+  "acidLabel": "H₃O⁺",
+  "baseLabel": "H₂O",
+  "references": [
+    "E. J. Corey and R. D. Balanson, J. Am. Chem. Soc., 1974, 96, 6516–6517 (doi:10.1021/ja00827a046), p 6516 R – 6517 L: \"Extraction of the tertiary carbinamine 7 into 10% HCl, neutralization, and back extraction into ether, resulted in the formation of the monocyclic enamine 11 in 90% yield: found for 11, ir(max) (neat) 1710 and 1640 cm⁻¹; pmr peaks (CCl₄) at δ 2.05 (s, 6 H, CH₃C=O and CH₃C(N)=C), 2.5 (s, 3 H, CH₃N), 4.05 (m, 1 H, HC=CN)\" (base for the neutralisation, time and temperature not printed)",
+    "Mechanism not drawn in the paper; drawn as the standard enamine formation from a secondary amine and a ketone (J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch 11): for the owner to check"
+  ],
+  "reactionSlug": "porantherine-enamine-formation",
+  "startStateId": "diketone-and-water",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "enamine": {
+      "mappedSmiles": "[C:1]1([CH2:2][CH2:3][CH:4]=[C:5]([CH2:6][H:59])[N:12]1[CH3:13])([CH2:7][CH2:8][CH2:9][C:10]([CH3:11])=[O:32])[CH2:14][CH2:15][CH2:16][CH:17]=[CH2:18].[O:31]([H:61])[H:63].[H:57][OH2+:67].[H:58][OH2+:68].[OH2:60].[OH2:62]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          1.3,
+          0.75
+        ],
+        "2": [
+          1.3,
+          -0.75
+        ],
+        "3": [
+          0,
+          -1.5
+        ],
+        "4": [
+          -1.3,
+          -0.75
+        ],
+        "5": [
+          -1.3,
+          0.75
+        ],
+        "6": [
+          -2.6,
+          1.5
+        ],
+        "7": [
+          2.6,
+          1.5
+        ],
+        "8": [
+          3.9,
+          0.75
+        ],
+        "9": [
+          5.2,
+          1.5
+        ],
+        "10": [
+          6.5,
+          0.75
+        ],
+        "11": [
+          7.8,
+          1.5
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          3
+        ],
+        "14": [
+          2.6,
+          0
+        ],
+        "15": [
+          3.9,
+          -0.75
+        ],
+        "16": [
+          3.9,
+          -2.25
+        ],
+        "17": [
+          5.2,
+          -3
+        ],
+        "18": [
+          5.2,
+          -4.5
+        ],
+        "31": [
+          -4.1,
+          0.3
+        ],
+        "32": [
+          6.5,
+          -0.75
+        ],
+        "57": [
+          2.51,
+          4.53
+        ],
+        "58": [
+          -2.27,
+          -3.91
+        ],
+        "59": [
+          -2.33,
+          2.51
+        ],
+        "60": [
+          -4.4,
+          2.6
+        ],
+        "61": [
+          -5.11,
+          0.57
+        ],
+        "62": [
+          -4.6,
+          -1.6
+        ],
+        "63": [
+          -3.24,
+          -0.3
+        ],
+        "67": [
+          1.6,
+          4
+        ],
+        "68": [
+          -2.8,
+          -3
+        ]
+      }
+    },
+    "iminium": {
+      "hintTiers": [
+        "With no N–H, which proton can be removed so the nitrogen becomes neutral? Think of an enol.",
+        "Water removes a proton from the ring CH₂ next to the C=N⁺; the C–H electrons form a C=C and the C=N⁺ π electrons go onto nitrogen. Three arrows.",
+        "Arrow 1: from a lone pair on the second water oxygen (O68) to a ring C–H proton (H58). Arrow 2: from that C–H bond (C4–H58) to the bond to the C=N⁺ carbon (C4–C5), making C=C. Arrow 3: from the C=N⁺ π bond (C5=N12) onto the nitrogen (N12)."
+      ],
+      "mappedSmiles": "[C:1]1([CH2:2][CH2:3][CH:4]([C:5]([CH2:6][H:59])=[N+:12]1[CH3:13])[H:58])([CH2:7][CH2:8][CH2:9][C:10]([CH3:11])=[O:32])[CH2:14][CH2:15][CH2:16][CH:17]=[CH2:18].[O:31]([H:61])[H:63].[H:57][OH2+:67].[OH2:60].[OH2:62].[OH2:68]",
+      "learnerPrompt": "Draw the last step: water acts as a base.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O68 -> σ O68-H59",
+          "feedbackMessage": "Removing a proton from the methyl group would give the exocyclic enamine, C=CH₂ outside the ring. It can form, but it is the less substituted, less stable enamine, and it equilibrates to the ring enamine: the paper's NMR shows a ring CH=C (δ 4.05, 1 H) and a methyl on the C=C (δ 2.05).",
+          "misconceptionId": "exocyclic-enamine",
+          "misconceptionTag": "less-substituted-enamine"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          1.3,
+          0.75
+        ],
+        "2": [
+          1.3,
+          -0.75
+        ],
+        "3": [
+          0,
+          -1.5
+        ],
+        "4": [
+          -1.3,
+          -0.75
+        ],
+        "5": [
+          -1.3,
+          0.75
+        ],
+        "6": [
+          -2.6,
+          1.5
+        ],
+        "7": [
+          2.6,
+          1.5
+        ],
+        "8": [
+          3.9,
+          0.75
+        ],
+        "9": [
+          5.2,
+          1.5
+        ],
+        "10": [
+          6.5,
+          0.75
+        ],
+        "11": [
+          7.8,
+          1.5
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          3
+        ],
+        "14": [
+          2.6,
+          0
+        ],
+        "15": [
+          3.9,
+          -0.75
+        ],
+        "16": [
+          3.9,
+          -2.25
+        ],
+        "17": [
+          5.2,
+          -3
+        ],
+        "18": [
+          5.2,
+          -4.5
+        ],
+        "31": [
+          -4.1,
+          0.3
+        ],
+        "32": [
+          6.5,
+          -0.75
+        ],
+        "57": [
+          2.51,
+          4.53
+        ],
+        "58": [
+          -2.31,
+          -1.02
+        ],
+        "59": [
+          -2.33,
+          2.51
+        ],
+        "60": [
+          -4.4,
+          2.6
+        ],
+        "61": [
+          -5.11,
+          0.57
+        ],
+        "62": [
+          -4.6,
+          -1.6
+        ],
+        "63": [
+          -3.05,
+          0.21
+        ],
+        "67": [
+          1.6,
+          4
+        ],
+        "68": [
+          -2.8,
+          -3
+        ]
+      }
+    },
+    "oxonium": {
+      "hintTiers": [
+        "Which lone pair pushes the water out?",
+        "The ring nitrogen's lone pair forms a C=N⁺ π bond as the C–O bond breaks. Two arrows.",
+        "Arrow 1: from the lone pair on the ring nitrogen (N12) to the C–N bond (N12–C5), making C=N⁺. Arrow 2: from the C–O bond (C5–O31) onto the oxygen (O31)."
+      ],
+      "mappedSmiles": "[C:1]1([CH2:2][CH2:3][CH:4]([C:5]([CH2:6][H:59])([N:12]1[CH3:13])[O+:31]([H:61])[H:63])[H:58])([CH2:7][CH2:8][CH2:9][C:10]([CH3:11])=[O:32])[CH2:14][CH2:15][CH2:16][CH:17]=[CH2:18].[H:57][OH2+:67].[OH2:60].[OH2:62].[OH2:68]",
+      "learnerPrompt": "Draw the loss of water.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          1.3,
+          0.75
+        ],
+        "2": [
+          1.3,
+          -0.75
+        ],
+        "3": [
+          0,
+          -1.5
+        ],
+        "4": [
+          -1.3,
+          -0.75
+        ],
+        "5": [
+          -1.3,
+          0.75
+        ],
+        "6": [
+          -2.6,
+          1.5
+        ],
+        "7": [
+          2.6,
+          1.5
+        ],
+        "8": [
+          3.9,
+          0.75
+        ],
+        "9": [
+          5.2,
+          1.5
+        ],
+        "10": [
+          6.5,
+          0.75
+        ],
+        "11": [
+          7.8,
+          1.5
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          3
+        ],
+        "14": [
+          2.6,
+          0
+        ],
+        "15": [
+          3.9,
+          -0.75
+        ],
+        "16": [
+          3.9,
+          -2.25
+        ],
+        "17": [
+          5.2,
+          -3
+        ],
+        "18": [
+          5.2,
+          -4.5
+        ],
+        "31": [
+          -2.55,
+          -0.05
+        ],
+        "32": [
+          6.5,
+          -0.75
+        ],
+        "57": [
+          2.51,
+          4.53
+        ],
+        "58": [
+          -1.39,
+          -1.8
+        ],
+        "59": [
+          -2.33,
+          2.51
+        ],
+        "60": [
+          -4.4,
+          2.6
+        ],
+        "61": [
+          -3.6,
+          -0.05
+        ],
+        "62": [
+          -4.6,
+          -1.6
+        ],
+        "63": [
+          -2.64,
+          -1.1
+        ],
+        "67": [
+          1.6,
+          4
+        ],
+        "68": [
+          -2.8,
+          -3
+        ]
+      }
+    },
+    "zwitterion": {
+      "hintTiers": [
+        "Which atom of the zwitterion is basic?",
+        "Hydronium gives a proton to the alkoxide oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on the alkoxide oxygen (O31) to a proton of hydronium (H61). Arrow 2: from that O–H bond (O60–H61) onto its oxygen (O60)."
+      ],
+      "mappedSmiles": "[C:1]1([CH2:2][CH2:3][CH:4]([C:5]([CH2:6][H:59])([N+:12]1([CH3:13])[H:57])[O-:31])[H:58])([CH2:7][CH2:8][CH2:9][C:10]([CH3:11])=[O:32])[CH2:14][CH2:15][CH2:16][CH:17]=[CH2:18].[OH2+:60][H:61].[OH2+:62][H:63].[OH2:67].[OH2:68]",
+      "learnerPrompt": "Draw the next step: hydronium acts as an acid.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          1.3,
+          0.75
+        ],
+        "2": [
+          1.3,
+          -0.75
+        ],
+        "3": [
+          0,
+          -1.5
+        ],
+        "4": [
+          -1.3,
+          -0.75
+        ],
+        "5": [
+          -1.3,
+          0.75
+        ],
+        "6": [
+          -2.6,
+          1.5
+        ],
+        "7": [
+          2.6,
+          1.5
+        ],
+        "8": [
+          3.9,
+          0.75
+        ],
+        "9": [
+          5.2,
+          1.5
+        ],
+        "10": [
+          6.5,
+          0.75
+        ],
+        "11": [
+          7.8,
+          1.5
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          3
+        ],
+        "14": [
+          2.6,
+          0
+        ],
+        "15": [
+          3.9,
+          -0.75
+        ],
+        "16": [
+          3.9,
+          -2.25
+        ],
+        "17": [
+          5.2,
+          -3
+        ],
+        "18": [
+          5.2,
+          -4.5
+        ],
+        "31": [
+          -2.55,
+          -0.05
+        ],
+        "32": [
+          6.5,
+          -0.75
+        ],
+        "57": [
+          0,
+          0.45
+        ],
+        "58": [
+          -1.66,
+          -1.74
+        ],
+        "59": [
+          -2.33,
+          2.51
+        ],
+        "60": [
+          -4.4,
+          2.6
+        ],
+        "61": [
+          -5.43,
+          2.78
+        ],
+        "62": [
+          -4.6,
+          -1.6
+        ],
+        "63": [
+          -5.61,
+          -1.33
+        ],
+        "67": [
+          1.6,
+          4
+        ],
+        "68": [
+          -2.8,
+          -3
+        ]
+      }
+    },
+    "carbinolamine": {
+      "hintTiers": [
+        "The OH must become a leaving group.",
+        "A second hydronium protonates the OH. Two arrows.",
+        "Arrow 1: from a lone pair on the OH oxygen (O31) to a proton of the second hydronium (H63). Arrow 2: from that O–H bond (O62–H63) onto its oxygen (O62)."
+      ],
+      "mappedSmiles": "[C:1]1([CH2:2][CH2:3][CH:4]([C:5]([CH2:6][H:59])([N:12]1[CH3:13])[O:31][H:61])[H:58])([CH2:7][CH2:8][CH2:9][C:10]([CH3:11])=[O:32])[CH2:14][CH2:15][CH2:16][CH:17]=[CH2:18].[H:57][OH2+:67].[OH2:60].[OH2+:62][H:63].[OH2:68]",
+      "learnerPrompt": "Draw the next step: hydronium acts as an acid again.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          1.3,
+          0.75
+        ],
+        "2": [
+          1.3,
+          -0.75
+        ],
+        "3": [
+          0,
+          -1.5
+        ],
+        "4": [
+          -1.3,
+          -0.75
+        ],
+        "5": [
+          -1.3,
+          0.75
+        ],
+        "6": [
+          -2.6,
+          1.5
+        ],
+        "7": [
+          2.6,
+          1.5
+        ],
+        "8": [
+          3.9,
+          0.75
+        ],
+        "9": [
+          5.2,
+          1.5
+        ],
+        "10": [
+          6.5,
+          0.75
+        ],
+        "11": [
+          7.8,
+          1.5
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          3
+        ],
+        "14": [
+          2.6,
+          0
+        ],
+        "15": [
+          3.9,
+          -0.75
+        ],
+        "16": [
+          3.9,
+          -2.25
+        ],
+        "17": [
+          5.2,
+          -3
+        ],
+        "18": [
+          5.2,
+          -4.5
+        ],
+        "31": [
+          -2.55,
+          -0.05
+        ],
+        "32": [
+          6.5,
+          -0.75
+        ],
+        "57": [
+          2.51,
+          4.53
+        ],
+        "58": [
+          -1.66,
+          -1.74
+        ],
+        "59": [
+          -2.33,
+          2.51
+        ],
+        "60": [
+          -4.4,
+          2.6
+        ],
+        "61": [
+          -3.6,
+          -0.05
+        ],
+        "62": [
+          -4.6,
+          -1.6
+        ],
+        "63": [
+          -5.51,
+          -2.12
+        ],
+        "67": [
+          1.6,
+          4
+        ],
+        "68": [
+          -2.8,
+          -3
+        ]
+      }
+    },
+    "diketone-and-water": {
+      "caption": "The diketone from 7 as the free amine, while the acid is being neutralised",
+      "hintTiers": [
+        "The amine nitrogen is a nucleophile. Which ketone carbon can it reach through a ring of a good size?",
+        "The nitrogen adds to the carbonyl carbon of either chain (they are the same); the C=O π electrons go onto oxygen. Two arrows.",
+        "Arrow 1: from the lone pair on the amine nitrogen (N12) to the carbonyl carbon (C5). Arrow 2: from the C=O π bond (C5=O31) onto the oxygen (O31)."
+      ],
+      "mappedSmiles": "[C:1]([N:12]([H:57])[CH3:13])([CH2:2][CH2:3][CH:4]([H:58])[C:5](=[O:31])[CH2:6][H:59])([CH2:7][CH2:8][CH2:9][C:10](=[O:32])[CH3:11])[CH2:14][CH2:15][CH2:16][CH:17]=[CH2:18].[H:61][OH2+:60].[OH2:67].[H:63][OH2+:62].[OH2:68]",
+      "learnerPrompt": "As the acid is neutralised, the free amine reacts with one of its own ketones. Draw the first step.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          1.3,
+          0.75
+        ],
+        "2": [
+          1.3,
+          -0.75
+        ],
+        "3": [
+          0,
+          -1.5
+        ],
+        "4": [
+          -1.3,
+          -0.75
+        ],
+        "5": [
+          -2.36,
+          0.31
+        ],
+        "6": [
+          -3.86,
+          0.31
+        ],
+        "7": [
+          2.6,
+          1.5
+        ],
+        "8": [
+          3.9,
+          0.75
+        ],
+        "9": [
+          5.2,
+          1.5
+        ],
+        "10": [
+          6.5,
+          0.75
+        ],
+        "11": [
+          7.8,
+          1.5
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          3
+        ],
+        "14": [
+          2.6,
+          0
+        ],
+        "15": [
+          3.9,
+          -0.75
+        ],
+        "16": [
+          3.9,
+          -2.25
+        ],
+        "17": [
+          5.2,
+          -3
+        ],
+        "18": [
+          5.2,
+          -4.5
+        ],
+        "31": [
+          -1.95,
+          1.75
+        ],
+        "32": [
+          6.5,
+          -0.75
+        ],
+        "57": [
+          -0.27,
+          0.49
+        ],
+        "58": [
+          -2.1,
+          -1.42
+        ],
+        "59": [
+          -4.89,
+          0.49
+        ],
+        "60": [
+          -4.4,
+          2.6
+        ],
+        "61": [
+          -4.49,
+          3.65
+        ],
+        "62": [
+          -4.6,
+          -1.6
+        ],
+        "63": [
+          -5.46,
+          -2.2
+        ],
+        "67": [
+          1.6,
+          4
+        ],
+        "68": [
+          -2.8,
+          -3
+        ]
+      }
+    },
+    "protonated-carbinolamine": {
+      "hintTiers": [
+        "The ring nitrogen has four bonds, one of them to H.",
+        "Water takes the N–H proton. Two arrows.",
+        "Arrow 1: from a lone pair on a water oxygen (O67) to the N–H proton (H57). Arrow 2: from the N–H bond (N12–H57) onto the nitrogen (N12)."
+      ],
+      "mappedSmiles": "[C:1]1([CH2:2][CH2:3][CH:4]([C:5]([CH2:6][H:59])([N+:12]1([CH3:13])[H:57])[O:31][H:61])[H:58])([CH2:7][CH2:8][CH2:9][C:10]([CH3:11])=[O:32])[CH2:14][CH2:15][CH2:16][CH:17]=[CH2:18].[OH2:60].[OH2+:62][H:63].[OH2:67].[OH2:68]",
+      "learnerPrompt": "Draw the next step: water acts as a base.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          1.3,
+          0.75
+        ],
+        "2": [
+          1.3,
+          -0.75
+        ],
+        "3": [
+          0,
+          -1.5
+        ],
+        "4": [
+          -1.3,
+          -0.75
+        ],
+        "5": [
+          -1.3,
+          0.75
+        ],
+        "6": [
+          -2.6,
+          1.5
+        ],
+        "7": [
+          2.6,
+          1.5
+        ],
+        "8": [
+          3.9,
+          0.75
+        ],
+        "9": [
+          5.2,
+          1.5
+        ],
+        "10": [
+          6.5,
+          0.75
+        ],
+        "11": [
+          7.8,
+          1.5
+        ],
+        "12": [
+          0,
+          1.5
+        ],
+        "13": [
+          0,
+          3
+        ],
+        "14": [
+          2.6,
+          0
+        ],
+        "15": [
+          3.9,
+          -0.75
+        ],
+        "16": [
+          3.9,
+          -2.25
+        ],
+        "17": [
+          5.2,
+          -3
+        ],
+        "18": [
+          5.2,
+          -4.5
+        ],
+        "31": [
+          -2.55,
+          -0.05
+        ],
+        "32": [
+          6.5,
+          -0.75
+        ],
+        "57": [
+          -0.91,
+          2.02
+        ],
+        "58": [
+          -1.66,
+          -1.74
+        ],
+        "59": [
+          -2.33,
+          2.51
+        ],
+        "60": [
+          -4.4,
+          2.6
+        ],
+        "61": [
+          -3.6,
+          -0.05
+        ],
+        "62": [
+          -4.6,
+          -1.6
+        ],
+        "63": [
+          -5.51,
+          -2.12
+        ],
+        "67": [
+          1.6,
+          4
+        ],
+        "68": [
+          -2.8,
+          -3
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "neutralisation; back extraction into ether",
+  "reactionClasses": [
+    "carbonyl",
+    "addition",
+    "elimination",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Once the acid is neutralised, the free secondary amine (N-methyl) can reach either methyl ketone through a six-membered ring. It adds to the ketone carbon, and proton transfers give a carbinolamine; protonating its OH lets the nitrogen lone pair push out water, giving a cyclic iminium ion. A secondary amine's iminium has no N–H to lose, so water removes a C–H proton instead: the enamine 11, its C=C inside the ring (the paper's NMR shows a ring CH=C and a methyl on the C=C, δ 2.05). The other methyl ketone is left untouched: it will be the nucleophile of the next ring closure. The paper prints only \"neutralization, and back extraction into ether\" and does not name the base; the closure is drawn as it starts, while the solution is still acidic, with hydronium as the acid and water as the base.",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "acid": [
+      60,
+      62
+    ],
+    "base": [
+      67,
+      68
+    ],
+    "amineNitrogen": [
+      12
+    ],
+    "carbonylCarbon": [
+      5
+    ],
+    "carbonylOxygen": [
+      31
+    ]
+  },
+  "previousReactionVersion": null
+}

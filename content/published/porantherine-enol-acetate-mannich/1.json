@@ -1,0 +1,903 @@
+{
+  "steps": [
+    {
+      "stepKey": "enamine-protonation",
+      "stepKind": "polar",
+      "toStateId": "iminium",
+      "fromStateId": "enol-acetate-and-tsoh",
+      "canonicalArrows": [
+        "lp N12 -> π N12-C5",
+        "π C4-C5 -> σ C4-H70",
+        "σ O71-H70 -> lp O71"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "TsOH protonates the enamine on carbon, not nitrogen: the product is the iminium ion, whose positive charge sits on a C=N⁺ with the electrophilic carbon carrying the methyl group."
+    },
+    {
+      "stepKey": "mannich-addition",
+      "stepKind": "polar",
+      "toStateId": "oxocarbenium",
+      "fromStateId": "iminium",
+      "canonicalArrows": [
+        "lp O32 -> π O32-C10",
+        "π C9-C10 -> σ C9-C5",
+        "π C5-N12 -> lp N12"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The new C–C bond closes a six-membered ring across the first one: nitrogen is now a bridge between the two bridgeheads, one of them carrying the methyl. The bridge leaves only one possible arrangement at the bridgeheads. The side chain's oxygen is an O-acetyl oxocarbenium ion."
+    },
+    {
+      "stepKey": "acetyl-transfer",
+      "stepKind": "polar",
+      "toStateId": "tetrahedral",
+      "fromStateId": "oxocarbenium",
+      "canonicalArrows": [
+        "lp O71 -> σ O71-C34",
+        "π C34-O35 -> lp O35"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Tosylate adds to the acetyl carbon: a tetrahedral intermediate."
+    },
+    {
+      "stepKey": "collapse",
+      "stepKind": "polar",
+      "toStateId": "ketone",
+      "fromStateId": "tetrahedral",
+      "canonicalArrows": [
+        "lp O35 -> π C34-O35",
+        "σ C34-O32 -> lp O32"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The ketone is released: the bicyclic amino ketone 12, with acetyl tosylate as the by-product. The ring junction carbon bearing the acetyl group is left unassigned: the paper notes that its orientation does not matter, since it equilibrates later."
+    }
+  ],
+  "title": "Intramolecular Mannich reaction of an enol acetate",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Corey's porantherine: the iminium ion of enamine 11 is attacked by the enol acetate of the side-chain ketone, bridging the ring to the bicyclic amine 12",
+  "acidLabel": "TsOH",
+  "references": [
+    "E. J. Corey and R. D. Balanson, J. Am. Chem. Soc., 1974, 96, 6516–6517 (doi:10.1021/ja00827a046), p 6517 L: \"Treatment of 11 wth 5 equiv of isopropenyl acetate and 1.3 equiv of p-toluenesulfonic acid in benzene at reflux for 48 hr (under a Soxhlet extractor containing molecular sieves 5 Å) produced the bicyclic amine 12 in 45% yield\"; fn 12: \"Lower yields were obtained in this process if molecular sieves were not used. The reaction is regarded as a Mannich type process proceeding via the enol acetate of the conjugate acid (iminium ion) of 11. Cyclization could also be effected using pyrrolidine-p-toluenesulfonic acid reagent, but the yield of 12 was inferior.\"; \"The orientation of the acetyl group in this intermediate was not of particular significance at this stage because of subsequent stereo equilibration.\"",
+    "The paper names the species (iminium ion, enol acetate) but draws no arrows; the arrows drawn, and tosylate as the acetyl acceptor, are the standard Mannich and acyl-transfer mechanisms (J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, chs 10 and 26): for the owner to check"
+  ],
+  "reactionSlug": "porantherine-enol-acetate-mannich",
+  "startStateId": "enol-acetate-and-tsoh",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "ketone": {
+      "mappedSmiles": "[C@@:1]12([CH2:2][CH2:3][CH:4]([C@:5]([CH3:6])([CH:9]([CH2:8][CH2:7]1)[C:10]([CH3:11])=[O:32])[N:12]2[CH3:13])[H:70])[CH2:14][CH2:15][CH2:16][CH:17]=[CH2:18].[C:34](=[O:35])([CH3:36])[O:71][S:72](=[O:73])(=[O:74])[C:75]1=[CH:76][CH:77]=[C:78]([CH:79]=[CH:80]1)[CH3:81]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-6": "dash",
+        "1-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          1.12,
+          -0.63
+        ],
+        "2": [
+          2.64,
+          0.06
+        ],
+        "3": [
+          2.88,
+          1.9
+        ],
+        "4": [
+          1.61,
+          2.5
+        ],
+        "5": [
+          0.02,
+          1.31
+        ],
+        "6": [
+          -1.48,
+          0.74
+        ],
+        "7": [
+          1.41,
+          1.16
+        ],
+        "8": [
+          0.29,
+          2.71
+        ],
+        "9": [
+          -1.3,
+          2.4
+        ],
+        "10": [
+          -2.93,
+          1.93
+        ],
+        "11": [
+          -3.11,
+          0.17
+        ],
+        "12": [
+          -0.43,
+          -0.5
+        ],
+        "13": [
+          -1.93,
+          -1.25
+        ],
+        "14": [
+          1.65,
+          -2.36
+        ],
+        "15": [
+          0.14,
+          -3.15
+        ],
+        "16": [
+          -0.94,
+          -2.22
+        ],
+        "17": [
+          -1.95,
+          -3.35
+        ],
+        "18": [
+          -3.45,
+          -3.3
+        ],
+        "32": [
+          -4.23,
+          2.68
+        ],
+        "34": [
+          -5.6,
+          4.6
+        ],
+        "35": [
+          -6.4,
+          3.35
+        ],
+        "36": [
+          -6.3,
+          5.9
+        ],
+        "70": [
+          1.97,
+          3.49
+        ],
+        "71": [
+          -4.85,
+          5.9
+        ],
+        "72": [
+          -4.1,
+          7.2
+        ],
+        "73": [
+          -4.2,
+          7.79
+        ],
+        "74": [
+          -4.49,
+          7.66
+        ],
+        "75": [
+          -4.66,
+          7.41
+        ],
+        "76": [
+          -4.69,
+          7.1
+        ],
+        "77": [
+          -4.56,
+          6.81
+        ],
+        "78": [
+          -4.31,
+          6.64
+        ],
+        "79": [
+          -4,
+          6.61
+        ],
+        "80": [
+          -3.71,
+          6.74
+        ],
+        "81": [
+          -3.54,
+          6.99
+        ]
+      }
+    },
+    "iminium": {
+      "hintTiers": [
+        "The iminium carbon is the electrophile. Which part of the side chain is now a nucleophile, like an enol?",
+        "The enol acetate's oxygen lone pair pushes its C=C onto the iminium carbon; the C=N⁺ π electrons go onto nitrogen. Three arrows.",
+        "Arrow 1: from a lone pair on the enol acetate oxygen (O32) to the O–C bond (O32–C10), making C=O⁺. Arrow 2: from the C=C bond (C9=C10) to the iminium carbon (C5), forming the new C–C bond (C5–C9). Arrow 3: from the C=N⁺ π bond (C5=N12) onto the nitrogen (N12)."
+      ],
+      "mappedSmiles": "[C@@:1]1([CH2:2][CH2:3][CH:4]([C:5]([CH3:6])=[N+:12]1[CH3:13])[H:70])([CH2:7][CH2:8][CH:9]=[C:10]([CH3:11])[O:32][C:34](=[O:35])[CH3:36])[CH2:14][CH2:15][CH2:16][CH:17]=[CH2:18].[O-:71][S:72](=[O:73])(=[O:74])[C:75]1=[CH:76][CH:77]=[C:78]([CH:79]=[CH:80]1)[CH3:81]",
+      "learnerPrompt": "Draw the ring closure.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp O32 -> σ O32-C5",
+          "feedbackMessage": "The enol acetate oxygen already carries the acetyl group and cannot give a stable product by bonding to the iminium carbon. Like an enol, an enol acetate reacts through its carbon: the oxygen lone pair pushes the C=C electrons onto the electrophile, making a new C–C bond.",
+          "misconceptionId": "acetate-oxygen-attacks",
+          "misconceptionTag": "enol-acetate-o-attack"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "1-14": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          1.12,
+          -0.63
+        ],
+        "2": [
+          2.64,
+          0.06
+        ],
+        "3": [
+          2.88,
+          1.9
+        ],
+        "4": [
+          1.61,
+          2.5
+        ],
+        "5": [
+          0.02,
+          1.31
+        ],
+        "6": [
+          -1.48,
+          0.74
+        ],
+        "7": [
+          2.48,
+          -1.26
+        ],
+        "8": [
+          3.95,
+          -0.95
+        ],
+        "9": [
+          4.45,
+          0.47
+        ],
+        "10": [
+          5.92,
+          0.78
+        ],
+        "11": [
+          6.92,
+          -0.34
+        ],
+        "12": [
+          -0.43,
+          -0.5
+        ],
+        "13": [
+          -1.93,
+          -1.25
+        ],
+        "14": [
+          1.65,
+          -2.36
+        ],
+        "15": [
+          0.14,
+          -3.15
+        ],
+        "16": [
+          -0.94,
+          -2.22
+        ],
+        "17": [
+          -1.95,
+          -3.35
+        ],
+        "18": [
+          -3.45,
+          -3.3
+        ],
+        "32": [
+          6.39,
+          2.2
+        ],
+        "34": [
+          5.39,
+          3.32
+        ],
+        "35": [
+          3.92,
+          3.01
+        ],
+        "36": [
+          5.86,
+          4.75
+        ],
+        "70": [
+          1.52,
+          1.45
+        ],
+        "71": [
+          2.2,
+          4.5
+        ],
+        "72": [
+          0.7,
+          4.5
+        ],
+        "73": [
+          0.24,
+          4.11
+        ],
+        "74": [
+          0.49,
+          3.94
+        ],
+        "75": [
+          0.8,
+          3.91
+        ],
+        "76": [
+          1.09,
+          4.04
+        ],
+        "77": [
+          1.26,
+          4.29
+        ],
+        "78": [
+          1.29,
+          4.6
+        ],
+        "79": [
+          1.16,
+          4.89
+        ],
+        "80": [
+          0.91,
+          5.06
+        ],
+        "81": [
+          0.6,
+          5.09
+        ]
+      }
+    },
+    "tetrahedral": {
+      "hintTiers": [
+        "Which is the best leaving group on the tetrahedral carbon?",
+        "The O⁻ re-forms the C=O and the bond to the oxocarbenium oxygen breaks, its electrons going to that oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on the acetyl oxygen (O35) to its bond to the acetyl carbon (C34–O35), making C=O. Arrow 2: from the bond from the acetyl carbon to the ketone oxygen (C34–O32) onto that oxygen (O32)."
+      ],
+      "mappedSmiles": "[C@@:1]12([CH2:2][CH2:3][CH:4]([C@:5]([CH3:6])([CH:9]([CH2:8][CH2:7]1)[C:10]([CH3:11])=[O+:32][C:34]([O-:35])([CH3:36])[O:71][S:72](=[O:73])(=[O:74])[C:75]1=[CH:76][CH:77]=[C:78]([CH:79]=[CH:80]1)[CH3:81])[N:12]2[CH3:13])[H:70])[CH2:14][CH2:15][CH2:16][CH:17]=[CH2:18]",
+      "learnerPrompt": "Draw how the tetrahedral intermediate collapses.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-6": "dash",
+        "1-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          1.12,
+          -0.63
+        ],
+        "2": [
+          2.64,
+          0.06
+        ],
+        "3": [
+          2.88,
+          1.9
+        ],
+        "4": [
+          1.61,
+          2.5
+        ],
+        "5": [
+          0.02,
+          1.31
+        ],
+        "6": [
+          -1.48,
+          0.74
+        ],
+        "7": [
+          1.41,
+          1.16
+        ],
+        "8": [
+          0.29,
+          2.71
+        ],
+        "9": [
+          -1.3,
+          2.4
+        ],
+        "10": [
+          -2.93,
+          1.93
+        ],
+        "11": [
+          -3.11,
+          0.17
+        ],
+        "12": [
+          -0.43,
+          -0.5
+        ],
+        "13": [
+          -1.93,
+          -1.25
+        ],
+        "14": [
+          1.65,
+          -2.36
+        ],
+        "15": [
+          0.14,
+          -3.15
+        ],
+        "16": [
+          -0.94,
+          -2.22
+        ],
+        "17": [
+          -1.95,
+          -3.35
+        ],
+        "18": [
+          -3.45,
+          -3.3
+        ],
+        "32": [
+          -4.23,
+          2.68
+        ],
+        "34": [
+          -4.23,
+          4.18
+        ],
+        "35": [
+          -2.93,
+          4.93
+        ],
+        "36": [
+          -5.53,
+          4.93
+        ],
+        "70": [
+          1.97,
+          3.49
+        ],
+        "71": [
+          -4.23,
+          5.68
+        ],
+        "72": [
+          -4.23,
+          7.18
+        ],
+        "73": [
+          -4.62,
+          7.64
+        ],
+        "74": [
+          -4.79,
+          7.39
+        ],
+        "75": [
+          -4.82,
+          7.08
+        ],
+        "76": [
+          -4.69,
+          6.79
+        ],
+        "77": [
+          -4.44,
+          6.62
+        ],
+        "78": [
+          -4.13,
+          6.59
+        ],
+        "79": [
+          -3.84,
+          6.72
+        ],
+        "80": [
+          -3.67,
+          6.97
+        ],
+        "81": [
+          -3.64,
+          7.28
+        ]
+      }
+    },
+    "oxocarbenium": {
+      "hintTiers": [
+        "The goal is to free the ketone, so the acetyl group must come off the positively charged oxygen. That oxygen is an excellent leaving group, which makes the acetyl carbonyl a very reactive acylating agent. Which nucleophile is there?",
+        "A tosylate oxygen adds to the acetyl carbonyl carbon; its C=O π electrons go onto oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on the tosylate oxygen (O71) to the acetyl carbon (C34). Arrow 2: from the acetyl C=O π bond (C34=O35) onto its oxygen (O35)."
+      ],
+      "mappedSmiles": "[C@:1]12([CH2:14][CH2:15][CH2:16][CH:17]=[CH2:18])[CH2:2][CH2:3][CH:4]([H:70])[C@:5]([CH3:6])([CH:9]([C:10]([CH3:11])=[O+:32][C:34](=[O:35])[CH3:36])[CH2:8][CH2:7]1)[N:12]2[CH3:13].[O-:71][S:72](=[O:73])(=[O:74])[C:75]1=[CH:76][CH:77]=[C:78]([CH:79]=[CH:80]1)[CH3:81]",
+      "learnerPrompt": "Tosylate now takes the acetyl group. Draw the first step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O71 -> σ O71-C10",
+          "feedbackMessage": "C10=O⁺ is electrophilic, but adding tosylate there only gives a C10 carrying both OAc and OTs, which falls apart again: it gets the reaction nowhere. To release the ketone, the acetyl group must come off O32. The positively charged O32 is an excellent leaving group, so the acetyl carbon next to it is the reactive site: tosylate adds to the acetyl C=O, and O32 later leaves as the neutral ketone.",
+          "misconceptionId": "tosylate-adds-to-oxocarbenium-carbon",
+          "misconceptionTag": "nucleophile-at-oxocarbenium-carbon"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "5-6": "dash",
+        "1-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          1.12,
+          -0.63
+        ],
+        "2": [
+          2.64,
+          0.06
+        ],
+        "3": [
+          2.88,
+          1.9
+        ],
+        "4": [
+          1.61,
+          2.5
+        ],
+        "5": [
+          0.02,
+          1.31
+        ],
+        "6": [
+          -1.48,
+          0.74
+        ],
+        "7": [
+          1.41,
+          1.16
+        ],
+        "8": [
+          0.29,
+          2.71
+        ],
+        "9": [
+          -1.3,
+          2.4
+        ],
+        "10": [
+          -2.93,
+          1.93
+        ],
+        "11": [
+          -3.11,
+          0.17
+        ],
+        "12": [
+          -0.43,
+          -0.5
+        ],
+        "13": [
+          -1.93,
+          -1.25
+        ],
+        "14": [
+          1.65,
+          -2.36
+        ],
+        "15": [
+          0.14,
+          -3.15
+        ],
+        "16": [
+          -0.94,
+          -2.22
+        ],
+        "17": [
+          -1.95,
+          -3.35
+        ],
+        "18": [
+          -3.45,
+          -3.3
+        ],
+        "32": [
+          -4.23,
+          2.68
+        ],
+        "34": [
+          -4.23,
+          4.18
+        ],
+        "35": [
+          -2.93,
+          4.93
+        ],
+        "36": [
+          -5.53,
+          4.93
+        ],
+        "70": [
+          1.97,
+          3.49
+        ],
+        "71": [
+          -4.23,
+          6.58
+        ],
+        "72": [
+          -4.23,
+          8.08
+        ],
+        "73": [
+          -4.62,
+          8.54
+        ],
+        "74": [
+          -4.79,
+          8.29
+        ],
+        "75": [
+          -4.82,
+          7.98
+        ],
+        "76": [
+          -4.69,
+          7.69
+        ],
+        "77": [
+          -4.44,
+          7.52
+        ],
+        "78": [
+          -4.13,
+          7.49
+        ],
+        "79": [
+          -3.84,
+          7.62
+        ],
+        "80": [
+          -3.67,
+          7.87
+        ],
+        "81": [
+          -3.64,
+          8.18
+        ]
+      }
+    },
+    "enol-acetate-and-tsoh": {
+      "caption": "Enamine 11, its side-chain ketone as the enol acetate, with TsOH in refluxing benzene",
+      "hintTiers": [
+        "An enamine is nucleophilic at the carbon β to nitrogen. What happens when that carbon takes a proton?",
+        "The nitrogen lone pair pushes the ring C=C onto the proton of TsOH, giving an iminium ion. Three arrows.",
+        "Arrow 1: from the nitrogen lone pair (N12) to the N–C bond (N12–C5), making C=N⁺. Arrow 2: from the ring C=C (C4=C5) to the proton of TsOH (H70), forming the new C–H bond (C4–H70). Arrow 3: from the O–H bond of TsOH (O71–H70) onto its oxygen (O71)."
+      ],
+      "mappedSmiles": "[C@@:1]1([CH2:7][CH2:8][CH:9]=[C:10]([CH3:11])[O:32][C:34](=[O:35])[CH3:36])([CH2:14][CH2:15][CH2:16][CH:17]=[CH2:18])[CH2:2][CH2:3][CH:4]=[C:5]([CH3:6])[N:12]1[CH3:13].[H:70][O:71][S:72](=[O:73])(=[O:74])[C:75]1=[CH:76][CH:77]=[C:78]([CH3:81])[CH:79]=[CH:80]1",
+      "learnerPrompt": "The enol acetate has formed. Now draw how TsOH turns the enamine into an electrophile.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp N12 -> σ N12-H70",
+          "feedbackMessage": "Protonating the nitrogen gives an ammonium ion that is not electrophilic at all, and it simply loses the proton again. Protonation on the β carbon is the productive one: the nitrogen lone pair forms the C=N⁺, and the iminium carbon becomes the electrophile.",
+          "misconceptionId": "n-protonation",
+          "misconceptionTag": "enamine-n-protonation"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "1-14": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          1.12,
+          -0.63
+        ],
+        "2": [
+          2.64,
+          0.06
+        ],
+        "3": [
+          2.88,
+          1.9
+        ],
+        "4": [
+          1.61,
+          2.5
+        ],
+        "5": [
+          0.02,
+          1.31
+        ],
+        "6": [
+          -1.48,
+          0.74
+        ],
+        "7": [
+          2.48,
+          -1.26
+        ],
+        "8": [
+          3.95,
+          -0.95
+        ],
+        "9": [
+          4.45,
+          0.47
+        ],
+        "10": [
+          5.92,
+          0.78
+        ],
+        "11": [
+          6.92,
+          -0.34
+        ],
+        "12": [
+          -0.43,
+          -0.5
+        ],
+        "13": [
+          -1.93,
+          -1.25
+        ],
+        "14": [
+          1.65,
+          -2.36
+        ],
+        "15": [
+          0.14,
+          -3.15
+        ],
+        "16": [
+          -0.94,
+          -2.22
+        ],
+        "17": [
+          -1.95,
+          -3.35
+        ],
+        "18": [
+          -3.45,
+          -3.3
+        ],
+        "32": [
+          6.39,
+          2.2
+        ],
+        "34": [
+          5.39,
+          3.32
+        ],
+        "35": [
+          3.92,
+          3.01
+        ],
+        "36": [
+          5.86,
+          4.75
+        ],
+        "70": [
+          2.99,
+          4.66
+        ],
+        "71": [
+          2,
+          4.3
+        ],
+        "72": [
+          0.5,
+          4.3
+        ],
+        "73": [
+          0.04,
+          3.91
+        ],
+        "74": [
+          0.29,
+          3.74
+        ],
+        "75": [
+          0.6,
+          3.71
+        ],
+        "76": [
+          0.89,
+          3.84
+        ],
+        "77": [
+          1.06,
+          4.09
+        ],
+        "78": [
+          1.09,
+          4.4
+        ],
+        "79": [
+          0.96,
+          4.69
+        ],
+        "80": [
+          0.71,
+          4.86
+        ],
+        "81": [
+          0.4,
+          4.89
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "isopropenyl acetate (5 equiv), TsOH (1.3 equiv), benzene · reflux, 48 h, 5 Å MS (Soxhlet)",
+  "reactionClasses": [
+    "addition",
+    "carbonyl",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Corey's footnote 12 describes this step as \"a Mannich type process proceeding via the enol acetate of the conjugate acid (iminium ion) of 11\". Isopropenyl acetate and p-toluenesulfonic acid (TsOH) first turn the side-chain methyl ketone into its enol acetate (not drawn: the paper gives no mechanism), the more substituted one, C=C towards the chain. TsOH protonates the enamine on carbon, giving back the cyclic iminium ion (C=N⁺), a strong electrophile. The enol acetate's C=C, pushed by its oxygen lone pair, attacks the iminium carbon: a Mannich reaction, the nitrogen version of an aldol. The new C–C bond closes a second six-membered ring across the first, so the nitrogen becomes a one-atom bridge: the 9-azabicyclo[3.3.1]nonane of 12, with a methyl on the new quaternary bridgehead. The O-acetyl oxocarbenium ion left behind is a powerful acetylating agent; which nucleophile takes the acetyl group is not printed; drawn here, tosylate takes it by addition and elimination (an assumption), releasing the ketone. The acetyl group's orientation (axial or equatorial) is not fixed: the paper notes it equilibrates later. Molecular sieves in a Soxhlet thimble dry the refluxing benzene (45% of 12).",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "Ts",
+      "mapNumbers": [
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81
+      ],
+      "attachmentMapNumber": 72
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "acid": [
+      70
+    ],
+    "enolCarbon": [
+      9
+    ],
+    "enolOxygen": [
+      32
+    ],
+    "acetylCarbon": [
+      34
+    ],
+    "enamineCarbon": [
+      4
+    ],
+    "iminiumCarbon": [
+      5
+    ]
+  },
+  "previousReactionVersion": null
+}

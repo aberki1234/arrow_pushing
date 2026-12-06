@@ -1,0 +1,1322 @@
+{
+  "steps": [
+    {
+      "stepKey": "enamine-protonation",
+      "stepKind": "polar",
+      "toStateId": "iminium",
+      "fromStateId": "enamine-and-tsoh",
+      "canonicalArrows": [
+        "lp N12 -> π N12-C17",
+        "π C16-C17 -> σ C16-H70",
+        "σ O71-H70 -> lp O71"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "TsOH protonates the enamine on carbon: the iminium ion, its electrophilic carbon the former aldehyde carbon."
+    },
+    {
+      "stepKey": "ketone-protonation",
+      "stepKind": "polar",
+      "toStateId": "protonated-ketone",
+      "fromStateId": "iminium",
+      "canonicalArrows": [
+        "lp O48 -> σ O48-H85",
+        "σ O86-H85 -> lp O86"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The ketone is protonated, making the C–H bonds next to it acidic."
+    },
+    {
+      "stepKey": "enol-formation",
+      "stepKind": "polar",
+      "toStateId": "enol",
+      "fromStateId": "protonated-ketone",
+      "canonicalArrows": [
+        "lp O97 -> σ O97-H84",
+        "σ C11-H84 -> π C11-C10",
+        "π C10-O48 -> lp O48"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Water removes a methyl proton: the enol, its CH₂= carbon nucleophilic. It equilibrates with the ketone; in hot acid it is formed again and again."
+    },
+    {
+      "stepKey": "mannich-addition",
+      "stepKind": "polar",
+      "toStateId": "protonated-amino-ketone",
+      "fromStateId": "enol",
+      "canonicalArrows": [
+        "lp O48 -> π O48-C10",
+        "π C10-C11 -> σ C11-C17",
+        "π C17-N12 -> lp N12"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The enol carbon adds to the iminium carbon: the fourth six-membered ring is closed and the porantherine skeleton is complete. The new CH–N stereocentre has the only configuration the cage allows."
+    },
+    {
+      "stepKey": "deprotonation",
+      "stepKind": "polar",
+      "toStateId": "amino-ketone",
+      "fromStateId": "protonated-amino-ketone",
+      "canonicalArrows": [
+        "lp O98 -> σ O98-H85",
+        "σ O48-H85 -> lp O48"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The tetracyclic amino ketone 18: porantherine's skeleton, with a ketone where the double bond will be."
+    }
+  ],
+  "title": "Second intramolecular Mannich reaction: the fourth ring",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Corey's porantherine: in hot TsOH·H₂O the iminium ion of enamine 17 is attacked by the methyl ketone's enol, closing the tetracyclic skeleton of 18",
+  "acidLabel": "TsOH",
+  "baseLabel": "H₂O",
+  "references": [
+    "E. J. Corey and R. D. Balanson, J. Am. Chem. Soc., 1974, 96, 6516–6517 (doi:10.1021/ja00827a046), p 6517 R: \"The fourth and final ring of the porantherine skeleton was closed simply by exposure of 17 to 10 equiv of p-toluenesulfonic acid monohydrate in toluene at reflux for 3 hr. The tetracyclic amine 18 was isolated as a crystalline solid (mp 109–112°) after chromatography on alumina (Rf = 0.7, ether) (yield 45%)\"; p 6517 L: 17 shows \"2.11 and 2.18 (singlets, ratio 7:1, 3 H, CH₃C=O) (indicative of two epimers about the carbon bearing CH₃C=O)\"; p 6517 L: the acetyl orientation in 12 \"was not of particular significance at this stage because of subsequent stereo equilibration\"",
+    "The paper describes the first cyclisation as a Mannich process (fn 12) and this one only as a ring closure; drawn as the standard acid-catalysed enol formation and Mannich addition to an iminium ion (J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, chs 20 and 26): for the owner to check"
+  ],
+  "reactionSlug": "porantherine-enol-mannich",
+  "startStateId": "enamine-and-tsoh",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "enol": {
+      "hintTiers": [
+        "The enol's terminal carbon is the nucleophile; which carbon of the molecule is the electrophile?",
+        "The OH lone pair pushes the enol C=C onto the iminium carbon, and the C=N⁺ π electrons go onto nitrogen. Three arrows.",
+        "Arrow 1: from a lone pair on the enol oxygen (O48) to the O–C bond (O48–C10), making C=O⁺. Arrow 2: from the enol C=C (C10=C11) to the iminium carbon (C17), forming the new C–C bond (C11–C17). Arrow 3: from the C=N⁺ π bond (C17=N12) onto the nitrogen (N12)."
+      ],
+      "mappedSmiles": "[C@:1]123[CH2:2][CH2:3][CH2:4][C@:5]([CH3:6])([C@H:9]([CH2:8][CH2:7]1)[C:10](=[CH2:11])[O:48][H:85])[N+:12]2=[CH:17][CH:16]([CH2:15][CH2:14]3)[H:70].[O-:71][S:72](=[O:73])(=[O:74])[C:75]1=[CH:76][CH:77]=[C:78]([CH:79]=[CH:80]1)[CH3:81].[H:84][OH2+:97].[O-:86][S:87](=[O:88])(=[O:89])[C:90]1=[CH:91][CH:92]=[C:93]([CH:94]=[CH:95]1)[CH3:96].[OH2:98]",
+      "learnerPrompt": "Draw the ring closure.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O48 -> σ O48-C17",
+          "feedbackMessage": "Bonding through the oxygen would make a cyclic N,O-acetal that simply opens again in hot acid. An enol reacts through its carbon: the C=C pushes onto the iminium carbon and the oxygen keeps its C=O, a new C–C bond.",
+          "misconceptionId": "enol-oxygen-attacks",
+          "misconceptionTag": "enol-o-versus-c"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "1-2": "dash",
+        "5-6": "dash",
+        "9-8": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          1.12,
+          -0.63
+        ],
+        "2": [
+          2.64,
+          0.06
+        ],
+        "3": [
+          2.88,
+          1.9
+        ],
+        "4": [
+          1.61,
+          2.5
+        ],
+        "5": [
+          0.02,
+          1.31
+        ],
+        "6": [
+          -1.48,
+          0.74
+        ],
+        "7": [
+          1.41,
+          1.16
+        ],
+        "8": [
+          0.29,
+          2.71
+        ],
+        "9": [
+          -1.3,
+          2.4
+        ],
+        "10": [
+          -2.93,
+          1.93
+        ],
+        "11": [
+          -3.45,
+          0.6
+        ],
+        "12": [
+          -0.43,
+          -0.5
+        ],
+        "14": [
+          1.65,
+          -2.36
+        ],
+        "15": [
+          0.14,
+          -3.15
+        ],
+        "16": [
+          -0.94,
+          -2.22
+        ],
+        "17": [
+          -1.93,
+          -1.25
+        ],
+        "48": [
+          -3.99,
+          2.99
+        ],
+        "70": [
+          -1.61,
+          -3.02
+        ],
+        "71": [
+          1,
+          -4.6
+        ],
+        "72": [
+          2.5,
+          -4.6
+        ],
+        "73": [
+          2.96,
+          -4.21
+        ],
+        "74": [
+          2.71,
+          -4.04
+        ],
+        "75": [
+          2.4,
+          -4.01
+        ],
+        "76": [
+          2.11,
+          -4.14
+        ],
+        "77": [
+          1.94,
+          -4.39
+        ],
+        "78": [
+          1.91,
+          -4.7
+        ],
+        "79": [
+          2.04,
+          -4.99
+        ],
+        "80": [
+          2.29,
+          -5.16
+        ],
+        "81": [
+          2.6,
+          -5.19
+        ],
+        "84": [
+          -6.01,
+          -0.93
+        ],
+        "85": [
+          -3.46,
+          3.9
+        ],
+        "86": [
+          -5.6,
+          3.9
+        ],
+        "87": [
+          -5.6,
+          5.4
+        ],
+        "88": [
+          -5.99,
+          5.86
+        ],
+        "89": [
+          -6.16,
+          5.61
+        ],
+        "90": [
+          -6.19,
+          5.3
+        ],
+        "91": [
+          -6.06,
+          5.01
+        ],
+        "92": [
+          -5.81,
+          4.84
+        ],
+        "93": [
+          -5.5,
+          4.81
+        ],
+        "94": [
+          -5.21,
+          4.94
+        ],
+        "95": [
+          -5.04,
+          5.19
+        ],
+        "96": [
+          -5.01,
+          5.5
+        ],
+        "97": [
+          -5.1,
+          -0.4
+        ],
+        "98": [
+          -5.4,
+          2
+        ]
+      }
+    },
+    "iminium": {
+      "hintTiers": [
+        "A ketone becomes nucleophilic as its enol. In acid, which atom is protonated first?",
+        "A second TsOH gives its proton to the ketone oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on the ketone oxygen (O48) to the proton of the second TsOH (H85). Arrow 2: from that O–H bond (O86–H85) onto its oxygen (O86)."
+      ],
+      "mappedSmiles": "[C@:1]123[CH2:2][CH2:3][CH2:4][C@:5]([CH3:6])([C@H:9]([CH2:8][CH2:7]1)[C:10]([CH2:11][H:84])=[O:48])[N+:12]2=[CH:17][CH:16]([CH2:15][CH2:14]3)[H:70].[O-:71][S:72](=[O:73])(=[O:74])[C:75]1=[CH:76][CH:77]=[C:78]([CH:79]=[CH:80]1)[CH3:81].[H:85][O:86][S:87](=[O:88])(=[O:89])[C:90]1=[CH:91][CH:92]=[C:93]([CH:94]=[CH:95]1)[CH3:96].[OH2:97].[OH2:98]",
+      "learnerPrompt": "Now the ketone must become a nucleophile. Draw the next step: TsOH acts as an acid.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-2": "dash",
+        "5-6": "dash",
+        "9-8": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          1.12,
+          -0.63
+        ],
+        "2": [
+          2.64,
+          0.06
+        ],
+        "3": [
+          2.88,
+          1.9
+        ],
+        "4": [
+          1.61,
+          2.5
+        ],
+        "5": [
+          0.02,
+          1.31
+        ],
+        "6": [
+          -1.48,
+          0.74
+        ],
+        "7": [
+          1.41,
+          1.16
+        ],
+        "8": [
+          0.29,
+          2.71
+        ],
+        "9": [
+          -1.3,
+          2.4
+        ],
+        "10": [
+          -2.93,
+          1.93
+        ],
+        "11": [
+          -3.45,
+          0.6
+        ],
+        "12": [
+          -0.43,
+          -0.5
+        ],
+        "14": [
+          1.65,
+          -2.36
+        ],
+        "15": [
+          0.14,
+          -3.15
+        ],
+        "16": [
+          -0.94,
+          -2.22
+        ],
+        "17": [
+          -1.93,
+          -1.25
+        ],
+        "48": [
+          -3.99,
+          2.99
+        ],
+        "70": [
+          -1.61,
+          -3.02
+        ],
+        "71": [
+          1,
+          -4.6
+        ],
+        "72": [
+          2.5,
+          -4.6
+        ],
+        "73": [
+          2.96,
+          -4.21
+        ],
+        "74": [
+          2.71,
+          -4.04
+        ],
+        "75": [
+          2.4,
+          -4.01
+        ],
+        "76": [
+          2.11,
+          -4.14
+        ],
+        "77": [
+          1.94,
+          -4.39
+        ],
+        "78": [
+          1.91,
+          -4.7
+        ],
+        "79": [
+          2.04,
+          -4.99
+        ],
+        "80": [
+          2.29,
+          -5.16
+        ],
+        "81": [
+          2.6,
+          -5.19
+        ],
+        "84": [
+          -3.45,
+          -0.45
+        ],
+        "85": [
+          -6.46,
+          3.3
+        ],
+        "86": [
+          -5.6,
+          3.9
+        ],
+        "87": [
+          -5.6,
+          5.4
+        ],
+        "88": [
+          -5.99,
+          5.86
+        ],
+        "89": [
+          -6.16,
+          5.61
+        ],
+        "90": [
+          -6.19,
+          5.3
+        ],
+        "91": [
+          -6.06,
+          5.01
+        ],
+        "92": [
+          -5.81,
+          4.84
+        ],
+        "93": [
+          -5.5,
+          4.81
+        ],
+        "94": [
+          -5.21,
+          4.94
+        ],
+        "95": [
+          -5.04,
+          5.19
+        ],
+        "96": [
+          -5.01,
+          5.5
+        ],
+        "97": [
+          -5.1,
+          -0.4
+        ],
+        "98": [
+          -5.4,
+          2
+        ]
+      }
+    },
+    "amino-ketone": {
+      "mappedSmiles": "[C@:1]123[CH2:2][CH2:3][CH2:4][C@:5]4([CH3:6])[C@H:9]([CH2:8][CH2:7]1)[C:10]([CH2:11][C@@H:17]([N:12]24)[CH:16]([CH2:15][CH2:14]3)[H:70])=[O:48].[O-:71][S:72](=[O:73])(=[O:74])[C:75]1=[CH:76][CH:77]=[C:78]([CH:79]=[CH:80]1)[CH3:81].[H:84][OH2+:97].[H:85][OH2+:98].[O-:86][S:87](=[O:88])(=[O:89])[C:90]1=[CH:91][CH:92]=[C:93]([CH:94]=[CH:95]1)[CH3:96]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-2": "dash",
+        "5-6": "dash",
+        "9-8": "wedge",
+        "17-16": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          1.12,
+          -0.63
+        ],
+        "2": [
+          2.64,
+          0.06
+        ],
+        "3": [
+          2.88,
+          1.9
+        ],
+        "4": [
+          1.61,
+          2.5
+        ],
+        "5": [
+          0.02,
+          1.31
+        ],
+        "6": [
+          -1.48,
+          0.74
+        ],
+        "7": [
+          1.41,
+          1.16
+        ],
+        "8": [
+          0.29,
+          2.71
+        ],
+        "9": [
+          -1.3,
+          2.4
+        ],
+        "10": [
+          -2.93,
+          1.93
+        ],
+        "11": [
+          -3.11,
+          0.17
+        ],
+        "12": [
+          -0.43,
+          -0.5
+        ],
+        "14": [
+          1.65,
+          -2.36
+        ],
+        "15": [
+          0.14,
+          -3.15
+        ],
+        "16": [
+          -0.94,
+          -2.22
+        ],
+        "17": [
+          -1.93,
+          -1.25
+        ],
+        "48": [
+          -3.68,
+          3.23
+        ],
+        "70": [
+          -1.61,
+          -3.02
+        ],
+        "71": [
+          1,
+          -4.6
+        ],
+        "72": [
+          2.5,
+          -4.6
+        ],
+        "73": [
+          2.96,
+          -4.21
+        ],
+        "74": [
+          2.71,
+          -4.04
+        ],
+        "75": [
+          2.4,
+          -4.01
+        ],
+        "76": [
+          2.11,
+          -4.14
+        ],
+        "77": [
+          1.94,
+          -4.39
+        ],
+        "78": [
+          1.91,
+          -4.7
+        ],
+        "79": [
+          2.04,
+          -4.99
+        ],
+        "80": [
+          2.29,
+          -5.16
+        ],
+        "81": [
+          2.6,
+          -5.19
+        ],
+        "84": [
+          -5.9,
+          -1.07
+        ],
+        "85": [
+          -6.39,
+          1.64
+        ],
+        "86": [
+          -5.6,
+          3.9
+        ],
+        "87": [
+          -5.6,
+          5.4
+        ],
+        "88": [
+          -5.99,
+          5.86
+        ],
+        "89": [
+          -6.16,
+          5.61
+        ],
+        "90": [
+          -6.19,
+          5.3
+        ],
+        "91": [
+          -6.06,
+          5.01
+        ],
+        "92": [
+          -5.81,
+          4.84
+        ],
+        "93": [
+          -5.5,
+          4.81
+        ],
+        "94": [
+          -5.21,
+          4.94
+        ],
+        "95": [
+          -5.04,
+          5.19
+        ],
+        "96": [
+          -5.01,
+          5.5
+        ],
+        "97": [
+          -5.1,
+          -0.4
+        ],
+        "98": [
+          -5.4,
+          2
+        ]
+      }
+    },
+    "enamine-and-tsoh": {
+      "caption": "Tricyclic enamine 17 with TsOH·H₂O in refluxing toluene",
+      "hintTiers": [
+        "As in the first ring closure: where is an enamine protonated to give an electrophile?",
+        "The nitrogen lone pair pushes the C=C onto the proton of TsOH, giving an iminium ion. Three arrows.",
+        "Arrow 1: from the nitrogen lone pair (N12) to the N–C bond (N12–C17), making C=N⁺. Arrow 2: from the C=C (C16=C17) to the proton of TsOH (H70), forming the new C–H bond (C16–H70). Arrow 3: from the O–H bond of TsOH (O71–H70) onto its oxygen (O71)."
+      ],
+      "mappedSmiles": "[C@:1]123[CH2:2][CH2:3][CH2:4][C@:5]([CH3:6])([C@@H:9]([C:10]([CH2:11][H:84])=[O:48])[CH2:8][CH2:7]1)[N:12]2[CH:17]=[CH:16][CH2:15][CH2:14]3.[H:70][O:71][S:72](=[O:73])(=[O:74])[C:75]1=[CH:76][CH:77]=[C:78]([CH3:81])[CH:79]=[CH:80]1.[H:85][O:86][S:87](=[O:88])(=[O:89])[C:90]1=[CH:91][CH:92]=[C:93]([CH3:96])[CH:94]=[CH:95]1.[OH2:97].[OH2:98]",
+      "learnerPrompt": "Enamine 17 is heated with p-toluenesulfonic acid. Draw the first step, which makes the electrophile.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-2": "dash",
+        "5-6": "dash",
+        "9-8": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          1.12,
+          -0.63
+        ],
+        "2": [
+          2.64,
+          0.06
+        ],
+        "3": [
+          2.88,
+          1.9
+        ],
+        "4": [
+          1.61,
+          2.5
+        ],
+        "5": [
+          0.02,
+          1.31
+        ],
+        "6": [
+          -1.48,
+          0.74
+        ],
+        "7": [
+          1.41,
+          1.16
+        ],
+        "8": [
+          0.29,
+          2.71
+        ],
+        "9": [
+          -1.3,
+          2.4
+        ],
+        "10": [
+          -2.93,
+          1.93
+        ],
+        "11": [
+          -3.45,
+          0.6
+        ],
+        "12": [
+          -0.43,
+          -0.5
+        ],
+        "14": [
+          1.65,
+          -2.36
+        ],
+        "15": [
+          0.14,
+          -3.15
+        ],
+        "16": [
+          -0.94,
+          -2.22
+        ],
+        "17": [
+          -1.93,
+          -1.25
+        ],
+        "48": [
+          -3.99,
+          2.99
+        ],
+        "70": [
+          0.05,
+          -5.04
+        ],
+        "71": [
+          1,
+          -4.6
+        ],
+        "72": [
+          2.5,
+          -4.6
+        ],
+        "73": [
+          2.96,
+          -4.21
+        ],
+        "74": [
+          2.71,
+          -4.04
+        ],
+        "75": [
+          2.4,
+          -4.01
+        ],
+        "76": [
+          2.11,
+          -4.14
+        ],
+        "77": [
+          1.94,
+          -4.39
+        ],
+        "78": [
+          1.91,
+          -4.7
+        ],
+        "79": [
+          2.04,
+          -4.99
+        ],
+        "80": [
+          2.29,
+          -5.16
+        ],
+        "81": [
+          2.6,
+          -5.19
+        ],
+        "84": [
+          -3.45,
+          -0.45
+        ],
+        "85": [
+          -6.46,
+          3.3
+        ],
+        "86": [
+          -5.6,
+          3.9
+        ],
+        "87": [
+          -5.6,
+          5.4
+        ],
+        "88": [
+          -5.99,
+          5.86
+        ],
+        "89": [
+          -6.16,
+          5.61
+        ],
+        "90": [
+          -6.19,
+          5.3
+        ],
+        "91": [
+          -6.06,
+          5.01
+        ],
+        "92": [
+          -5.81,
+          4.84
+        ],
+        "93": [
+          -5.5,
+          4.81
+        ],
+        "94": [
+          -5.21,
+          4.94
+        ],
+        "95": [
+          -5.04,
+          5.19
+        ],
+        "96": [
+          -5.01,
+          5.5
+        ],
+        "97": [
+          -5.1,
+          -0.4
+        ],
+        "98": [
+          -5.4,
+          2
+        ]
+      }
+    },
+    "protonated-ketone": {
+      "hintTiers": [
+        "Which C–H next to the protonated ketone, once it becomes an enol carbon, can reach the iminium carbon?",
+        "Water removes a proton from the methyl group; the C–H electrons form a C=C and the C=O π electrons go onto oxygen. Three arrows.",
+        "Arrow 1: from a lone pair on a water oxygen (O97) to a methyl proton (H84). Arrow 2: from that C–H bond (C11–H84) to the bond to the carbonyl carbon (C11–C10), making C=C. Arrow 3: from the C=O π bond (C10=O48) onto the oxygen (O48)."
+      ],
+      "mappedSmiles": "[C@:1]123[CH2:2][CH2:3][CH2:4][C@:5]([CH3:6])([C@H:9]([CH2:8][CH2:7]1)[C:10]([CH2:11][H:84])=[O+:48][H:85])[N+:12]2=[CH:17][CH:16]([CH2:15][CH2:14]3)[H:70].[O-:71][S:72](=[O:73])(=[O:74])[C:75]1=[CH:76][CH:77]=[C:78]([CH:79]=[CH:80]1)[CH3:81].[O-:86][S:87](=[O:88])(=[O:89])[C:90]1=[CH:91][CH:92]=[C:93]([CH:94]=[CH:95]1)[CH3:96].[OH2:97].[OH2:98]",
+      "learnerPrompt": "Draw the next step: water acts as a base.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-2": "dash",
+        "5-6": "dash",
+        "9-8": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          1.12,
+          -0.63
+        ],
+        "2": [
+          2.64,
+          0.06
+        ],
+        "3": [
+          2.88,
+          1.9
+        ],
+        "4": [
+          1.61,
+          2.5
+        ],
+        "5": [
+          0.02,
+          1.31
+        ],
+        "6": [
+          -1.48,
+          0.74
+        ],
+        "7": [
+          1.41,
+          1.16
+        ],
+        "8": [
+          0.29,
+          2.71
+        ],
+        "9": [
+          -1.3,
+          2.4
+        ],
+        "10": [
+          -2.93,
+          1.93
+        ],
+        "11": [
+          -3.45,
+          0.6
+        ],
+        "12": [
+          -0.43,
+          -0.5
+        ],
+        "14": [
+          1.65,
+          -2.36
+        ],
+        "15": [
+          0.14,
+          -3.15
+        ],
+        "16": [
+          -0.94,
+          -2.22
+        ],
+        "17": [
+          -1.93,
+          -1.25
+        ],
+        "48": [
+          -3.99,
+          2.99
+        ],
+        "70": [
+          -1.61,
+          -3.02
+        ],
+        "71": [
+          1,
+          -4.6
+        ],
+        "72": [
+          2.5,
+          -4.6
+        ],
+        "73": [
+          2.96,
+          -4.21
+        ],
+        "74": [
+          2.71,
+          -4.04
+        ],
+        "75": [
+          2.4,
+          -4.01
+        ],
+        "76": [
+          2.11,
+          -4.14
+        ],
+        "77": [
+          1.94,
+          -4.39
+        ],
+        "78": [
+          1.91,
+          -4.7
+        ],
+        "79": [
+          2.04,
+          -4.99
+        ],
+        "80": [
+          2.29,
+          -5.16
+        ],
+        "81": [
+          2.6,
+          -5.19
+        ],
+        "84": [
+          -3.45,
+          -0.45
+        ],
+        "85": [
+          -3.46,
+          3.9
+        ],
+        "86": [
+          -5.6,
+          3.9
+        ],
+        "87": [
+          -5.6,
+          5.4
+        ],
+        "88": [
+          -5.99,
+          5.86
+        ],
+        "89": [
+          -6.16,
+          5.61
+        ],
+        "90": [
+          -6.19,
+          5.3
+        ],
+        "91": [
+          -6.06,
+          5.01
+        ],
+        "92": [
+          -5.81,
+          4.84
+        ],
+        "93": [
+          -5.5,
+          4.81
+        ],
+        "94": [
+          -5.21,
+          4.94
+        ],
+        "95": [
+          -5.04,
+          5.19
+        ],
+        "96": [
+          -5.01,
+          5.5
+        ],
+        "97": [
+          -5.1,
+          -0.4
+        ],
+        "98": [
+          -5.4,
+          2
+        ]
+      }
+    },
+    "protonated-amino-ketone": {
+      "hintTiers": [
+        "The ketone oxygen still carries a proton.",
+        "A second water takes it. Two arrows.",
+        "Arrow 1: from a lone pair on the second water oxygen (O98) to the O–H proton (H85). Arrow 2: from the O–H bond (O48–H85) onto the oxygen (O48)."
+      ],
+      "mappedSmiles": "[C@:1]123[CH2:2][CH2:3][CH2:4][C@:5]4([CH3:6])[C@H:9]([CH2:8][CH2:7]1)[C:10](=[O+:48][H:85])[CH2:11][C@@H:17]([N:12]24)[CH:16]([H:70])[CH2:15][CH2:14]3.[O-:71][S:72](=[O:73])(=[O:74])[C:75]1=[CH:76][CH:77]=[C:78]([CH:79]=[CH:80]1)[CH3:81].[H:84][OH2+:97].[O-:86][S:87](=[O:88])(=[O:89])[C:90]1=[CH:91][CH:92]=[C:93]([CH:94]=[CH:95]1)[CH3:96].[OH2:98]",
+      "learnerPrompt": "Draw the last step: water acts as a base again.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-2": "dash",
+        "5-6": "dash",
+        "9-8": "wedge",
+        "17-16": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          1.12,
+          -0.63
+        ],
+        "2": [
+          2.64,
+          0.06
+        ],
+        "3": [
+          2.88,
+          1.9
+        ],
+        "4": [
+          1.61,
+          2.5
+        ],
+        "5": [
+          0.02,
+          1.31
+        ],
+        "6": [
+          -1.48,
+          0.74
+        ],
+        "7": [
+          1.41,
+          1.16
+        ],
+        "8": [
+          0.29,
+          2.71
+        ],
+        "9": [
+          -1.3,
+          2.4
+        ],
+        "10": [
+          -2.93,
+          1.93
+        ],
+        "11": [
+          -3.11,
+          0.17
+        ],
+        "12": [
+          -0.43,
+          -0.5
+        ],
+        "14": [
+          1.65,
+          -2.36
+        ],
+        "15": [
+          0.14,
+          -3.15
+        ],
+        "16": [
+          -0.94,
+          -2.22
+        ],
+        "17": [
+          -1.93,
+          -1.25
+        ],
+        "48": [
+          -3.68,
+          3.23
+        ],
+        "70": [
+          -1.61,
+          -3.02
+        ],
+        "71": [
+          1,
+          -4.6
+        ],
+        "72": [
+          2.5,
+          -4.6
+        ],
+        "73": [
+          2.96,
+          -4.21
+        ],
+        "74": [
+          2.71,
+          -4.04
+        ],
+        "75": [
+          2.4,
+          -4.01
+        ],
+        "76": [
+          2.11,
+          -4.14
+        ],
+        "77": [
+          1.94,
+          -4.39
+        ],
+        "78": [
+          1.91,
+          -4.7
+        ],
+        "79": [
+          2.04,
+          -4.99
+        ],
+        "80": [
+          2.29,
+          -5.16
+        ],
+        "81": [
+          2.6,
+          -5.19
+        ],
+        "84": [
+          -5.9,
+          -1.07
+        ],
+        "85": [
+          -3.08,
+          4.09
+        ],
+        "86": [
+          -5.6,
+          3.9
+        ],
+        "87": [
+          -5.6,
+          5.4
+        ],
+        "88": [
+          -5.99,
+          5.86
+        ],
+        "89": [
+          -6.16,
+          5.61
+        ],
+        "90": [
+          -6.19,
+          5.3
+        ],
+        "91": [
+          -6.06,
+          5.01
+        ],
+        "92": [
+          -5.81,
+          4.84
+        ],
+        "93": [
+          -5.5,
+          4.81
+        ],
+        "94": [
+          -5.21,
+          4.94
+        ],
+        "95": [
+          -5.04,
+          5.19
+        ],
+        "96": [
+          -5.01,
+          5.5
+        ],
+        "97": [
+          -5.1,
+          -0.4
+        ],
+        "98": [
+          -5.4,
+          2
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "TsOH·H₂O (10 equiv), toluene · reflux, 3 h",
+  "reactionClasses": [
+    "addition",
+    "carbonyl",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "The same idea as the first ring closure, now with the enamine made from the aldehyde chain. TsOH (p-toluenesulfonic acid; Ts = tosyl, 4-methylbenzenesulfonyl) protonates the enamine on carbon, giving the iminium ion. This time no isopropenyl acetate is used: the acid turns the methyl ketone into its enol (protonation of the C=O, then water removes a proton from the methyl group), and the enol's CH₂= carbon adds to the iminium carbon. The ring formed is six-membered, closing the fourth ring of porantherine's skeleton, and loss of the O–H proton gives the ketone 18 (45%). Two details make it work: the acetyl group was a mixture of epimers in 17 (7:1), but under the hot acidic conditions the ring-junction carbon equilibrates through its enol, so the epimer whose acetyl group can reach the iminium carbon is continually replenished (the one drawn). And the new stereocentre at the iminium carbon is fixed by the cage: the enol can only reach it from one face.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "Ts",
+      "mapNumbers": [
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81
+      ],
+      "attachmentMapNumber": 72
+    },
+    {
+      "groupLabel": "Ts",
+      "mapNumbers": [
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96
+      ],
+      "attachmentMapNumber": 87
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "acid": [
+      70,
+      85
+    ],
+    "base": [
+      97,
+      98
+    ],
+    "enolCarbon": [
+      11
+    ],
+    "ketoneCarbon": [
+      10
+    ],
+    "ketoneOxygen": [
+      48
+    ],
+    "enamineCarbon": [
+      16
+    ],
+    "iminiumCarbon": [
+      17
+    ]
+  },
+  "previousReactionVersion": null
+}

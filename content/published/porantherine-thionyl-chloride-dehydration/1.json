@@ -1,0 +1,745 @@
+{
+  "steps": [
+    {
+      "stepKey": "attack-on-sulfur",
+      "stepKind": "polar",
+      "toStateId": "chlorosulfonium",
+      "fromStateId": "alcohol-and-thionyl-chloride",
+      "canonicalArrows": [
+        "lp O48 -> σ O48-S75",
+        "σ S75-Cl77 -> lp Cl77"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The alcohol oxygen bonds to sulfur and a chloride leaves: a protonated chlorosulfite."
+    },
+    {
+      "stepKey": "deprotonation",
+      "stepKind": "polar",
+      "toStateId": "chlorosulfite",
+      "fromStateId": "chlorosulfonium",
+      "canonicalArrows": [
+        "lp N63 -> σ N63-H60",
+        "σ O48-H60 -> lp O48"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Pyridine takes the proton: the neutral chlorosulfite ester, –O–S(=O)Cl, a good leaving group on the axial position."
+    },
+    {
+      "stepKey": "e2-elimination",
+      "stepKind": "polar",
+      "toStateId": "porantherine",
+      "fromStateId": "chlorosulfite",
+      "canonicalArrows": [
+        "lp N69 -> σ N69-H61",
+        "σ C11-H61 -> π C10-C11",
+        "σ C10-O48 -> lp O48"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The C–H electrons form the ring C=C as the C–O bond breaks: (±)-porantherine. The leaving group, the chlorosulfite anion ClS(O)O⁻, falls apart to SO₂ and chloride."
+    }
+  ],
+  "title": "Thionyl chloride–pyridine dehydration to porantherine",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Corey's porantherine: the axial alcohol 19 becomes a chlorosulfite, and pyridine eliminates it to give the ring alkene of (±)-porantherine",
+  "baseLabel": "pyridine",
+  "references": [
+    "E. J. Corey and R. D. Balanson, J. Am. Chem. Soc., 1974, 96, 6516–6517 (doi:10.1021/ja00827a046), p 6517 R: \"Finally, elimination of water from 19 was accomplished by reaction in pyridine with 5 equiv of thionyl chloride at room temperature for 90 min. (±)-Porantherine (1) was isolated as a colorless oil in 55% yield after chromatography on alumina. The synthetic product was identical with natural porantherine by thin-layer chromatographic, pmr, ir, and mass spectral comparison.\"",
+    "Mechanism not drawn in the paper; drawn as the standard SOCl₂–pyridine dehydration through a chlorosulfite and an anti-periplanar E2 (J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, chs 15 and 17): for the owner to check"
+  ],
+  "reactionSlug": "porantherine-thionyl-chloride-dehydration",
+  "startStateId": "alcohol-and-thionyl-chloride",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "porantherine": {
+      "mappedSmiles": "[C@:1]123[CH2:2][CH2:3][CH2:4][C@:5]4([CH3:6])[C@:9]([CH2:8][CH2:7]1)([CH:10]=[CH:11][C@@H:17]([N:12]24)[CH2:16][CH2:15][CH2:14]3)[H:62].[O-:48][S:75](=[O:76])[Cl:78].[H:60][N+:63]1=[CH:64][CH:65]=[CH:66][CH:67]=[CH:68]1.[H:61][N+:69]1=[CH:70][CH:71]=[CH:72][CH:73]=[CH:74]1.[Cl-:77]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-2": "dash",
+        "5-6": "dash",
+        "9-8": "wedge",
+        "17-16": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          1.12,
+          -0.63
+        ],
+        "2": [
+          2.64,
+          0.06
+        ],
+        "3": [
+          2.88,
+          1.9
+        ],
+        "4": [
+          1.61,
+          2.5
+        ],
+        "5": [
+          0.02,
+          1.31
+        ],
+        "6": [
+          -1.48,
+          0.74
+        ],
+        "7": [
+          1.41,
+          1.16
+        ],
+        "8": [
+          0.29,
+          2.71
+        ],
+        "9": [
+          -1.3,
+          2.4
+        ],
+        "10": [
+          -2.93,
+          1.93
+        ],
+        "11": [
+          -3.11,
+          0.17
+        ],
+        "12": [
+          -0.43,
+          -0.5
+        ],
+        "14": [
+          1.65,
+          -2.36
+        ],
+        "15": [
+          0.14,
+          -3.15
+        ],
+        "16": [
+          -0.94,
+          -2.22
+        ],
+        "17": [
+          -1.93,
+          -1.25
+        ],
+        "48": [
+          -4.6,
+          3.2
+        ],
+        "60": [
+          -5.75,
+          1.41
+        ],
+        "61": [
+          -5.39,
+          -1.33
+        ],
+        "62": [
+          -1.57,
+          3.41
+        ],
+        "63": [
+          -6.8,
+          1.5
+        ],
+        "64": [
+          -7.55,
+          2.8
+        ],
+        "65": [
+          -9.05,
+          2.8
+        ],
+        "66": [
+          -9.8,
+          1.5
+        ],
+        "67": [
+          -9.05,
+          0.2
+        ],
+        "68": [
+          -7.55,
+          0.2
+        ],
+        "69": [
+          -6.3,
+          -1.85
+        ],
+        "70": [
+          -7.6,
+          -1.1
+        ],
+        "71": [
+          -8.9,
+          -1.85
+        ],
+        "72": [
+          -8.9,
+          -3.35
+        ],
+        "73": [
+          -7.6,
+          -4.1
+        ],
+        "74": [
+          -6.3,
+          -3.35
+        ],
+        "75": [
+          -5.35,
+          4.5
+        ],
+        "76": [
+          -4.6,
+          5.8
+        ],
+        "77": [
+          -3.6,
+          6.4
+        ],
+        "78": [
+          -6.85,
+          4.5
+        ]
+      }
+    },
+    "chlorosulfite": {
+      "hintTiers": [
+        "An E2 needs a C–H anti-periplanar to the leaving group. Which neighbouring carbon has such an H, and which neighbour's H would give a strained bridgehead alkene?",
+        "Pyridine removes an H from the ring CH₂ next to the carbinol carbon; the C–H electrons form the C=C and the C–O bond breaks. Three arrows.",
+        "Arrow 1: from the lone pair on the second pyridine nitrogen (N69) to a CH₂ proton (H61). Arrow 2: from that C–H bond (C11–H61) to the bond to the carbinol carbon (C10–C11), making C=C. Arrow 3: from the C–O bond (C10–O48) onto the oxygen (O48)."
+      ],
+      "mappedSmiles": "[C@:1]123[CH2:2][CH2:3][CH2:4][C@:5]4([CH3:6])[C@:9]([CH2:8][CH2:7]1)([C@H:10]([CH:11]([C@@H:17]([N:12]24)[CH2:16][CH2:15][CH2:14]3)[H:61])[O:48][S:75](=[O:76])[Cl:78])[H:62].[H:60][N+:63]1=[CH:64][CH:65]=[CH:66][CH:67]=[CH:68]1.[N:69]1=[CH:70][CH:71]=[CH:72][CH:73]=[CH:74]1.[Cl-:77]",
+      "learnerPrompt": "Draw the elimination: a second pyridine acts as a base.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp N69 -> σ N69-H62",
+          "feedbackMessage": "That hydrogen is on the ring-junction carbon, which is a bridgehead of the bicyclo[3.3.1] part of the cage. An alkene there would be a strained anti-Bredt alkene, so it does not form. Porantherine's double bond is on the other side, towards the CH₂.",
+          "misconceptionId": "bridgehead-alkene",
+          "misconceptionTag": "anti-bredt-elimination"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "1-2": "dash",
+        "5-6": "dash",
+        "9-8": "wedge",
+        "10-48": "dash",
+        "17-16": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          1.12,
+          -0.63
+        ],
+        "2": [
+          2.64,
+          0.06
+        ],
+        "3": [
+          2.88,
+          1.9
+        ],
+        "4": [
+          1.61,
+          2.5
+        ],
+        "5": [
+          0.02,
+          1.31
+        ],
+        "6": [
+          -1.48,
+          0.74
+        ],
+        "7": [
+          1.41,
+          1.16
+        ],
+        "8": [
+          0.29,
+          2.71
+        ],
+        "9": [
+          -1.3,
+          2.4
+        ],
+        "10": [
+          -2.93,
+          1.93
+        ],
+        "11": [
+          -3.11,
+          0.17
+        ],
+        "12": [
+          -0.43,
+          -0.5
+        ],
+        "14": [
+          1.65,
+          -2.36
+        ],
+        "15": [
+          0.14,
+          -3.15
+        ],
+        "16": [
+          -0.94,
+          -2.22
+        ],
+        "17": [
+          -1.93,
+          -1.25
+        ],
+        "48": [
+          -3.99,
+          2.99
+        ],
+        "60": [
+          -5.75,
+          1.5
+        ],
+        "61": [
+          -4.1,
+          -0.19
+        ],
+        "62": [
+          -1.57,
+          3.41
+        ],
+        "63": [
+          -6.8,
+          1.5
+        ],
+        "64": [
+          -7.55,
+          2.8
+        ],
+        "65": [
+          -9.05,
+          2.8
+        ],
+        "66": [
+          -9.8,
+          1.5
+        ],
+        "67": [
+          -9.05,
+          0.2
+        ],
+        "68": [
+          -7.55,
+          0.2
+        ],
+        "69": [
+          -6.3,
+          -1.85
+        ],
+        "70": [
+          -7.6,
+          -1.1
+        ],
+        "71": [
+          -8.9,
+          -1.85
+        ],
+        "72": [
+          -8.9,
+          -3.35
+        ],
+        "73": [
+          -7.6,
+          -4.1
+        ],
+        "74": [
+          -6.3,
+          -3.35
+        ],
+        "75": [
+          -4.74,
+          4.29
+        ],
+        "76": [
+          -3.99,
+          5.59
+        ],
+        "77": [
+          -7.2,
+          4.9
+        ],
+        "78": [
+          -6.24,
+          4.29
+        ]
+      }
+    },
+    "chlorosulfonium": {
+      "hintTiers": [
+        "The oxygen now has three bonds and a positive charge. What does pyridine do?",
+        "A pyridine takes the O–H proton. Two arrows.",
+        "Arrow 1: from the lone pair on a pyridine nitrogen (N63) to the O–H proton (H60). Arrow 2: from the O–H bond (O48–H60) onto the oxygen (O48)."
+      ],
+      "mappedSmiles": "[C@:1]123[CH2:2][CH2:3][CH2:4][C@:5]4([CH3:6])[C@:9]([CH2:8][CH2:7]1)([C@H:10]([CH:11]([C@@H:17]([N:12]24)[CH2:16][CH2:15][CH2:14]3)[H:61])[O+:48]([H:60])[S:75](=[O:76])[Cl:78])[H:62].[N:63]1=[CH:64][CH:65]=[CH:66][CH:67]=[CH:68]1.[N:69]1=[CH:70][CH:71]=[CH:72][CH:73]=[CH:74]1.[Cl-:77]",
+      "learnerPrompt": "Draw the next step: pyridine acts as a base.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-2": "dash",
+        "5-6": "dash",
+        "9-8": "wedge",
+        "10-48": "dash",
+        "17-16": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          1.12,
+          -0.63
+        ],
+        "2": [
+          2.64,
+          0.06
+        ],
+        "3": [
+          2.88,
+          1.9
+        ],
+        "4": [
+          1.61,
+          2.5
+        ],
+        "5": [
+          0.02,
+          1.31
+        ],
+        "6": [
+          -1.48,
+          0.74
+        ],
+        "7": [
+          1.41,
+          1.16
+        ],
+        "8": [
+          0.29,
+          2.71
+        ],
+        "9": [
+          -1.3,
+          2.4
+        ],
+        "10": [
+          -2.93,
+          1.93
+        ],
+        "11": [
+          -3.11,
+          0.17
+        ],
+        "12": [
+          -0.43,
+          -0.5
+        ],
+        "14": [
+          1.65,
+          -2.36
+        ],
+        "15": [
+          0.14,
+          -3.15
+        ],
+        "16": [
+          -0.94,
+          -2.22
+        ],
+        "17": [
+          -1.93,
+          -1.25
+        ],
+        "48": [
+          -3.99,
+          2.99
+        ],
+        "60": [
+          -4.85,
+          2.39
+        ],
+        "61": [
+          -4.1,
+          -0.19
+        ],
+        "62": [
+          -1.57,
+          3.41
+        ],
+        "63": [
+          -6.8,
+          1.5
+        ],
+        "64": [
+          -7.55,
+          2.8
+        ],
+        "65": [
+          -9.05,
+          2.8
+        ],
+        "66": [
+          -9.8,
+          1.5
+        ],
+        "67": [
+          -9.05,
+          0.2
+        ],
+        "68": [
+          -7.55,
+          0.2
+        ],
+        "69": [
+          -6.3,
+          -1.85
+        ],
+        "70": [
+          -7.6,
+          -1.1
+        ],
+        "71": [
+          -8.9,
+          -1.85
+        ],
+        "72": [
+          -8.9,
+          -3.35
+        ],
+        "73": [
+          -7.6,
+          -4.1
+        ],
+        "74": [
+          -6.3,
+          -3.35
+        ],
+        "75": [
+          -4.74,
+          4.29
+        ],
+        "76": [
+          -3.99,
+          5.59
+        ],
+        "77": [
+          -7.2,
+          4.9
+        ],
+        "78": [
+          -6.24,
+          4.29
+        ]
+      }
+    },
+    "alcohol-and-thionyl-chloride": {
+      "caption": "Axial alcohol 19 with SOCl₂ in pyridine",
+      "hintTiers": [
+        "The OH is a poor leaving group. Which atom of SOCl₂ is electrophilic?",
+        "The alcohol oxygen attacks sulfur, and a chloride leaves. Two arrows.",
+        "Arrow 1: from a lone pair on the alcohol oxygen (O48) to sulfur (S75). Arrow 2: from an S–Cl bond (S75–Cl77) onto that chlorine (Cl77)."
+      ],
+      "mappedSmiles": "[C@:1]123[CH2:2][CH2:3][CH2:4][C@:5]4([CH3:6])[C@:9]([H:62])([CH2:8][CH2:7]1)[C@@H:10]([O:48][H:60])[CH:11]([H:61])[C@@H:17]([N:12]24)[CH2:16][CH2:15][CH2:14]3.[O:76]=[S:75]([Cl:77])[Cl:78].[N:63]1=[CH:64][CH:65]=[CH:66][CH:67]=[CH:68]1.[N:69]1=[CH:70][CH:71]=[CH:72][CH:73]=[CH:74]1",
+      "learnerPrompt": "Alcohol 19 is treated with thionyl chloride in pyridine. Draw the first step.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-2": "dash",
+        "5-6": "dash",
+        "9-8": "wedge",
+        "10-48": "dash",
+        "17-16": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          1.12,
+          -0.63
+        ],
+        "2": [
+          2.64,
+          0.06
+        ],
+        "3": [
+          2.88,
+          1.9
+        ],
+        "4": [
+          1.61,
+          2.5
+        ],
+        "5": [
+          0.02,
+          1.31
+        ],
+        "6": [
+          -1.48,
+          0.74
+        ],
+        "7": [
+          1.41,
+          1.16
+        ],
+        "8": [
+          0.29,
+          2.71
+        ],
+        "9": [
+          -1.3,
+          2.4
+        ],
+        "10": [
+          -2.93,
+          1.93
+        ],
+        "11": [
+          -3.11,
+          0.17
+        ],
+        "12": [
+          -0.43,
+          -0.5
+        ],
+        "14": [
+          1.65,
+          -2.36
+        ],
+        "15": [
+          0.14,
+          -3.15
+        ],
+        "16": [
+          -0.94,
+          -2.22
+        ],
+        "17": [
+          -1.93,
+          -1.25
+        ],
+        "48": [
+          -3.99,
+          2.99
+        ],
+        "60": [
+          -4.94,
+          2.55
+        ],
+        "61": [
+          -4.1,
+          -0.19
+        ],
+        "62": [
+          -1.57,
+          3.41
+        ],
+        "63": [
+          -6.8,
+          1.5
+        ],
+        "64": [
+          -7.55,
+          2.8
+        ],
+        "65": [
+          -9.05,
+          2.8
+        ],
+        "66": [
+          -9.8,
+          1.5
+        ],
+        "67": [
+          -9.05,
+          0.2
+        ],
+        "68": [
+          -7.55,
+          0.2
+        ],
+        "69": [
+          -6.3,
+          -1.85
+        ],
+        "70": [
+          -7.6,
+          -1.1
+        ],
+        "71": [
+          -8.9,
+          -1.85
+        ],
+        "72": [
+          -8.9,
+          -3.35
+        ],
+        "73": [
+          -7.6,
+          -4.1
+        ],
+        "74": [
+          -6.3,
+          -3.35
+        ],
+        "75": [
+          -5.4,
+          4.6
+        ],
+        "76": [
+          -5.4,
+          6.1
+        ],
+        "77": [
+          -6.9,
+          4.6
+        ],
+        "78": [
+          -4.4,
+          5.7
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "SOCl₂ (5 equiv), pyridine · rt, 90 min",
+  "reactionClasses": [
+    "elimination",
+    "substitution",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Thionyl chloride turns the OH into a good leaving group: the alcohol oxygen attacks sulfur and chloride leaves, and pyridine (the solvent) removes the O–H proton, giving a chlorosulfite ester (–OS(O)Cl). A second pyridine then removes a proton from the ring CH₂ next to the carbinol carbon while the C–O bond breaks, the leaving group going as the chlorosulfite anion ClS(O)O⁻ (which falls apart to SO₂ and Cl⁻): an E2 elimination giving the ring alkene. An E2 needs the C–H and C–O bonds anti-periplanar, and in a chair that means both axial: the axial chlorosulfite of 19 has an axial hydrogen on the CH₂ beside it. The hydrogen on the ring-junction carbon on the other side cannot be used, because that alkene would sit at the bridgehead of the bicyclic cage, a strained anti-Bredt alkene. The product, isolated as a colourless oil in 55% yield, was identical with natural porantherine (TLC, NMR, IR, mass spectrum; IR of the hydrochloride).",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "base": [
+      63,
+      69
+    ],
+    "sulfur": [
+      75
+    ],
+    "alcoholOxygen": [
+      48
+    ],
+    "carbinolCarbon": [
+      10
+    ],
+    "eliminatedHydrogen": [
+      61
+    ]
+  },
+  "previousReactionVersion": null
+}

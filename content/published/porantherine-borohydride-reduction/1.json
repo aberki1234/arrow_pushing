@@ -1,0 +1,414 @@
+{
+  "steps": [
+    {
+      "stepKey": "hydride-addition",
+      "stepKind": "polar",
+      "toStateId": "alkoxide",
+      "fromStateId": "ketone-and-borohydride",
+      "canonicalArrows": [
+        "σ B51-H52 -> σ C10-H52",
+        "π C10-O48 -> lp O48"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The B–H electrons carry a hydride to the carbonyl carbon and the C=O π electrons go onto oxygen: an alkoxide, with BH₃ left. The oxygen ends up axial (the paper's assignment), on the same face as the methyl group."
+    },
+    {
+      "stepKey": "protonation",
+      "stepKind": "polar",
+      "toStateId": "alcohol",
+      "fromStateId": "alkoxide",
+      "canonicalArrows": [
+        "lp O48 -> σ O48-H56",
+        "σ O54-H56 -> lp O54"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Methanol protonates the alkoxide: the axial alcohol 19, and methoxide."
+    }
+  ],
+  "title": "Borohydride reduction of the ketone",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Corey's porantherine: sodium borohydride reduces ketone 18 to the axial alcohol 19",
+  "acidLabel": "MeOH",
+  "references": [
+    "E. J. Corey and R. D. Balanson, J. Am. Chem. Soc., 1974, 96, 6516–6517 (doi:10.1021/ja00827a046), p 6517 R: \"Reduction of the carbonyl group of 18 with sodium borohydride in methanol at room temperature afforded the alcohol 19 in 92% yield (mp 159–164°): … pmr peaks at δ 1.45 (s, 3 H, CH₃), 3.45–3.7 (b, 1 H, NCH), and 4.1 (m, 1 H, >CHOH). The position of the methyl peak at δ 1.45 in the pmr spectrum indicates that the reduction occurred exclusively to form the axial alcohol as indicated in 19.\" (equivalents and time not printed)",
+    "Mechanism not drawn in the paper; drawn as the standard borohydride reduction (J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch 6): for the owner to check"
+  ],
+  "reactionSlug": "porantherine-borohydride-reduction",
+  "startStateId": "ketone-and-borohydride",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "alcohol": {
+      "mappedSmiles": "[C@:1]123[CH2:2][CH2:3][CH2:4][C@:5]4([CH3:6])[C@H:9]([CH2:8][CH2:7]1)[C@:10]([CH2:11][C@@H:17]([N:12]24)[CH2:16][CH2:15][CH2:14]3)([O:48][H:56])[H:52].[Na+:50].[BH3:51].[O-:54][CH3:55]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-2": "dash",
+        "5-6": "dash",
+        "9-8": "wedge",
+        "10-48": "dash",
+        "17-16": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          1.12,
+          -0.63
+        ],
+        "2": [
+          2.64,
+          0.06
+        ],
+        "3": [
+          2.88,
+          1.9
+        ],
+        "4": [
+          1.61,
+          2.5
+        ],
+        "5": [
+          0.02,
+          1.31
+        ],
+        "6": [
+          -1.48,
+          0.74
+        ],
+        "7": [
+          1.41,
+          1.16
+        ],
+        "8": [
+          0.29,
+          2.71
+        ],
+        "9": [
+          -1.3,
+          2.4
+        ],
+        "10": [
+          -2.93,
+          1.93
+        ],
+        "11": [
+          -3.11,
+          0.17
+        ],
+        "12": [
+          -0.43,
+          -0.5
+        ],
+        "14": [
+          1.65,
+          -2.36
+        ],
+        "15": [
+          0.14,
+          -3.15
+        ],
+        "16": [
+          -0.94,
+          -2.22
+        ],
+        "17": [
+          -1.93,
+          -1.25
+        ],
+        "48": [
+          -3.99,
+          2.99
+        ],
+        "50": [
+          -6.8,
+          1.6
+        ],
+        "51": [
+          -5.6,
+          4.2
+        ],
+        "52": [
+          -3.88,
+          1.49
+        ],
+        "54": [
+          -5,
+          0.6
+        ],
+        "55": [
+          -6.3,
+          -0.15
+        ],
+        "56": [
+          -3.55,
+          3.94
+        ]
+      }
+    },
+    "alkoxide": {
+      "hintTiers": [
+        "The oxygen now carries a negative charge. What is the most plentiful acid around it?",
+        "The alkoxide takes the O–H proton of methanol. Two arrows.",
+        "Arrow 1: from a lone pair on the alkoxide oxygen (O48) to the O–H proton of methanol (H56). Arrow 2: from that O–H bond (O54–H56) onto the methanol oxygen (O54)."
+      ],
+      "mappedSmiles": "[C@:1]123[CH2:2][CH2:3][CH2:4][C@:5]4([CH3:6])[C@H:9]([CH2:8][CH2:7]1)[C@:10]([O-:48])([H:52])[CH2:11][C@@H:17]([N:12]24)[CH2:16][CH2:15][CH2:14]3.[Na+:50].[BH3:51].[O:54]([CH3:55])[H:56]",
+      "learnerPrompt": "Draw the next step: methanol acts as an acid.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "1-2": "dash",
+        "5-6": "dash",
+        "9-8": "wedge",
+        "10-48": "dash",
+        "17-16": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          1.12,
+          -0.63
+        ],
+        "2": [
+          2.64,
+          0.06
+        ],
+        "3": [
+          2.88,
+          1.9
+        ],
+        "4": [
+          1.61,
+          2.5
+        ],
+        "5": [
+          0.02,
+          1.31
+        ],
+        "6": [
+          -1.48,
+          0.74
+        ],
+        "7": [
+          1.41,
+          1.16
+        ],
+        "8": [
+          0.29,
+          2.71
+        ],
+        "9": [
+          -1.3,
+          2.4
+        ],
+        "10": [
+          -2.93,
+          1.93
+        ],
+        "11": [
+          -3.11,
+          0.17
+        ],
+        "12": [
+          -0.43,
+          -0.5
+        ],
+        "14": [
+          1.65,
+          -2.36
+        ],
+        "15": [
+          0.14,
+          -3.15
+        ],
+        "16": [
+          -0.94,
+          -2.22
+        ],
+        "17": [
+          -1.93,
+          -1.25
+        ],
+        "48": [
+          -3.99,
+          2.99
+        ],
+        "50": [
+          -6.8,
+          1.6
+        ],
+        "51": [
+          -5.6,
+          4.2
+        ],
+        "52": [
+          -3.88,
+          1.49
+        ],
+        "54": [
+          -5,
+          0.6
+        ],
+        "55": [
+          -6.3,
+          -0.15
+        ],
+        "56": [
+          -4.64,
+          -0.39
+        ]
+      }
+    },
+    "ketone-and-borohydride": {
+      "caption": "Amino ketone 18 with NaBH₄ in methanol",
+      "hintTiers": [
+        "Borohydride is a source of hydride, a nucleophile. Which atom of the ketone is electrophilic?",
+        "A B–H bond's electrons carry the H to the carbonyl carbon, and the C=O π electrons go onto oxygen. Two arrows.",
+        "Arrow 1: from the B–H bond (B51–H52) to the carbonyl carbon (C10), forming the new C–H bond (C10–H52). Arrow 2: from the C=O π bond (C10=O48) onto the oxygen (O48)."
+      ],
+      "mappedSmiles": "[C@:1]123[CH2:2][CH2:3][CH2:4][C@:5]4([CH3:6])[C@H:9]([CH2:8][CH2:7]1)[C:10](=[O:48])[CH2:11][C@@H:17]([N:12]24)[CH2:16][CH2:15][CH2:14]3.[Na+:50].[H:52][BH3-:51].[CH3:55][O:54][H:56]",
+      "learnerPrompt": "Ketone 18 is treated with sodium borohydride. Draw the reduction.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "σ B51-H52 -> σ O48-H52",
+          "feedbackMessage": "Hydride is a nucleophile, and the electron-poor atom of a C=O is the carbon, not the oxygen. The hydride bonds to the carbonyl carbon, and the oxygen takes the π electrons and becomes an alkoxide.",
+          "misconceptionId": "hydride-to-oxygen",
+          "misconceptionTag": "hydride-attacks-carbonyl-oxygen"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "1-2": "dash",
+        "5-6": "dash",
+        "9-8": "wedge",
+        "17-16": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          1.12,
+          -0.63
+        ],
+        "2": [
+          2.64,
+          0.06
+        ],
+        "3": [
+          2.88,
+          1.9
+        ],
+        "4": [
+          1.61,
+          2.5
+        ],
+        "5": [
+          0.02,
+          1.31
+        ],
+        "6": [
+          -1.48,
+          0.74
+        ],
+        "7": [
+          1.41,
+          1.16
+        ],
+        "8": [
+          0.29,
+          2.71
+        ],
+        "9": [
+          -1.3,
+          2.4
+        ],
+        "10": [
+          -2.93,
+          1.93
+        ],
+        "11": [
+          -3.11,
+          0.17
+        ],
+        "12": [
+          -0.43,
+          -0.5
+        ],
+        "14": [
+          1.65,
+          -2.36
+        ],
+        "15": [
+          0.14,
+          -3.15
+        ],
+        "16": [
+          -0.94,
+          -2.22
+        ],
+        "17": [
+          -1.93,
+          -1.25
+        ],
+        "48": [
+          -3.68,
+          3.23
+        ],
+        "50": [
+          -6.8,
+          1.6
+        ],
+        "51": [
+          -5.3,
+          3.4
+        ],
+        "52": [
+          -6.1,
+          4.07
+        ],
+        "54": [
+          -5,
+          0.6
+        ],
+        "55": [
+          -6.3,
+          -0.15
+        ],
+        "56": [
+          -4.82,
+          1.63
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "NaBH₄, MeOH · rt",
+  "reactionClasses": [
+    "carbonyl",
+    "addition",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Borohydride delivers a hydride (H⁻) from boron to the carbonyl carbon, and the C=O π electrons go onto oxygen; methanol, the solvent, protonates the alkoxide, giving the alcohol 19 (92%). The hydride can approach the ketone from two faces of the cage. The paper found a single alcohol, and assigned it as the axial one from the methyl group's NMR shift: the methyl singlet moves to δ 1.45, as expected if the new OH sits close to it, on the same face of the ring. For an unhindered cyclohexanone a small hydride usually attacks axially and gives the equatorial alcohol; here the OH ends up axial; the paper does not explain the selectivity and assigns the axial OH from the NMR shift of the methyl group. The configuration does not survive: the next step removes the OH, and an axial OH is just what that elimination needs.",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    50
+  ],
+  "atomRoleToMapNumbers": {
+    "acid": [
+      56
+    ],
+    "boron": [
+      51
+    ],
+    "hydride": [
+      52
+    ],
+    "carbonylCarbon": [
+      10
+    ],
+    "carbonylOxygen": [
+      48
+    ]
+  },
+  "previousReactionVersion": null
+}

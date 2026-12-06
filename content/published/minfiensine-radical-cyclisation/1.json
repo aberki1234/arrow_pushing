@@ -1,0 +1,1770 @@
+{
+  "steps": [
+    {
+      "stepKey": "sme-abstraction",
+      "stepKind": "radical",
+      "toStateId": "allylic-radical",
+      "fromStateId": "precursor-and-tin",
+      "canonicalArrows": [
+        "rad Sn60 ~> σ Sn60-S22",
+        "σ C15-S22 ~> σ Sn60-S22",
+        "σ C15-S22 ~> rad C15"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The tin radical attacks sulfur and the C–S bond breaks evenly: t-Bu₃Sn–SMe and a carbon radical at C15, allylic and so stabilised by the ring C=C."
+    },
+    {
+      "stepKey": "six-exo-dig",
+      "stepKind": "radical",
+      "toStateId": "vinyl-radical",
+      "fromStateId": "allylic-radical",
+      "stereoQuestion": {
+        "acceptEnantiomer": false,
+        "otherArrangements": [
+          {
+            "severity": "wrong",
+            "mappedSmiles": "[N:1]1([C@@:2]23[N:4]4[CH2:5][CH2:6][C@@:7]2([CH:3]=[C:16]([C@H:15]([CH2:14]3)[C:20](=[C:19][CH2:18][S:24][C:40]([CH3:41])([CH3:42])[CH3:43])[CH2:21]4)[CH2:17][O:25][Si:51]([CH2:52][CH3:53])([CH2:54][CH3:55])[CH2:56][CH3:57])[C:8]2=[CH:9][CH:10]=[CH:11][CH:12]=[C:13]12)[CH2:30][C:31]1=[CH:32][CH:33]=[C:34]([CH:35]=[CH:36]1)[O:37][CH3:38].[S:22]([CH3:23])[Sn:60]([C:61]([CH3:62])([CH3:63])[CH3:64])([C:65]([CH3:66])([CH3:67])[CH3:68])[C:69]([CH3:70])([CH3:71])[CH3:72].[Sn:73]([H:74])([C:75]([CH3:76])([CH3:77])[CH3:78])([C:79]([CH3:80])([CH3:81])[CH3:82])[C:83]([CH3:84])([CH3:85])[CH3:86]",
+            "feedbackMessage": "This puts the new C15–C20 bond on the face away from the nitrogen's side chain. The chain is only three atoms long (N4, CH₂, the alkyne carbon) and starts on the nitrogen bonded to C2, so the alkyne carbon can reach the flat radical carbon only from the nitrogen's side; the other arrangement could not even be built (it would need a twisted cage)."
+          }
+        ],
+        "otherArrangementMessage": "The tether N4–CH₂–C≡ hangs from one face of the cage and can reach the radical carbon only from that face."
+      },
+      "canonicalArrows": [
+        "rad C15 ~> σ C15-C20",
+        "π C19-C20 ~> σ C15-C20",
+        "π C19-C20 ~> rad C19"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "A 6-exo-dig cyclisation: the allylic radical adds to the near alkyne carbon, closing the piperidine ring, minfiensine's fifth ring, and leaving a vinyl radical on the far alkyne carbon. C15 gets its final configuration here."
+    },
+    {
+      "stepKey": "beta-scission",
+      "stepKind": "radical",
+      "toStateId": "allene",
+      "fromStateId": "vinyl-radical",
+      "canonicalArrows": [
+        "rad C19 ~> π C18-C19",
+        "σ C18-S24 ~> π C18-C19",
+        "σ C18-S24 ~> rad S24"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "β-Scission: the C–S bond next to the radical breaks, a second C=C forms, and the tert-butylthiyl radical leaves. The product is the allene 19: C20=C19=CH₂."
+    },
+    {
+      "stepKey": "hydrogen-transfer",
+      "stepKind": "radical",
+      "toStateId": "allene-and-tin-radical",
+      "fromStateId": "allene",
+      "canonicalArrows": [
+        "rad S24 ~> σ S24-H74",
+        "σ Sn73-H74 ~> σ S24-H74",
+        "σ Sn73-H74 ~> rad Sn73"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The thiyl radical takes a hydrogen atom from t-Bu₃SnH: tert-butanethiol and a new t-Bu₃Sn•, which abstracts the SMe group of the next molecule of 18. One tin radical, one ring, one allene."
+    }
+  ],
+  "title": "6-exo-dig radical cyclisation to the allene",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "MacMillan's minfiensine: an allylic radical closes the last ring onto the alkyne and throws out a thiyl radical",
+  "references": [
+    "S. B. Jones, B. Simmons and D. W. C. MacMillan, J. Am. Chem. Soc., 2009, 131, 13606–13607 (doi:10.1021/ja906472m), p 13607 L–R and Scheme 3, step g: \"(g) 3 equiv of t-Bu₃SnH, 0.3 equiv AIBN, toluene, 110 °C\", 18 → 19, 61%; text: \"all attempts to forge the final piperidine ring of minfiensine via alkyne radical cyclization were unsuccessful using prototypical conditions (AIBN, Bu₃SnH). However, replacement of Bu₃SnH with the more bulky t-Bu₃SnH (with AIBN in refluxing toluene) cleanly afforded the allene 19 in 61% yield\"; ref 9: \"Only alkyne stannylation was observed under these conditions\"; p 13606 L: \"a 6-exo-dig cyclization between an allylic radical and a pendent alkyne\"; the SMe as \"a latent handle for radical formation\" (ref 8). Time and concentration: not in the paper (Supporting Information not available)",
+    "Not in the paper: the radical steps drawn (S_H2 at sulfur by the tin radical, β-scission of the thiyl radical) are the standard ones for allylic sulfides and propargylic sulfides with tin hydride; the paper cites C. G. Gutierrez and L. R. Summerhays, J. Org. Chem., 1984, 49, 5206 (ref 8) and M. D. Bachi, N. Bar-Ner and A. Melman, J. Org. Chem., 1996, 61, 7116 (ref 11), neither read; owner to check"
+  ],
+  "reactionSlug": "minfiensine-radical-cyclisation",
+  "startStateId": "precursor-and-tin",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "allene": {
+      "caption": "Allene 19 + the tert-butylthiyl radical",
+      "hintTiers": [
+        "The chain needs a new tin radical. What can the thiyl radical take from t-Bu₃SnH?",
+        "The thiyl radical takes the hydrogen atom from the tin hydride, leaving a tin radical. Three half-arrows.",
+        "Half-arrow 1: from the unpaired electron on sulfur (S24) to a new bond with the tin hydrogen (H74). Half-arrow 2: from the Sn–H bond (Sn73–H74) to that new bond. Half-arrow 3: from the Sn–H bond onto tin (Sn73)."
+      ],
+      "mappedSmiles": "[N:1]1([C@@:2]23[N:4]4[CH2:5][CH2:6][C@@:7]2([CH:3]=[C:16]([C@@H:15]([CH2:14]3)[C:20](=[C:19]=[CH2:18])[CH2:21]4)[CH2:17][O:25][Si:51]([CH2:52][CH3:53])([CH2:54][CH3:55])[CH2:56][CH3:57])[C:8]2=[CH:9][CH:10]=[CH:11][CH:12]=[C:13]12)[CH2:30][C:31]1=[CH:32][CH:33]=[C:34]([CH:35]=[CH:36]1)[O:37][CH3:38].[S:22]([CH3:23])[Sn:60]([C:61]([CH3:62])([CH3:63])[CH3:64])([C:65]([CH3:66])([CH3:67])[CH3:68])[C:69]([CH3:70])([CH3:71])[CH3:72].[S:24][C:40]([CH3:41])([CH3:42])[CH3:43].[Sn:73]([H:74])([C:75]([CH3:76])([CH3:77])[CH3:78])([C:79]([CH3:80])([CH3:81])[CH3:82])[C:83]([CH3:84])([CH3:85])[CH3:86]",
+      "learnerPrompt": "Draw how the thiyl radical keeps the chain going.",
+      "bondToWedgeStyle": {
+        "2-4": "dash",
+        "7-6": "dash",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.79,
+          -2.26
+        ],
+        "2": [
+          0.44,
+          -1.5
+        ],
+        "3": [
+          0.35,
+          1.27
+        ],
+        "4": [
+          2.21,
+          -1.47
+        ],
+        "5": [
+          2.95,
+          -0.11
+        ],
+        "6": [
+          1.5,
+          0.92
+        ],
+        "7": [
+          0,
+          0
+        ],
+        "8": [
+          -1.59,
+          -0.14
+        ],
+        "9": [
+          -2.56,
+          1.22
+        ],
+        "10": [
+          -4.15,
+          0.86
+        ],
+        "11": [
+          -4.68,
+          -0.67
+        ],
+        "12": [
+          -3.62,
+          -1.82
+        ],
+        "13": [
+          -2.03,
+          -1.64
+        ],
+        "14": [
+          0.18,
+          -2.96
+        ],
+        "15": [
+          1.32,
+          -2.17
+        ],
+        "16": [
+          1.32,
+          -0.35
+        ],
+        "17": [
+          2.59,
+          0.9
+        ],
+        "18": [
+          3.44,
+          -4.91
+        ],
+        "19": [
+          3.97,
+          -3.49
+        ],
+        "20": [
+          2.91,
+          -2.17
+        ],
+        "21": [
+          3.74,
+          -1.01
+        ],
+        "22": [
+          8.27,
+          -1.03
+        ],
+        "23": [
+          6.97,
+          -0.28
+        ],
+        "24": [
+          8.02,
+          -3.07
+        ],
+        "25": [
+          3.9,
+          1.61
+        ],
+        "30": [
+          -0.79,
+          -3.76
+        ],
+        "31": [
+          -1.18,
+          -4.22
+        ],
+        "32": [
+          -1.08,
+          -4.29
+        ],
+        "33": [
+          -0.97,
+          -4.33
+        ],
+        "34": [
+          -0.85,
+          -4.36
+        ],
+        "35": [
+          -0.73,
+          -4.36
+        ],
+        "36": [
+          -0.61,
+          -4.33
+        ],
+        "37": [
+          -0.5,
+          -4.29
+        ],
+        "38": [
+          -0.4,
+          -4.22
+        ],
+        "40": [
+          7.49,
+          -4.48
+        ],
+        "41": [
+          6.97,
+          -4.77
+        ],
+        "42": [
+          7.28,
+          -5.04
+        ],
+        "43": [
+          7.69,
+          -5.05
+        ],
+        "51": [
+          5.18,
+          0.82
+        ],
+        "52": [
+          5.37,
+          0.25
+        ],
+        "53": [
+          5.52,
+          0.32
+        ],
+        "54": [
+          5.64,
+          0.44
+        ],
+        "55": [
+          5.73,
+          0.58
+        ],
+        "56": [
+          5.77,
+          0.74
+        ],
+        "57": [
+          5.77,
+          0.91
+        ],
+        "60": [
+          9.57,
+          -0.28
+        ],
+        "61": [
+          10.32,
+          -1.58
+        ],
+        "62": [
+          10.22,
+          -2.17
+        ],
+        "63": [
+          10.62,
+          -2.1
+        ],
+        "64": [
+          10.88,
+          -1.79
+        ],
+        "65": [
+          8.82,
+          1.02
+        ],
+        "66": [
+          8.92,
+          1.61
+        ],
+        "67": [
+          8.52,
+          1.54
+        ],
+        "68": [
+          8.26,
+          1.23
+        ],
+        "69": [
+          10.87,
+          0.47
+        ],
+        "70": [
+          11.46,
+          0.37
+        ],
+        "71": [
+          11.39,
+          0.77
+        ],
+        "72": [
+          11.08,
+          1.03
+        ],
+        "73": [
+          8.86,
+          -7.26
+        ],
+        "74": [
+          8.31,
+          -6.31
+        ],
+        "75": [
+          9.61,
+          -8.56
+        ],
+        "76": [
+          9.51,
+          -9.15
+        ],
+        "77": [
+          9.91,
+          -9.08
+        ],
+        "78": [
+          10.17,
+          -8.77
+        ],
+        "79": [
+          7.56,
+          -8.01
+        ],
+        "80": [
+          6.97,
+          -7.91
+        ],
+        "81": [
+          7.04,
+          -8.31
+        ],
+        "82": [
+          7.35,
+          -8.57
+        ],
+        "83": [
+          10.16,
+          -6.51
+        ],
+        "84": [
+          10.75,
+          -6.61
+        ],
+        "85": [
+          10.68,
+          -6.21
+        ],
+        "86": [
+          10.37,
+          -5.95
+        ]
+      }
+    },
+    "vinyl-radical": {
+      "caption": "The vinyl radical (all five rings closed)",
+      "hintTiers": [
+        "A radical next to a weak bond can make a π bond while that bond breaks evenly (β-scission). Which bond on the next carbon is weak?",
+        "The vinyl radical carbon makes a π bond to the CH₂, and the C–S bond breaks, the tert-butylthiyl radical leaving. Three half-arrows.",
+        "Half-arrow 1: from the unpaired electron on the vinyl radical carbon (C19) to its bond to the CH₂ (C18–C19), making it a π bond. Half-arrow 2: from the CH₂–S bond (C18–S24) to that π bond. Half-arrow 3: from the C18–S24 bond onto sulfur (S24), its new radical."
+      ],
+      "mappedSmiles": "[N:1]1([C@@:2]23[N:4]4[CH2:5][CH2:6][C@@:7]2([CH:3]=[C:16]([C@@H:15]([CH2:14]3)[C:20](=[C:19][CH2:18][S:24][C:40]([CH3:41])([CH3:42])[CH3:43])[CH2:21]4)[CH2:17][O:25][Si:51]([CH2:52][CH3:53])([CH2:54][CH3:55])[CH2:56][CH3:57])[C:8]2=[CH:9][CH:10]=[CH:11][CH:12]=[C:13]12)[CH2:30][C:31]1=[CH:32][CH:33]=[C:34]([CH:35]=[CH:36]1)[O:37][CH3:38].[S:22]([CH3:23])[Sn:60]([C:61]([CH3:62])([CH3:63])[CH3:64])([C:65]([CH3:66])([CH3:67])[CH3:68])[C:69]([CH3:70])([CH3:71])[CH3:72].[Sn:73]([H:74])([C:75]([CH3:76])([CH3:77])[CH3:78])([C:79]([CH3:80])([CH3:81])[CH3:82])[C:83]([CH3:84])([CH3:85])[CH3:86]",
+      "learnerPrompt": "The vinyl radical sits next to a CH₂–S bond. Draw what happens next.",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "rad C19 ~> σ C19-H74",
+          "feedbackMessage": "Taking H from the tin hydride would give an alkene with the CH₂S-tBu still attached. The β-scission of the thiyl radical is intramolecular and fast, so the allene forms; that is why the paper put the S-tBu group there.",
+          "misconceptionId": "vinyl-radical-reduced",
+          "misconceptionTag": "radical-reduced-too-soon"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "2-4": "dash",
+        "7-6": "dash",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.79,
+          -2.26
+        ],
+        "2": [
+          0.44,
+          -1.5
+        ],
+        "3": [
+          0.35,
+          1.27
+        ],
+        "4": [
+          2.21,
+          -1.47
+        ],
+        "5": [
+          2.95,
+          -0.11
+        ],
+        "6": [
+          1.5,
+          0.92
+        ],
+        "7": [
+          0,
+          0
+        ],
+        "8": [
+          -1.59,
+          -0.14
+        ],
+        "9": [
+          -2.56,
+          1.22
+        ],
+        "10": [
+          -4.15,
+          0.86
+        ],
+        "11": [
+          -4.68,
+          -0.67
+        ],
+        "12": [
+          -3.62,
+          -1.82
+        ],
+        "13": [
+          -2.03,
+          -1.64
+        ],
+        "14": [
+          0.18,
+          -2.96
+        ],
+        "15": [
+          1.32,
+          -2.17
+        ],
+        "16": [
+          1.32,
+          -0.35
+        ],
+        "17": [
+          2.59,
+          0.9
+        ],
+        "18": [
+          3.44,
+          -4.91
+        ],
+        "19": [
+          3.97,
+          -3.49
+        ],
+        "20": [
+          2.91,
+          -2.17
+        ],
+        "21": [
+          3.74,
+          -1.01
+        ],
+        "22": [
+          8.27,
+          -1.03
+        ],
+        "23": [
+          6.97,
+          -0.28
+        ],
+        "24": [
+          1.96,
+          -5.15
+        ],
+        "25": [
+          3.9,
+          1.61
+        ],
+        "30": [
+          -0.79,
+          -3.76
+        ],
+        "31": [
+          -1.18,
+          -4.22
+        ],
+        "32": [
+          -1.08,
+          -4.29
+        ],
+        "33": [
+          -0.97,
+          -4.33
+        ],
+        "34": [
+          -0.85,
+          -4.36
+        ],
+        "35": [
+          -0.73,
+          -4.36
+        ],
+        "36": [
+          -0.61,
+          -4.33
+        ],
+        "37": [
+          -0.5,
+          -4.29
+        ],
+        "38": [
+          -0.4,
+          -4.22
+        ],
+        "40": [
+          1.43,
+          -6.56
+        ],
+        "41": [
+          0.91,
+          -6.85
+        ],
+        "42": [
+          1.22,
+          -7.12
+        ],
+        "43": [
+          1.63,
+          -7.13
+        ],
+        "51": [
+          5.18,
+          0.82
+        ],
+        "52": [
+          5.37,
+          0.25
+        ],
+        "53": [
+          5.52,
+          0.32
+        ],
+        "54": [
+          5.64,
+          0.44
+        ],
+        "55": [
+          5.73,
+          0.58
+        ],
+        "56": [
+          5.77,
+          0.74
+        ],
+        "57": [
+          5.77,
+          0.91
+        ],
+        "60": [
+          9.57,
+          -0.28
+        ],
+        "61": [
+          10.32,
+          -1.58
+        ],
+        "62": [
+          10.22,
+          -2.17
+        ],
+        "63": [
+          10.62,
+          -2.1
+        ],
+        "64": [
+          10.88,
+          -1.79
+        ],
+        "65": [
+          8.82,
+          1.02
+        ],
+        "66": [
+          8.92,
+          1.61
+        ],
+        "67": [
+          8.52,
+          1.54
+        ],
+        "68": [
+          8.26,
+          1.23
+        ],
+        "69": [
+          10.87,
+          0.47
+        ],
+        "70": [
+          11.46,
+          0.37
+        ],
+        "71": [
+          11.39,
+          0.77
+        ],
+        "72": [
+          11.08,
+          1.03
+        ],
+        "73": [
+          8.86,
+          -4.38
+        ],
+        "74": [
+          8.31,
+          -3.43
+        ],
+        "75": [
+          9.61,
+          -5.68
+        ],
+        "76": [
+          9.51,
+          -6.27
+        ],
+        "77": [
+          9.91,
+          -6.2
+        ],
+        "78": [
+          10.17,
+          -5.89
+        ],
+        "79": [
+          7.56,
+          -5.13
+        ],
+        "80": [
+          6.97,
+          -5.03
+        ],
+        "81": [
+          7.04,
+          -5.43
+        ],
+        "82": [
+          7.35,
+          -5.69
+        ],
+        "83": [
+          10.16,
+          -3.63
+        ],
+        "84": [
+          10.75,
+          -3.73
+        ],
+        "85": [
+          10.68,
+          -3.33
+        ],
+        "86": [
+          10.37,
+          -3.07
+        ]
+      }
+    },
+    "allylic-radical": {
+      "caption": "The allylic radical + t-Bu₃SnSMe + t-Bu₃SnH",
+      "hintTiers": [
+        "Which alkyne carbon can the radical reach, and what size of ring would that close?",
+        "The radical carbon bonds to the near alkyne carbon, closing a six-membered ring (6-exo-dig); one π electron makes the new bond and the other is left on the far alkyne carbon. Three half-arrows.",
+        "Half-arrow 1: from the unpaired electron on the allylic carbon (C15) to a new bond with the near alkyne carbon (C20). Half-arrow 2: from a C≡C π bond (C19–C20) to that new bond (C15–C20). Half-arrow 3: from the same π bond onto the far alkyne carbon (C19)."
+      ],
+      "mappedSmiles": "[N:1]1([C@@:2]23[N:4]([CH2:5][CH2:6][C@@:7]2([CH:3]=[C:16]([CH:15][CH2:14]3)[CH2:17][O:25][Si:51]([CH2:52][CH3:53])([CH2:54][CH3:55])[CH2:56][CH3:57])[C:8]2=[CH:9][CH:10]=[CH:11][CH:12]=[C:13]12)[CH2:21][C:20]#[C:19][CH2:18][S:24][C:40]([CH3:41])([CH3:42])[CH3:43])[CH2:30][C:31]1=[CH:32][CH:33]=[C:34]([CH:35]=[CH:36]1)[O:37][CH3:38].[S:22]([CH3:23])[Sn:60]([C:61]([CH3:62])([CH3:63])[CH3:64])([C:65]([CH3:66])([CH3:67])[CH3:68])[C:69]([CH3:70])([CH3:71])[CH3:72].[Sn:73]([H:74])([C:75]([CH3:76])([CH3:77])[CH3:78])([C:79]([CH3:80])([CH3:81])[CH3:82])[C:83]([CH3:84])([CH3:85])[CH3:86]",
+      "learnerPrompt": "Count along the nitrogen's side chain from the radical carbon to the alkyne. Draw the next step.",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "rad C15 ~> σ C15-C19",
+          "feedbackMessage": "Bonding to the far alkyne carbon would close a seven-membered ring (7-endo). The six-membered ring closes much faster: exo closure onto the near carbon.",
+          "misconceptionId": "seven-endo-dig",
+          "misconceptionTag": "radical-ring-size"
+        },
+        {
+          "severity": "plausible",
+          "arrowPattern": "rad C15 ~> σ C15-H74",
+          "feedbackMessage": "Taking H from the tin hydride would simply remove the SMe group. Here the intramolecular ring closure wins (the paper gets the allene in 61%).",
+          "misconceptionId": "early-reduction",
+          "misconceptionTag": "radical-reduced-too-soon"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "2-4": "dash",
+        "7-6": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.79,
+          -2.26
+        ],
+        "2": [
+          0.44,
+          -1.5
+        ],
+        "3": [
+          0.35,
+          1.27
+        ],
+        "4": [
+          2.21,
+          -1.47
+        ],
+        "5": [
+          2.95,
+          -0.11
+        ],
+        "6": [
+          1.5,
+          0.92
+        ],
+        "7": [
+          0,
+          0
+        ],
+        "8": [
+          -1.59,
+          -0.14
+        ],
+        "9": [
+          -2.56,
+          1.22
+        ],
+        "10": [
+          -4.15,
+          0.86
+        ],
+        "11": [
+          -4.68,
+          -0.67
+        ],
+        "12": [
+          -3.62,
+          -1.82
+        ],
+        "13": [
+          -2.03,
+          -1.64
+        ],
+        "14": [
+          0.18,
+          -2.96
+        ],
+        "15": [
+          1.32,
+          -2.17
+        ],
+        "16": [
+          1.32,
+          -0.35
+        ],
+        "17": [
+          2.59,
+          0.9
+        ],
+        "18": [
+          4.15,
+          -5.35
+        ],
+        "19": [
+          3.97,
+          -3.85
+        ],
+        "20": [
+          3.79,
+          -2.35
+        ],
+        "21": [
+          3.74,
+          -1.15
+        ],
+        "22": [
+          7.69,
+          -0.9
+        ],
+        "23": [
+          7.34,
+          -2.31
+        ],
+        "24": [
+          5.47,
+          -5.88
+        ],
+        "25": [
+          3.9,
+          1.61
+        ],
+        "30": [
+          -0.79,
+          -3.76
+        ],
+        "31": [
+          -1.18,
+          -4.22
+        ],
+        "32": [
+          -1.08,
+          -4.29
+        ],
+        "33": [
+          -0.97,
+          -4.33
+        ],
+        "34": [
+          -0.85,
+          -4.36
+        ],
+        "35": [
+          -0.73,
+          -4.36
+        ],
+        "36": [
+          -0.61,
+          -4.33
+        ],
+        "37": [
+          -0.5,
+          -4.29
+        ],
+        "38": [
+          -0.4,
+          -4.22
+        ],
+        "40": [
+          5.69,
+          -7.36
+        ],
+        "41": [
+          5.38,
+          -7.87
+        ],
+        "42": [
+          5.78,
+          -7.95
+        ],
+        "43": [
+          6.14,
+          -7.76
+        ],
+        "51": [
+          5.18,
+          0.82
+        ],
+        "52": [
+          5.37,
+          0.25
+        ],
+        "53": [
+          5.52,
+          0.32
+        ],
+        "54": [
+          5.64,
+          0.44
+        ],
+        "55": [
+          5.73,
+          0.58
+        ],
+        "56": [
+          5.77,
+          0.74
+        ],
+        "57": [
+          5.77,
+          0.91
+        ],
+        "60": [
+          9.09,
+          -0.37
+        ],
+        "61": [
+          8.56,
+          1.04
+        ],
+        "62": [
+          8.76,
+          1.61
+        ],
+        "63": [
+          8.35,
+          1.6
+        ],
+        "64": [
+          8.04,
+          1.33
+        ],
+        "65": [
+          9.51,
+          -1.81
+        ],
+        "66": [
+          9.27,
+          -2.36
+        ],
+        "67": [
+          9.68,
+          -2.39
+        ],
+        "68": [
+          10.01,
+          -2.14
+        ],
+        "69": [
+          10.49,
+          0.17
+        ],
+        "70": [
+          11.06,
+          -0.02
+        ],
+        "71": [
+          11.05,
+          0.39
+        ],
+        "72": [
+          10.78,
+          0.7
+        ],
+        "73": [
+          9.23,
+          -4.6
+        ],
+        "74": [
+          8.68,
+          -3.65
+        ],
+        "75": [
+          9.98,
+          -5.9
+        ],
+        "76": [
+          9.88,
+          -6.49
+        ],
+        "77": [
+          10.28,
+          -6.42
+        ],
+        "78": [
+          10.54,
+          -6.11
+        ],
+        "79": [
+          7.93,
+          -5.35
+        ],
+        "80": [
+          7.34,
+          -5.25
+        ],
+        "81": [
+          7.41,
+          -5.65
+        ],
+        "82": [
+          7.72,
+          -5.91
+        ],
+        "83": [
+          10.53,
+          -3.85
+        ],
+        "84": [
+          11.12,
+          -3.95
+        ],
+        "85": [
+          11.05,
+          -3.55
+        ],
+        "86": [
+          10.74,
+          -3.29
+        ]
+      }
+    },
+    "precursor-and-tin": {
+      "caption": "Cyclisation precursor 18 + t-Bu₃Sn• (from t-Bu₃SnH and AIBN) + t-Bu₃SnH",
+      "hintTiers": [
+        "Tin makes strong bonds to sulfur, and allylic C–S bonds are weak. Which atom of 18 would the tin radical like to bond to?",
+        "The tin radical bonds to the SMe sulfur, and the C15–S bond breaks evenly: one electron to the new Sn–S bond, one left on C15. Three half-arrows.",
+        "Half-arrow 1: from tin's unpaired electron (Sn60) to a new Sn–S bond (Sn60–S22). Half-arrow 2: from the C15–S22 bond to that Sn–S bond. Half-arrow 3: from the C15–S22 bond onto the ring carbon (C15), its new radical."
+      ],
+      "mappedSmiles": "[N:1]1([CH2:30][C:31]2=[CH:32][CH:33]=[C:34]([O:37][CH3:38])[CH:35]=[CH:36]2)[C@@:2]23[N:4]([CH2:21][C:20]#[C:19][CH2:18][S:24][C:40]([CH3:41])([CH3:42])[CH3:43])[CH2:5][CH2:6][C@@:7]2([CH:3]=[C:16]([CH2:17][O:25][Si:51]([CH2:52][CH3:53])([CH2:54][CH3:55])[CH2:56][CH3:57])[C@@H:15]([S:22][CH3:23])[CH2:14]3)[C:8]2=[CH:9][CH:10]=[CH:11][CH:12]=[C:13]12.[Sn:60]([C:61]([CH3:62])([CH3:63])[CH3:64])([C:65]([CH3:66])([CH3:67])[CH3:68])[C:69]([CH3:70])([CH3:71])[CH3:72].[Sn:73]([H:74])([C:75]([CH3:76])([CH3:77])[CH3:78])([C:79]([CH3:80])([CH3:81])[CH3:82])[C:83]([CH3:84])([CH3:85])[CH3:86]",
+      "learnerPrompt": "AIBN has made a little t-Bu₃Sn• from t-Bu₃SnH. This is a radical chain: use fish-hook arrows (one electron). Draw the first step: what does the tin radical attack?",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "rad Sn60 ~> σ Sn60-C*",
+          "feedbackMessage": "That is what happened with ordinary Bu₃SnH: only adding tin to the alkyne was seen (the paper's note 9), and the ring never closed. With the much bulkier t-Bu₃SnH the paper saw the allene instead, so here the tin radical attacks the sulfur of the SMe group.",
+          "misconceptionId": "alkyne-stannylation",
+          "misconceptionTag": "tin-adds-to-alkyne"
+        },
+        {
+          "severity": "wrong",
+          "arrowPattern": "σ C15-S22 -> lp S22",
+          "feedbackMessage": "Breaking the C–S bond with both electrons going to sulfur would need a cation at C15 and is not what tin hydride and AIBN do. They run a radical chain: use fish-hook arrows.",
+          "misconceptionId": "sulfide-ionisation",
+          "misconceptionTag": "wrong-arrow-type"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "2-4": "dash",
+        "7-6": "dash",
+        "15-22": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.79,
+          -2.26
+        ],
+        "2": [
+          0.44,
+          -1.5
+        ],
+        "3": [
+          0.35,
+          1.27
+        ],
+        "4": [
+          2.21,
+          -1.47
+        ],
+        "5": [
+          2.95,
+          -0.11
+        ],
+        "6": [
+          1.5,
+          0.92
+        ],
+        "7": [
+          0,
+          0
+        ],
+        "8": [
+          -1.59,
+          -0.14
+        ],
+        "9": [
+          -2.56,
+          1.22
+        ],
+        "10": [
+          -4.15,
+          0.86
+        ],
+        "11": [
+          -4.68,
+          -0.67
+        ],
+        "12": [
+          -3.62,
+          -1.82
+        ],
+        "13": [
+          -2.03,
+          -1.64
+        ],
+        "14": [
+          0.18,
+          -2.96
+        ],
+        "15": [
+          1.32,
+          -2.17
+        ],
+        "16": [
+          1.32,
+          -0.35
+        ],
+        "17": [
+          2.59,
+          0.9
+        ],
+        "18": [
+          4.15,
+          -5.35
+        ],
+        "19": [
+          3.97,
+          -3.85
+        ],
+        "20": [
+          3.79,
+          -2.35
+        ],
+        "21": [
+          3.74,
+          -1.15
+        ],
+        "22": [
+          2.12,
+          -3.05
+        ],
+        "23": [
+          1.76,
+          -4.46
+        ],
+        "24": [
+          5.47,
+          -5.88
+        ],
+        "25": [
+          3.9,
+          1.61
+        ],
+        "30": [
+          -0.79,
+          -3.76
+        ],
+        "31": [
+          -1.18,
+          -4.22
+        ],
+        "32": [
+          -1.08,
+          -4.29
+        ],
+        "33": [
+          -0.97,
+          -4.33
+        ],
+        "34": [
+          -0.85,
+          -4.36
+        ],
+        "35": [
+          -0.73,
+          -4.36
+        ],
+        "36": [
+          -0.61,
+          -4.33
+        ],
+        "37": [
+          -0.5,
+          -4.29
+        ],
+        "38": [
+          -0.4,
+          -4.22
+        ],
+        "40": [
+          5.69,
+          -7.36
+        ],
+        "41": [
+          5.38,
+          -7.87
+        ],
+        "42": [
+          5.78,
+          -7.95
+        ],
+        "43": [
+          6.14,
+          -7.76
+        ],
+        "51": [
+          5.18,
+          0.82
+        ],
+        "52": [
+          5.37,
+          0.25
+        ],
+        "53": [
+          5.52,
+          0.32
+        ],
+        "54": [
+          5.64,
+          0.44
+        ],
+        "55": [
+          5.73,
+          0.58
+        ],
+        "56": [
+          5.77,
+          0.74
+        ],
+        "57": [
+          5.77,
+          0.91
+        ],
+        "60": [
+          9.44,
+          -0.28
+        ],
+        "61": [
+          10.19,
+          -1.58
+        ],
+        "62": [
+          10.09,
+          -2.17
+        ],
+        "63": [
+          10.49,
+          -2.1
+        ],
+        "64": [
+          10.75,
+          -1.79
+        ],
+        "65": [
+          10.19,
+          1.02
+        ],
+        "66": [
+          10.75,
+          1.23
+        ],
+        "67": [
+          10.49,
+          1.54
+        ],
+        "68": [
+          10.09,
+          1.61
+        ],
+        "69": [
+          7.94,
+          -0.28
+        ],
+        "70": [
+          7.48,
+          0.11
+        ],
+        "71": [
+          7.34,
+          -0.28
+        ],
+        "72": [
+          7.48,
+          -0.67
+        ],
+        "73": [
+          9.23,
+          -4.38
+        ],
+        "74": [
+          8.68,
+          -3.43
+        ],
+        "75": [
+          9.98,
+          -5.68
+        ],
+        "76": [
+          9.88,
+          -6.27
+        ],
+        "77": [
+          10.28,
+          -6.2
+        ],
+        "78": [
+          10.54,
+          -5.89
+        ],
+        "79": [
+          7.93,
+          -5.13
+        ],
+        "80": [
+          7.34,
+          -5.03
+        ],
+        "81": [
+          7.41,
+          -5.43
+        ],
+        "82": [
+          7.72,
+          -5.69
+        ],
+        "83": [
+          10.53,
+          -3.63
+        ],
+        "84": [
+          11.12,
+          -3.73
+        ],
+        "85": [
+          11.05,
+          -3.33
+        ],
+        "86": [
+          10.74,
+          -3.07
+        ]
+      }
+    },
+    "allene-and-tin-radical": {
+      "mappedSmiles": "[N:1]1([C@@:2]23[N:4]4[CH2:5][CH2:6][C@@:7]2([CH:3]=[C:16]([C@@H:15]([CH2:14]3)[C:20](=[C:19]=[CH2:18])[CH2:21]4)[CH2:17][O:25][Si:51]([CH2:52][CH3:53])([CH2:54][CH3:55])[CH2:56][CH3:57])[C:8]2=[CH:9][CH:10]=[CH:11][CH:12]=[C:13]12)[CH2:30][C:31]1=[CH:32][CH:33]=[C:34]([CH:35]=[CH:36]1)[O:37][CH3:38].[S:22]([CH3:23])[Sn:60]([C:61]([CH3:62])([CH3:63])[CH3:64])([C:65]([CH3:66])([CH3:67])[CH3:68])[C:69]([CH3:70])([CH3:71])[CH3:72].[S:24]([C:40]([CH3:41])([CH3:42])[CH3:43])[H:74].[Sn:73]([C:75]([CH3:76])([CH3:77])[CH3:78])([C:79]([CH3:80])([CH3:81])[CH3:82])[C:83]([CH3:84])([CH3:85])[CH3:86]",
+      "bondToWedgeStyle": {
+        "2-4": "dash",
+        "7-6": "dash",
+        "15-16": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.79,
+          -2.26
+        ],
+        "2": [
+          0.44,
+          -1.5
+        ],
+        "3": [
+          0.35,
+          1.27
+        ],
+        "4": [
+          2.21,
+          -1.47
+        ],
+        "5": [
+          2.95,
+          -0.11
+        ],
+        "6": [
+          1.5,
+          0.92
+        ],
+        "7": [
+          0,
+          0
+        ],
+        "8": [
+          -1.59,
+          -0.14
+        ],
+        "9": [
+          -2.56,
+          1.22
+        ],
+        "10": [
+          -4.15,
+          0.86
+        ],
+        "11": [
+          -4.68,
+          -0.67
+        ],
+        "12": [
+          -3.62,
+          -1.82
+        ],
+        "13": [
+          -2.03,
+          -1.64
+        ],
+        "14": [
+          0.18,
+          -2.96
+        ],
+        "15": [
+          1.32,
+          -2.17
+        ],
+        "16": [
+          1.32,
+          -0.35
+        ],
+        "17": [
+          2.59,
+          0.9
+        ],
+        "18": [
+          3.44,
+          -4.91
+        ],
+        "19": [
+          3.97,
+          -3.49
+        ],
+        "20": [
+          2.91,
+          -2.17
+        ],
+        "21": [
+          3.74,
+          -1.01
+        ],
+        "22": [
+          10.16,
+          0.11
+        ],
+        "23": [
+          10.15,
+          1.61
+        ],
+        "24": [
+          8.02,
+          -3.43
+        ],
+        "25": [
+          3.9,
+          1.61
+        ],
+        "30": [
+          -0.79,
+          -3.76
+        ],
+        "31": [
+          -1.18,
+          -4.22
+        ],
+        "32": [
+          -1.08,
+          -4.29
+        ],
+        "33": [
+          -0.97,
+          -4.33
+        ],
+        "34": [
+          -0.85,
+          -4.36
+        ],
+        "35": [
+          -0.73,
+          -4.36
+        ],
+        "36": [
+          -0.61,
+          -4.33
+        ],
+        "37": [
+          -0.5,
+          -4.29
+        ],
+        "38": [
+          -0.4,
+          -4.22
+        ],
+        "40": [
+          7.49,
+          -4.84
+        ],
+        "41": [
+          6.97,
+          -5.13
+        ],
+        "42": [
+          7.28,
+          -5.4
+        ],
+        "43": [
+          7.69,
+          -5.41
+        ],
+        "51": [
+          5.18,
+          0.82
+        ],
+        "52": [
+          5.37,
+          0.25
+        ],
+        "53": [
+          5.52,
+          0.32
+        ],
+        "54": [
+          5.64,
+          0.44
+        ],
+        "55": [
+          5.73,
+          0.58
+        ],
+        "56": [
+          5.77,
+          0.74
+        ],
+        "57": [
+          5.77,
+          0.91
+        ],
+        "60": [
+          8.86,
+          -0.64
+        ],
+        "61": [
+          9.61,
+          -1.94
+        ],
+        "62": [
+          9.51,
+          -2.53
+        ],
+        "63": [
+          9.91,
+          -2.46
+        ],
+        "64": [
+          10.17,
+          -2.15
+        ],
+        "65": [
+          8.11,
+          0.66
+        ],
+        "66": [
+          8.21,
+          1.25
+        ],
+        "67": [
+          7.81,
+          1.18
+        ],
+        "68": [
+          7.55,
+          0.87
+        ],
+        "69": [
+          7.56,
+          -1.39
+        ],
+        "70": [
+          6.97,
+          -1.29
+        ],
+        "71": [
+          7.04,
+          -1.69
+        ],
+        "72": [
+          7.35,
+          -1.95
+        ],
+        "73": [
+          8.86,
+          -7.62
+        ],
+        "74": [
+          9.12,
+          -3.52
+        ],
+        "75": [
+          7.56,
+          -6.87
+        ],
+        "76": [
+          7.35,
+          -6.31
+        ],
+        "77": [
+          7.04,
+          -6.57
+        ],
+        "78": [
+          6.97,
+          -6.97
+        ],
+        "79": [
+          8.86,
+          -9.12
+        ],
+        "80": [
+          8.47,
+          -9.58
+        ],
+        "81": [
+          8.86,
+          -9.72
+        ],
+        "82": [
+          9.25,
+          -9.58
+        ],
+        "83": [
+          10.16,
+          -6.87
+        ],
+        "84": [
+          10.75,
+          -6.97
+        ],
+        "85": [
+          10.68,
+          -6.57
+        ],
+        "86": [
+          10.37,
+          -6.31
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "t-Bu₃SnH (3 equiv), AIBN (0.3 equiv), toluene, 110 °C",
+  "reactionClasses": [
+    "radical"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "The fifth ring. AIBN (azobisisobutyronitrile) loses N₂ on heating and its radical takes H from tri-tert-butyltin hydride, t-Bu₃SnH, giving the tin radical t-Bu₃Sn• (initiation, not drawn; tBu = tert-butyl, TES = triethylsilyl, PMB = para-methoxybenzyl). The tin radical attacks the sulfur of the SMe group (sulfur and tin make a strong bond) and the C–S bond breaks evenly, leaving a radical on C15. That radical is allylic, stabilised by the ring C=C. It adds to the near carbon of the alkyne on the nitrogen's side chain, closing a six-membered ring (6-exo-dig) and leaving a vinyl radical. The vinyl radical sits next to the CH₂–S-tBu bond, which breaks (β-scission): a C=C forms and the tert-butylthiyl radical leaves, so the product is the allene 19 (61%). The thiyl radical takes H from t-Bu₃SnH, giving a new tin radical that carries the chain on. With the usual Bu₃SnH only addition of tin to the alkyne was seen; the bulkier t-Bu₃SnH gave the allene cleanly (the paper gives no reason; presumably the bulky tin radical adds to the alkyne less easily). C15 is set in the ring closure: the three-atom tether from the nitrogen reaches only one face of the radical carbon.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "PMB",
+      "mapNumbers": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "attachmentMapNumber": 30
+    },
+    {
+      "groupLabel": "TES",
+      "mapNumbers": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "attachmentMapNumber": 51
+    },
+    {
+      "groupLabel": "tBu",
+      "mapNumbers": [
+        40,
+        41,
+        42,
+        43
+      ],
+      "attachmentMapNumber": 40
+    },
+    {
+      "groupLabel": "tBu",
+      "mapNumbers": [
+        61,
+        62,
+        63,
+        64
+      ],
+      "attachmentMapNumber": 61
+    },
+    {
+      "groupLabel": "tBu",
+      "mapNumbers": [
+        65,
+        66,
+        67,
+        68
+      ],
+      "attachmentMapNumber": 65
+    },
+    {
+      "groupLabel": "tBu",
+      "mapNumbers": [
+        69,
+        70,
+        71,
+        72
+      ],
+      "attachmentMapNumber": 69
+    },
+    {
+      "groupLabel": "tBu",
+      "mapNumbers": [
+        75,
+        76,
+        77,
+        78
+      ],
+      "attachmentMapNumber": 75
+    },
+    {
+      "groupLabel": "tBu",
+      "mapNumbers": [
+        79,
+        80,
+        81,
+        82
+      ],
+      "attachmentMapNumber": 79
+    },
+    {
+      "groupLabel": "tBu",
+      "mapNumbers": [
+        83,
+        84,
+        85,
+        86
+      ],
+      "attachmentMapNumber": 83
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "tinHydride": [
+      73
+    ],
+    "tinRadical": [
+      60
+    ],
+    "thiylSulfur": [
+      24
+    ],
+    "vinylRadicalCarbon": [
+      19
+    ],
+    "allylicRadicalCarbon": [
+      15
+    ]
+  },
+  "previousReactionVersion": null
+}

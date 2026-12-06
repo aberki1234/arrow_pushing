@@ -1,0 +1,295 @@
+{
+  "steps": [
+    {
+      "stepKey": "osmylation",
+      "stepKind": "polar",
+      "toStateId": "osmate-ester",
+      "fromStateId": "13-and-oso4",
+      "canonicalArrows": [
+        "π Os85-O86 -> σ C18-O86",
+        "π C17-C18 -> σ C17-O87",
+        "π Os85-O87 -> lp Os85"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Both new C–O bonds form at once, on the same face of the alkene: a five-membered cyclic osmate ester. Osmium has taken back a pair of electrons as d electrons: osmium(VIII), d⁰, is now osmium(VI), d². Water and periodate take it from here: the diol, then the cut to the aldehyde."
+    }
+  ],
+  "title": "Osmium tetroxide adds to the alkene: the osmate ester",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Corey's porantherine: the first half of the Lemieux–Johnson cleavage, OsO₄'s [3+2] addition to the side chain's terminal alkene",
+  "references": [
+    "E. J. Corey and R. D. Balanson, J. Am. Chem. Soc., 1974, 96, 6516–6517 (doi:10.1021/ja00827a046), p 6517 L: \"… oxidation of the terminal olefinic linkage with osmium tetroxide–sodium metaperiodate in tert-butyl alcohol–water (3:1) to form the N-formyl aldehyde 14 in good yield\" (ref 14: R. Pappo, D. S. Allen, R. U. Lemieux and W. S. Johnson, J. Org. Chem., 1956, 21, 478, doi:10.1021/jo01110a606; amounts, temperature and time not printed)",
+    "Mechanism not drawn in the paper; drawn as the concerted [3+2] cycloaddition of OsO₄ to an alkene (J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch 19; the [3+2] path over a stepwise [2+2] one: D. V. Deubel and G. Frenking, Acc. Chem. Res., 2003, 36, 645, doi:10.1021/ar020268q): for the owner to check"
+  ],
+  "reactionSlug": "porantherine-osmylation",
+  "startStateId": "13-and-oso4",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "13-and-oso4": {
+      "caption": "The N-formyl ketone 13 with osmium tetroxide (catalytic, with NaIO₄) in t-BuOH–water",
+      "hintTiers": [
+        "Osmium tetroxide adds across a C=C in one concerted step, like a cycloaddition: which two of its atoms end up bonded to the two alkene carbons?",
+        "Two oxygens of OsO₄ bond to the two alkene carbons at the same time, making a five-membered ring with osmium. One Os=O π bond makes a C–O bond, the C=C π bond makes the other C–O bond, and the second Os=O π bond goes onto osmium. Three arrows.",
+        "Arrow 1: from an Os=O π bond (Os85=O86) to the alkene's terminal carbon (C18), forming the C18–O86 bond. Arrow 2: from the C=C π bond (C17=C18) to another oxygen (O87), forming the C17–O87 bond. Arrow 3: from that oxygen's Os=O π bond (Os85=O87) onto osmium (Os85)."
+      ],
+      "mappedSmiles": "[C@:1]12([CH2:14][CH2:15][CH2:16][CH:17]=[CH2:18])[CH2:2][CH2:3][CH2:4][C@:5]([CH3:6])([CH:9]([C:10]([CH3:11])=[O:32])[CH2:8][CH2:7]1)[N:12]2[CH:13]=[O:33].[O:86]=[Os:85](=[O:87])(=[O:88])=[O:89]",
+      "learnerPrompt": "OsO₄ is the reagent that touches the alkene. Draw its addition to the terminal C=C: one step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "π C17-C18 -> σ C17-Os85",
+          "feedbackMessage": "A stepwise route through a carbon–osmium bond (a [2+2] addition to Os=O, then ring expansion) was once proposed, but calculations and kinetic isotope effects favour the concerted [3+2] path: the alkene bonds to two oxygens of OsO₄ at once, never to osmium.",
+          "misconceptionId": "alkene-attacks-osmium",
+          "misconceptionTag": "osmylation-two-plus-two"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "5-6": "dash",
+        "1-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          1.12,
+          -0.63
+        ],
+        "2": [
+          2.64,
+          0.06
+        ],
+        "3": [
+          2.88,
+          1.9
+        ],
+        "4": [
+          1.61,
+          2.5
+        ],
+        "5": [
+          0.02,
+          1.31
+        ],
+        "6": [
+          -1.48,
+          0.74
+        ],
+        "7": [
+          1.41,
+          1.16
+        ],
+        "8": [
+          0.29,
+          2.71
+        ],
+        "9": [
+          -1.3,
+          2.4
+        ],
+        "10": [
+          -2.93,
+          1.93
+        ],
+        "11": [
+          -3.11,
+          0.17
+        ],
+        "12": [
+          -0.43,
+          -0.5
+        ],
+        "13": [
+          -1.93,
+          -1.25
+        ],
+        "14": [
+          1.65,
+          -2.36
+        ],
+        "15": [
+          0.14,
+          -3.15
+        ],
+        "16": [
+          -0.94,
+          -2.22
+        ],
+        "17": [
+          -1.95,
+          -3.35
+        ],
+        "18": [
+          -3.45,
+          -3.3
+        ],
+        "32": [
+          -4.23,
+          2.68
+        ],
+        "33": [
+          -3.43,
+          -1.25
+        ],
+        "85": [
+          -2.77,
+          -6.83
+        ],
+        "86": [
+          -3.95,
+          -5.91
+        ],
+        "87": [
+          -1.53,
+          -5.99
+        ],
+        "88": [
+          -3.56,
+          -8.1
+        ],
+        "89": [
+          -2.06,
+          -8.15
+        ]
+      }
+    },
+    "osmate-ester": {
+      "mappedSmiles": "[C@@:1]12([CH2:2][CH2:3][CH2:4][C@:5]([CH3:6])([CH:9]([CH2:8][CH2:7]1)[C:10]([CH3:11])=[O:32])[N:12]2[CH:13]=[O:33])[CH2:14][CH2:15][CH2:16][CH:17]1[CH2:18][O:86][Os:85]([O:87]1)(=[O:88])=[O:89]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-6": "dash",
+        "1-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          1.12,
+          -0.63
+        ],
+        "2": [
+          2.64,
+          0.06
+        ],
+        "3": [
+          2.88,
+          1.9
+        ],
+        "4": [
+          1.61,
+          2.5
+        ],
+        "5": [
+          0.02,
+          1.31
+        ],
+        "6": [
+          -1.48,
+          0.74
+        ],
+        "7": [
+          1.41,
+          1.16
+        ],
+        "8": [
+          0.29,
+          2.71
+        ],
+        "9": [
+          -1.3,
+          2.4
+        ],
+        "10": [
+          -2.93,
+          1.93
+        ],
+        "11": [
+          -3.11,
+          0.17
+        ],
+        "12": [
+          -0.43,
+          -0.5
+        ],
+        "13": [
+          -1.93,
+          -1.25
+        ],
+        "14": [
+          1.65,
+          -2.36
+        ],
+        "15": [
+          0.14,
+          -3.15
+        ],
+        "16": [
+          -0.94,
+          -2.22
+        ],
+        "17": [
+          -1.95,
+          -3.35
+        ],
+        "18": [
+          -3.45,
+          -3.3
+        ],
+        "32": [
+          -4.23,
+          2.68
+        ],
+        "33": [
+          -3.43,
+          -1.25
+        ],
+        "85": [
+          -2.77,
+          -5.63
+        ],
+        "86": [
+          -3.95,
+          -4.71
+        ],
+        "87": [
+          -1.53,
+          -4.79
+        ],
+        "88": [
+          -3.56,
+          -6.9
+        ],
+        "89": [
+          -2.06,
+          -6.95
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "OsO₄–NaIO₄, t-BuOH–H₂O (3:1)",
+  "reactionClasses": [
+    "addition",
+    "pericyclic"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Collins' reagent had oxidised the N-methyl group of 12 to an N-formyl group (13; not drawn). The side chain's terminal alkene must now be cut to an aldehyde, which later closes the third ring. Corey uses the Lemieux–Johnson method: a catalytic amount of osmium tetroxide with sodium periodate in tert-butyl alcohol–water. Drawn here is its first step, the one that touches the alkene: OsO₄ adds across the C=C in a single concerted step, a [3+2] cycloaddition. Two Os=O oxygens bond to the two alkene carbons at once, on the same face (syn addition), and osmium takes back a pair of electrons: osmium(VIII), d⁰, becomes osmium(VI), d², in a five-membered cyclic osmate ester. Water then hydrolyses the osmate ester to the 1,2-diol, periodate cuts the diol's C–C bond to aldehyde 14 and formaldehyde, and periodate also reoxidises the osmium(VI) to OsO₄, so a little OsO₄ is enough (not drawn). The new stereocentre at C17 is lost again when the diol is cut, so its configuration does not matter.",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "osmium": [
+      85
+    ],
+    "alkeneCarbons": [
+      17,
+      18
+    ],
+    "osmiumOxygens": [
+      86,
+      87
+    ]
+  },
+  "previousReactionVersion": null
+}

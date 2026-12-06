@@ -1,0 +1,582 @@
+{
+  "steps": [
+    {
+      "stepKey": "first-addition",
+      "stepKind": "polar",
+      "toStateId": "first-alkoxide",
+      "fromStateId": "formate-and-grignard",
+      "canonicalArrows": [
+        "σ C2-Mg50 -> σ C2-C1",
+        "π C1-O27 -> lp O27"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The C–Mg electrons carry the chain's CH₂ (C2) to the ester carbonyl carbon and the C=O π electrons go onto oxygen: a tetrahedral magnesium alkoxide. Magnesium stays Mg(II); it is now the counter-ion ClMg⁺."
+    },
+    {
+      "stepKey": "collapse",
+      "stepKind": "polar",
+      "toStateId": "aldehyde",
+      "fromStateId": "first-alkoxide",
+      "canonicalArrows": [
+        "lp O27 -> π C1-O27",
+        "σ C1-O28 -> lp O28"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The C=O reforms and ethoxide leaves: an aldehyde. An aldehyde is more reactive towards nucleophiles than an ester (no OEt lone pair donating into its C=O), so it cannot be isolated: the second Grignard reagent adds faster than the first did."
+    },
+    {
+      "stepKey": "second-addition",
+      "stepKind": "polar",
+      "toStateId": "alkoxide",
+      "fromStateId": "aldehyde",
+      "canonicalArrows": [
+        "σ C7-Mg52 -> σ C7-C1",
+        "π C1-O27 -> lp O27"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The second chain adds: the magnesium alkoxide of 8, a secondary alcohol carrying two identical ketal-protected chains. The carbinol carbon (C1) is not a stereocentre (two of its groups are the same)."
+    }
+  ],
+  "title": "Double Grignard addition to ethyl formate",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Corey's porantherine: two ketal-protected Grignard reagents add to ethyl formate, giving the symmetrical secondary alcohol 8",
+  "references": [
+    "E. J. Corey and R. D. Balanson, J. Am. Chem. Soc., 1974, 96, 6516–6517 (doi:10.1021/ja00827a046), p 6516 R: \"The addition of 2 equiv of the Grignard reagent derived from 5-chloro-2-pentanone ethylene ketal⁵ to ethyl formate in tetrahydrofuran (THF) at reflux gave the desired secondary alcohol 8 (95% yield).\" Reaction time and the Grignard reagent's preparation not printed (ref 5: C. Feugeas and H. Normant, Bull. Soc. Chim. Fr., 1963, 1441).",
+    "Mechanism not drawn in the paper; drawn as the standard addition of a Grignard reagent to an ester (J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch 10): for the owner to check"
+  ],
+  "reactionSlug": "porantherine-grignard-addition",
+  "startStateId": "formate-and-grignard",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "aldehyde": {
+      "hintTiers": [
+        "The aldehyde is a better electrophile than ethyl formate was. What does the second Grignard reagent do?",
+        "The CH₂ bonded to the second magnesium bonds to the aldehyde carbon; the C=O π electrons go onto oxygen. Two arrows.",
+        "Arrow 1: from the C–Mg bond of the second reagent (C7–Mg52) to the aldehyde carbon (C1), forming the new C–C bond (C1–C7). Arrow 2: from the C=O π bond (C1=O27) onto the oxygen (O27)."
+      ],
+      "mappedSmiles": "[CH:1]([CH2:2][CH2:3][CH2:4][C:5]1([CH3:6])[O:19][CH2:20][CH2:21][O:22]1)=[O:27].[CH2:7]([CH2:8][CH2:9][C:10]1([CH3:11])[O:23][CH2:24][CH2:25][O:26]1)[Mg:52][Cl:53].[O-:28][CH2:29][CH3:30].[Mg+:50][Cl:51]",
+      "learnerPrompt": "Draw the second Grignard reagent's reaction.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          -2.6,
+          0
+        ],
+        "4": [
+          -3.9,
+          -0.75
+        ],
+        "5": [
+          -5.2,
+          0
+        ],
+        "6": [
+          -5.71,
+          -1.41
+        ],
+        "7": [
+          2.5,
+          -3.35
+        ],
+        "8": [
+          3.8,
+          -2.6
+        ],
+        "9": [
+          5.1,
+          -3.35
+        ],
+        "10": [
+          6.4,
+          -2.6
+        ],
+        "11": [
+          6.91,
+          -4.01
+        ],
+        "19": [
+          -6.64,
+          0.41
+        ],
+        "20": [
+          -6.69,
+          1.91
+        ],
+        "21": [
+          -5.28,
+          2.43
+        ],
+        "22": [
+          -4.36,
+          1.24
+        ],
+        "23": [
+          5.56,
+          -1.36
+        ],
+        "24": [
+          6.48,
+          -0.17
+        ],
+        "25": [
+          7.89,
+          -0.69
+        ],
+        "26": [
+          7.84,
+          -2.19
+        ],
+        "27": [
+          0,
+          1.5
+        ],
+        "28": [
+          -0.2,
+          -2.7
+        ],
+        "29": [
+          -1.5,
+          -3.45
+        ],
+        "30": [
+          -2.8,
+          -2.7
+        ],
+        "50": [
+          -7.6,
+          -3
+        ],
+        "51": [
+          -7.6,
+          -4.5
+        ],
+        "52": [
+          2.5,
+          -4.85
+        ],
+        "53": [
+          1.2,
+          -5.6
+        ]
+      }
+    },
+    "alkoxide": {
+      "mappedSmiles": "[CH:1]([CH2:2][CH2:3][CH2:4][C:5]1([CH3:6])[O:19][CH2:20][CH2:21][O:22]1)([CH2:7][CH2:8][CH2:9][C:10]1([CH3:11])[O:23][CH2:24][CH2:25][O:26]1)[O-:27].[O-:28][CH2:29][CH3:30].[Mg+:50][Cl:51].[Mg+:52][Cl:53]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          -2.6,
+          0
+        ],
+        "4": [
+          -3.9,
+          -0.75
+        ],
+        "5": [
+          -5.2,
+          0
+        ],
+        "6": [
+          -5.71,
+          -1.41
+        ],
+        "7": [
+          1.3,
+          -0.75
+        ],
+        "8": [
+          2.6,
+          0
+        ],
+        "9": [
+          3.9,
+          -0.75
+        ],
+        "10": [
+          5.2,
+          0
+        ],
+        "11": [
+          5.71,
+          -1.41
+        ],
+        "19": [
+          -6.64,
+          0.41
+        ],
+        "20": [
+          -6.69,
+          1.91
+        ],
+        "21": [
+          -5.28,
+          2.43
+        ],
+        "22": [
+          -4.36,
+          1.24
+        ],
+        "23": [
+          4.36,
+          1.24
+        ],
+        "24": [
+          5.28,
+          2.43
+        ],
+        "25": [
+          6.69,
+          1.91
+        ],
+        "26": [
+          6.64,
+          0.41
+        ],
+        "27": [
+          0,
+          1.5
+        ],
+        "28": [
+          0,
+          -3
+        ],
+        "29": [
+          1.3,
+          -3.75
+        ],
+        "30": [
+          2.6,
+          -3
+        ],
+        "50": [
+          -3,
+          -3
+        ],
+        "51": [
+          -3,
+          -4.5
+        ],
+        "52": [
+          5,
+          -3
+        ],
+        "53": [
+          5,
+          -4.5
+        ]
+      }
+    },
+    "first-alkoxide": {
+      "hintTiers": [
+        "The carbon that was the ester carbon now carries an O⁻ and an OEt. Which group can leave?",
+        "The O⁻ lone pair reforms the C=O, and the C–OEt bond breaks with ethoxide leaving. Two arrows.",
+        "Arrow 1: from a lone pair on the alkoxide oxygen (O27) to the C=O bond (C1=O27). Arrow 2: from the C–OEt bond (C1–O28) onto the ethoxy oxygen (O28)."
+      ],
+      "mappedSmiles": "[CH:1]([CH2:2][CH2:3][CH2:4][C:5]1([CH3:6])[O:19][CH2:20][CH2:21][O:22]1)([O-:27])[O:28][CH2:29][CH3:30].[CH2:7]([CH2:8][CH2:9][C:10]1([CH3:11])[O:23][CH2:24][CH2:25][O:26]1)[Mg:52][Cl:53].[Mg+:50][Cl:51]",
+      "learnerPrompt": "Draw what the tetrahedral intermediate does next.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "σ C1-C2 -> lp C2",
+          "feedbackMessage": "Pushing out the carbon chain would just undo the addition: a carbanion is a far worse leaving group than ethoxide. The weakest bond to break is C–OEt, so ethoxide leaves and an aldehyde forms.",
+          "misconceptionId": "alkyl-leaves",
+          "misconceptionTag": "carbon-leaving-group"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          -2.6,
+          0
+        ],
+        "4": [
+          -3.9,
+          -0.75
+        ],
+        "5": [
+          -5.2,
+          0
+        ],
+        "6": [
+          -5.71,
+          -1.41
+        ],
+        "7": [
+          2.5,
+          -3.35
+        ],
+        "8": [
+          3.8,
+          -2.6
+        ],
+        "9": [
+          5.1,
+          -3.35
+        ],
+        "10": [
+          6.4,
+          -2.6
+        ],
+        "11": [
+          6.91,
+          -4.01
+        ],
+        "19": [
+          -6.64,
+          0.41
+        ],
+        "20": [
+          -6.69,
+          1.91
+        ],
+        "21": [
+          -5.28,
+          2.43
+        ],
+        "22": [
+          -4.36,
+          1.24
+        ],
+        "23": [
+          5.56,
+          -1.36
+        ],
+        "24": [
+          6.48,
+          -0.17
+        ],
+        "25": [
+          7.89,
+          -0.69
+        ],
+        "26": [
+          7.84,
+          -2.19
+        ],
+        "27": [
+          0,
+          1.5
+        ],
+        "28": [
+          1.3,
+          -0.75
+        ],
+        "29": [
+          2.6,
+          0
+        ],
+        "30": [
+          3.9,
+          -0.75
+        ],
+        "50": [
+          -7.6,
+          -3
+        ],
+        "51": [
+          -7.6,
+          -4.5
+        ],
+        "52": [
+          2.5,
+          -4.85
+        ],
+        "53": [
+          1.2,
+          -5.6
+        ]
+      }
+    },
+    "formate-and-grignard": {
+      "caption": "Ethyl formate with 2 equiv of the ketal-protected Grignard reagent in refluxing THF",
+      "hintTiers": [
+        "The C–Mg bond is polarised towards carbon. Which carbon of ethyl formate is the electrophile?",
+        "The CH₂ bonded to magnesium bonds to the ester carbonyl carbon, taking the C–Mg electrons; the C=O π electrons go onto oxygen. Two arrows.",
+        "Arrow 1: from the C–Mg bond (C2–Mg50) to the formate carbon (C1), forming the new C–C bond (C1–C2). Arrow 2: from the C=O π bond (C1=O27) onto the oxygen (O27)."
+      ],
+      "mappedSmiles": "[CH:1](=[O:27])[O:28][CH2:29][CH3:30].[Cl:51][Mg:50][CH2:2][CH2:3][CH2:4][C:5]1([CH3:6])[O:19][CH2:20][CH2:21][O:22]1.[Cl:53][Mg:52][CH2:7][CH2:8][CH2:9][C:10]2([CH3:11])[O:23][CH2:24][CH2:25][O:26]2",
+      "learnerPrompt": "Two equivalents of the Grignard reagent react with ethyl formate. Draw the first step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "σ C2-Mg50 -> σ C2-C29",
+          "feedbackMessage": "An SN2 attack on the ethyl CH₂ would push out formate, but Grignard reagents do not do SN2 on esters: the carbonyl carbon is far more electrophilic, and the C=O π bond takes the electrons easily. The Grignard reagent adds to the C=O.",
+          "misconceptionId": "sn2-on-ethyl",
+          "misconceptionTag": "grignard-sn2-on-ester-alkyl"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          -2.5,
+          -3.35
+        ],
+        "3": [
+          -3.8,
+          -2.6
+        ],
+        "4": [
+          -5.1,
+          -3.35
+        ],
+        "5": [
+          -6.4,
+          -2.6
+        ],
+        "6": [
+          -6.91,
+          -4.01
+        ],
+        "7": [
+          2.5,
+          -3.35
+        ],
+        "8": [
+          3.8,
+          -2.6
+        ],
+        "9": [
+          5.1,
+          -3.35
+        ],
+        "10": [
+          6.4,
+          -2.6
+        ],
+        "11": [
+          6.91,
+          -4.01
+        ],
+        "19": [
+          -7.84,
+          -2.19
+        ],
+        "20": [
+          -7.89,
+          -0.69
+        ],
+        "21": [
+          -6.48,
+          -0.17
+        ],
+        "22": [
+          -5.56,
+          -1.36
+        ],
+        "23": [
+          5.56,
+          -1.36
+        ],
+        "24": [
+          6.48,
+          -0.17
+        ],
+        "25": [
+          7.89,
+          -0.69
+        ],
+        "26": [
+          7.84,
+          -2.19
+        ],
+        "27": [
+          0,
+          1.5
+        ],
+        "28": [
+          1.3,
+          -0.75
+        ],
+        "29": [
+          2.6,
+          0
+        ],
+        "30": [
+          3.9,
+          -0.75
+        ],
+        "50": [
+          -2.5,
+          -4.85
+        ],
+        "51": [
+          -3.8,
+          -5.6
+        ],
+        "52": [
+          2.5,
+          -4.85
+        ],
+        "53": [
+          1.2,
+          -5.6
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "Grignard reagent of 5-chloro-2-pentanone ethylene ketal (2 equiv), THF · reflux",
+  "reactionClasses": [
+    "carbonyl",
+    "addition",
+    "substitution"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "The Grignard reagent is made from 5-chloro-2-pentanone ethylene ketal: the ketone is protected as a cyclic acetal (a 1,3-dioxolane, made with ethylene glycol), because a Grignard reagent would add to a free ketone. Its C–Mg bond is polarised towards carbon, so the CH₂ bonded to magnesium attacks the carbonyl carbon of ethyl formate like a carbanion. The tetrahedral alkoxide then collapses: the C=O reforms and ethoxide leaves, giving an aldehyde. An aldehyde is more electrophilic than the ester it came from, so it never builds up: the second equivalent adds at once, and the magnesium alkoxide of the symmetrical secondary alcohol 8 is formed (95%). The paper prints no workup; the next step starts from the alcohol. Ethyl formate is the one-carbon centre of the whole synthesis: this carbon becomes the carbon bonded to nitrogen in three of the four rings of porantherine.",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "magnesium": [
+      50,
+      52
+    ],
+    "ethoxyOxygen": [
+      28
+    ],
+    "formateCarbon": [
+      1
+    ],
+    "carbonylOxygen": [
+      27
+    ],
+    "nucleophilicCarbon": [
+      2,
+      7
+    ]
+  },
+  "previousReactionVersion": null
+}

@@ -1,0 +1,653 @@
+{
+  "steps": [
+    {
+      "stepKey": "hydroxide-addition",
+      "stepKind": "polar",
+      "toStateId": "tetrahedral",
+      "fromStateId": "formamide-and-hydroxide",
+      "canonicalArrows": [
+        "lp O80 -> σ O80-C13",
+        "π C13-O33 -> lp O33"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Hydroxide adds to the formyl carbon and the C=O π electrons go onto oxygen: a tetrahedral alkoxide."
+    },
+    {
+      "stepKey": "collapse",
+      "stepKind": "polar",
+      "toStateId": "amide-anion",
+      "fromStateId": "tetrahedral",
+      "canonicalArrows": [
+        "lp O33 -> π C13-O33",
+        "σ C13-N12 -> lp N12"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The C=O re-forms and the nitrogen leaves as an amide anion (R₂N⁻), with formic acid. The amide anion is a very strong base."
+    },
+    {
+      "stepKey": "protonation",
+      "stepKind": "polar",
+      "toStateId": "amine",
+      "fromStateId": "amide-anion",
+      "canonicalArrows": [
+        "lp N12 -> σ N12-H84",
+        "σ O81-H84 -> lp O81"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Ethanol protonates the nitrogen: the secondary amine 16 and ethoxide. In the excess KOH the formic acid becomes formate, so the hydrolysis cannot run backwards."
+    }
+  ],
+  "title": "Base hydrolysis of the formamide",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Corey's porantherine: hot ethanolic KOH removes the N-formyl group, freeing the secondary amine 16",
+  "acidLabel": "EtOH",
+  "baseLabel": "HO⁻",
+  "references": [
+    "E. J. Corey and R. D. Balanson, J. Am. Chem. Soc., 1974, 96, 6516–6517 (doi:10.1021/ja00827a046), p 6517 L: \"… the ketal–acetal 15 (85% yield) which afforded the amine 16 in 85% yield after reaction with 3 N KOH in absolute ethanol in a degassed sealed tube at 110° for 72 hr.\"",
+    "Mechanism not drawn in the paper; drawn as the standard base-promoted hydrolysis of an amide (J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch 10): for the owner to check"
+  ],
+  "reactionSlug": "porantherine-formamide-hydrolysis",
+  "startStateId": "formamide-and-hydroxide",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "amine": {
+      "mappedSmiles": "[C@@:1]12([CH2:2][CH2:3][CH2:4][C@:5]([CH3:6])([CH:9]([CH2:8][CH2:7]1)[C:10]1([CH3:11])[O:40][CH2:41][CH2:42][O:43]1)[N:12]2[H:84])[CH2:14][CH2:15][CH2:16][CH:17]1[O:44][CH2:45][CH2:46][O:47]1.[CH:13](=[O:33])[OH:80].[O-:81][CH2:82][CH3:83]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-6": "dash",
+        "1-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          1.12,
+          -0.63
+        ],
+        "2": [
+          2.64,
+          0.06
+        ],
+        "3": [
+          2.88,
+          1.9
+        ],
+        "4": [
+          1.61,
+          2.5
+        ],
+        "5": [
+          0.02,
+          1.31
+        ],
+        "6": [
+          -1.48,
+          0.74
+        ],
+        "7": [
+          1.41,
+          1.16
+        ],
+        "8": [
+          0.29,
+          2.71
+        ],
+        "9": [
+          -1.3,
+          2.4
+        ],
+        "10": [
+          -2.93,
+          1.93
+        ],
+        "11": [
+          -3.11,
+          0.17
+        ],
+        "12": [
+          -0.43,
+          -0.5
+        ],
+        "13": [
+          -4.7,
+          -2
+        ],
+        "14": [
+          1.65,
+          -2.36
+        ],
+        "15": [
+          0.14,
+          -3.15
+        ],
+        "16": [
+          -0.94,
+          -2.22
+        ],
+        "17": [
+          -1.95,
+          -3.35
+        ],
+        "33": [
+          -6,
+          -1.25
+        ],
+        "40": [
+          -4.3,
+          1.32
+        ],
+        "41": [
+          -5.3,
+          2.43
+        ],
+        "42": [
+          -4.55,
+          3.73
+        ],
+        "43": [
+          -3.09,
+          3.42
+        ],
+        "44": [
+          -0.82,
+          -4.33
+        ],
+        "45": [
+          -1.4,
+          -5.71
+        ],
+        "46": [
+          -2.9,
+          -5.58
+        ],
+        "47": [
+          -3.24,
+          -4.12
+        ],
+        "80": [
+          -4.7,
+          -3.5
+        ],
+        "81": [
+          3.6,
+          -1.4
+        ],
+        "82": [
+          4.9,
+          -0.65
+        ],
+        "83": [
+          6.2,
+          -1.4
+        ],
+        "84": [
+          -1.44,
+          -0.77
+        ]
+      }
+    },
+    "amide-anion": {
+      "hintTiers": [
+        "The nitrogen carries a negative charge and two lone pairs. What is the most plentiful acid around it?",
+        "The nitrogen takes the O–H proton of ethanol. Two arrows.",
+        "Arrow 1: from a lone pair on the nitrogen (N12) to the O–H proton of ethanol (H84). Arrow 2: from that O–H bond (O81–H84) onto the ethanol oxygen (O81)."
+      ],
+      "mappedSmiles": "[C@@:1]12([CH2:2][CH2:3][CH2:4][C@:5]([CH3:6])([CH:9]([CH2:8][CH2:7]1)[C:10]1([CH3:11])[O:40][CH2:41][CH2:42][O:43]1)[N-:12]2)[CH2:14][CH2:15][CH2:16][CH:17]1[O:44][CH2:45][CH2:46][O:47]1.[CH:13](=[O:33])[OH:80].[O:81]([CH2:82][CH3:83])[H:84]",
+      "learnerPrompt": "Draw the last step: ethanol acts as an acid.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-6": "dash",
+        "1-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          1.12,
+          -0.63
+        ],
+        "2": [
+          2.64,
+          0.06
+        ],
+        "3": [
+          2.88,
+          1.9
+        ],
+        "4": [
+          1.61,
+          2.5
+        ],
+        "5": [
+          0.02,
+          1.31
+        ],
+        "6": [
+          -1.48,
+          0.74
+        ],
+        "7": [
+          1.41,
+          1.16
+        ],
+        "8": [
+          0.29,
+          2.71
+        ],
+        "9": [
+          -1.3,
+          2.4
+        ],
+        "10": [
+          -2.93,
+          1.93
+        ],
+        "11": [
+          -3.11,
+          0.17
+        ],
+        "12": [
+          -0.43,
+          -0.5
+        ],
+        "13": [
+          -4.7,
+          -2
+        ],
+        "14": [
+          1.65,
+          -2.36
+        ],
+        "15": [
+          0.14,
+          -3.15
+        ],
+        "16": [
+          -0.94,
+          -2.22
+        ],
+        "17": [
+          -1.95,
+          -3.35
+        ],
+        "33": [
+          -6,
+          -1.25
+        ],
+        "40": [
+          -4.3,
+          1.32
+        ],
+        "41": [
+          -5.3,
+          2.43
+        ],
+        "42": [
+          -4.55,
+          3.73
+        ],
+        "43": [
+          -3.09,
+          3.42
+        ],
+        "44": [
+          -0.82,
+          -4.33
+        ],
+        "45": [
+          -1.4,
+          -5.71
+        ],
+        "46": [
+          -2.9,
+          -5.58
+        ],
+        "47": [
+          -3.24,
+          -4.12
+        ],
+        "80": [
+          -4.7,
+          -3.5
+        ],
+        "81": [
+          3.6,
+          -1.4
+        ],
+        "82": [
+          4.9,
+          -0.65
+        ],
+        "83": [
+          6.2,
+          -1.4
+        ],
+        "84": [
+          3.78,
+          -2.43
+        ]
+      }
+    },
+    "tetrahedral": {
+      "hintTiers": [
+        "The alkoxide can re-form the C=O. Which group leaves this time?",
+        "The O⁻ lone pair re-forms the C=O and the C–N bond breaks, with its electrons going to nitrogen. Two arrows.",
+        "Arrow 1: from a lone pair on the alkoxide oxygen (O33) to the C–O bond (C13–O33), making C=O. Arrow 2: from the C–N bond (C13–N12) onto the nitrogen (N12)."
+      ],
+      "mappedSmiles": "[C@@:1]12([CH2:2][CH2:3][CH2:4][C@:5]([CH3:6])([CH:9]([CH2:8][CH2:7]1)[C:10]1([CH3:11])[O:40][CH2:41][CH2:42][O:43]1)[N:12]2[CH:13]([O-:33])[OH:80])[CH2:14][CH2:15][CH2:16][CH:17]1[O:44][CH2:45][CH2:46][O:47]1.[O:81]([CH2:82][CH3:83])[H:84]",
+      "learnerPrompt": "Draw how the tetrahedral intermediate collapses.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "σ C13-O80 -> lp O80",
+          "feedbackMessage": "Losing hydroxide again just goes back to the formamide: that does happen, many times, because HO⁻ is a better leaving group than an amide anion. The reaction gets through only because, at 110 °C over 3 days, the amide anion is sometimes expelled and is then protonated at once, which cannot be reversed.",
+          "misconceptionId": "hydroxide-leaves",
+          "misconceptionTag": "tetrahedral-intermediate-reverts"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "5-6": "dash",
+        "1-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          1.12,
+          -0.63
+        ],
+        "2": [
+          2.64,
+          0.06
+        ],
+        "3": [
+          2.88,
+          1.9
+        ],
+        "4": [
+          1.61,
+          2.5
+        ],
+        "5": [
+          0.02,
+          1.31
+        ],
+        "6": [
+          -1.48,
+          0.74
+        ],
+        "7": [
+          1.41,
+          1.16
+        ],
+        "8": [
+          0.29,
+          2.71
+        ],
+        "9": [
+          -1.3,
+          2.4
+        ],
+        "10": [
+          -2.93,
+          1.93
+        ],
+        "11": [
+          -3.11,
+          0.17
+        ],
+        "12": [
+          -0.43,
+          -0.5
+        ],
+        "13": [
+          -1.93,
+          -1.25
+        ],
+        "14": [
+          1.65,
+          -2.36
+        ],
+        "15": [
+          0.14,
+          -3.15
+        ],
+        "16": [
+          -0.94,
+          -2.22
+        ],
+        "17": [
+          -1.95,
+          -3.35
+        ],
+        "33": [
+          -3.43,
+          -1.25
+        ],
+        "40": [
+          -4.3,
+          1.32
+        ],
+        "41": [
+          -5.3,
+          2.43
+        ],
+        "42": [
+          -4.55,
+          3.73
+        ],
+        "43": [
+          -3.09,
+          3.42
+        ],
+        "44": [
+          -0.82,
+          -4.33
+        ],
+        "45": [
+          -1.4,
+          -5.71
+        ],
+        "46": [
+          -2.9,
+          -5.58
+        ],
+        "47": [
+          -3.24,
+          -4.12
+        ],
+        "80": [
+          -2.68,
+          -2.55
+        ],
+        "81": [
+          3.6,
+          -1.4
+        ],
+        "82": [
+          4.9,
+          -0.65
+        ],
+        "83": [
+          6.2,
+          -1.4
+        ],
+        "84": [
+          3.78,
+          -2.43
+        ]
+      }
+    },
+    "formamide-and-hydroxide": {
+      "caption": "Ketal–acetal 15 with 3 N KOH (3 mol/L) in absolute ethanol at 110 °C",
+      "hintTiers": [
+        "Hydroxide is a nucleophile. Which carbonyl carbon is there in 15?",
+        "Hydroxide adds to the formyl carbon on nitrogen; the C=O π electrons go onto oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on hydroxide (O80) to the formyl carbon (C13). Arrow 2: from the C=O π bond (C13=O33) onto the oxygen (O33)."
+      ],
+      "mappedSmiles": "[C@:1]12([CH2:14][CH2:15][CH2:16][CH:17]3[O:44][CH2:45][CH2:46][O:47]3)[CH2:2][CH2:3][CH2:4][C@:5]([CH3:6])([CH:9]([C:10]3([CH3:11])[O:40][CH2:41][CH2:42][O:43]3)[CH2:8][CH2:7]1)[N:12]2[CH:13]=[O:33].[OH-:80].[CH3:83][CH2:82][O:81][H:84]",
+      "learnerPrompt": "The N-formyl ketal–acetal 15 is heated with KOH in ethanol. Draw the first step.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "5-6": "dash",
+        "1-14": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          1.12,
+          -0.63
+        ],
+        "2": [
+          2.64,
+          0.06
+        ],
+        "3": [
+          2.88,
+          1.9
+        ],
+        "4": [
+          1.61,
+          2.5
+        ],
+        "5": [
+          0.02,
+          1.31
+        ],
+        "6": [
+          -1.48,
+          0.74
+        ],
+        "7": [
+          1.41,
+          1.16
+        ],
+        "8": [
+          0.29,
+          2.71
+        ],
+        "9": [
+          -1.3,
+          2.4
+        ],
+        "10": [
+          -2.93,
+          1.93
+        ],
+        "11": [
+          -3.11,
+          0.17
+        ],
+        "12": [
+          -0.43,
+          -0.5
+        ],
+        "13": [
+          -1.93,
+          -1.25
+        ],
+        "14": [
+          1.65,
+          -2.36
+        ],
+        "15": [
+          0.14,
+          -3.15
+        ],
+        "16": [
+          -0.94,
+          -2.22
+        ],
+        "17": [
+          -1.95,
+          -3.35
+        ],
+        "33": [
+          -3.43,
+          -1.25
+        ],
+        "40": [
+          -4.3,
+          1.32
+        ],
+        "41": [
+          -5.3,
+          2.43
+        ],
+        "42": [
+          -4.55,
+          3.73
+        ],
+        "43": [
+          -3.09,
+          3.42
+        ],
+        "44": [
+          -0.82,
+          -4.33
+        ],
+        "45": [
+          -1.4,
+          -5.71
+        ],
+        "46": [
+          -2.9,
+          -5.58
+        ],
+        "47": [
+          -3.24,
+          -4.12
+        ],
+        "80": [
+          -3.9,
+          -2.9
+        ],
+        "81": [
+          3.6,
+          -1.4
+        ],
+        "82": [
+          4.9,
+          -0.65
+        ],
+        "83": [
+          6.2,
+          -1.4
+        ],
+        "84": [
+          3.78,
+          -2.43
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "3 N KOH, abs. EtOH · degassed sealed tube, 110 °C, 72 h",
+  "reactionClasses": [
+    "carbonyl",
+    "substitution",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "The N-methyl group of 12 had been oxidised to an N-formyl group (CHO on nitrogen, an amide) with Collins' reagent, and the alkene cut to an aldehyde, which was protected with the ketone as dioxolanes (15; not drawn). Now the formyl group must come off to free the nitrogen for the third ring. Amides are the least reactive carboxylic acid derivatives, because the nitrogen lone pair is delocalised into the C=O, so this needs 3 N KOH (3 mol/L) in absolute ethanol at 110 °C for 3 days in a sealed tube. Hydroxide adds to the formyl carbon; the tetrahedral intermediate then collapses, the C=O re-forming and the amide nitrogen leaving as its anion, a poor leaving group but expelled under these forcing conditions. The very basic amide anion is protonated at once by the solvent ethanol, giving the secondary amine 16 (85%); the formic acid released ends up as formate in the excess base. The acid-labile dioxolanes are untouched by base.",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "acid": [
+      81
+    ],
+    "formylCarbon": [
+      13
+    ],
+    "formylOxygen": [
+      33
+    ],
+    "amideNitrogen": [
+      12
+    ],
+    "hydroxideOxygen": [
+      80
+    ]
+  },
+  "previousReactionVersion": null
+}
