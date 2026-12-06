@@ -52,6 +52,10 @@ Add a plan table to the sources file. For each operation decide:
   prints. A workup the paper does not print is left out entirely (a step may end at an alkoxide
   and the next start from the alcohol).
 - **One file or two.** One file per mechanism. A one-pot sequence of two mechanisms is two files.
+- **Only the reacting molecules.** A molecule that waits in the flask for a later step is not drawn.
+  A step that makes a reagent the next step uses (an organocatalyst's iminium ion) draws only its
+  own molecules and is marked `preparesReagent: true` in the challenge: the map keeps it off the
+  line and draws its product on its arrow (not the first or last step; no not-drawn arrows).
 - **Stereo question yes/no**, for each step that makes a stereocentre or a stereo double bond:
   name the standard model that predicts it (anti to a ring substituent, chair transition state,
   Felkin, Zimmerman–Traxler, suprafacial/antarafacial rules). No model, or the paper's own argument

@@ -7,7 +7,8 @@
  * their condition lines; after a step's notDrawnBefore comes its own start state. The target
  * ends the map when the challenge has one. No spoilers: a product appears once its step is
  * done, and a start state after "not drawn" arrows once the step before is done; a step's
- * reaction title appears once it is done.
+ * reaction title appears once it is done. A step that prepares a reagent for the next step
+ * (preparesReagent) has no structure on the line: its product is drawn on its arrow once done.
  */
 import type {
   Catalogue,
@@ -49,6 +50,11 @@ export type MasterMapItem =
       /** The reaction's title once the step is done; null before. */
       readonly reactionTitle: string | null;
       readonly stepHash: string;
+      /** A step that prepares the next step's reagent: no structure on the line. */
+      readonly preparesReagent: boolean;
+      /** That reagent, drawn on the arrow once the step is done; null otherwise. */
+      readonly reagentState: SchemeState | null;
+      readonly reagentAbbreviatedGroups: readonly CatalogueAbbreviatedGroup[];
     };
 
 /** A structure, hidden until `stepNumber` is done (null: always shown). */
@@ -74,11 +80,15 @@ function notDrawnItems(conditionLines: readonly string[] | undefined): MasterMap
 
 function stepArrowItem(
   entry: CatalogueEntry | undefined,
-  stepNumber: number,
-  weekStart: string,
+  step: CatalogueMasterStep,
+  [stepNumber, weekStart]: readonly [number, string],
   status: MasterStepStatus,
 ): MasterMapItem {
+  const preparesReagent = step.preparesReagent === true;
   return {
+    preparesReagent,
+    reagentState: preparesReagent && status === "done" ? (step.productState ?? null) : null,
+    reagentAbbreviatedGroups: entry?.abbreviatedGroups ?? [],
     itemKind: "step",
     stepNumber,
     status,
@@ -107,10 +117,15 @@ function stepItems(
   // The start is drawn again after not-drawn arrows, whichever step carries them.
   const followsNotDrawn =
     step.notDrawnBefore !== undefined || previousStep?.notDrawnAfter !== undefined;
+  const arrow = stepArrowItem(entry, step, [stepNumber, weekStart], status);
+  // A reagent step's start and product are not on the line: its product rides on its arrow.
+  if (step.preparesReagent === true) {
+    return [arrow];
+  }
   return [
     ...notDrawnItems(step.notDrawnBefore),
     ...(isFirst || followsNotDrawn ? [start] : []),
-    stepArrowItem(entry, stepNumber, weekStart, status),
+    arrow,
     structureItem(step.productState, groups, stepNumber, progress),
     ...notDrawnItems(step.notDrawnAfter),
   ];

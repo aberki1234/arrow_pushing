@@ -679,7 +679,11 @@ Option 3 of the owner's choice: each new file copies an existing pattern. **A fi
   end of its preferred route (as a track's `showcaseProductState`). The map starts at the first step's starting
   material. `notDrawnBefore` / `notDrawnAfter` are condition lines drawn as dashed "not drawn" arrows. Only the
   final natural product, if it is not the last step's product, needs `targetState`, in a reaction file's state
-  format (coordinates from `seed-coordinates`).
+  format (coordinates from `seed-coordinates`). **`preparesReagent: true`** (owner, 2026-12-06) marks a step that
+  makes a reagent the next step uses (an organocatalyst's iminium ion), its file drawing only the reacting
+  molecules: the map keeps its start and product off the line and draws the product small on its arrow once done.
+  Not on the first or last step and without not-drawn arrows (`make lint-master`: `reagent-step-at-end`,
+  `reagent-step-not-drawn`).
 * **The queue, starter-decks style:** **`content/masterQueue.json`** (shape: `schema/masterQueue.schema.json`),
   `{ "formatVersion": 1, "challengeSlugs": ["…", "…"] }`, in the order the weeks will show them. Reordering is moving
   a line. No dates anywhere. Optional **`challengeSlugToWeekCount`** (`{ "<slug>": 2 }`, owner, 2026-12-05): a queued

@@ -30,6 +30,8 @@ export interface MasterStep {
   readonly reactionSlug: string;
   readonly notDrawnBefore?: readonly string[];
   readonly notDrawnAfter?: readonly string[];
+  /** The step makes a reagent the next step uses (a catalyst's iminium ion): off the map's line. */
+  readonly preparesReagent?: true;
 }
 
 export interface MasterChallenge {

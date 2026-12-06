@@ -4,6 +4,7 @@
   // right, then right to left) joined by a down arrow under each row's last structure, so the map
   // never scrolls sideways. Each step is an arrow with its button and conditions; "not drawn"
   // arrows are dashed. masterView.ts decides what is shown and where; a hidden structure is "?".
+  // A step that prepares a reagent draws that reagent small on its arrow, above its button.
   import type { SchemeState } from "../../../core/catalogue/catalogueReading.js";
   import type { CatalogueAbbreviatedGroup } from "../../../core/catalogue/catalogueReading.js";
   import {
@@ -23,6 +24,8 @@
 
   /** The map's structures against the cards'. */
   const MAP_STRUCTURE_SCALE = 1.1;
+  /** A reagent made by a step, drawn on its arrow: smaller than the structures on the line. */
+  const REAGENT_STRUCTURE_SCALE = 0.7;
 
   let map: HTMLDivElement | undefined = $state();
   let width = $state(0);
@@ -83,6 +86,18 @@
       <span class="master-conditions"><SchemeText text={line} /></span>
     {/each}
   {:else if arrow.itemKind === "step"}
+    {#if arrow.reagentState !== null}
+      <div
+        class="master-reagent scheme"
+        role="img"
+        aria-label="Reagent made in step {arrow.stepNumber}"
+      >
+        <SchemeSpecies
+          drawing={drawingOf(arrow.reagentState, arrow.reagentAbbreviatedGroups)}
+          structureScale={REAGENT_STRUCTURE_SCALE}
+        />
+      </div>
+    {/if}
     {#if arrow.status === "locked"}
       <span class="master-step-button" aria-disabled="true">🔒 Step {arrow.stepNumber}</span>
     {:else}
