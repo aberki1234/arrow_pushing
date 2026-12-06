@@ -274,7 +274,9 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
     three-membered ring onto an atom that loses a leaving group outside the ring (added 2026-12-05, from the owner
     finding the t-BuOOH epoxide closure undrawable: also Darzens, Favorskii), three bonds apart only as a 6π or
     8π electrocyclic closure from a π bond onto the far end of its conjugated triene or tetraene (added
-    2026-12-05 for the endiandric acid cascade's cyclooctatriene; butadiene's own closure stays out), and four
+    2026-12-05 for the endiandric acid cascade's cyclooctatriene; butadiene's own closure stays out) or as a
+    [2+2] between two facing C=C bonds, the far ends four bonds apart (added 2026-12-06 for Eaton's cubane cage
+    closure; a 1,5-diene's crossed C2–C5 stays out), and four
     or more apart when drawn near (ring closure). The receiving atom must be able to take a bond (now also
     a positively charged atom, the P⁺ of a Wittig). Two fish-hooks meeting in one new bond each see it offered.
     A test checks that every authored arrow of the example reactions can be picked, **in any order** (decided
