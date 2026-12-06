@@ -12,7 +12,8 @@ Do not change agreed decisions without asking; update `docs/SPEC.md` and `docs/s
   once the owner agrees it, and is ticked in the pipeline when built). `custom-decks.md` /
   `custom-decks.html` = pipeline item 2's plan and prototype findings (agreed); `first-visit.md` / `first-visit.html` =
   pipeline items 1 and 19's plan (Start here, keeping progress; a proposal). `transition-metals.md` / `transition-metals.html` = the
-  first piece of pipeline item 14 (d electrons as nonbonding electrons, Cu and Cr; agreed 2026-12-05). Keep each pair in sync.
+  first piece of pipeline item 14 (d electrons as nonbonding electrons, Cu and Cr; agreed 2026-12-05). `feedback-form.md` /
+  `feedback-form.html` = pipeline item 23's plan (the learner feedback form and GitHub issues; agreed 2026-12-06). Keep each pair in sync.
 - Documents meant for the user to read are written as **HTML** (a `.md` copy for the assistant may sit beside them).
 - Real build follows the user's global strict-TDD protocol and global "Code conventions" (naming, lint, complexity).
   Build order and progress: `docs/schema-design.md` §10.

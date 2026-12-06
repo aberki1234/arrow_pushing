@@ -41,6 +41,7 @@ Each term below means exactly one thing in the docs, the JSON and the code.
 | **skeleton symmetry** | A permutation of a state's atoms that maps its σ skeleton onto itself (an automorphism). It covers both equivalent atoms and resonance-equivalent atoms (both carboxylate O). |
 | **attempt assessment** | The validator's answer to one check of the learner's arrows (§5.1). Not to be confused with a step outcome or a review decision. |
 | **step outcome** | What the learner's progress records for a step: first try, after retry, after hint, or missed. |
+| **learner report** | One message a learner sends from the site's feedback form (SPEC §5, "Feedback form"): a report type, a message, optionally a screenshot and the reaction context. Never called "feedback", which is the validator's text after a check. |
 | **misconception** | An authored arrow pattern on a state with a feedback message (§5.2). |
 | **lint finding** | One broken lint rule at one place in a reaction file: rule id, lint level, JSON pointer, message (§3.5). |
 | **lint level** | `error` (blocks submission, ✕ in the editor) or `warning` (advice, ⚠). Not a misconception's `severity`. |

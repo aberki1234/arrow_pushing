@@ -47,6 +47,7 @@ devices (`ownDevices`) are taken off each week's counts. Never copy readings int
    and 3, complexity 1 each. A short plan for each first (like `docs/custom-decks.md`), then test first. Done when a
    new visitor lands on Start here, finishes 3–4 reactions and is offered a deck; an app's own browser shows the
    "open in your browser" notice; storage is kept where the browser allows it without a prompt. Watch cohort week 1.
+   #23 feedback from the site (agreed 2026-12-06) joins M1: learners can report a wrong mechanism without leaving.
 2. **M2 — The weekly challenge:** #6 conditions shown prominently (a layout change; the challenge needs it), then
    #8. Bank 8–12 problems with accepted alternative routes (banking can start alongside M1), then build the route
    map, debrief, weekly calendar and archive. Owner: the remaining details and the first syntheses; the launch week.
@@ -87,6 +88,16 @@ Watch: cohort week 1. Target: cohort week 1 at 30%+ (see Targets).
   - Complexity: detecting the in-app browsers that can be recognised, one call, two small notices. Check on a device
     whether a Home Screen copy on iOS starts with empty storage; if so, pair the suggestion with export and import.
   - Depends on: none. Pairs with #15.
+- [ ] **23. Feedback from the site** — agreed · value 3 · complexity 2
+  - **Agreed 2026-12-06** (SPEC §5, "Feedback form"). **Plan 2026-12-06:** `docs/feedback-form.md`.
+  - A Feedback button and a "Report a problem with this reaction" link open a form (type, message, optional
+    screenshot, the reaction attached); the server saves the report and opens a public GitHub issue labelled
+    `needs-triage`, as SynthWriter does; the owner sees reports and screenshots on a Feedback page in Create.
+  - Value: learners who hit a wrong mechanism or a bug can say so without a GitHub account, so content errors that
+    push them away get fixed sooner; a learner whose report is answered has a reason to come back.
+  - Complexity: an anonymous route with a rate limit and a daily issue cap, one table, a form, an owner page, two
+    skills.
+  - Depends on: none.
 
 ## Phase 2 — Give people a reason to come back weekly
 
