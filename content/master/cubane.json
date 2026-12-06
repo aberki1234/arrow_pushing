@@ -1,0 +1,82 @@
+{
+ "formatVersion": 1,
+ "challengeSlug": "cubane",
+ "title": "Cubane (Eaton and Cole, 1964)",
+ "goal": "Build cubane, eight carbons at the corners of a cube, from 2-cyclopentenone: first a cage with two corners still bridged, then shrink the bridges away.",
+ "steps": [
+  {
+   "reactionSlug": "cubane-allylic-bromination"
+  },
+  {
+   "reactionSlug": "cubane-bromine-addition"
+  },
+  {
+   "reactionSlug": "cubane-dehydrobromination"
+  },
+  {
+   "reactionSlug": "cubane-diels-alder-dimerisation",
+   "notDrawnAfter": [
+    "(CH₂OH)₂, p-TsOH (excess), C₆H₆, prolonged reflux; then conc. HCl (aq) (85%)"
+   ]
+  },
+  {
+   "reactionSlug": "cubane-photochemical-cage-closure"
+  },
+  {
+   "reactionSlug": "cubane-favorskii-ring-contraction"
+  },
+  {
+   "reactionSlug": "cubane-acid-chloride"
+  },
+  {
+   "reactionSlug": "cubane-perester-formation"
+  },
+  {
+   "reactionSlug": "cubane-radical-decarboxylation",
+   "notDrawnAfter": [
+    "75% H₂SO₄ (aq); C₆H₆, reflux (90%)",
+    "25% KOH (aq), reflux: the same contraction (55%)",
+    "SOCl₂; t-BuOOH, pyridine, as before (98%)",
+    "diisopropylbenzene, 150 °C, as before (ca. 30%)"
+   ]
+  }
+ ],
+ "targetState": {
+  "mappedSmiles": "[CH:2]12[CH:3]3[CH:4]4[CH:5]1[CH:15]5[CH:12]4[CH:13]3[CH:14]25",
+  "mapNumberToCoordinates": {
+   "12": [
+    0.0,
+    0.0
+   ],
+   "15": [
+    0.0,
+    1.8
+   ],
+   "14": [
+    1.8,
+    1.8
+   ],
+   "13": [
+    1.8,
+    0.0
+   ],
+   "4": [
+    0.95,
+    0.95
+   ],
+   "5": [
+    0.95,
+    2.75
+   ],
+   "2": [
+    2.75,
+    2.75
+   ],
+   "3": [
+    2.75,
+    0.95
+   ]
+  }
+ },
+ "debrief": "In 1964 Philip Eaton and Thomas Cole, at the University of Chicago, made cubane, C₈H₈: eight CH groups at the corners of a cube, every C–C–C angle 90° instead of the tetrahedral 109.5°. Eaton's route made this very strained molecule in a handful of steps, and the paper reports it as a crystalline solid, m.p. 130–131 °C, decomposing noticeably at 200 °C.\n\n**Two cyclopentenones make the cube.** Bromination of 2-cyclopentenone (NBS, then Br₂) and a double elimination with diethylamine give 2-bromocyclopentadienone, which dimerises at once by an endo Diels–Alder reaction. Eaton argued the dimer's structure in advance (endo, the non-brominated C=C as dienophile, head to head) and every prediction was confirmed: the endo geometry puts the two remaining C=C bonds face to face.\n\n**Light closes the cage.** After the bridging ketone is protected as its ethylene ketal (ethylene glycol and p-toluenesulfonic acid, p-TsOH, then selective hydrolysis of the other ketal with HCl), ultraviolet light joins the two C=C bonds in a [2+2] cycloaddition (95%). The result is a cube with two edges still bridged by one carbon each. This step is not drawn: the app cannot yet draw a new bond closing a four-membered ring outside an electrocyclic reaction.\n\n**Shrinking the bridges.** Each one-carbon bridge leaves by a quasi-Favorskii ring contraction (hydroxide adds to the ketone, a cage bond shifts onto the C–Br carbon as bromide leaves) and comes off the cage as a carboxylic acid. The acid is removed by a radical decarboxylation: the t-butyl perester (from SOCl₂, then t-BuOOH and pyridine) breaks at its O–O bond on heating, loses CO₂, and the cage radical takes a hydrogen atom from the solvent. After the ketal is hydrolysed (75% H₂SO₄), the second bridge goes the same way: 25% KOH gives cubanecarboxylic acid, its perester decomposes at 150 °C in diisopropylbenzene, and cubane is swept out in a stream of nitrogen (ca. 30%). In the earlier communication Eaton had instead contracted both bridges at once (50% KOH) to cubane-1,4-dicarboxylic acid.\n\nReferences: P. E. Eaton and T. W. Cole, Jr., *J. Am. Chem. Soc.* **1964**, *86*, 962–964 (doi:10.1021/ja01059a072) and 3157–3158 (doi:10.1021/ja01069a041)."
+}

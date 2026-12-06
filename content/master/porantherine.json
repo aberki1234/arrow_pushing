@@ -1,0 +1,136 @@
+{
+ "formatVersion": 1,
+ "challengeSlug": "porantherine",
+ "title": "Porantherine (Corey, 1974)",
+ "goal": "Build the bridged tetracyclic alkaloid porantherine from ethyl formate: one central carbon, three chains around it, and a nitrogen that ends up in all four rings.",
+ "steps": [
+  {
+   "reactionSlug": "porantherine-grignard-addition"
+  },
+  {
+   "reactionSlug": "porantherine-collins-oxidation"
+  },
+  {
+   "reactionSlug": "porantherine-imine-formation"
+  },
+  {
+   "reactionSlug": "porantherine-organolithium-addition"
+  },
+  {
+   "reactionSlug": "porantherine-ketal-hydrolysis",
+   "notDrawnAfter": [
+    "10% HCl: the other ketal, hydrolysed the same way"
+   ]
+  },
+  {
+   "reactionSlug": "porantherine-enamine-formation",
+   "notDrawnAfter": [
+    "isopropenyl acetate (5 equiv), TsOH (1.3 equiv), benzene, reflux (same pot as the next step): the side-chain ketone → its enol acetate"
+   ]
+  },
+  {
+   "reactionSlug": "porantherine-enol-acetate-mannich",
+   "notDrawnAfter": [
+    "CrO₃·2Pyr (10 equiv), CH₂Cl₂, 72 h (80%)"
+   ]
+  },
+  {
+   "reactionSlug": "porantherine-osmylation",
+   "notDrawnAfter": [
+    "same pot: H₂O hydrolyses the osmate ester to the diol; NaIO₄ cuts it to aldehyde 14 (good yield) and reoxidises Os(VI) to OsO₄",
+    "HOCH₂CH₂OH (excess), TsOH (cat.), benzene, reflux (85%)"
+   ]
+  },
+  {
+   "reactionSlug": "porantherine-formamide-hydrolysis",
+   "notDrawnAfter": [
+    "10% HCl; neutralisation; back extraction into ether: hydrolysis and ring closure as for 11 (85%)"
+   ]
+  },
+  {
+   "reactionSlug": "porantherine-enol-mannich"
+  },
+  {
+   "reactionSlug": "porantherine-borohydride-reduction"
+  },
+  {
+   "reactionSlug": "porantherine-thionyl-chloride-dehydration"
+  }
+ ],
+ "targetState": {
+  "mappedSmiles": "[C@:1]123[CH2:2][CH2:3][CH2:4][C@:5]4([CH3:6])[C@H:9]([CH2:8][CH2:7]1)[CH:10]=[CH:11][C@@H:17]([N:12]24)[CH2:16][CH2:15][CH2:14]3",
+  "mapNumberToCoordinates": {
+   "1": [
+    1.12,
+    -0.63
+   ],
+   "2": [
+    2.64,
+    0.06
+   ],
+   "3": [
+    2.88,
+    1.9
+   ],
+   "4": [
+    1.61,
+    2.5
+   ],
+   "5": [
+    0.02,
+    1.31
+   ],
+   "6": [
+    -1.48,
+    0.74
+   ],
+   "9": [
+    -1.3,
+    2.4
+   ],
+   "8": [
+    0.29,
+    2.71
+   ],
+   "7": [
+    1.41,
+    1.16
+   ],
+   "10": [
+    -2.93,
+    1.93
+   ],
+   "11": [
+    -3.11,
+    0.17
+   ],
+   "17": [
+    -1.93,
+    -1.25
+   ],
+   "12": [
+    -0.43,
+    -0.5
+   ],
+   "16": [
+    -0.94,
+    -2.22
+   ],
+   "15": [
+    0.14,
+    -3.15
+   ],
+   "14": [
+    1.65,
+    -2.36
+   ]
+  },
+  "bondToWedgeStyle": {
+   "1-2": "dash",
+   "5-6": "dash",
+   "9-8": "wedge",
+   "17-16": "wedge"
+  }
+ },
+ "debrief": "Porantherine, the main alkaloid of the Australian shrub *Poranthera corymbosa*, was the first natural product found with a bridged 9b-azaphenalene skeleton: four six-membered rings sharing one nitrogen. Its structure came from an X-ray crystal structure in 1971. In 1974 E. J. Corey and Richard Balanson made it, as the racemate, in a route that Corey called \"unusually simple for such a complex molecule\". The same plan was also proposed by LHASA, Corey's computer program for retrosynthetic analysis.\n\n**One carbon, three chains.** The carbon bonded to nitrogen in three of the rings starts as the carbon of ethyl formate. Two equivalents of a Grignard reagent, its ketone protected as an ethylene ketal, add to it; Collins oxidation, imine formation with methylamine and addition of pent-4-enyllithium then give a tertiary carbinamine carrying two masked methyl ketones and an alkene, all on that one carbon.\n\n**Two Mannich cyclisations.** Unmasking the ketones lets the nitrogen close the first ring as an enamine. Protonated on carbon, the enamine becomes an iminium ion, and the other ketone, as its enol acetate, adds to it: the second ring forms across the first, making the nitrogen a bridge (the 9-azabicyclo[3.3.1]nonane of 12). The N-methyl group is then oxidised to a formamide with Collins' reagent, the alkene cut to an aldehyde with OsO₄–NaIO₄, both carbonyls protected, and the formyl group removed with hot KOH. Acid unmasks the aldehyde, which closes the third ring as a new enamine, and the second Mannich cyclisation, through the methyl ketone's enol in hot TsOH, closes the fourth.\n\n**The double bond last.** Borohydride gives the axial alcohol, and SOCl₂–pyridine eliminates it anti-periplanar, towards the only hydrogen that can give a stable alkene (the other neighbour is a bridgehead). The synthetic racemate matched natural porantherine by TLC, NMR, IR and mass spectrum.\n\nNot drawn: the enol acetate formation, the N-methyl to N-formyl oxidation (no mechanism given in the paper), the osmium tetroxide–periodate cleavage (osmium cannot be drawn in this app yet), the ketal and acetal protection, and the second hydrolysis and enamine closure, which repeat the first.\n\nReference: E. J. Corey and R. D. Balanson, *J. Am. Chem. Soc.* **1974**, *96*, 6516–6517 (doi:10.1021/ja00827a046)."
+}

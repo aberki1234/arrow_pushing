@@ -1,0 +1,147 @@
+{
+ "formatVersion": 1,
+ "challengeSlug": "minfiensine",
+ "title": "(+)-Minfiensine (MacMillan, 2009)",
+ "goal": "Make the cage-shaped Strychnos alkaloid minfiensine from N-Boc-tryptamine in nine steps: one flask with a chiral amine catalyst builds four of its five rings, and one more ring closure finishes the skeleton.",
+ "steps": [
+  {
+   "reactionSlug": "minfiensine-c2-formylation",
+   "notDrawnBefore": [
+    "NaH, PMBCl, DMF, 0 °C"
+   ],
+   "notDrawnAfter": [
+    "work-up (not in the paper)"
+   ]
+  },
+  {
+   "reactionSlug": "minfiensine-hwe-olefination"
+  },
+  {
+   "reactionSlug": "minfiensine-iminium-formation",
+   "preparesReagent": true
+  },
+  {
+   "reactionSlug": "minfiensine-diels-alder"
+  },
+  {
+   "reactionSlug": "minfiensine-pyrroloindoline-cyclisation",
+   "notDrawnAfter": [
+    "H₂O (from step 3), same flask"
+   ]
+  },
+  {
+   "reactionSlug": "minfiensine-luche-reduction",
+   "notDrawnAfter": [
+    "work-up (not in the paper)",
+    "TESOTf, MeCN, 0 °C",
+    "4-(tert-butylthio)but-2-ynal (17), NaBH(OAc)₃, CH₂Cl₂, rt"
+   ]
+  },
+  {
+   "reactionSlug": "minfiensine-radical-cyclisation",
+   "notDrawnAfter": [
+    "10% Pd/C, H₂, THF, −15 °C (>20:1 E/Z)",
+    "PhSH, TFA (neat), rt"
+   ]
+  }
+ ],
+ "targetState": {
+  "mappedSmiles": "[NH:1]1[C@@:2]23[N:4]4[CH2:5][CH2:6][C@@:7]2([CH:3]=[C:16]([CH2:17][OH:25])[C@@H:15]([CH2:14]3)/[C:20](=[CH:19]\\[CH3:18])[CH2:21]4)[C:8]2=[CH:9][CH:10]=[CH:11][CH:12]=[C:13]12",
+  "mapNumberToCoordinates": {
+   "1": [
+    -0.79,
+    -2.26
+   ],
+   "2": [
+    0.44,
+    -1.5
+   ],
+   "3": [
+    0.35,
+    1.27
+   ],
+   "4": [
+    2.21,
+    -1.47
+   ],
+   "5": [
+    2.95,
+    -0.11
+   ],
+   "6": [
+    1.5,
+    0.92
+   ],
+   "7": [
+    0.0,
+    0.0
+   ],
+   "8": [
+    -1.59,
+    -0.14
+   ],
+   "9": [
+    -2.56,
+    1.22
+   ],
+   "10": [
+    -4.15,
+    0.86
+   ],
+   "11": [
+    -4.68,
+    -0.67
+   ],
+   "12": [
+    -3.62,
+    -1.82
+   ],
+   "13": [
+    -2.03,
+    -1.64
+   ],
+   "14": [
+    0.18,
+    -2.96
+   ],
+   "15": [
+    1.32,
+    -2.17
+   ],
+   "16": [
+    1.32,
+    -0.35
+   ],
+   "17": [
+    2.59,
+    0.9
+   ],
+   "18": [
+    3.427,
+    -4.888
+   ],
+   "19": [
+    3.97,
+    -3.49
+   ],
+   "20": [
+    2.91,
+    -2.17
+   ],
+   "21": [
+    3.74,
+    -1.01
+   ],
+   "25": [
+    3.9,
+    1.61
+   ]
+  },
+  "bondToWedgeStyle": {
+   "2-4": "dash",
+   "7-6": "dash",
+   "15-16": "dash"
+  }
+ },
+ "debrief": "In 2009 Spencer Jones, Bryon Simmons and David MacMillan (Princeton) made (+)-minfiensine, an alkaloid of *Strychnos minfiensis*, in nine steps and 21% overall yield from commercial materials. Its core, a 1,2,3,4-tetrahydro-9a,4a-(iminoethano)-9H-carbazole, is shared with akuammiline alkaloids such as vincorine and echitamine, so the aim was a short, general entry to that tetracycle.\n\n**The diene.** N-Boc-tryptamine is protected on the indole nitrogen (PMB), lithiated at C2 and formylated with DMF; a Horner–Wadsworth–Emmons reaction then makes the 2-vinylindole 8, whose SMe group makes the diene more electron-rich and is kept as a handle for a radical later.\n\n**The organocascade.** A chiral imidazolidinone (14, with tribromoacetic acid) condenses with propynal to give an alkynyl iminium ion, a far more reactive dienophile. An endo Diels–Alder reaction with 8 sets the quaternary carbon (the catalyst's naphthyl group shields one face of the alkyne); protonation of the resulting enamine gives an indoleninium ion, and the Boc-protected nitrogen closes onto it (5-exo) to give the pyrroloindoline. Hydrolysis frees the catalyst, and NaBH₄–CeCl₃ added to the same flask reduces the aldehyde: the tetracycle 15 in 87% yield and 96% ee.\n\n**The last ring.** TESOTf (triethylsilyl triflate) removes the Boc group and protects the alcohol in one step, and a reductive amination with NaBH(OAc)₃ (sodium triacetoxyborohydride) adds a four-carbon alkyne chain to the nitrogen. With t-Bu₃SnH and AIBN in hot toluene the tin radical removes the SMe group; the allylic radical closes a six-membered ring onto the alkyne (6-exo-dig), and the vinyl radical throws out a tert-butylthiyl radical to give an allene (61%). The bulky tin hydride was essential: with Bu₃SnH only addition of tin to the alkyne was seen. Hydrogenation of the allene over palladium on carbon (Pd/C) at −15 °C gives the (E)-ethylidene (>20:1), and trifluoroacetic acid (TFA, with thiophenol, PhSH) removes the PMB and TES groups (90% over the two steps).\n\nNot drawn: the PMB protection (NaH, PMBCl), the work-ups, the hydrolysis of the iminium ion, the Boc removal and TES protection (TESOTf), the reductive amination (NaBH(OAc)₃: an iminium ion and a hydride addition, as already played), the hydrogenation (Pd/C, H₂) and the deprotection (PhSH, TFA).\n\nReference: S. B. Jones, B. Simmons and D. W. C. MacMillan, *J. Am. Chem. Soc.* **2009**, *131*, 13606–13607 (doi:10.1021/ja906472m)."
+}

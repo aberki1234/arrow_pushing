@@ -1,0 +1,184 @@
+{
+  "formatVersion": 1,
+  "challengeSlug": "aspidospermine",
+  "title": "Stork's aspidospermine (1963)",
+  "goal": "Build the pentacyclic indole alkaloid aspidospermine from butanal: two Stork enamine alkylations, then a Fischer indole synthesis steered onto the hindered side of a ketone.",
+  "steps": [
+    {
+      "reactionSlug": "aspidospermine-enamine-michael-addition"
+    },
+    {
+      "reactionSlug": "aspidospermine-iminium-hydrolysis",
+      "notDrawnAfter": [
+        "pyrrolidine (enamine of III; conditions not in the paper)",
+        "methyl vinyl ketone (Michael addition, as with methyl acrylate)"
+      ]
+    },
+    {
+      "reactionSlug": "aspidospermine-mannich-cyclisation"
+    },
+    {
+      "reactionSlug": "aspidospermine-amine-elimination",
+      "notDrawnAfter": [
+        "ketalisation (conditions not in the paper)"
+      ]
+    },
+    {
+      "reactionSlug": "aspidospermine-ester-aminolysis"
+    },
+    {
+      "reactionSlug": "aspidospermine-amide-reduction",
+      "notDrawnAfter": [
+        "aq. acid (the ketal removed)"
+      ]
+    },
+    {
+      "reactionSlug": "aspidospermine-aza-michael-addition",
+      "notDrawnAfter": [
+        "ClCH₂COCl (N-acylation) · X, m.p. 75–77 °C"
+      ]
+    },
+    {
+      "reactionSlug": "aspidospermine-enolate-alkylation",
+      "notDrawnAfter": [
+        "ketalisation; LiAlH₄ (lactam C=O to CH₂); ketone regenerated · XII",
+        "o-methoxyphenylhydrazine (hydrazone; conditions not in the paper)"
+      ]
+    },
+    {
+      "reactionSlug": "aspidospermine-ene-hydrazine-formation"
+    },
+    {
+      "reactionSlug": "aspidospermine-sigmatropic-rearrangement",
+      "notDrawnAfter": [
+        "hot AcOH: rearomatisation (tautomerisation)"
+      ]
+    },
+    {
+      "reactionSlug": "aspidospermine-aminal-formation"
+    },
+    {
+      "reactionSlug": "aspidospermine-ammonia-loss",
+      "notDrawnAfter": [
+        "LiAlH₄ (C=N reduced to the indoline)",
+        "Ac₂O · (±)-aspidospermine, m.p. 195–195.5 °C"
+      ]
+    }
+  ],
+  "targetState": {
+    "mappedSmiles": "[N:1]1([C:35](=[O:36])[CH3:37])[C@H:2]2[C@@:7]3([CH2:6][CH2:5][N:4]4[CH2:3][CH2:14][CH2:15][C@:20]([CH2:19][CH3:18])([CH2:17][CH2:16]2)[C@@H:21]43)[C:8]2=[CH:9][CH:10]=[CH:11][C:12]([O:28][CH3:29])=[C:13]12",
+    "mapNumberToCoordinates": {
+      "1": [
+        -2.3,
+        -1.95
+      ],
+      "2": [
+        -1.3,
+        -0.75
+      ],
+      "3": [
+        1.3,
+        3.75
+      ],
+      "4": [
+        0.0,
+        3.0
+      ],
+      "5": [
+        -1.32,
+        3.73
+      ],
+      "6": [
+        -1.55,
+        2.25
+      ],
+      "7": [
+        -1.3,
+        0.75
+      ],
+      "8": [
+        -2.75,
+        0.35
+      ],
+      "9": [
+        -3.66,
+        1.57
+      ],
+      "10": [
+        -5.17,
+        1.39
+      ],
+      "11": [
+        -5.77,
+        -0.01
+      ],
+      "12": [
+        -4.86,
+        -1.23
+      ],
+      "13": [
+        -3.35,
+        -1.05
+      ],
+      "14": [
+        2.6,
+        3.0
+      ],
+      "15": [
+        2.6,
+        1.5
+      ],
+      "16": [
+        0.0,
+        -1.5
+      ],
+      "17": [
+        1.3,
+        -0.75
+      ],
+      "18": [
+        3.9,
+        -0.75
+      ],
+      "19": [
+        2.6,
+        0.0
+      ],
+      "20": [
+        1.3,
+        0.75
+      ],
+      "21": [
+        0.0,
+        1.5
+      ],
+      "28": [
+        -5.61,
+        -2.53
+      ],
+      "29": [
+        -7.11,
+        -2.53
+      ],
+      "35": [
+        -2.3,
+        -3.45
+      ],
+      "36": [
+        -3.6,
+        -4.2
+      ],
+      "37": [
+        -1.0,
+        -4.2
+      ]
+    },
+    "bondToWedgeStyle": {
+      "7-6": "dash",
+      "20-19": "wedge",
+      "2-16": "wedge",
+      "21-4": "dash"
+    }
+  },
+  "debrief": "In 1963 Gilbert Stork and Joseph Dolfini at Columbia made racemic aspidospermine, its first total synthesis, and in the same communication racemic quebrachamine. The synthetic aspidospermine (m.p. 195–195.5 °C) had the same infrared and mass spectra as the natural alkaloid.\n\n**Enamines build the quaternary carbon.** Stork's own enamine chemistry starts the route. The pyrrolidine enamine of butanal added to methyl acrylate (67% of the aldehyde III after hydrolysis); the enamine of III added to methyl vinyl ketone, and hot acetic acid closed the ring through the iminium ion and removed the amine (48% of the cyclohexenone IV). The carbon carrying the ethyl group of aspidospermine is now quaternary.\n\n**The nitrogen goes in first.** Ammonia on the ketal ester, LiAlH₄ and an intramolecular conjugate addition gave the decahydroquinoline IX. Its nitrogen sits next to one α carbon of the ketone, so chloroacetylation and an intramolecular enolate alkylation (KOt-Bu, benzene) put the third ring on that side: the ketolactam XI.\n\n**Steering the Fischer indole synthesis.** A Fischer synthesis on a 2-decalone-type ketone normally goes \"linear\", away from the ring junction: Stork's first attempts, on the bicyclic lactam V and on XI, gave only linear indoles. Reducing the lactam to the amine XII made two of the three trigonal atoms of the five-membered ring tetrahedral, and the ene-hydrazine then formed towards the ring junction: the [3,3] shift built the quaternary spiro carbon, and loss of ammonia gave the indolenine XIII (dehydroaspidospermine). LiAlH₄ and acetic anhydride finished aspidospermine.\n\n**Stereochemistry for free.** Stork left the configuration of every intermediate open. The indolenine forms under conditions that equilibrate its spiro carbon and the ring-junction carbon bonded to the other nitrogen by a reverse Mannich reaction, so XIII takes the most stable arrangement of its three stereocentres, which he argued is the natural one. (The paper does not discuss the face from which LiAlH₄ reduces the indolenine; the target is drawn with the configuration of the natural alkaloid.) With the phenylhydrazone of XII (no methoxy group) and reductive cleavage by potassium borohydride, the same route gave quebrachamine (m.p. 113–116 °C).\n\nReference: G. Stork and J. E. Dolfini, *J. Am. Chem. Soc.* **1963**, *85*, 2872–2873 (doi:10.1021/ja00901a061)."
+}
