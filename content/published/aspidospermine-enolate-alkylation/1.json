@@ -1,0 +1,428 @@
+{
+  "steps": [
+    {
+      "stepKey": "enolate-formation",
+      "stepKind": "polar",
+      "toStateId": "enolate",
+      "fromStateId": "chloroacetamide-and-base",
+      "canonicalArrows": [
+        "lp O92 -> σ O92-H64",
+        "σ C7-H64 -> π C7-C2",
+        "π C2-O23 -> lp O23"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "t-Butoxide removes the proton on the α carbon between the ketone and the ring junction: a potassium enolate. That α carbon is the one that can reach the CH₂Cl group."
+    },
+    {
+      "stepKey": "sn2-ring-closure",
+      "stepKind": "polar",
+      "toStateId": "ketolactam",
+      "fromStateId": "enolate",
+      "canonicalArrows": [
+        "lp O23 -> π O23-C2",
+        "π C2-C7 -> σ C7-C6",
+        "σ C6-Cl38 -> lp Cl38"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The enolate carbon displaces chloride: a five-membered lactam ring (a pyrrolidinone) closes onto the carbon next to the ketone. The tricyclic ketolactam XI has the three rings of aspidospermine's D, E and C rings; the C=O of the lactam will be reduced later, and the ketone becomes the indole carbon."
+    }
+  ],
+  "title": "Intramolecular enolate alkylation: the third ring",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Stork's aspidospermine: the ketone enolate displaces chloride from the chloroacetamide, closing the five-membered lactam ring of XI",
+  "baseLabel": "t-BuO⁻",
+  "references": [
+    "G. Stork and J. E. Dolfini, J. Am. Chem. Soc., 1963, 85, 2872–2873 (doi:10.1021/ja00901a061), p 2873 L: \"Advantage was then taken of the relative position of the amino group in order to introduce the third ring on the proper side of the carbonyl group. Acylation with chloroacetyl chloride led to the chloroacetamide X, m.p. 75–77°, which was smoothly cyclized to the tricyclic ketolactam XI, m.p. 116–118°, by means of potassium t-butoxide in benzene.\" (no equivalents, temperature or time)",
+    "Mechanism not drawn in the paper; drawn as the standard enolate formation and SN2 alkylation (J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch. 25): for the owner to check"
+  ],
+  "reactionSlug": "aspidospermine-enolate-alkylation",
+  "startStateId": "chloroacetamide-and-base",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "enolate": {
+      "hintTiers": [
+        "The enolate carbon is the nucleophile. Which carbon in the same molecule carries a leaving group?",
+        "The enolate carbon attacks the CH₂Cl carbon from the back as chloride leaves; start the flow from the oxygen lone pair. Three arrows.",
+        "Arrow 1: from a lone pair on the enolate oxygen (O23) to make a new C=O π bond (O23=C2). Arrow 2: from the enolate C=C (C2=C7) to the CH₂Cl carbon (C6), forming the new ring bond (C7–C6). Arrow 3: from the C–Cl bond (C6–Cl38) onto the chlorine (Cl38)."
+      ],
+      "mappedSmiles": "[C:2]1(=[CH:7][CH:21]2[N:4]([CH2:3][CH2:14][CH2:15][C:20]2([CH2:17][CH2:16]1)[CH2:19][CH3:18])[C:5]([CH2:6][Cl:38])=[O:24])[O-:23].[H:64][O:92][C:93]([CH3:95])([CH3:96])[CH3:97].[K+:94]",
+      "learnerPrompt": "Draw the ring closure.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O23 -> σ O23-C6",
+          "feedbackMessage": "Alkylation on oxygen would make a seven-membered enol ether ring. The enolate carbon reaches the CH₂Cl carbon through a five-membered ring, and a soft alkyl chloride reacts on carbon: the new C–C bond and the ketone are what the route needs.",
+          "misconceptionId": "enolate-o-alkylation",
+          "misconceptionTag": "enolate-o-versus-c"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          1.3,
+          3.75
+        ],
+        "4": [
+          0,
+          3
+        ],
+        "5": [
+          -1.25,
+          3.75
+        ],
+        "6": [
+          -2.55,
+          3
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "14": [
+          2.6,
+          3
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "23": [
+          -2.6,
+          -1.5
+        ],
+        "24": [
+          -1.25,
+          5.25
+        ],
+        "38": [
+          -3.85,
+          3.75
+        ],
+        "64": [
+          5.950277546510423,
+          4.5861855860486
+        ],
+        "92": [
+          6.45,
+          3.72
+        ],
+        "93": [
+          7.2,
+          2.42
+        ],
+        "94": [
+          5.9,
+          -0.18
+        ],
+        "95": [
+          5.9,
+          1.67
+        ],
+        "96": [
+          8.5,
+          3.17
+        ],
+        "97": [
+          7.95,
+          1.12
+        ]
+      }
+    },
+    "ketolactam": {
+      "mappedSmiles": "[C:2]1([CH:7]2[CH2:6][C:5]([N:4]3[CH2:3][CH2:14][CH2:15][C:20]([CH2:17][CH2:16]1)([CH2:19][CH3:18])[CH:21]32)=[O:24])=[O:23].[Cl-:38].[H:64][O:92][C:93]([CH3:95])([CH3:96])[CH3:97].[K+:94]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          1.3,
+          3.75
+        ],
+        "4": [
+          0,
+          3
+        ],
+        "5": [
+          -1.55,
+          3.16
+        ],
+        "6": [
+          -2.3,
+          1.86
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "14": [
+          2.6,
+          3
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "23": [
+          -2.6,
+          -1.5
+        ],
+        "24": [
+          -2.33,
+          4.52
+        ],
+        "38": [
+          5.9,
+          5.02
+        ],
+        "64": [
+          5.9502775465104225,
+          3.2861855860486004
+        ],
+        "92": [
+          6.45,
+          2.42
+        ],
+        "93": [
+          7.2,
+          1.12
+        ],
+        "94": [
+          5.9,
+          -1.48
+        ],
+        "95": [
+          5.9,
+          0.37
+        ],
+        "96": [
+          8.5,
+          1.87
+        ],
+        "97": [
+          7.95,
+          -0.18
+        ]
+      }
+    },
+    "chloroacetamide-and-base": {
+      "caption": "The chloroacetamide X with potassium t-butoxide in benzene",
+      "hintTiers": [
+        "The ketone has two α carbons with hydrogens. From which one can the carbon reach the CH₂Cl group to form a five-membered ring?",
+        "t-Butoxide removes the proton on the α carbon next to the ring junction; the C–H electrons form a C=C and the C=O π electrons go onto oxygen. Three arrows.",
+        "Arrow 1: from a lone pair on the t-butoxide oxygen (O92) to the proton (H64). Arrow 2: from the C–H bond (C7–H64) to make a new C=C π bond (C7=C2). Arrow 3: from the C=O π bond (C2=O23) onto the oxygen (O23)."
+      ],
+      "mappedSmiles": "[CH3:18][CH2:19][C:20]12[CH2:15][CH2:14][CH2:3][N:4]([C:5](=[O:24])[CH2:6][Cl:38])[CH:21]1[CH:7]([H:64])[C:2](=[O:23])[CH2:16][CH2:17]2.[O-:92][C:93]([CH3:95])([CH3:96])[CH3:97].[K+:94]",
+      "learnerPrompt": "Potassium t-butoxide closes a third ring. Draw the first step: which proton does the base remove?",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O92 -> σ O92-C6",
+          "feedbackMessage": "t-Butoxide is too hindered to be a good nucleophile, even at a CH₂Cl carbon: it acts as a base. It makes the enolate, and the molecule's own enolate carbon displaces the chloride.",
+          "misconceptionId": "butoxide-sn2",
+          "misconceptionTag": "base-as-nucleophile"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          1.3,
+          3.75
+        ],
+        "4": [
+          0,
+          3
+        ],
+        "5": [
+          -1.25,
+          3.75
+        ],
+        "6": [
+          -2.55,
+          3
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "14": [
+          2.6,
+          3
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "23": [
+          -2.6,
+          -1.5
+        ],
+        "24": [
+          -1.25,
+          5.25
+        ],
+        "38": [
+          -3.85,
+          3.75
+        ],
+        "64": [
+          -2.24,
+          0.41
+        ],
+        "92": [
+          6.45,
+          5.02
+        ],
+        "93": [
+          7.2,
+          3.72
+        ],
+        "94": [
+          5.9,
+          1.12
+        ],
+        "95": [
+          5.9,
+          2.97
+        ],
+        "96": [
+          8.5,
+          4.47
+        ],
+        "97": [
+          7.95,
+          2.42
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "KOt-Bu, benzene · XI, m.p. 116–118 °C",
+  "reactionClasses": [
+    "acid-base",
+    "substitution"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "The secondary amine IX was acylated on nitrogen with chloroacetyl chloride (ClCH₂COCl), giving the chloroacetamide X (not drawn: addition–elimination at an acyl carbon, as in the ammonia step). Potassium t-butoxide (t-BuO⁻ K⁺, t-Bu = tert-butyl, a strong, hindered base) in benzene removes a proton next to the ketone, and the enolate carbon attacks the CH₂Cl carbon in an SN2 reaction, with chloride leaving. The ketone has two α carbons, but only the one between the ketone and the ring junction can reach the CH₂Cl group through a five-membered ring; the other would have to make a strained bridged ring. This is what Stork means by taking \"advantage … of the relative position of the amino group in order to introduce the third ring on the proper side of the carbonyl group\". The product, the tricyclic ketolactam XI (m.p. 116–118 °C), has the C–C bond that will become the quaternary spiro carbon of aspidospermine. The paper leaves its configuration open (footnote 9).",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "t-Bu",
+      "mapNumbers": [
+        93,
+        95,
+        96,
+        97
+      ],
+      "attachmentMapNumber": 93
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    94
+  ],
+  "atomRoleToMapNumbers": {
+    "base": [
+      92
+    ],
+    "chlorine": [
+      38
+    ],
+    "alphaCarbon": [
+      7
+    ],
+    "ketoneOxygen": [
+      23
+    ],
+    "chloromethylCarbon": [
+      6
+    ]
+  },
+  "previousReactionVersion": null
+}

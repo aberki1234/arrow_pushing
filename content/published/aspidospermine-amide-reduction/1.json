@@ -1,0 +1,627 @@
+{
+  "steps": [
+    {
+      "stepKey": "first-hydride",
+      "stepKind": "polar",
+      "toStateId": "alkoxide",
+      "fromStateId": "amide-and-lah",
+      "canonicalArrows": [
+        "σ Al85-H86 -> σ C3-H86",
+        "π C3-O22 -> lp O22"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "A hydride moves with its bonding electrons from aluminium to the amide carbonyl carbon, and the C=O π electrons go onto oxygen: an alkoxide and AlH₃."
+    },
+    {
+      "stepKey": "oxygen-aluminium-bond",
+      "stepKind": "polar",
+      "toStateId": "aluminate",
+      "fromStateId": "alkoxide",
+      "canonicalArrows": [
+        "lp O22 -> σ O22-Al85"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The alkoxide binds the aluminium. Oxygen bonded to aluminium is a much better leaving group than O⁻ alone, and the nitrogen next door can now push it out."
+    },
+    {
+      "stepKey": "iminium-formation",
+      "stepKind": "polar",
+      "toStateId": "iminium",
+      "fromStateId": "aluminate",
+      "canonicalArrows": [
+        "lp N4 -> π N4-C3",
+        "σ C3-O22 -> lp O22"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The nitrogen lone pair pushes out the oxygen, which leaves bonded to aluminium (it ends up in the aluminium salts): an iminium ion, C=N⁺H₂."
+    },
+    {
+      "stepKey": "second-hydride",
+      "stepKind": "polar",
+      "toStateId": "amine",
+      "fromStateId": "iminium",
+      "canonicalArrows": [
+        "σ Al88-H89 -> σ C3-H89",
+        "π C3-N4 -> lp N4"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The second hydride reduces the iminium ion: the primary amine. The former carbonyl carbon is now a CH₂ next to nitrogen, which becomes part of the piperidine ring of aspidospermine."
+    }
+  ],
+  "title": "Reduction of the amide by LiAlH₄",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Stork's aspidospermine: lithium aluminium hydride turns the amide into the primary amine",
+  "references": [
+    "G. Stork and J. E. Dolfini, J. Am. Chem. Soc., 1963, 85, 2872–2873 (doi:10.1021/ja00901a061), p 2873 L: \"the crystalline ketal amide VIII, m.p. 64–66°, which upon reduction with lithium aluminum hydride, followed by successive treatment with aqueous acid and base, gave the desired 10-ethyl-7-ketodecahydroquinoline (IX), m.p. 47–50°\"",
+    "Mechanism not drawn in the paper; drawn as the standard LiAlH₄ reduction of an amide through an iminium ion (J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch. 23): for the owner to check"
+  ],
+  "reactionSlug": "aspidospermine-amide-reduction",
+  "startStateId": "amide-and-lah",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "amine": {
+      "mappedSmiles": "[C:2]12([CH:7]=[CH:21][C:20]([CH2:15][CH2:14][C:3]([NH2:4])([H:86])[H:89])([CH2:17][CH2:16]1)[CH2:19][CH3:18])[O:30][CH2:32][CH2:33][O:31]2.[O-:22][AlH3-:85].[Li+:87].[AlH3:88].[Li+:90]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          1.55,
+          4.1
+        ],
+        "4": [
+          0.15,
+          3.65
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "14": [
+          2.6,
+          3
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "22": [
+          5.9,
+          5.16
+        ],
+        "30": [
+          -1.46,
+          -2.24
+        ],
+        "31": [
+          -2.67,
+          -0.14
+        ],
+        "32": [
+          -2.92,
+          -2.55
+        ],
+        "33": [
+          -3.67,
+          -1.25
+        ],
+        "85": [
+          7.2,
+          5.92
+        ],
+        "86": [
+          0.7825193308418847,
+          4.741072088355601
+        ],
+        "87": [
+          5.9,
+          3.86
+        ],
+        "88": [
+          5.9,
+          2.56
+        ],
+        "89": [
+          2.325782670230927,
+          4.731000196964606
+        ],
+        "90": [
+          5.9,
+          1.26
+        ]
+      }
+    },
+    "iminium": {
+      "hintTiers": [
+        "The iminium carbon is electrophilic, and there is more LiAlH₄.",
+        "A hydride from the second AlH₄⁻ adds to the iminium carbon, and the C=N π electrons go onto nitrogen. Two arrows.",
+        "Arrow 1: from the Al–H bond of the second AlH₄⁻ (Al88–H89) to the iminium carbon, forming the new C–H bond (C3–H89). Arrow 2: from the C=N π bond (C3=N4) onto the nitrogen (N4)."
+      ],
+      "mappedSmiles": "[C:2]12([CH:7]=[CH:21][C:20]([CH2:15][CH2:14][C:3](=[NH2+:4])[H:86])([CH2:17][CH2:16]1)[CH2:19][CH3:18])[O:30][CH2:32][CH2:33][O:31]2.[O-:22][AlH3-:85].[Li+:87].[AlH3-:88][H:89].[Li+:90]",
+      "learnerPrompt": "Draw the last step.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          1.55,
+          4.1
+        ],
+        "4": [
+          0.15,
+          3.65
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "14": [
+          2.6,
+          3
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "22": [
+          5.9,
+          5.16
+        ],
+        "30": [
+          -1.46,
+          -2.24
+        ],
+        "31": [
+          -2.67,
+          -0.14
+        ],
+        "32": [
+          -2.92,
+          -2.55
+        ],
+        "33": [
+          -3.67,
+          -1.25
+        ],
+        "85": [
+          7.2,
+          5.92
+        ],
+        "86": [
+          1.7702608714346435,
+          5.075441002067706
+        ],
+        "87": [
+          5.9,
+          3.86
+        ],
+        "88": [
+          5.9,
+          1.8
+        ],
+        "89": [
+          6.9,
+          1.8
+        ],
+        "90": [
+          5.9,
+          0.5
+        ]
+      }
+    },
+    "alkoxide": {
+      "hintTiers": [
+        "AlH₃ is a Lewis acid: aluminium has an empty orbital.",
+        "A lone pair of the alkoxide oxygen bonds to the aluminium. One arrow.",
+        "Arrow: from a lone pair on the alkoxide oxygen (O22) to the aluminium (Al85), forming the new O–Al bond (O22–Al85)."
+      ],
+      "mappedSmiles": "[C:2]12([CH:7]=[CH:21][C:20]([CH2:15][CH2:14][C:3]([NH2:4])([O-:22])[H:86])([CH2:17][CH2:16]1)[CH2:19][CH3:18])[O:30][CH2:32][CH2:33][O:31]2.[AlH3:85].[Li+:87].[AlH3-:88][H:89].[Li+:90]",
+      "learnerPrompt": "Draw the next step: the alkoxide meets the aluminium.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          1.55,
+          4.1
+        ],
+        "4": [
+          0.15,
+          3.65
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "14": [
+          2.6,
+          3
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "22": [
+          2.85,
+          4.85
+        ],
+        "30": [
+          -1.46,
+          -2.24
+        ],
+        "31": [
+          -2.67,
+          -0.14
+        ],
+        "32": [
+          -2.92,
+          -2.55
+        ],
+        "33": [
+          -3.67,
+          -1.25
+        ],
+        "85": [
+          5.9,
+          6.03
+        ],
+        "86": [
+          0.8,
+          5.4
+        ],
+        "87": [
+          5.9,
+          4.73
+        ],
+        "88": [
+          5.9,
+          2.67
+        ],
+        "89": [
+          6.9,
+          2.67
+        ],
+        "90": [
+          5.9,
+          1.37
+        ]
+      }
+    },
+    "aluminate": {
+      "hintTiers": [
+        "Which lone pair on the same carbon can push the O–Al group out?",
+        "The nitrogen lone pair forms a C=N π bond and the C–O bond breaks onto oxygen. Two arrows.",
+        "Arrow 1: from the nitrogen lone pair (N4) to make a new C=N π bond (N4=C3). Arrow 2: from the C–O bond (C3–O22) onto the oxygen (O22)."
+      ],
+      "mappedSmiles": "[C:2]12([CH:7]=[CH:21][C:20]([CH2:15][CH2:14][C:3]([NH2:4])([O:22][AlH3-:85])[H:86])([CH2:17][CH2:16]1)[CH2:19][CH3:18])[O:30][CH2:32][CH2:33][O:31]2.[Li+:87].[AlH3-:88][H:89].[Li+:90]",
+      "learnerPrompt": "Draw the step that removes the oxygen from carbon.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "σ C3-N4 -> lp N4",
+          "feedbackMessage": "Expelling the nitrogen would give an aldehyde, which the next hydride would reduce to a primary alcohol: what LiAlH₄ does to an ester. An amide nitrogen is a much better electron donor than the O–Al oxygen and a much worse leaving group, so the oxygen leaves and the nitrogen stays, ending up as an amine.",
+          "misconceptionId": "nitrogen-expelled",
+          "misconceptionTag": "amide-reduction-to-alcohol"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          1.55,
+          4.1
+        ],
+        "4": [
+          0.15,
+          3.65
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "14": [
+          2.6,
+          3
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "22": [
+          2.8,
+          4.97
+        ],
+        "30": [
+          -1.46,
+          -2.24
+        ],
+        "31": [
+          -2.67,
+          -0.14
+        ],
+        "32": [
+          -2.92,
+          -2.55
+        ],
+        "33": [
+          -3.67,
+          -1.25
+        ],
+        "85": [
+          2.67,
+          6.47
+        ],
+        "86": [
+          0.7521326760777605,
+          4.702833089185692
+        ],
+        "87": [
+          5.9,
+          6.97
+        ],
+        "88": [
+          5.9,
+          4.91
+        ],
+        "89": [
+          6.9,
+          4.91
+        ],
+        "90": [
+          5.9,
+          3.61
+        ]
+      }
+    },
+    "amide-and-lah": {
+      "caption": "The ketal amide VIII with lithium aluminium hydride",
+      "hintTiers": [
+        "Which carbon of the amide is electrophilic, and which bond of AlH₄⁻ carries the hydride?",
+        "An Al–H bond's electrons move to the carbonyl carbon, and the C=O π electrons go onto oxygen. Two arrows.",
+        "Arrow 1: from an Al–H bond (Al85–H86) to the amide carbonyl carbon, forming the new C–H bond (C3–H86). Arrow 2: from the C=O π bond (C3=O22) onto the oxygen (O22)."
+      ],
+      "mappedSmiles": "[C:2]12([CH:7]=[CH:21][C:20]([CH2:15][CH2:14][C:3]([NH2:4])=[O:22])([CH2:17][CH2:16]1)[CH2:19][CH3:18])[O:30][CH2:32][CH2:33][O:31]2.[H:86][AlH3-:85].[Li+:87].[H:89][AlH3-:88].[Li+:90]",
+      "learnerPrompt": "Lithium aluminium hydride reduces the amide. Draw the first step: a hydride is delivered from aluminium.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          1.55,
+          4.1
+        ],
+        "4": [
+          0.15,
+          3.65
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "14": [
+          2.6,
+          3
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "22": [
+          1.91,
+          5.53
+        ],
+        "30": [
+          -1.46,
+          -2.24
+        ],
+        "31": [
+          -2.67,
+          -0.14
+        ],
+        "32": [
+          -2.92,
+          -2.55
+        ],
+        "33": [
+          -3.67,
+          -1.25
+        ],
+        "85": [
+          5.9,
+          5.27
+        ],
+        "86": [
+          6.9,
+          5.27
+        ],
+        "87": [
+          5.9,
+          3.97
+        ],
+        "88": [
+          5.9,
+          1.91
+        ],
+        "89": [
+          6.9,
+          1.91
+        ],
+        "90": [
+          5.9,
+          0.61
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "LiAlH₄",
+  "reactionClasses": [
+    "carbonyl",
+    "addition",
+    "elimination"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Lithium aluminium hydride (LiAlH₄) gives a hydride (H⁻) from aluminium to the amide carbonyl carbon, and the alkoxide formed binds to the aluminium. Unlike the alkoxide from an ester or ketone, this one has a nitrogen on the same carbon: its lone pair pushes the oxygen out, still bonded to aluminium, giving an iminium ion (C=N⁺H₂). A second hydride adds to the iminium carbon, so the C=O has become a CH₂: the amide is now the primary amine, and its nitrogen can reach the enone after the ketal is removed. Stork prints only \"reduction with lithium aluminum hydride\" (no solvent, temperature or work-up). The drawing simplifies the real reagent: a primary amide's N–H protons are also removed by hydride (H₂ is given off), and the aluminium ends up as aluminate salts, removed in the work-up.",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    87,
+    90
+  ],
+  "atomRoleToMapNumbers": {
+    "hydride": [
+      86,
+      89
+    ],
+    "aluminium": [
+      85,
+      88
+    ],
+    "amideCarbon": [
+      3
+    ],
+    "amideOxygen": [
+      22
+    ],
+    "amideNitrogen": [
+      4
+    ]
+  },
+  "previousReactionVersion": null
+}

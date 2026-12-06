@@ -1,0 +1,910 @@
+{
+  "steps": [
+    {
+      "stepKey": "ketone-protonation",
+      "stepKind": "polar",
+      "toStateId": "protonated-ketone",
+      "fromStateId": "iminium-ketone",
+      "canonicalArrows": [
+        "lp O23 -> σ O23-H76",
+        "σ O75-H76 -> lp O75"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Acetic acid protonates the ketone oxygen. The C=O is now strongly electron-withdrawing, so the C–H bonds next to it become acidic."
+    },
+    {
+      "stepKey": "enol-formation",
+      "stepKind": "polar",
+      "toStateId": "enol",
+      "fromStateId": "protonated-ketone",
+      "canonicalArrows": [
+        "lp O70 -> σ O70-H60",
+        "σ C7-H60 -> π C7-C2",
+        "π C2-O23 -> lp O23"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Acetate, the iminium ion's counter-ion, removes a proton from the methyl group: the enol, whose CH₂= carbon is nucleophilic. Only this enol can close a ring of a good size; the enol towards the chain CH₂ could only reach the iminium carbon through a four-membered ring."
+    },
+    {
+      "stepKey": "mannich-addition",
+      "stepKind": "polar",
+      "toStateId": "protonated-amino-ketone",
+      "fromStateId": "enol",
+      "canonicalArrows": [
+        "lp O23 -> π O23-C2",
+        "π C2-C7 -> σ C7-C21",
+        "π C21-N40 -> lp N40"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The enol carbon adds to the iminium carbon: the six-membered ring of IV is closed, with the pyrrolidine still on the carbon that was the aldehyde carbon of III."
+    },
+    {
+      "stepKey": "proton-transfer",
+      "stepKind": "polar",
+      "toStateId": "amino-ketone",
+      "fromStateId": "protonated-amino-ketone",
+      "canonicalArrows": [
+        "lp N40 -> σ N40-H76",
+        "σ O23-H76 -> lp O23"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The proton moves from the oxygen to the amine, the most basic atom in the molecule (in acetic acid the amine stays protonated): a β-ammonium ketone, the pyrrolidinium two carbons from the ketone. That position sets up the next step, in which the amine leaves and the C=C of the enone forms."
+    },
+    {
+      "stepKey": "acetate-deprotonates-ketone",
+      "stepKind": "polar",
+      "toStateId": "acetate-deprotonates-ketone-product",
+      "fromStateId": "protonated-amino-ketone",
+      "canonicalArrows": [
+        "lp O75 -> σ O75-H76",
+        "σ O23-H76 -> lp O23"
+      ],
+      "routePreference": "accepted",
+      "explanationAfterStep": "Also correct: acetate, the base in the flask, removes the proton from the ketone oxygen, giving the neutral β-amino ketone and acetic acid. In acetic acid the amine is then protonated (the preferred drawing does it in one move), and either form goes on to the elimination."
+    }
+  ],
+  "title": "Intramolecular Mannich reaction: the enol closes the ring",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Stork's aspidospermine: in hot acetic acid the methyl ketone's enol adds to the iminium ion, making the six-membered ring",
+  "acidLabel": "AcOH",
+  "baseLabel": "AcO⁻",
+  "references": [
+    "G. Stork and J. E. Dolfini, J. Am. Chem. Soc., 1963, 85, 2872–2873 (doi:10.1021/ja00901a061), p 2872 R: \"This was once more submitted to the enamine alkylation reaction, using the pyrolidine enamine of III and methyl vinyl ketone. Treatment of the reaction mixture, following initial condensation, with hot acetic acid resulted in cyclization to the desired 4-ethyl-4-(2-carbomethoxyethyl)-2-cyclohexenone (IV), b.p. 105° (0.05 mm.) … in 48% yield.\" (temperature and time not printed)",
+    "Mechanism not drawn in the paper; drawn as the standard acid-catalysed enol formation and Mannich addition to an iminium ion (J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, chs 20 and 26; for enamine annulations with MVK, G. Stork et al., J. Am. Chem. Soc., 1963, 85, 207, doi:10.1021/ja00885a021): for the owner to check"
+  ],
+  "reactionSlug": "aspidospermine-mannich-cyclisation",
+  "startStateId": "iminium-ketone",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "enol": {
+      "hintTiers": [
+        "The enol's terminal carbon is nucleophilic. Which carbon in the same molecule is the best electrophile?",
+        "The OH lone pair pushes the enol C=C onto the iminium carbon, and the C=N π electrons go onto nitrogen. Three arrows.",
+        "Arrow 1: from a lone pair on the enol oxygen (O23) to make a new C=O π bond (O23=C2). Arrow 2: from the enol C=C (C2=C7) to the iminium carbon (C21), forming the new ring bond (C7–C21). Arrow 3: from the C=N π bond (C21=N40) onto the nitrogen (N40)."
+      ],
+      "mappedSmiles": "[C:2](=[CH2:7])([CH2:16][CH2:17][C:20]([CH2:15][CH2:14][C:3](=[O:22])[O:26][CH3:27])([CH2:19][CH3:18])[CH:21]=[N+:40]1[CH2:41][CH2:42][CH2:43][CH2:44]1)[O:23][H:76].[H:60][O:70][C:72](=[O:73])[CH3:74].[O-:75][C:77](=[O:78])[CH3:79]",
+      "learnerPrompt": "Draw the ring closure.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O23 -> σ O23-C21",
+          "feedbackMessage": "Bonding through the enol oxygen would make a cyclic N,O-acetal, which simply opens again in hot acid. An enol reacts through its carbon: the C=C pushes onto the iminium carbon and the oxygen keeps its C=O, a new C–C bond that is not reversible under these conditions.",
+          "misconceptionId": "enol-oxygen-attacks-iminium",
+          "misconceptionTag": "enol-o-versus-c"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          5.2,
+          1.5
+        ],
+        "7": [
+          -1.75,
+          0.65
+        ],
+        "14": [
+          3.9,
+          0.75
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "22": [
+          6.5,
+          0.75
+        ],
+        "23": [
+          -2.6,
+          -1.5
+        ],
+        "26": [
+          5.2,
+          3
+        ],
+        "27": [
+          6.5,
+          3.75
+        ],
+        "40": [
+          0,
+          3
+        ],
+        "41": [
+          -1.49,
+          2.84
+        ],
+        "42": [
+          -2.1,
+          4.21
+        ],
+        "43": [
+          -0.99,
+          5.22
+        ],
+        "44": [
+          0.31,
+          4.47
+        ],
+        "60": [
+          11.9661855860486,
+          2.970277546510423
+        ],
+        "70": [
+          11.1,
+          3.47
+        ],
+        "72": [
+          9.8,
+          4.22
+        ],
+        "73": [
+          9.8,
+          5.72
+        ],
+        "74": [
+          8.5,
+          3.47
+        ],
+        "75": [
+          11.1,
+          -0.08
+        ],
+        "76": [
+          -3.4661855860486006,
+          -1.9997224534895772
+        ],
+        "77": [
+          9.8,
+          0.67
+        ],
+        "78": [
+          9.8,
+          2.17
+        ],
+        "79": [
+          8.5,
+          -0.08
+        ]
+      }
+    },
+    "amino-ketone": {
+      "mappedSmiles": "[C:2]1([CH2:7][CH:21]([C:20]([CH2:15][CH2:14][C:3](=[O:22])[O:26][CH3:27])([CH2:17][CH2:16]1)[CH2:19][CH3:18])[N+:40]1([CH2:41][CH2:42][CH2:43][CH2:44]1)[H:76])=[O:23].[H:60][O:70][C:72](=[O:73])[CH3:74].[O-:75][C:77](=[O:78])[CH3:79]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          5.2,
+          1.5
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "14": [
+          3.9,
+          0.75
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "22": [
+          6.5,
+          0.75
+        ],
+        "23": [
+          -2.6,
+          -1.5
+        ],
+        "26": [
+          5.2,
+          3
+        ],
+        "27": [
+          6.5,
+          3.75
+        ],
+        "40": [
+          0,
+          3
+        ],
+        "41": [
+          -1.49,
+          2.84
+        ],
+        "42": [
+          -2.1,
+          4.21
+        ],
+        "43": [
+          -0.99,
+          5.22
+        ],
+        "44": [
+          0.31,
+          4.47
+        ],
+        "60": [
+          11.9661855860486,
+          2.970277546510423
+        ],
+        "70": [
+          11.1,
+          3.47
+        ],
+        "72": [
+          9.8,
+          4.22
+        ],
+        "73": [
+          9.8,
+          5.72
+        ],
+        "74": [
+          8.5,
+          3.47
+        ],
+        "75": [
+          11.1,
+          -0.08
+        ],
+        "76": [
+          0.9872835137065856,
+          3.158969379325637
+        ],
+        "77": [
+          9.8,
+          0.67
+        ],
+        "78": [
+          9.8,
+          2.17
+        ],
+        "79": [
+          8.5,
+          -0.08
+        ]
+      }
+    },
+    "iminium-ketone": {
+      "caption": "The iminium ion from the enamine of III and methyl vinyl ketone, in hot acetic acid",
+      "hintTiers": [
+        "A ketone becomes nucleophilic as its enol. In acid, which atom is protonated first?",
+        "Acetic acid gives its proton to the ketone oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on the ketone oxygen (O23) to the proton of acetic acid (H76). Arrow 2: from the O–H bond of acetic acid (O75–H76) onto its oxygen (O75)."
+      ],
+      "mappedSmiles": "[CH3:18][CH2:19][C:20]([CH2:15][CH2:14][C:3](=[O:22])[O:26][CH3:27])([CH2:17][CH2:16][C:2](=[O:23])[CH2:7][H:60])[CH:21]=[N+:40]1[CH2:41][CH2:42][CH2:43][CH2:44]1.[CH3:74][C:72](=[O:73])[O-:70].[CH3:79][C:77](=[O:78])[O:75][H:76]",
+      "learnerPrompt": "Hot acetic acid closes a six-membered ring. First the methyl ketone must become a nucleophile: draw the first step, an acid–base step.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          5.2,
+          1.5
+        ],
+        "7": [
+          -1.75,
+          0.65
+        ],
+        "14": [
+          3.9,
+          0.75
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "22": [
+          6.5,
+          0.75
+        ],
+        "23": [
+          -2.6,
+          -1.5
+        ],
+        "26": [
+          5.2,
+          3
+        ],
+        "27": [
+          6.5,
+          3.75
+        ],
+        "40": [
+          0,
+          3
+        ],
+        "41": [
+          -1.49,
+          2.84
+        ],
+        "42": [
+          -2.1,
+          4.21
+        ],
+        "43": [
+          -0.99,
+          5.22
+        ],
+        "44": [
+          0.31,
+          4.47
+        ],
+        "60": [
+          -2.6,
+          1.5
+        ],
+        "70": [
+          11.1,
+          3.47
+        ],
+        "72": [
+          9.8,
+          4.22
+        ],
+        "73": [
+          9.8,
+          5.72
+        ],
+        "74": [
+          8.5,
+          3.47
+        ],
+        "75": [
+          11.1,
+          -0.08
+        ],
+        "76": [
+          11.9661855860486,
+          -0.5797224534895775
+        ],
+        "77": [
+          9.8,
+          0.67
+        ],
+        "78": [
+          9.8,
+          2.17
+        ],
+        "79": [
+          8.5,
+          -0.08
+        ]
+      }
+    },
+    "protonated-ketone": {
+      "hintTiers": [
+        "Which C–H next to the protonated ketone can reach the iminium carbon once it becomes nucleophilic?",
+        "Acetate removes a proton from the methyl group of the ketone; the C–H electrons form a C=C and the C=O π electrons go onto oxygen. Three arrows.",
+        "Arrow 1: from a lone pair on the acetate oxygen (O70) to the methyl proton (H60). Arrow 2: from the C–H bond (C7–H60) to make a new C=C π bond (C7=C2). Arrow 3: from the C=O π bond (C2=O23) onto the oxygen (O23)."
+      ],
+      "mappedSmiles": "[C:2]([CH2:7][H:60])([CH2:16][CH2:17][C:20]([CH2:15][CH2:14][C:3](=[O:22])[O:26][CH3:27])([CH2:19][CH3:18])[CH:21]=[N+:40]1[CH2:41][CH2:42][CH2:43][CH2:44]1)=[O+:23][H:76].[O-:70][C:72](=[O:73])[CH3:74].[O-:75][C:77](=[O:78])[CH3:79]",
+      "learnerPrompt": "Draw the next step: acetate acts as a base.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          5.2,
+          1.5
+        ],
+        "7": [
+          -1.75,
+          0.65
+        ],
+        "14": [
+          3.9,
+          0.75
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "22": [
+          6.5,
+          0.75
+        ],
+        "23": [
+          -2.6,
+          -1.5
+        ],
+        "26": [
+          5.2,
+          3
+        ],
+        "27": [
+          6.5,
+          3.75
+        ],
+        "40": [
+          0,
+          3
+        ],
+        "41": [
+          -1.49,
+          2.84
+        ],
+        "42": [
+          -2.1,
+          4.21
+        ],
+        "43": [
+          -0.99,
+          5.22
+        ],
+        "44": [
+          0.31,
+          4.47
+        ],
+        "60": [
+          -2.6,
+          1.5
+        ],
+        "70": [
+          11.1,
+          3.47
+        ],
+        "72": [
+          9.8,
+          4.22
+        ],
+        "73": [
+          9.8,
+          5.72
+        ],
+        "74": [
+          8.5,
+          3.47
+        ],
+        "75": [
+          11.1,
+          -0.08
+        ],
+        "76": [
+          -3.4661855860486006,
+          -1.9997224534895772
+        ],
+        "77": [
+          9.8,
+          0.67
+        ],
+        "78": [
+          9.8,
+          2.17
+        ],
+        "79": [
+          8.5,
+          -0.08
+        ]
+      }
+    },
+    "protonated-amino-ketone": {
+      "hintTiers": [
+        "The ketone oxygen still carries a proton, and the molecule now contains a basic amine nitrogen close by.",
+        "The proton moves from the ketone oxygen to the amine nitrogen within the molecule. Two arrows.",
+        "Arrow 1: from the lone pair on the amine nitrogen (N40) to the O–H proton (H76). Arrow 2: from the O–H bond (O23–H76) onto the oxygen (O23)."
+      ],
+      "mappedSmiles": "[C:2]1([CH2:7][CH:21]([C:20]([CH2:15][CH2:14][C:3](=[O:22])[O:26][CH3:27])([CH2:17][CH2:16]1)[CH2:19][CH3:18])[N:40]1[CH2:41][CH2:42][CH2:43][CH2:44]1)=[O+:23][H:76].[H:60][O:70][C:72](=[O:73])[CH3:74].[O-:75][C:77](=[O:78])[CH3:79]",
+      "learnerPrompt": "Draw the last step.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          5.2,
+          1.5
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "14": [
+          3.9,
+          0.75
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "22": [
+          6.5,
+          0.75
+        ],
+        "23": [
+          -2.6,
+          -1.5
+        ],
+        "26": [
+          5.2,
+          3
+        ],
+        "27": [
+          6.5,
+          3.75
+        ],
+        "40": [
+          0,
+          3
+        ],
+        "41": [
+          -1.49,
+          2.84
+        ],
+        "42": [
+          -2.1,
+          4.21
+        ],
+        "43": [
+          -0.99,
+          5.22
+        ],
+        "44": [
+          0.31,
+          4.47
+        ],
+        "60": [
+          11.9661855860486,
+          2.970277546510423
+        ],
+        "70": [
+          11.1,
+          3.47
+        ],
+        "72": [
+          9.8,
+          4.22
+        ],
+        "73": [
+          9.8,
+          5.72
+        ],
+        "74": [
+          8.5,
+          3.47
+        ],
+        "75": [
+          11.1,
+          -0.08
+        ],
+        "76": [
+          -3.4661855860486006,
+          -1.9997224534895772
+        ],
+        "77": [
+          9.8,
+          0.67
+        ],
+        "78": [
+          9.8,
+          2.17
+        ],
+        "79": [
+          8.5,
+          -0.08
+        ]
+      }
+    },
+    "acetate-deprotonates-ketone-product": {
+      "caption": "The β-amino ketone with a free amine; acetate took the O–H proton",
+      "mappedSmiles": "[C:2]1([CH2:7][CH:21]([C:20]([CH2:15][CH2:14][C:3](=[O:22])[O:26][CH3:27])([CH2:17][CH2:16]1)[CH2:19][CH3:18])[N:40]1[CH2:41][CH2:42][CH2:43][CH2:44]1)=[O:23].[H:60][O:70][C:72](=[O:73])[CH3:74].[O:75]([H:76])[C:77](=[O:78])[CH3:79]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          5.2,
+          1.5
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "14": [
+          3.9,
+          0.75
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "22": [
+          6.5,
+          0.75
+        ],
+        "23": [
+          -2.6,
+          -1.5
+        ],
+        "26": [
+          5.2,
+          3
+        ],
+        "27": [
+          6.5,
+          3.75
+        ],
+        "40": [
+          0,
+          3
+        ],
+        "41": [
+          -1.49,
+          2.84
+        ],
+        "42": [
+          -2.1,
+          4.21
+        ],
+        "43": [
+          -0.99,
+          5.22
+        ],
+        "44": [
+          0.31,
+          4.47
+        ],
+        "60": [
+          11.9661855860486,
+          2.970277546510423
+        ],
+        "70": [
+          11.1,
+          3.47
+        ],
+        "72": [
+          9.8,
+          4.22
+        ],
+        "73": [
+          9.8,
+          5.72
+        ],
+        "74": [
+          8.5,
+          3.47
+        ],
+        "75": [
+          11.1,
+          -0.08
+        ],
+        "76": [
+          11.9661855860486,
+          -0.5797224534895775
+        ],
+        "77": [
+          9.8,
+          0.67
+        ],
+        "78": [
+          9.8,
+          2.17
+        ],
+        "79": [
+          8.5,
+          -0.08
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "hot AcOH",
+  "reactionClasses": [
+    "carbonyl",
+    "addition",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "The pyrrolidine enamine of the aldehyde III adds to methyl vinyl ketone (MVK) exactly as the first enamine added to methyl acrylate (not drawn). This time the enamine carbon becomes quaternary, so the product stays an iminium ion: its carbon is now the electrophile. In hot acetic acid the methyl ketone forms its enol (the ketone is protonated by acetic acid, then acetate removes a proton from the methyl group), and the enol's carbon adds to the iminium carbon, six atoms along the chain: a six-membered ring. This is an intramolecular Mannich reaction, the nitrogen version of an aldol addition. The proton on the oxygen then moves to the amine nitrogen, the most basic site, giving a β-amino ketone as its ammonium salt. Stork's words are only \"treatment of the reaction mixture, following initial condensation, with hot acetic acid resulted in cyclization\" (48% of IV over the sequence); the drawn path, through the iminium ion rather than the free aldehyde, is the standard one for enamine annulations of aldehydes.",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "acid": [
+      75,
+      76
+    ],
+    "base": [
+      70
+    ],
+    "enolCarbon": [
+      7
+    ],
+    "ketoneCarbon": [
+      2
+    ],
+    "ketoneOxygen": [
+      23
+    ],
+    "iminiumCarbon": [
+      21
+    ]
+  },
+  "previousReactionVersion": null
+}

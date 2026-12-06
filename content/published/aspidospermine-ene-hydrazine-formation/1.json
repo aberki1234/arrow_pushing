@@ -1,0 +1,537 @@
+{
+  "steps": [
+    {
+      "stepKey": "hydrazone-protonation",
+      "stepKind": "polar",
+      "toStateId": "protonated-hydrazone",
+      "fromStateId": "hydrazone",
+      "canonicalArrows": [
+        "lp N34 -> σ N34-H71",
+        "σ O70-H71 -> lp O70"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Acetic acid protonates the C=N nitrogen. The protonated C=N pulls electrons from the C–H bonds next to it, as a protonated C=O does."
+    },
+    {
+      "stepKey": "ene-hydrazine-formation",
+      "stepKind": "polar",
+      "toStateId": "ene-hydrazine",
+      "fromStateId": "protonated-hydrazone",
+      "canonicalArrows": [
+        "lp O80 -> σ O80-H65",
+        "σ C7-H65 -> π C7-C2",
+        "π C2-N34 -> lp N34"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Loss of the ring-junction proton gives the ene-hydrazine, C=C–NH–NH–Ar. The more substituted C=C forms, towards the carbon that will become the quaternary spiro carbon of aspidospermine. It is set up for a [3,3] sigmatropic shift: six atoms from the C=C carbon to the aryl ring's free ortho carbon."
+    }
+  ],
+  "title": "Fischer indole synthesis 1: the ene-hydrazine",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Stork's aspidospermine: the arylhydrazone of XII tautomerises towards the ring junction, the side that leads to the angular indole",
+  "acidLabel": "AcOH",
+  "baseLabel": "AcO⁻",
+  "references": [
+    "G. Stork and J. E. Dolfini, J. Am. Chem. Soc., 1963, 85, 2872–2873 (doi:10.1021/ja00901a061), p 2873 L: \"The situation was expected to be considerably more favorable in the related tricyclic ketoamine XII: two of the three trigonal atoms present in the five-membered ring in the transition state for the desirable cyclization become tetrahedral with the reduction of the amide link. The keto-amine XII was easily prepared by ketalization, lithium aluminum hydride reduction, and regeneration of the ketonic function. … Cyclization of the o-methoxyphenylhydrazone of XII with hot acetic acid …\" (temperature and time not printed); p 2872 R: the ene-hydrazine \"with the double bond parallel to the ring junction\" leads to the linear system VI",
+    "Mechanism: the paper cites R. B. Carlin and E. E. Fisher, J. Am. Chem. Soc., 1948, 70, 3421 (footnote 5) and does not draw it; drawn as the standard Robinson mechanism of the Fischer indole synthesis (B. Robinson, Chem. Rev., 1963, 63, 373, doi:10.1021/cr60224a003; J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch. 30): for the owner to check"
+  ],
+  "reactionSlug": "aspidospermine-ene-hydrazine-formation",
+  "startStateId": "hydrazone",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "hydrazone": {
+      "caption": "The o-methoxyphenylhydrazone of XII in hot acetic acid",
+      "hintTiers": [
+        "Which nitrogen of the hydrazone is the C=N nitrogen? Protonating it activates the neighbouring C–H bonds.",
+        "Acetic acid gives its proton to the C=N nitrogen. Two arrows.",
+        "Arrow 1: from the lone pair on the C=N nitrogen (N34) to the proton of acetic acid (H71). Arrow 2: from the O–H bond of acetic acid (O70–H71) onto its oxygen (O70)."
+      ],
+      "mappedSmiles": "[CH3:18][CH2:19][C:20]12[CH2:15][CH2:14][CH2:3][NH+:4]3[CH2:5][CH2:6][C:7]([H:65])([CH:21]13)[C:2](=[N:34][NH:1][C:13]5=[CH:8][CH:9]=[CH:10][CH:11]=[C:12]5[O:28][CH3:29])[CH:16]([H:67])[CH2:17]2.[CH3:74][C:72](=[O:73])[O:70][H:71].[CH3:84][C:82](=[O:83])[O-:80]",
+      "learnerPrompt": "Hot acetic acid starts the Fischer indole synthesis. Draw the first step: an acid–base step at the hydrazone.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          -3.9,
+          -2.24
+        ],
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          1.3,
+          3.75
+        ],
+        "4": [
+          0,
+          3
+        ],
+        "5": [
+          -1.32,
+          3.73
+        ],
+        "6": [
+          -1.55,
+          2.25
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "8": [
+          -3.56,
+          -0.07
+        ],
+        "9": [
+          -3.76,
+          1.41
+        ],
+        "10": [
+          -5.15,
+          1.98
+        ],
+        "11": [
+          -6.34,
+          1.06
+        ],
+        "12": [
+          -6.13,
+          -0.43
+        ],
+        "13": [
+          -4.74,
+          -0.99
+        ],
+        "14": [
+          2.6,
+          3
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "28": [
+          -6.88,
+          -1.73
+        ],
+        "29": [
+          -8.38,
+          -1.73
+        ],
+        "34": [
+          -2.6,
+          -1.5
+        ],
+        "65": [
+          -2.113733471206735,
+          0.16876180628090365
+        ],
+        "67": [
+          0.5547001962252291,
+          -2.3320502943378436
+        ],
+        "70": [
+          8.5,
+          2
+        ],
+        "71": [
+          9.3661855860486,
+          1.5002775465104228
+        ],
+        "72": [
+          7.2,
+          2.75
+        ],
+        "73": [
+          7.2,
+          4.25
+        ],
+        "74": [
+          5.9,
+          2
+        ],
+        "80": [
+          8.5,
+          -3.05
+        ],
+        "82": [
+          7.2,
+          -2.3
+        ],
+        "83": [
+          7.2,
+          -0.8
+        ],
+        "84": [
+          5.9,
+          -3.05
+        ]
+      }
+    },
+    "ene-hydrazine": {
+      "mappedSmiles": "[NH:1]([C:13]1=[CH:8][CH:9]=[CH:10][CH:11]=[C:12]1[O:28][CH3:29])[N:34]([C:2]1=[C:7]2[CH2:6][CH2:5][NH+:4]3[CH2:3][CH2:14][CH2:15][C:20]([CH2:17][CH:16]1[H:67])([CH2:19][CH3:18])[CH:21]32)[H:71].[H:65][O:80][C:82](=[O:83])[CH3:84].[O-:70][C:72](=[O:73])[CH3:74]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          -3.9,
+          -2.24
+        ],
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          1.3,
+          3.75
+        ],
+        "4": [
+          0,
+          3
+        ],
+        "5": [
+          -1.32,
+          3.73
+        ],
+        "6": [
+          -1.55,
+          2.25
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "8": [
+          -3.56,
+          -0.07
+        ],
+        "9": [
+          -3.76,
+          1.41
+        ],
+        "10": [
+          -5.15,
+          1.98
+        ],
+        "11": [
+          -6.34,
+          1.06
+        ],
+        "12": [
+          -6.13,
+          -0.43
+        ],
+        "13": [
+          -4.74,
+          -0.99
+        ],
+        "14": [
+          2.6,
+          3
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "28": [
+          -6.88,
+          -1.73
+        ],
+        "29": [
+          -8.38,
+          -1.73
+        ],
+        "34": [
+          -2.6,
+          -1.5
+        ],
+        "65": [
+          9.3661855860486,
+          1.5002775465104228
+        ],
+        "67": [
+          0.5547001962252291,
+          -2.3320502943378436
+        ],
+        "70": [
+          8.5,
+          -1.55
+        ],
+        "71": [
+          -2.6000000000000223,
+          -2.5
+        ],
+        "72": [
+          7.2,
+          -0.8
+        ],
+        "73": [
+          7.2,
+          0.7
+        ],
+        "74": [
+          5.9,
+          -1.55
+        ],
+        "80": [
+          8.5,
+          2
+        ],
+        "82": [
+          7.2,
+          2.75
+        ],
+        "83": [
+          7.2,
+          4.25
+        ],
+        "84": [
+          5.9,
+          2
+        ]
+      }
+    },
+    "protonated-hydrazone": {
+      "hintTiers": [
+        "The C=N carbon has two neighbours with hydrogens: the ring-junction CH and the ring CH₂. Which one leads to the quaternary carbon of aspidospermine?",
+        "Acetate removes the proton on the ring-junction carbon; the C–H electrons form a C=C and the C=N π electrons go onto nitrogen. Three arrows.",
+        "Arrow 1: from a lone pair on the acetate oxygen (O80) to the ring-junction proton (H65). Arrow 2: from the C–H bond (C7–H65) to make a new C=C π bond (C7=C2). Arrow 3: from the C=N π bond (C2=N34) onto the nitrogen (N34)."
+      ],
+      "mappedSmiles": "[NH:1]([C:13]1=[CH:8][CH:9]=[CH:10][CH:11]=[C:12]1[O:28][CH3:29])[N+:34](=[C:2]1[C:7]2([CH2:6][CH2:5][NH+:4]3[CH2:3][CH2:14][CH2:15][C:20]([CH2:17][CH:16]1[H:67])([CH2:19][CH3:18])[CH:21]32)[H:65])[H:71].[O-:70][C:72](=[O:73])[CH3:74].[O-:80][C:82](=[O:83])[CH3:84]",
+      "learnerPrompt": "Draw the tautomerisation. Which neighbouring C–H must lose its proton for the indole to be angular?",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O80 -> σ O80-H67",
+          "feedbackMessage": "That is the ene-hydrazine on the CH₂ side of the ring. Its [3,3] shift would bond the aryl ring to that CH₂ and give a linear indole, the dead end Stork met with the lactams V and XI. The angular indolenine needs the C=C towards the ring-junction carbon, the more substituted side, which the reduced ring of XII allows.",
+          "misconceptionId": "linear-ene-hydrazine",
+          "misconceptionTag": "fischer-wrong-side"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          -3.9,
+          -2.24
+        ],
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          1.3,
+          3.75
+        ],
+        "4": [
+          0,
+          3
+        ],
+        "5": [
+          -1.32,
+          3.73
+        ],
+        "6": [
+          -1.55,
+          2.25
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "8": [
+          -3.56,
+          -0.07
+        ],
+        "9": [
+          -3.76,
+          1.41
+        ],
+        "10": [
+          -5.15,
+          1.98
+        ],
+        "11": [
+          -6.34,
+          1.06
+        ],
+        "12": [
+          -6.13,
+          -0.43
+        ],
+        "13": [
+          -4.74,
+          -0.99
+        ],
+        "14": [
+          2.6,
+          3
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "28": [
+          -6.88,
+          -1.73
+        ],
+        "29": [
+          -8.38,
+          -1.73
+        ],
+        "34": [
+          -2.6,
+          -1.5
+        ],
+        "65": [
+          -2.113733471206735,
+          0.16876180628090365
+        ],
+        "67": [
+          0.5547001962252291,
+          -2.3320502943378436
+        ],
+        "70": [
+          8.5,
+          2
+        ],
+        "71": [
+          -2.6000000000000223,
+          -2.5
+        ],
+        "72": [
+          7.2,
+          2.75
+        ],
+        "73": [
+          7.2,
+          4.25
+        ],
+        "74": [
+          5.9,
+          2
+        ],
+        "80": [
+          8.5,
+          -1.55
+        ],
+        "82": [
+          7.2,
+          -0.8
+        ],
+        "83": [
+          7.2,
+          0.7
+        ],
+        "84": [
+          5.9,
+          -1.55
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "hot AcOH",
+  "reactionClasses": [
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "The ketone of XII was made from the ketolactam XI by protecting the ketone as a ketal, reducing the lactam C=O to CH₂ with LiAlH₄ and removing the ketal (not drawn; the paper prints no conditions), and was condensed with o-methoxyphenylhydrazine to the arylhydrazone, a C=N–NH–Ar compound (not drawn). The Fischer indole synthesis starts here, in hot acetic acid: the hydrazone C=N is protonated and acetate removes a proton from a carbon next to it, giving the ene-hydrazine (the enamine tautomer of the hydrazone). Which side it forms on decides everything. Towards the CH₂ of the ring the [3,3] shift would give a \"linear\" indole, as Stork found with the bicyclic and tricyclic lactams V and XI (only neutral, linear indoles); towards the ring-junction carbon it gives the \"angular\" indolenine with the quaternary carbon of aspidospermine. Stork's reason for success with XII and not with XI: with the amide reduced, two of the three trigonal (sp²) atoms of the five-membered ring have become tetrahedral, so the C=C to the ring-junction carbon is less strained. The tertiary amine nitrogen of XII, the most basic atom, is protonated in acetic acid and is drawn as its ammonium ion in all four Fischer files; the protonation is not part of the mechanism. Acetate is drawn as the base (acetic acid's own conjugate base; the paper names no base).",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "acid": [
+      70,
+      71
+    ],
+    "base": [
+      80
+    ],
+    "iminoNitrogen": [
+      34
+    ],
+    "hydrazoneCarbon": [
+      2
+    ],
+    "ringJunctionCarbon": [
+      7
+    ]
+  },
+  "previousReactionVersion": null
+}

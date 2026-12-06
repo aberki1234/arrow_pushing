@@ -1,0 +1,366 @@
+{
+  "steps": [
+    {
+      "stepKey": "michael-addition",
+      "stepKind": "polar",
+      "toStateId": "iminium-enolate",
+      "fromStateId": "enamine-and-acrylate",
+      "canonicalArrows": [
+        "lp N40 -> π N40-C21",
+        "π C20-C21 -> σ C20-C15",
+        "π C15-C14 -> π C14-C3",
+        "π C3-O22 -> lp O22"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The nitrogen lone pair pushes the enamine C=C onto the β carbon of methyl acrylate, and the acrylate's C=C electrons move towards the ester and onto its carbonyl oxygen. One step gives an iminium ion and an ester enolate in the same molecule. The β carbon is attacked because conjugation with the ester makes that end of the C=C electron-poor."
+    },
+    {
+      "stepKey": "enolate-protonation",
+      "stepKind": "polar",
+      "toStateId": "iminium",
+      "fromStateId": "iminium-enolate",
+      "canonicalArrows": [
+        "lp O22 -> π C3-O22",
+        "π C3-C14 -> σ C14-H71",
+        "σ O70-H71 -> lp O70"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Protonation on carbon gives back the methyl ester and leaves acetate as the counter-ion of the iminium ion. The new C–C bond, between the former enamine carbon and the acrylate's CH₂, is in place: the iminium ion is the masked aldehyde that the water now hydrolyses."
+    }
+  ],
+  "title": "Stork enamine Michael addition to methyl acrylate",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Stork's aspidospermine: the pyrrolidine enamine of butanal adds to methyl acrylate, the first C–C bond",
+  "acidLabel": "AcOH",
+  "references": [
+    "G. Stork and J. E. Dolfini, J. Am. Chem. Soc., 1963, 85, 2872–2873 (doi:10.1021/ja00901a061), p 2872 R: \"Reaction of the pyrolidine enamine of butyraldehyde with methyl acrylate, followed by aqueous acetic acid hydrolysis at room temperature, gave a 67% yield of methyl 4-formylhexanoate (III), b.p. 95–98° (10 mm.)\" (no other conditions printed)",
+    "Mechanism not drawn in the paper; drawn as the standard Stork enamine Michael addition (G. Stork, A. Brizzolara, H. Landesman, J. Szmuszkovicz and R. Terrell, J. Am. Chem. Soc., 1963, 85, 207 (doi:10.1021/ja00885a021); J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch. 25): for the owner to check"
+  ],
+  "reactionSlug": "aspidospermine-enamine-michael-addition",
+  "startStateId": "enamine-and-acrylate",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "iminium": {
+      "mappedSmiles": "[C:3]([CH:14]([CH2:15][CH:20]([CH2:19][CH3:18])[CH:21]=[N+:40]1[CH2:41][CH2:42][CH2:43][CH2:44]1)[H:71])(=[O:22])[O:26][CH3:27].[O-:70][C:72](=[O:73])[CH3:74]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "3": [
+          -3.15,
+          2.34
+        ],
+        "14": [
+          -1.84,
+          1.59
+        ],
+        "15": [
+          -0.55,
+          2.34
+        ],
+        "18": [
+          3.34,
+          1.59
+        ],
+        "19": [
+          2.06,
+          2.34
+        ],
+        "20": [
+          0.75,
+          1.59
+        ],
+        "21": [
+          0.75,
+          0.09
+        ],
+        "22": [
+          -3.15,
+          3.84
+        ],
+        "26": [
+          -4.44,
+          1.59
+        ],
+        "27": [
+          -5.75,
+          2.34
+        ],
+        "40": [
+          2.06,
+          -0.66
+        ],
+        "41": [
+          2.21,
+          -2.16
+        ],
+        "42": [
+          3.68,
+          -2.46
+        ],
+        "43": [
+          4.43,
+          -1.16
+        ],
+        "44": [
+          3.42,
+          -0.04
+        ],
+        "70": [
+          7.74,
+          2.09
+        ],
+        "71": [
+          -1.8266678516938508,
+          0.5900888770387926
+        ],
+        "72": [
+          7.74,
+          3.59
+        ],
+        "73": [
+          9.03,
+          4.34
+        ],
+        "74": [
+          6.43,
+          4.34
+        ]
+      }
+    },
+    "iminium-enolate": {
+      "hintTiers": [
+        "The enolate is a carbon nucleophile as well as an oxygen one. Where must the proton go to give back the ester?",
+        "The α carbon of the ester enolate takes the O–H proton of acetic acid, as the oxygen lone pair re-forms the ester C=O. Three arrows.",
+        "Arrow 1: from a lone pair on the enolate oxygen (O22) to the C=O bond (C3=O22). Arrow 2: from the enolate C=C (C3=C14) to the acid's proton (H71), forming the new C–H bond (C14–H71). Arrow 3: from the O–H bond of acetic acid (O70–H71) onto its oxygen (O70)."
+      ],
+      "mappedSmiles": "[C:3](=[CH:14][CH2:15][CH:20]([CH2:19][CH3:18])[CH:21]=[N+:40]1[CH2:41][CH2:42][CH2:43][CH2:44]1)([O-:22])[O:26][CH3:27].[O:70]([H:71])[C:72](=[O:73])[CH3:74]",
+      "learnerPrompt": "Acetic acid is added for the hydrolysis. Draw the protonation of the enolate.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "3": [
+          -3.15,
+          2.34
+        ],
+        "14": [
+          -1.84,
+          1.59
+        ],
+        "15": [
+          -0.55,
+          2.34
+        ],
+        "18": [
+          3.34,
+          1.59
+        ],
+        "19": [
+          2.06,
+          2.34
+        ],
+        "20": [
+          0.75,
+          1.59
+        ],
+        "21": [
+          0.75,
+          0.09
+        ],
+        "22": [
+          -3.15,
+          3.84
+        ],
+        "26": [
+          -4.44,
+          1.59
+        ],
+        "27": [
+          -5.75,
+          2.34
+        ],
+        "40": [
+          2.06,
+          -0.66
+        ],
+        "41": [
+          2.21,
+          -2.16
+        ],
+        "42": [
+          3.68,
+          -2.46
+        ],
+        "43": [
+          4.43,
+          -1.16
+        ],
+        "44": [
+          3.42,
+          -0.04
+        ],
+        "70": [
+          7.75,
+          2.08
+        ],
+        "71": [
+          7.756622371336811,
+          1.0800219281414831
+        ],
+        "72": [
+          7.74,
+          3.59
+        ],
+        "73": [
+          9.03,
+          4.34
+        ],
+        "74": [
+          6.43,
+          4.34
+        ]
+      }
+    },
+    "enamine-and-acrylate": {
+      "caption": "The pyrrolidine enamine of butanal with methyl acrylate; acetic acid for the hydrolysis",
+      "hintTiers": [
+        "Which carbon of an enamine is nucleophilic, and which carbon of methyl acrylate is electron-poor?",
+        "The nitrogen lone pair pushes the enamine C=C onto the far (β) carbon of the acrylate; the acrylate's electrons flow through the C=C onto the ester oxygen. Four arrows.",
+        "Arrow 1: from the nitrogen lone pair (N40) to the N–C bond (N40=C21). Arrow 2: from the enamine C=C (C20=C21) to the acrylate's CH₂ carbon (C15), forming the new C–C bond (C20–C15). Arrow 3: from the acrylate C=C (C15=C14) to the C–C bond to the ester carbon (C14=C3). Arrow 4: from the ester C=O (C3=O22) onto the carbonyl oxygen (O22)."
+      ],
+      "mappedSmiles": "[CH3:18][CH2:19][CH:20]=[CH:21][N:40]1[CH2:41][CH2:42][CH2:43][CH2:44]1.[CH2:15]=[CH:14][C:3](=[O:22])[O:26][CH3:27].[CH3:74][C:72](=[O:73])[O:70][H:71]",
+      "learnerPrompt": "The pyrrolidine enamine of butanal reacts with methyl acrylate. Draw the first step: the enamine is the nucleophile.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "π C20-C21 -> σ C20-C3",
+          "feedbackMessage": "Attack at the ester carbonyl carbon would be an acylation, and an ester is a poor acylating agent for a neutral enamine. The acrylate's β carbon is the electrophile: conjugation with the C=O makes it electron-poor, and the addition there (a Michael addition) keeps the ester.",
+          "misconceptionId": "enamine-adds-to-ester-carbon",
+          "misconceptionTag": "conjugate-vs-direct-addition"
+        },
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp N40 -> σ N40-C15",
+          "feedbackMessage": "The nitrogen lone pair is not the nucleophile here: in an enamine it is shared with the C=C. Addition through nitrogen would be reversible and gives nothing useful; the carbon two atoms from nitrogen bonds to the acrylate, and the nitrogen becomes an iminium ion.",
+          "misconceptionId": "nitrogen-attacks-acrylate",
+          "misconceptionTag": "enamine-n-alkylation"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "3": [
+          9.03,
+          1.34
+        ],
+        "14": [
+          10.34,
+          0.59
+        ],
+        "15": [
+          11.63,
+          1.34
+        ],
+        "18": [
+          3.34,
+          1.59
+        ],
+        "19": [
+          2.06,
+          2.34
+        ],
+        "20": [
+          0.75,
+          1.59
+        ],
+        "21": [
+          0.75,
+          0.09
+        ],
+        "22": [
+          9.03,
+          2.84
+        ],
+        "26": [
+          7.74,
+          0.59
+        ],
+        "27": [
+          6.43,
+          1.34
+        ],
+        "40": [
+          2.06,
+          -0.66
+        ],
+        "41": [
+          2.21,
+          -2.16
+        ],
+        "42": [
+          3.68,
+          -2.46
+        ],
+        "43": [
+          4.43,
+          -1.16
+        ],
+        "44": [
+          3.42,
+          -0.04
+        ],
+        "70": [
+          7.74,
+          -2.95
+        ],
+        "71": [
+          8.297269559388507,
+          -3.7803316434888767
+        ],
+        "72": [
+          7.74,
+          -1.46
+        ],
+        "73": [
+          9.03,
+          -0.71
+        ],
+        "74": [
+          6.43,
+          -0.71
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "methyl acrylate · then aq. AcOH, rt",
+  "reactionClasses": [
+    "addition",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "An enamine is the nitrogen analogue of an enol: the nitrogen lone pair pushes electron density onto the carbon two atoms away, which becomes nucleophilic. Here the enamine made from butanal (butyraldehyde) and pyrrolidine (a cyclic secondary amine) adds through that carbon to the β carbon of methyl acrylate, a Michael (conjugate) addition: the nitrogen lone pair forms a C=N⁺ bond (an iminium ion), the enamine C=C forms the new C–C bond, and the acrylate's electrons end up on the ester oxygen as an enolate. Acetic acid, added for the hydrolysis that follows, is drawn protonating the enolate on carbon (many texts instead draw a proton transfer within the adduct that gives a new enamine before the work-up; Stork prints neither), which leaves an iminium ion with the methyl ester chain on its α carbon. This is Stork's own enamine alkylation (1954–1963): an enamine is a neutral, mild enolate equivalent that alkylates once, on carbon, without the self-condensation an aldehyde enolate would suffer. Stork does not print the conditions of the addition itself, only the aqueous acetic acid hydrolysis at room temperature (next step), 67% of the aldehyde III over the two.",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "acid": [
+      70,
+      71
+    ],
+    "esterCarbonyl": [
+      3
+    ],
+    "enamineNitrogen": [
+      40
+    ],
+    "acceptorBetaCarbon": [
+      15
+    ],
+    "nucleophilicCarbon": [
+      20
+    ]
+  },
+  "previousReactionVersion": null
+}

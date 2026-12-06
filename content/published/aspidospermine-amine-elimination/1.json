@@ -1,0 +1,429 @@
+{
+  "steps": [
+    {
+      "stepKey": "enolate-formation",
+      "stepKind": "polar",
+      "toStateId": "enolate",
+      "fromStateId": "amino-ketone",
+      "canonicalArrows": [
+        "lp O75 -> σ O75-H61",
+        "σ C7-H61 -> π C7-C2",
+        "π C2-O23 -> lp O23"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Acetate removes a proton from the CH₂ between the C=O and the carbon carrying the ammonium group: an enolate, next to a good leaving group."
+    },
+    {
+      "stepKey": "amine-leaves",
+      "stepKind": "polar",
+      "toStateId": "enone",
+      "fromStateId": "enolate",
+      "canonicalArrows": [
+        "lp O23 -> π O23-C2",
+        "π C2-C7 -> π C7-C21",
+        "σ C21-N40 -> lp N40"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The enolate pushes out the neutral pyrrolidine: the cyclohexenone IV (48% over the sequence). Its C=C is conjugated with the C=O, which makes the far end of the C=C (the carbon that lost the amine) the electrophilic carbon that the nitrogen of aspidospermine will bond to."
+    }
+  ],
+  "title": "Elimination of pyrrolidine: the enone forms",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Stork's aspidospermine: the β-amino ketone loses the amine through its enol, giving the cyclohexenone IV",
+  "baseLabel": "AcO⁻",
+  "references": [
+    "G. Stork and J. E. Dolfini, J. Am. Chem. Soc., 1963, 85, 2872–2873 (doi:10.1021/ja00901a061), p 2872 R: \"Treatment of the reaction mixture, following initial condensation, with hot acetic acid resulted in cyclization to the desired 4-ethyl-4-(2-carbomethoxyethyl)-2-cyclohexenone (IV), b.p. 105° (0.05 mm.) λmax EtOH 226 mμ (ε 12,300), in 48% yield.\"",
+    "Mechanism not drawn in the paper; drawn as the standard E1cB elimination of a β-amino ketone (Mannich base) (J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, chs 26–27, Mannich bases): for the owner to check"
+  ],
+  "reactionSlug": "aspidospermine-amine-elimination",
+  "startStateId": "amino-ketone",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "enone": {
+      "mappedSmiles": "[C:2]1([CH:7]=[CH:21][C:20]([CH2:15][CH2:14][C:3](=[O:22])[O:26][CH3:27])([CH2:17][CH2:16]1)[CH2:19][CH3:18])=[O:23].[N:40]1([CH2:41][CH2:42][CH2:43][CH2:44]1)[H:76].[H:61][O:75][C:77](=[O:78])[CH3:79]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          5.2,
+          1.5
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "14": [
+          3.9,
+          0.75
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "22": [
+          6.5,
+          0.75
+        ],
+        "23": [
+          -2.6,
+          -1.5
+        ],
+        "26": [
+          5.2,
+          3
+        ],
+        "27": [
+          6.5,
+          3.75
+        ],
+        "40": [
+          10.6,
+          2.03
+        ],
+        "41": [
+          9.11,
+          1.87
+        ],
+        "42": [
+          8.5,
+          3.24
+        ],
+        "43": [
+          9.61,
+          4.25
+        ],
+        "44": [
+          10.91,
+          3.5
+        ],
+        "61": [
+          11.9561855860486,
+          -3.1397224534895773
+        ],
+        "75": [
+          11.09,
+          -2.64
+        ],
+        "76": [
+          11.269278033927428,
+          1.286987945385651
+        ],
+        "77": [
+          9.79,
+          -1.89
+        ],
+        "78": [
+          9.79,
+          -0.39
+        ],
+        "79": [
+          8.5,
+          -2.64
+        ]
+      }
+    },
+    "enolate": {
+      "hintTiers": [
+        "The enolate C=C is next to the carbon that carries the ammonium group.",
+        "The oxygen lone pair re-forms the C=O, the enolate C=C moves over to form the new ring C=C, and the C–N bond breaks onto nitrogen. Three arrows.",
+        "Arrow 1: from a lone pair on the enolate oxygen (O23) to make a new C=O π bond (O23=C2). Arrow 2: from the enolate C=C (C2=C7) to make a new C=C π bond (C7=C21). Arrow 3: from the C–N bond (C21–N40) onto the nitrogen (N40)."
+      ],
+      "mappedSmiles": "[C:2]1(=[CH:7][CH:21]([C:20]([CH2:15][CH2:14][C:3](=[O:22])[O:26][CH3:27])([CH2:17][CH2:16]1)[CH2:19][CH3:18])[N+:40]1([CH2:41][CH2:42][CH2:43][CH2:44]1)[H:76])[O-:23].[H:61][O:75][C:77](=[O:78])[CH3:79]",
+      "learnerPrompt": "Draw the loss of the amine.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          5.2,
+          1.5
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "14": [
+          3.9,
+          0.75
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "22": [
+          6.5,
+          0.75
+        ],
+        "23": [
+          -2.6,
+          -1.5
+        ],
+        "26": [
+          5.2,
+          3
+        ],
+        "27": [
+          6.5,
+          3.75
+        ],
+        "40": [
+          0,
+          3
+        ],
+        "41": [
+          -1.49,
+          2.84
+        ],
+        "42": [
+          -2.1,
+          4.21
+        ],
+        "43": [
+          -0.99,
+          5.22
+        ],
+        "44": [
+          0.31,
+          4.47
+        ],
+        "61": [
+          11.956185586048601,
+          2.9702775465104234
+        ],
+        "75": [
+          11.09,
+          3.47
+        ],
+        "76": [
+          0.9872835137065856,
+          3.158969379325637
+        ],
+        "77": [
+          9.79,
+          4.22
+        ],
+        "78": [
+          9.79,
+          5.72
+        ],
+        "79": [
+          8.5,
+          3.47
+        ]
+      }
+    },
+    "amino-ketone": {
+      "caption": "The β-amino ketone (as its ammonium acetate) in hot acetic acid",
+      "hintTiers": [
+        "The ammonium group is a good leaving group, but something must push it out. Which C–H is acidic and next to the carbon carrying it?",
+        "Acetate removes a proton from the ring CH₂ between the C=O and the carbon with the ammonium group; the C–H electrons form a C=C and the C=O π electrons go onto oxygen. Three arrows.",
+        "Arrow 1: from a lone pair on the acetate oxygen (O75) to the proton (H61). Arrow 2: from the C–H bond (C7–H61) to make a new C=C π bond (C7=C2). Arrow 3: from the C=O π bond (C2=O23) onto the oxygen (O23)."
+      ],
+      "mappedSmiles": "[C:2]1(=[O:23])[CH:7]([H:61])[CH:21]([N+:40]2([H:76])[CH2:41][CH2:42][CH2:43][CH2:44]2)[C:20]([CH2:15][CH2:14][C:3](=[O:22])[O:26][CH3:27])([CH2:19][CH3:18])[CH2:17][CH2:16]1.[CH3:79][C:77](=[O:78])[O-:75]",
+      "learnerPrompt": "In the same hot acetic acid the pyrrolidine is lost and a C=C forms. Draw the first step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "σ C21-N40 -> lp N40",
+          "feedbackMessage": "Breaking the C–N bond first (an E1 elimination) would leave a secondary carbocation next to a carbonyl group, which destabilises it. Next to a ketone the elimination goes the other way round: the acidic α proton is removed first, and the enolate pushes the amine out (E1cB).",
+          "misconceptionId": "e1-amine-leaves",
+          "misconceptionTag": "e1-versus-e1cb"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          5.2,
+          1.5
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "14": [
+          3.9,
+          0.75
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "22": [
+          6.5,
+          0.75
+        ],
+        "23": [
+          -2.6,
+          -1.5
+        ],
+        "26": [
+          5.2,
+          3
+        ],
+        "27": [
+          6.5,
+          3.75
+        ],
+        "40": [
+          0,
+          3
+        ],
+        "41": [
+          -1.49,
+          2.84
+        ],
+        "42": [
+          -2.1,
+          4.21
+        ],
+        "43": [
+          -0.99,
+          5.22
+        ],
+        "44": [
+          0.31,
+          4.47
+        ],
+        "61": [
+          -2.1661855860486003,
+          1.2497224534895772
+        ],
+        "75": [
+          11.09,
+          3.47
+        ],
+        "76": [
+          0.9872835137065856,
+          3.158969379325637
+        ],
+        "77": [
+          9.79,
+          4.22
+        ],
+        "78": [
+          9.79,
+          5.72
+        ],
+        "79": [
+          8.5,
+          3.47
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "hot AcOH · 48% (IV, over the sequence)",
+  "reactionClasses": [
+    "elimination",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "The Mannich product is a β-amino ketone, protonated on nitrogen in the acetic acid: the pyrrolidinium group sits on the carbon two along from the C=O, and an ammonium ion is a good leaving group. Acetate removes a proton from the CH₂ between the C=O and that carbon, giving an enolate, and the enolate pushes the neutral amine out: an E1cB elimination (elimination through the conjugate base), the second half of a Mannich (or aldol) condensation. The product is the conjugated cyclohexenone IV, 4-ethyl-4-(2-carbomethoxyethyl)-2-cyclohexenone (48% over the alkylation, cyclisation and elimination; Stork confirms the enone by its UV maximum, 226 mμ). The pyrrolidine has done its job twice: it activated the aldehyde carbon as an enamine for the Michael addition, and as an iminium ion it was the electrophile of the ring closure. The quaternary carbon that carries the ethyl group of aspidospermine is now in place. In acid the elimination may equally run through the enol; the enolate drawing is the textbook E1cB.",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "base": [
+      75
+    ],
+    "betaCarbon": [
+      21
+    ],
+    "alphaCarbon": [
+      7
+    ],
+    "ketoneOxygen": [
+      23
+    ],
+    "ammoniumNitrogen": [
+      40
+    ]
+  },
+  "previousReactionVersion": null
+}

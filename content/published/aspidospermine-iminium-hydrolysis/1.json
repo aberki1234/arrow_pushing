@@ -1,0 +1,889 @@
+{
+  "steps": [
+    {
+      "stepKey": "water-addition",
+      "stepKind": "polar",
+      "toStateId": "oxonium",
+      "fromStateId": "iminium-and-water",
+      "canonicalArrows": [
+        "lp O80 -> σ O80-C21",
+        "π C21-N40 -> lp N40"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Water adds to the iminium carbon and the C=N π electrons go onto the nitrogen, which becomes a neutral amine. The positive charge is now on the oxygen of the added water."
+    },
+    {
+      "stepKey": "oxygen-deprotonation",
+      "stepKind": "polar",
+      "toStateId": "hemiaminal",
+      "fromStateId": "oxonium",
+      "canonicalArrows": [
+        "lp O83 -> σ O83-H81",
+        "σ O80-H81 -> lp O80"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Water removes a proton from the OH₂⁺ group: the neutral hemiaminal (carbinolamine), an OH and an amine nitrogen on the same carbon."
+    },
+    {
+      "stepKey": "nitrogen-protonation",
+      "stepKind": "polar",
+      "toStateId": "ammonium",
+      "fromStateId": "hemiaminal",
+      "canonicalArrows": [
+        "lp N40 -> σ N40-H76",
+        "σ O75-H76 -> lp O75"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Acetic acid protonates the nitrogen, the most basic atom: an ammonium ion, which can leave as the neutral amine pyrrolidine."
+    },
+    {
+      "stepKey": "amine-leaves",
+      "stepKind": "polar",
+      "toStateId": "protonated-aldehyde",
+      "fromStateId": "ammonium",
+      "canonicalArrows": [
+        "lp O80 -> π O80-C21",
+        "σ C21-N40 -> lp N40"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Pushed by the oxygen lone pair, pyrrolidine leaves: a protonated aldehyde, C=OH⁺."
+    },
+    {
+      "stepKey": "aldehyde-deprotonation",
+      "stepKind": "polar",
+      "toStateId": "aldehyde",
+      "fromStateId": "protonated-aldehyde",
+      "canonicalArrows": [
+        "lp O84 -> σ O84-H82",
+        "σ O80-H82 -> lp O80"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Water takes the last proton: the aldehyde III, methyl 4-formylhexanoate (67% from the enamine). Its aldehyde carbon is the one that will close the six-membered ring of IV."
+    }
+  ],
+  "title": "Hydrolysis of the iminium ion",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Stork's aspidospermine: aqueous acetic acid releases the aldehyde III and the pyrrolidine",
+  "acidLabel": "AcOH",
+  "baseLabel": "H₂O",
+  "references": [
+    "G. Stork and J. E. Dolfini, J. Am. Chem. Soc., 1963, 85, 2872–2873 (doi:10.1021/ja00901a061), p 2872 R: \"followed by aqueous acetic acid hydrolysis at room temperature, gave a 67% yield of methyl 4-formylhexanoate (III), b.p. 95–98° (10 mm.)\"",
+    "Mechanism not drawn in the paper; drawn as the standard hydrolysis of an iminium ion, the reverse of imine/enamine formation (J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch. 11): for the owner to check"
+  ],
+  "reactionSlug": "aspidospermine-iminium-hydrolysis",
+  "startStateId": "iminium-and-water",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "oxonium": {
+      "hintTiers": [
+        "The added oxygen carries a positive charge and two O–H bonds.",
+        "A second water molecule takes one of the O–H protons. Two arrows.",
+        "Arrow 1: from a lone pair on the second water (O83) to an O–H proton (H81). Arrow 2: from the O–H bond (O80–H81) onto the added oxygen (O80)."
+      ],
+      "mappedSmiles": "[C:3]([CH2:14][CH2:15][CH:20]([CH2:19][CH3:18])[CH:21]([N:40]1[CH2:41][CH2:42][CH2:43][CH2:44]1)[O+:80]([H:81])[H:82])(=[O:22])[O:26][CH3:27].[O-:70][C:72](=[O:73])[CH3:74].[O:75]([H:76])[C:77](=[O:78])[CH3:79].[OH2:83].[OH2:84]",
+      "learnerPrompt": "Draw the next step: a second water molecule acts as a base.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "3": [
+          -3.15,
+          2.34
+        ],
+        "14": [
+          -1.84,
+          1.59
+        ],
+        "15": [
+          -0.55,
+          2.34
+        ],
+        "18": [
+          3.34,
+          1.59
+        ],
+        "19": [
+          2.06,
+          2.34
+        ],
+        "20": [
+          0.75,
+          1.59
+        ],
+        "21": [
+          0.75,
+          0.09
+        ],
+        "22": [
+          -3.15,
+          3.84
+        ],
+        "26": [
+          -4.44,
+          1.59
+        ],
+        "27": [
+          -5.75,
+          2.34
+        ],
+        "40": [
+          2.06,
+          -0.66
+        ],
+        "41": [
+          2.21,
+          -2.16
+        ],
+        "42": [
+          3.68,
+          -2.46
+        ],
+        "43": [
+          4.43,
+          -1.16
+        ],
+        "44": [
+          3.42,
+          -0.04
+        ],
+        "70": [
+          9.03,
+          2.09
+        ],
+        "72": [
+          7.73,
+          2.84
+        ],
+        "73": [
+          7.73,
+          4.34
+        ],
+        "74": [
+          6.43,
+          2.09
+        ],
+        "75": [
+          9.03,
+          -1.46
+        ],
+        "76": [
+          9.896185586048599,
+          -1.9597224534895774
+        ],
+        "77": [
+          7.73,
+          -0.71
+        ],
+        "78": [
+          7.73,
+          0.79
+        ],
+        "79": [
+          6.43,
+          -1.46
+        ],
+        "80": [
+          -0.56,
+          -0.67
+        ],
+        "81": [
+          -0.5666223713368115,
+          -1.6699780718585169
+        ],
+        "82": [
+          -1.5434690222256977,
+          -0.4889235456432003
+        ],
+        "83": [
+          6.43,
+          -4.26
+        ],
+        "84": [
+          6.43,
+          -5.56
+        ]
+      }
+    },
+    "aldehyde": {
+      "mappedSmiles": "[C:3]([CH2:14][CH2:15][CH:20]([CH2:19][CH3:18])[CH:21]=[O:80])(=[O:22])[O:26][CH3:27].[N:40]1([CH2:41][CH2:42][CH2:43][CH2:44]1)[H:76].[O-:70][C:72](=[O:73])[CH3:74].[O-:75][C:77](=[O:78])[CH3:79].[H:81][OH2+:83].[H:82][OH2+:84]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "3": [
+          -3.15,
+          2.34
+        ],
+        "14": [
+          -1.84,
+          1.59
+        ],
+        "15": [
+          -0.55,
+          2.34
+        ],
+        "18": [
+          3.34,
+          1.59
+        ],
+        "19": [
+          2.06,
+          2.34
+        ],
+        "20": [
+          0.75,
+          1.59
+        ],
+        "21": [
+          0.75,
+          0.09
+        ],
+        "22": [
+          -3.15,
+          3.84
+        ],
+        "26": [
+          -4.44,
+          1.59
+        ],
+        "27": [
+          -5.75,
+          2.34
+        ],
+        "40": [
+          6.42,
+          3.28
+        ],
+        "41": [
+          6.57,
+          1.78
+        ],
+        "42": [
+          8.04,
+          1.48
+        ],
+        "43": [
+          8.79,
+          2.78
+        ],
+        "44": [
+          7.78,
+          3.9
+        ],
+        "70": [
+          7.94,
+          -2.07
+        ],
+        "72": [
+          6.64,
+          -1.32
+        ],
+        "73": [
+          6.64,
+          0.18
+        ],
+        "74": [
+          5.34,
+          -2.07
+        ],
+        "75": [
+          7.94,
+          -5.62
+        ],
+        "76": [
+          5.55601364724649,
+          3.783515225445753
+        ],
+        "77": [
+          6.64,
+          -4.87
+        ],
+        "78": [
+          6.64,
+          -3.37
+        ],
+        "79": [
+          5.34,
+          -5.62
+        ],
+        "80": [
+          -0.55,
+          -0.66
+        ],
+        "81": [
+          6.34,
+          -7.66
+        ],
+        "82": [
+          6.34,
+          -9.7
+        ],
+        "83": [
+          5.34,
+          -7.66
+        ],
+        "84": [
+          5.34,
+          -9.7
+        ]
+      }
+    },
+    "ammonium": {
+      "hintTiers": [
+        "Which lone pair can push the amine out?",
+        "A lone pair of the OH oxygen forms a C=O π bond as the C–N bond breaks onto the nitrogen. Two arrows.",
+        "Arrow 1: from a lone pair on the OH oxygen (O80) to the C–O bond (C21=O80). Arrow 2: from the C–N bond (C21–N40) onto the nitrogen (N40)."
+      ],
+      "mappedSmiles": "[C:3]([CH2:14][CH2:15][CH:20]([CH2:19][CH3:18])[CH:21]([N+:40]1([CH2:41][CH2:42][CH2:43][CH2:44]1)[H:76])[O:80][H:82])(=[O:22])[O:26][CH3:27].[O-:70][C:72](=[O:73])[CH3:74].[O-:75][C:77](=[O:78])[CH3:79].[H:81][OH2+:83].[OH2:84]",
+      "learnerPrompt": "Draw the loss of pyrrolidine.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "3": [
+          -3.15,
+          2.34
+        ],
+        "14": [
+          -1.84,
+          1.59
+        ],
+        "15": [
+          -0.55,
+          2.34
+        ],
+        "18": [
+          3.34,
+          1.59
+        ],
+        "19": [
+          2.06,
+          2.34
+        ],
+        "20": [
+          0.75,
+          1.59
+        ],
+        "21": [
+          0.75,
+          0.09
+        ],
+        "22": [
+          -3.15,
+          3.84
+        ],
+        "26": [
+          -4.44,
+          1.59
+        ],
+        "27": [
+          -5.75,
+          2.34
+        ],
+        "40": [
+          -0.55,
+          -0.66
+        ],
+        "41": [
+          0.33,
+          -1.87
+        ],
+        "42": [
+          -0.55,
+          -3.09
+        ],
+        "43": [
+          -1.98,
+          -2.62
+        ],
+        "44": [
+          -1.98,
+          -1.12
+        ],
+        "70": [
+          7.94,
+          2.09
+        ],
+        "72": [
+          6.64,
+          2.84
+        ],
+        "73": [
+          6.64,
+          4.34
+        ],
+        "74": [
+          5.34,
+          2.09
+        ],
+        "75": [
+          7.94,
+          -1.46
+        ],
+        "76": [
+          -1.181860459281034,
+          0.11508216338473476
+        ],
+        "77": [
+          6.64,
+          -0.71
+        ],
+        "78": [
+          6.64,
+          0.79
+        ],
+        "79": [
+          5.34,
+          -1.46
+        ],
+        "80": [
+          2.05,
+          -0.66
+        ],
+        "81": [
+          6.34,
+          -3.5
+        ],
+        "82": [
+          2.9161855860486003,
+          -1.1597224534895774
+        ],
+        "83": [
+          5.34,
+          -3.5
+        ],
+        "84": [
+          5.34,
+          -4.8
+        ]
+      }
+    },
+    "hemiaminal": {
+      "hintTiers": [
+        "Which atom of the hemiaminal is the most basic?",
+        "Acetic acid gives its proton to the nitrogen lone pair. Two arrows.",
+        "Arrow 1: from the nitrogen lone pair (N40) to the proton of acetic acid (H76). Arrow 2: from the O–H bond of acetic acid (O75–H76) onto its oxygen (O75)."
+      ],
+      "mappedSmiles": "[C:3]([CH2:14][CH2:15][CH:20]([CH2:19][CH3:18])[CH:21]([N:40]1[CH2:41][CH2:42][CH2:43][CH2:44]1)[O:80][H:82])(=[O:22])[O:26][CH3:27].[O-:70][C:72](=[O:73])[CH3:74].[O:75]([H:76])[C:77](=[O:78])[CH3:79].[H:81][OH2+:83].[OH2:84]",
+      "learnerPrompt": "Draw the protonation that turns the amine into a leaving group.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "3": [
+          -3.15,
+          2.34
+        ],
+        "14": [
+          -1.84,
+          1.59
+        ],
+        "15": [
+          -0.55,
+          2.34
+        ],
+        "18": [
+          3.34,
+          1.59
+        ],
+        "19": [
+          2.06,
+          2.34
+        ],
+        "20": [
+          0.75,
+          1.59
+        ],
+        "21": [
+          0.75,
+          0.09
+        ],
+        "22": [
+          -3.15,
+          3.84
+        ],
+        "26": [
+          -4.44,
+          1.59
+        ],
+        "27": [
+          -5.75,
+          2.34
+        ],
+        "40": [
+          2.06,
+          -0.66
+        ],
+        "41": [
+          2.21,
+          -2.16
+        ],
+        "42": [
+          3.68,
+          -2.46
+        ],
+        "43": [
+          4.43,
+          -1.16
+        ],
+        "44": [
+          3.42,
+          -0.04
+        ],
+        "70": [
+          9.03,
+          2.09
+        ],
+        "72": [
+          7.73,
+          2.84
+        ],
+        "73": [
+          7.73,
+          4.34
+        ],
+        "74": [
+          6.43,
+          2.09
+        ],
+        "75": [
+          9.03,
+          -1.46
+        ],
+        "76": [
+          9.896185586048599,
+          -1.9597224534895774
+        ],
+        "77": [
+          7.73,
+          -0.71
+        ],
+        "78": [
+          7.73,
+          0.79
+        ],
+        "79": [
+          6.43,
+          -1.46
+        ],
+        "80": [
+          -0.56,
+          -0.67
+        ],
+        "81": [
+          7.43,
+          -5
+        ],
+        "82": [
+          -1.4249738706081292,
+          -1.1718169020321971
+        ],
+        "83": [
+          6.43,
+          -5
+        ],
+        "84": [
+          6.43,
+          -6.3
+        ]
+      }
+    },
+    "iminium-and-water": {
+      "caption": "The iminium ion (acetate counter-ion) in aqueous acetic acid, room temperature",
+      "hintTiers": [
+        "An iminium ion is like a protonated carbonyl: which atom is electrophilic, and which nucleophile is present in large amounts?",
+        "Water's oxygen adds to the iminium carbon and the C=N π electrons go onto nitrogen. Two arrows.",
+        "Arrow 1: from a lone pair on the water oxygen (O80) to the iminium carbon (C21), forming the new C–O bond (O80–C21). Arrow 2: from the C=N π bond (C21=N40) onto the nitrogen (N40)."
+      ],
+      "mappedSmiles": "[C:3]([CH2:14][CH2:15][CH:20]([CH2:19][CH3:18])[CH:21]=[N+:40]1[CH2:41][CH2:42][CH2:43][CH2:44]1)(=[O:22])[O:26][CH3:27].[CH3:74][C:72](=[O:73])[O-:70].[O:80]([H:81])[H:82].[OH2:83].[CH3:79][C:77](=[O:78])[O:75][H:76].[OH2:84]",
+      "learnerPrompt": "Aqueous acetic acid hydrolyses the iminium ion. Draw the first step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O70 -> σ O70-C21",
+          "feedbackMessage": "Acetate could add to the iminium carbon, but the adduct would only fall apart again. Water is present in large excess, and its adduct can lose the amine: that is the hydrolysis.",
+          "misconceptionId": "acetate-adds-to-iminium",
+          "misconceptionTag": "wrong-nucleophile"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "3": [
+          -3.15,
+          2.34
+        ],
+        "14": [
+          -1.84,
+          1.59
+        ],
+        "15": [
+          -0.55,
+          2.34
+        ],
+        "18": [
+          3.34,
+          1.59
+        ],
+        "19": [
+          2.06,
+          2.34
+        ],
+        "20": [
+          0.75,
+          1.59
+        ],
+        "21": [
+          0.75,
+          0.09
+        ],
+        "22": [
+          -3.15,
+          3.84
+        ],
+        "26": [
+          -4.44,
+          1.59
+        ],
+        "27": [
+          -5.75,
+          2.34
+        ],
+        "40": [
+          2.06,
+          -0.66
+        ],
+        "41": [
+          2.21,
+          -2.16
+        ],
+        "42": [
+          3.68,
+          -2.46
+        ],
+        "43": [
+          4.43,
+          -1.16
+        ],
+        "44": [
+          3.42,
+          -0.04
+        ],
+        "70": [
+          9.03,
+          2.09
+        ],
+        "72": [
+          7.73,
+          2.84
+        ],
+        "73": [
+          7.73,
+          4.34
+        ],
+        "74": [
+          6.43,
+          2.09
+        ],
+        "75": [
+          9.03,
+          -1.46
+        ],
+        "76": [
+          9.896185586048599,
+          -1.9597224534895774
+        ],
+        "77": [
+          7.73,
+          -0.71
+        ],
+        "78": [
+          7.73,
+          0.79
+        ],
+        "79": [
+          6.43,
+          -1.46
+        ],
+        "80": [
+          7.73,
+          -5.76
+        ],
+        "81": [
+          8.284700196225229,
+          -6.592050294337843
+        ],
+        "82": [
+          7.175299803774772,
+          -4.927949705662156
+        ],
+        "83": [
+          6.43,
+          -7.81
+        ],
+        "84": [
+          6.43,
+          -9.11
+        ]
+      }
+    },
+    "protonated-aldehyde": {
+      "hintTiers": [
+        "The aldehyde oxygen still carries a proton and a positive charge.",
+        "A water molecule takes the proton from the oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on a third water (O84) to the proton on the aldehyde oxygen (H82). Arrow 2: from the O–H bond (O80–H82) onto the aldehyde oxygen (O80)."
+      ],
+      "mappedSmiles": "[C:3]([CH2:14][CH2:15][CH:20]([CH2:19][CH3:18])[CH:21]=[O+:80][H:82])(=[O:22])[O:26][CH3:27].[N:40]1([CH2:41][CH2:42][CH2:43][CH2:44]1)[H:76].[O-:70][C:72](=[O:73])[CH3:74].[O-:75][C:77](=[O:78])[CH3:79].[H:81][OH2+:83].[OH2:84]",
+      "learnerPrompt": "Draw the last step.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "3": [
+          -3.15,
+          2.34
+        ],
+        "14": [
+          -1.84,
+          1.59
+        ],
+        "15": [
+          -0.55,
+          2.34
+        ],
+        "18": [
+          3.34,
+          1.59
+        ],
+        "19": [
+          2.06,
+          2.34
+        ],
+        "20": [
+          0.75,
+          1.59
+        ],
+        "21": [
+          0.75,
+          0.09
+        ],
+        "22": [
+          -3.15,
+          3.84
+        ],
+        "26": [
+          -4.44,
+          1.59
+        ],
+        "27": [
+          -5.75,
+          2.34
+        ],
+        "40": [
+          6.79,
+          3.71
+        ],
+        "41": [
+          6.95,
+          2.22
+        ],
+        "42": [
+          8.42,
+          1.92
+        ],
+        "43": [
+          9.17,
+          3.22
+        ],
+        "44": [
+          8.16,
+          4.34
+        ],
+        "70": [
+          7.94,
+          -1.63
+        ],
+        "72": [
+          6.64,
+          -0.88
+        ],
+        "73": [
+          6.64,
+          0.62
+        ],
+        "74": [
+          5.34,
+          -1.63
+        ],
+        "75": [
+          7.94,
+          -5.18
+        ],
+        "76": [
+          5.918272344327275,
+          4.1999907084173485
+        ],
+        "77": [
+          6.64,
+          -4.43
+        ],
+        "78": [
+          6.64,
+          -2.93
+        ],
+        "79": [
+          5.34,
+          -5.18
+        ],
+        "80": [
+          -0.55,
+          -0.66
+        ],
+        "81": [
+          6.34,
+          -7.22
+        ],
+        "82": [
+          -1.4161855860486003,
+          -1.1597224534895771
+        ],
+        "83": [
+          5.34,
+          -7.22
+        ],
+        "84": [
+          5.34,
+          -8.52
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "aq. AcOH, rt · 67% (III, from the enamine)",
+  "reactionClasses": [
+    "carbonyl",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Water adds to the iminium carbon (C=N⁺ is a better electrophile than a C=O), and two proton transfers move a proton from the new OH₂⁺ group to the nitrogen: water takes one proton off the oxygen, and acetic acid puts one on the nitrogen. The nitrogen, now an ammonium ion, is a good leaving group: the OH lone pair pushes it out as neutral pyrrolidine, leaving a protonated aldehyde, and water takes that last proton. In the acidic solution the freed pyrrolidine ends up as its acetate salt (drawn neutral here). Every step is the reverse of how the enamine was made from the aldehyde and pyrrolidine, so the amine is only borrowed: it activates the aldehyde's α carbon and is then given back. Stork: aqueous acetic acid at room temperature, 67% of methyl 4-formylhexanoate (III) from the enamine. The aldehyde III is then turned into its own pyrrolidine enamine (the same chemistry run forwards, not drawn) for the next alkylation.",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    70,
+    72,
+    73,
+    74
+  ],
+  "atomRoleToMapNumbers": {
+    "acid": [
+      75,
+      76
+    ],
+    "water": [
+      80,
+      83,
+      84
+    ],
+    "iminiumCarbon": [
+      21
+    ],
+    "iminiumNitrogen": [
+      40
+    ]
+  },
+  "previousReactionVersion": null
+}

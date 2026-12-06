@@ -1,0 +1,435 @@
+{
+  "steps": [
+    {
+      "stepKey": "conjugate-addition",
+      "stepKind": "polar",
+      "toStateId": "zwitterion",
+      "fromStateId": "amino-enone",
+      "canonicalArrows": [
+        "lp N4 -> σ N4-C21",
+        "π C21-C7 -> π C7-C2",
+        "π C2-O23 -> lp O23"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The amine adds to the β carbon of the enone, the end of the C=C that conjugation with the C=O makes electron-poor. The six-membered piperidine ring closes, with an ammonium nitrogen and an enolate in the same molecule. No stereochemistry is drawn at the new ring junction: the paper leaves it open."
+    },
+    {
+      "stepKey": "enolate-protonation",
+      "stepKind": "polar",
+      "toStateId": "ammonium-ketone",
+      "fromStateId": "zwitterion",
+      "canonicalArrows": [
+        "lp O23 -> π O23-C2",
+        "π C2-C7 -> σ C7-H84",
+        "σ O83-H84 -> lp O83"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Water protonates the enolate on carbon: the ketone is back, and hydroxide is formed."
+    },
+    {
+      "stepKey": "nitrogen-deprotonation",
+      "stepKind": "polar",
+      "toStateId": "decahydroquinoline",
+      "fromStateId": "ammonium-ketone",
+      "canonicalArrows": [
+        "lp O80 -> σ O80-H63",
+        "σ N4-H63 -> lp N4"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Hydroxide takes the proton off the nitrogen: the keto-amine IX, a secondary amine. Its nitrogen sits next to the carbon α to the ketone, which Stork uses to build the third ring on that side of the carbonyl group."
+    }
+  ],
+  "title": "Intramolecular aza-Michael addition",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Stork's aspidospermine: the amine adds to the enone and closes the piperidine ring of IX",
+  "acidLabel": "H₂O",
+  "baseLabel": "HO⁻",
+  "references": [
+    "G. Stork and J. E. Dolfini, J. Am. Chem. Soc., 1963, 85, 2872–2873 (doi:10.1021/ja00901a061), p 2873 L: \"which upon reduction with lithium aluminum hydride, followed by successive treatment with aqueous acid and base, gave the desired 10-ethyl-7-ketodecahydroquinoline (IX), m.p. 47–50°\" (acid and base not named); footnote 9 on the stereochemistry of the intermediates",
+    "Mechanism not drawn in the paper; drawn as the standard conjugate addition of an amine to an enone (J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch. 22): for the owner to check"
+  ],
+  "reactionSlug": "aspidospermine-aza-michael-addition",
+  "startStateId": "amino-enone",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "zwitterion": {
+      "hintTiers": [
+        "Where must the enolate take a proton to give back the ketone?",
+        "Water protonates the α carbon of the enolate as the C=O re-forms. Three arrows.",
+        "Arrow 1: from a lone pair on the enolate oxygen (O23) to make a new C=O π bond (O23=C2). Arrow 2: from the enolate C=C (C2=C7) to a proton of water (H84), forming the new C–H bond (C7–H84). Arrow 3: from the O–H bond of water (O83–H84) onto its oxygen (O83)."
+      ],
+      "mappedSmiles": "[C:2]1(=[CH:7][CH:21]2[NH+:4]([CH2:3][CH2:14][CH2:15][C:20]2([CH2:17][CH2:16]1)[CH2:19][CH3:18])[H:63])[O-:23].[OH-:80].[Na+:81].[OH:83][H:84]",
+      "learnerPrompt": "Draw the protonation of the enolate.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          1.3,
+          3.75
+        ],
+        "4": [
+          0,
+          3
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "14": [
+          2.6,
+          3
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "23": [
+          -2.6,
+          -1.5
+        ],
+        "63": [
+          -0.8661855860486004,
+          3.4997224534895772
+        ],
+        "80": [
+          5.9,
+          4.25
+        ],
+        "81": [
+          5.9,
+          2.95
+        ],
+        "83": [
+          5.9,
+          0.89
+        ],
+        "84": [
+          6.9,
+          0.89
+        ]
+      }
+    },
+    "amino-enone": {
+      "caption": "The amino enone (after the ketal was removed with aqueous acid), with aqueous base",
+      "hintTiers": [
+        "Which carbon of the enone is electrophilic, and how far along the chain is the amine?",
+        "The nitrogen lone pair adds to the β carbon of the enone; the C=C moves towards the carbonyl and the C=O π electrons go onto oxygen. Three arrows.",
+        "Arrow 1: from the nitrogen lone pair (N4) to the β carbon (C21), forming the new C–N bond (N4–C21). Arrow 2: from the C=C (C21=C7) to make a new C=C π bond (C7=C2). Arrow 3: from the C=O π bond (C2=O23) onto the oxygen (O23)."
+      ],
+      "mappedSmiles": "[CH3:18][CH2:19][C:20]1([CH2:15][CH2:14][CH2:3][NH:4][H:63])[CH2:17][CH2:16][C:2](=[O:23])[CH:7]=[CH:21]1.[OH:83][H:84].[OH-:80].[Na+:81]",
+      "learnerPrompt": "Base frees the amine. Draw the ring-closing step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp N4 -> σ N4-C2",
+          "feedbackMessage": "Addition to the carbonyl carbon would make a bridged eight-membered ring and only a reversible hemiaminal. The amine reaches the β carbon of the enone through a six-membered ring, and conjugate addition keeps the ketone, which the next steps need.",
+          "misconceptionId": "amine-adds-to-ketone",
+          "misconceptionTag": "conjugate-vs-direct-addition"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          1.55,
+          4.1
+        ],
+        "4": [
+          0.15,
+          3.65
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "14": [
+          2.6,
+          3
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "23": [
+          -2.6,
+          -1.5
+        ],
+        "63": [
+          -0.8020285612852643,
+          3.3439908195868795
+        ],
+        "80": [
+          5.9,
+          5.16
+        ],
+        "81": [
+          5.9,
+          3.86
+        ],
+        "83": [
+          5.9,
+          1.8
+        ],
+        "84": [
+          6.9,
+          1.8
+        ]
+      }
+    },
+    "ammonium-ketone": {
+      "hintTiers": [
+        "The ring nitrogen still carries a positive charge.",
+        "Hydroxide removes a proton from the ammonium nitrogen. Two arrows.",
+        "Arrow 1: from a lone pair on hydroxide (O80) to the N–H proton (H63). Arrow 2: from the N–H bond (N4–H63) onto the nitrogen (N4)."
+      ],
+      "mappedSmiles": "[C:2]1([CH:7]([CH:21]2[NH+:4]([CH2:3][CH2:14][CH2:15][C:20]2([CH2:17][CH2:16]1)[CH2:19][CH3:18])[H:63])[H:84])=[O:23].[OH-:80].[Na+:81].[OH-:83]",
+      "learnerPrompt": "Draw the last step.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          1.3,
+          3.75
+        ],
+        "4": [
+          0,
+          3
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "14": [
+          2.6,
+          3
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "23": [
+          -2.6,
+          -1.5
+        ],
+        "63": [
+          -0.8661855860486004,
+          3.4997224534895772
+        ],
+        "80": [
+          5.9,
+          4.25
+        ],
+        "81": [
+          5.9,
+          2.95
+        ],
+        "83": [
+          5.9,
+          1.65
+        ],
+        "84": [
+          -2.1661855860486003,
+          1.2497224534895772
+        ]
+      }
+    },
+    "decahydroquinoline": {
+      "mappedSmiles": "[C:2]1([CH:7]([CH:21]2[NH:4][CH2:3][CH2:14][CH2:15][C:20]2([CH2:17][CH2:16]1)[CH2:19][CH3:18])[H:84])=[O:23].[H:63][OH:80].[Na+:81].[OH-:83]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          1.3,
+          3.75
+        ],
+        "4": [
+          0,
+          3
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "14": [
+          2.6,
+          3
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "23": [
+          -2.6,
+          -1.5
+        ],
+        "63": [
+          6.9,
+          3.49
+        ],
+        "80": [
+          5.9,
+          3.49
+        ],
+        "81": [
+          5.9,
+          2.19
+        ],
+        "83": [
+          5.9,
+          0.89
+        ],
+        "84": [
+          -2.1661855860486003,
+          1.2497224534895772
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "base · IX, m.p. 47–50 °C",
+  "reactionClasses": [
+    "addition",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Aqueous acid removes the ketal (not drawn), which gives back the enone and leaves the amine as its ammonium salt. Base frees the amine, and its lone pair adds to the far (β) carbon of the enone, the electron-poor end of the C=C: a conjugate (aza-Michael) addition. The chain is three carbons long, so the new C–N bond closes a six-membered ring, the piperidine. Water protonates the enolate on carbon and hydroxide takes the extra proton off the nitrogen. The product is 10-ethyl-7-ketodecahydroquinoline IX (m.p. 47–50 °C): a cyclohexanone fused to a piperidine, with the nitrogen on the carbon next to the ring junction. Stork does not say whether the ring fusion is cis or trans (footnote 9: the stereochemistry of the intermediates is \"left open\"); it does not matter, because the Fischer indole step later sets the most stable arrangement. The base is not named in the paper; hydroxide (with Na⁺) is drawn.",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    81
+  ],
+  "atomRoleToMapNumbers": {
+    "acid": [
+      83
+    ],
+    "base": [
+      80
+    ],
+    "betaCarbon": [
+      21
+    ],
+    "alphaCarbon": [
+      7
+    ],
+    "ketoneOxygen": [
+      23
+    ],
+    "amineNitrogen": [
+      4
+    ]
+  },
+  "previousReactionVersion": null
+}

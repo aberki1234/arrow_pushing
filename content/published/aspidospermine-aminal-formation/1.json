@@ -1,0 +1,676 @@
+{
+  "steps": [
+    {
+      "stepKey": "imine-protonation",
+      "stepKind": "polar",
+      "toStateId": "iminium",
+      "fromStateId": "aniline-imine",
+      "canonicalArrows": [
+        "lp N34 -> σ N34-H76",
+        "σ O75-H76 -> lp O75"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Acetic acid protonates the imine nitrogen: an iminium ion, whose carbon is a much better electrophile than the neutral imine's."
+    },
+    {
+      "stepKey": "ring-closure",
+      "stepKind": "polar",
+      "toStateId": "ammonium-aminal",
+      "fromStateId": "iminium",
+      "canonicalArrows": [
+        "lp N1 -> σ N1-C2",
+        "π C2-N34 -> lp N34"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The aniline nitrogen adds to the iminium carbon and closes the five-membered ring. That ring nitrogen now carries a positive charge and two hydrogens."
+    },
+    {
+      "stepKey": "nitrogen-deprotonation",
+      "stepKind": "polar",
+      "toStateId": "aminal",
+      "fromStateId": "ammonium-aminal",
+      "canonicalArrows": [
+        "lp O85 -> σ O85-H66",
+        "σ N1-H66 -> lp N1"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Acetate takes the proton: the aminal, with the ring NH and the NH₂ on the same carbon. The tetracyclic skeleton of aspidospermine is complete; only the extra nitrogen has to go."
+    }
+  ],
+  "title": "Fischer indole synthesis 3: the ring closes",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Stork's aspidospermine: the aniline nitrogen adds to the protonated imine, making the five-membered ring of the indoline",
+  "acidLabel": "AcOH",
+  "baseLabel": "AcO⁻",
+  "references": [
+    "G. Stork and J. E. Dolfini, J. Am. Chem. Soc., 1963, 85, 2872–2873 (doi:10.1021/ja00901a061), p 2873 L: \"Cyclization of the o-methoxyphenylhydrazone of XII with hot acetic acid\" (no intermediates drawn)",
+    "Mechanism not drawn in the paper; drawn as the standard Robinson mechanism of the Fischer indole synthesis (B. Robinson, Chem. Rev., 1963, 63, 373, doi:10.1021/cr60224a003; J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch. 30): for the owner to check"
+  ],
+  "reactionSlug": "aspidospermine-aminal-formation",
+  "startStateId": "aniline-imine",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "aminal": {
+      "mappedSmiles": "[NH:1]1[C:2]2([C:7]3([CH2:6][CH2:5][NH+:4]4[CH2:3][CH2:14][CH2:15][C:20]([CH2:17][CH2:16]2)([CH2:19][CH3:18])[CH:21]43)[C:8]2=[CH:9][CH:10]=[CH:11][C:12](=[C:13]12)[O:28][CH3:29])[NH:34][H:76].[H:66][O:85][C:87](=[O:88])[CH3:89].[O-:75][C:77](=[O:78])[CH3:79]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          -2.3,
+          -1.95
+        ],
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          1.3,
+          3.75
+        ],
+        "4": [
+          0,
+          3
+        ],
+        "5": [
+          -1.32,
+          3.73
+        ],
+        "6": [
+          -1.55,
+          2.25
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "8": [
+          -2.75,
+          0.35
+        ],
+        "9": [
+          -3.66,
+          1.57
+        ],
+        "10": [
+          -5.17,
+          1.39
+        ],
+        "11": [
+          -5.77,
+          -0.01
+        ],
+        "12": [
+          -4.86,
+          -1.23
+        ],
+        "13": [
+          -3.35,
+          -1.05
+        ],
+        "14": [
+          2.6,
+          3
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "28": [
+          -5.61,
+          -2.53
+        ],
+        "29": [
+          -7.11,
+          -2.53
+        ],
+        "34": [
+          -0.97,
+          -2.62
+        ],
+        "66": [
+          9.3661855860486,
+          1.5002775465104228
+        ],
+        "75": [
+          8.5,
+          -1.55
+        ],
+        "76": [
+          -0.07,
+          -3.32
+        ],
+        "77": [
+          7.2,
+          -0.8
+        ],
+        "78": [
+          7.2,
+          0.7
+        ],
+        "79": [
+          5.9,
+          -1.55
+        ],
+        "85": [
+          8.5,
+          2
+        ],
+        "87": [
+          7.2,
+          2.75
+        ],
+        "88": [
+          7.2,
+          4.25
+        ],
+        "89": [
+          5.9,
+          2
+        ]
+      }
+    },
+    "iminium": {
+      "hintTiers": [
+        "Which nucleophile in the same molecule can reach the iminium carbon?",
+        "The aniline nitrogen's lone pair adds to the iminium carbon and the C=N π electrons go onto the iminium nitrogen. Two arrows.",
+        "Arrow 1: from the lone pair on the aniline nitrogen (N1) to the iminium carbon (C2), forming the new ring bond (N1–C2). Arrow 2: from the C=N π bond (C2=N34) onto the iminium nitrogen (N34)."
+      ],
+      "mappedSmiles": "[NH:1]([C:13]1[C:8]([C:7]23[C:2]([CH2:16][CH2:17][C:20]4([CH2:15][CH2:14][CH2:3][NH+:4]([CH2:5][CH2:6]2)[CH:21]34)[CH2:19][CH3:18])=[NH+:34][H:76])=[CH:9][CH:10]=[CH:11][C:12]=1[O:28][CH3:29])[H:66].[O-:75][C:77](=[O:78])[CH3:79].[O-:85][C:87](=[O:88])[CH3:89]",
+      "learnerPrompt": "Draw the ring closure.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          -4.72,
+          -2.25
+        ],
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          1.3,
+          3.75
+        ],
+        "4": [
+          0,
+          3
+        ],
+        "5": [
+          -1.32,
+          3.73
+        ],
+        "6": [
+          -1.55,
+          2.25
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "8": [
+          -3.09,
+          0.1
+        ],
+        "9": [
+          -3.29,
+          1.58
+        ],
+        "10": [
+          -4.68,
+          2.15
+        ],
+        "11": [
+          -5.87,
+          1.23
+        ],
+        "12": [
+          -5.66,
+          -0.26
+        ],
+        "13": [
+          -4.27,
+          -0.82
+        ],
+        "14": [
+          2.6,
+          3
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "28": [
+          -6.41,
+          -1.56
+        ],
+        "29": [
+          -7.91,
+          -1.56
+        ],
+        "34": [
+          -1.85,
+          -2.15
+        ],
+        "66": [
+          -5.47,
+          -3.12
+        ],
+        "75": [
+          8.5,
+          2
+        ],
+        "76": [
+          -2.2156523724229937,
+          -3.080751493440347
+        ],
+        "77": [
+          7.2,
+          2.75
+        ],
+        "78": [
+          7.2,
+          4.25
+        ],
+        "79": [
+          5.9,
+          2
+        ],
+        "85": [
+          8.5,
+          -1.55
+        ],
+        "87": [
+          7.2,
+          -0.8
+        ],
+        "88": [
+          7.2,
+          0.7
+        ],
+        "89": [
+          5.9,
+          -1.55
+        ]
+      }
+    },
+    "aniline-imine": {
+      "caption": "The aniline-imine after rearomatisation, in hot acetic acid",
+      "hintTiers": [
+        "The imine carbon is the electrophile. How does acid make it more electrophilic?",
+        "Acetic acid protonates the imine nitrogen. Two arrows.",
+        "Arrow 1: from the lone pair on the imine nitrogen (N34) to the proton of acetic acid (H76). Arrow 2: from the O–H bond of acetic acid (O75–H76) onto its oxygen (O75)."
+      ],
+      "mappedSmiles": "[CH3:18][CH2:19][C:20]12[CH2:15][CH2:14][CH2:3][NH+:4]3[CH2:5][CH2:6][C:7]([CH:21]13)([C:8]4=[CH:9][CH:10]=[CH:11][C:12]([O:28][CH3:29])=[C:13]4[NH:1][H:66])[C:2](=[NH:34])[CH2:16][CH2:17]2.[CH3:79][C:77](=[O:78])[O:75][H:76].[CH3:89][C:87](=[O:88])[O-:85]",
+      "learnerPrompt": "The aryl ring is aromatic again, with an NH₂ group. Draw the first step towards closing the five-membered ring.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          -4.72,
+          -2.25
+        ],
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          1.3,
+          3.75
+        ],
+        "4": [
+          0,
+          3
+        ],
+        "5": [
+          -1.32,
+          3.73
+        ],
+        "6": [
+          -1.55,
+          2.25
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "8": [
+          -3.09,
+          0.1
+        ],
+        "9": [
+          -3.29,
+          1.58
+        ],
+        "10": [
+          -4.68,
+          2.15
+        ],
+        "11": [
+          -5.87,
+          1.23
+        ],
+        "12": [
+          -5.66,
+          -0.26
+        ],
+        "13": [
+          -4.27,
+          -0.82
+        ],
+        "14": [
+          2.6,
+          3
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "28": [
+          -6.41,
+          -1.56
+        ],
+        "29": [
+          -7.91,
+          -1.56
+        ],
+        "34": [
+          -1.85,
+          -2.15
+        ],
+        "66": [
+          -5.47,
+          -3.12
+        ],
+        "75": [
+          8.5,
+          2
+        ],
+        "76": [
+          9.3661855860486,
+          1.5002775465104228
+        ],
+        "77": [
+          7.2,
+          2.75
+        ],
+        "78": [
+          7.2,
+          4.25
+        ],
+        "79": [
+          5.9,
+          2
+        ],
+        "85": [
+          8.5,
+          -3.05
+        ],
+        "87": [
+          7.2,
+          -2.3
+        ],
+        "88": [
+          7.2,
+          -0.8
+        ],
+        "89": [
+          5.9,
+          -3.05
+        ]
+      }
+    },
+    "ammonium-aminal": {
+      "hintTiers": [
+        "The ring nitrogen is positively charged.",
+        "Acetate removes one of the N–H protons on the ring nitrogen. Two arrows.",
+        "Arrow 1: from a lone pair on the acetate oxygen (O85) to the N–H proton (H66). Arrow 2: from the N–H bond (N1–H66) onto the ring nitrogen (N1)."
+      ],
+      "mappedSmiles": "[NH+:1]1([C:2]2([C:7]3([CH2:6][CH2:5][NH+:4]4[CH2:3][CH2:14][CH2:15][C:20]([CH2:17][CH2:16]2)([CH2:19][CH3:18])[CH:21]43)[C:8]2=[CH:9][CH:10]=[CH:11][C:12](=[C:13]12)[O:28][CH3:29])[NH:34][H:76])[H:66].[O-:75][C:77](=[O:78])[CH3:79].[O-:85][C:87](=[O:88])[CH3:89]",
+      "learnerPrompt": "Draw the last step.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          -2.3,
+          -1.95
+        ],
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          1.3,
+          3.75
+        ],
+        "4": [
+          0,
+          3
+        ],
+        "5": [
+          -1.32,
+          3.73
+        ],
+        "6": [
+          -1.55,
+          2.25
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "8": [
+          -2.75,
+          0.35
+        ],
+        "9": [
+          -3.66,
+          1.57
+        ],
+        "10": [
+          -5.17,
+          1.39
+        ],
+        "11": [
+          -5.77,
+          -0.01
+        ],
+        "12": [
+          -4.86,
+          -1.23
+        ],
+        "13": [
+          -3.35,
+          -1.05
+        ],
+        "14": [
+          2.6,
+          3
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "28": [
+          -5.61,
+          -2.53
+        ],
+        "29": [
+          -7.11,
+          -2.53
+        ],
+        "34": [
+          -0.97,
+          -2.62
+        ],
+        "66": [
+          -2.276197222053711,
+          -2.949716673744136
+        ],
+        "75": [
+          8.5,
+          2
+        ],
+        "76": [
+          -0.07,
+          -3.32
+        ],
+        "77": [
+          7.2,
+          2.75
+        ],
+        "78": [
+          7.2,
+          4.25
+        ],
+        "79": [
+          5.9,
+          2
+        ],
+        "85": [
+          8.5,
+          -1.55
+        ],
+        "87": [
+          7.2,
+          -0.8
+        ],
+        "88": [
+          7.2,
+          0.7
+        ],
+        "89": [
+          5.9,
+          -1.55
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "hot AcOH",
+  "reactionClasses": [
+    "addition",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "After the [3,3] shift, the aryl ring regains its aromaticity: the proton on the new sp³ ring carbon is lost and the ring imine becomes an NH₂ group, an aniline (a tautomerisation like the ene-hydrazine formation, not drawn). The molecule now has an aniline nitrogen and an imine carbon held close together. Acetic acid protonates the imine, and the aniline nitrogen adds to the iminium carbon: a five-membered ring, the future indoline ring of aspidospermine. Acetate removes the extra proton from the ring nitrogen, giving an aminal, a carbon carrying two nitrogens (the ring NH and an NH₂). The NH₂ is the nitrogen that came from the hydrazine; it leaves as ammonia in the last step of the Fischer synthesis.",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "acid": [
+      75,
+      76
+    ],
+    "base": [
+      85
+    ],
+    "imineCarbon": [
+      2
+    ],
+    "imineNitrogen": [
+      34
+    ],
+    "anilineNitrogen": [
+      1
+    ]
+  },
+  "previousReactionVersion": null
+}

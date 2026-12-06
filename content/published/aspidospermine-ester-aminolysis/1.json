@@ -1,0 +1,774 @@
+{
+  "steps": [
+    {
+      "stepKey": "ammonia-addition",
+      "stepKind": "polar",
+      "toStateId": "tetrahedral-zwitterion",
+      "fromStateId": "ketal-ester-and-ammonia",
+      "canonicalArrows": [
+        "lp N4 -> σ N4-C3",
+        "π C3-O22 -> lp O22"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Ammonia adds to the ester carbonyl carbon and the C=O π electrons go onto oxygen: a tetrahedral intermediate with N–H⁺ and O⁻. The ketal cannot react, and the ring C=C is no longer conjugated with a carbonyl, so ammonia has only the ester to attack."
+    },
+    {
+      "stepKey": "nitrogen-deprotonation",
+      "stepKind": "polar",
+      "toStateId": "tetrahedral-anion",
+      "fromStateId": "tetrahedral-zwitterion",
+      "canonicalArrows": [
+        "lp N91 -> σ N91-H62",
+        "σ N4-H62 -> lp N4"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "A second ammonia removes a proton from the nitrogen: the tetrahedral intermediate is now an alkoxide carrying a neutral NH₂ group."
+    },
+    {
+      "stepKey": "methoxide-leaves",
+      "stepKind": "polar",
+      "toStateId": "amide-and-methoxide",
+      "fromStateId": "tetrahedral-anion",
+      "canonicalArrows": [
+        "lp O22 -> π O22-C3",
+        "σ C3-O26 -> lp O26"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The C=O re-forms and methoxide leaves: the primary amide. The amide is far less electrophilic than the ester was, so it does not react further."
+    },
+    {
+      "stepKey": "methoxide-protonation",
+      "stepKind": "polar",
+      "toStateId": "amide",
+      "fromStateId": "amide-and-methoxide",
+      "canonicalArrows": [
+        "lp O26 -> σ O26-H62",
+        "σ N91-H62 -> lp N91"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Methoxide takes the proton from the ammonium ion: methanol, and ammonia is given back, so overall one ammonia is used and the charges cancel. The ketal amide VIII crystallises (m.p. 64–66 °C)."
+    },
+    {
+      "stepKey": "water-protonates-methoxide",
+      "stepKind": "polar",
+      "toStateId": "water-protonates-methoxide-product",
+      "fromStateId": "amide-and-methoxide",
+      "canonicalArrows": [
+        "lp O26 -> σ O26-H81",
+        "σ O80-H81 -> lp O80"
+      ],
+      "routePreference": "accepted",
+      "explanationAfterStep": "Also correct: in aqueous ammonia, water can protonate the methoxide, giving methanol and hydroxide; hydroxide then takes the proton from the ammonium ion. Drawing the ammonium ion as the acid does both in one move."
+    }
+  ],
+  "title": "Aminolysis of the ester: the amide VIII",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Stork's aspidospermine: ammonia brings in the nitrogen of aspidospermine, as the primary amide",
+  "acidLabel": "H₂O",
+  "baseLabel": "NH₃",
+  "references": [
+    "G. Stork and J. E. Dolfini, J. Am. Chem. Soc., 1963, 85, 2872–2873 (doi:10.1021/ja00901a061), p 2873 L: \"Ketalization of the cyclohexenone IV, followed by reaction with aqueous ammonia, gave the crystalline ketal amide VIII, m.p. 64–66°\" (the diol, temperature and time are not printed; the scheme draws VIII without the ketal, as the enone amide)",
+    "G. Stork and J. E. Dolfini, J. Am. Chem. Soc., 1963, 85, 2872–2873 (doi:10.1021/ja00901a061), p 2872 R: \"Reaction of the unsaturated keto ester IV with aqueous ammonia at room temperature led to the bicyclic keto lactam V as a mixture of cis and trans epimers\"",
+    "Mechanism not drawn in the paper; drawn as the standard addition–elimination at an ester carbonyl (J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch. 10): for the owner to check"
+  ],
+  "reactionSlug": "aspidospermine-ester-aminolysis",
+  "startStateId": "ketal-ester-and-ammonia",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "amide": {
+      "mappedSmiles": "[C:2]12([CH:7]=[CH:21][C:20]([CH2:15][CH2:14][C:3]([NH2:4])=[O:22])([CH2:17][CH2:16]1)[CH2:19][CH3:18])[O:30][CH2:32][CH2:33][O:31]2.[O:26]([CH3:27])[H:62].[O:80]([H:81])[H:82].[NH3:91]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          1.55,
+          4.1
+        ],
+        "4": [
+          0.15,
+          3.65
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "14": [
+          2.6,
+          3
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "22": [
+          1.91,
+          5.53
+        ],
+        "26": [
+          7.2,
+          6.03
+        ],
+        "27": [
+          5.9,
+          5.28
+        ],
+        "30": [
+          -1.46,
+          -2.24
+        ],
+        "31": [
+          -2.67,
+          -0.14
+        ],
+        "32": [
+          -2.92,
+          -2.55
+        ],
+        "33": [
+          -3.67,
+          -1.25
+        ],
+        "62": [
+          8.0661855860486,
+          6.529722453489578
+        ],
+        "80": [
+          7.2,
+          3.23
+        ],
+        "81": [
+          8.0661855860486,
+          2.7302775465104228
+        ],
+        "82": [
+          6.3338144139514,
+          3.729722453489577
+        ],
+        "91": [
+          5.9,
+          1.93
+        ]
+      }
+    },
+    "tetrahedral-anion": {
+      "hintTiers": [
+        "The alkoxide can re-form a C=O. Which group on that carbon is the best leaving group?",
+        "The oxygen lone pair re-forms the C=O and methoxide leaves. Two arrows.",
+        "Arrow 1: from a lone pair on the alkoxide oxygen (O22) to make a new C=O π bond (O22=C3). Arrow 2: from the C–O bond to the methoxy group (C3–O26) onto its oxygen (O26)."
+      ],
+      "mappedSmiles": "[C:2]12([CH:7]=[CH:21][C:20]([CH2:15][CH2:14][C:3]([NH2:4])([O-:22])[O:26][CH3:27])([CH2:17][CH2:16]1)[CH2:19][CH3:18])[O:30][CH2:32][CH2:33][O:31]2.[H:62][NH3+:91].[O:80]([H:81])[H:82]",
+      "learnerPrompt": "Draw how the tetrahedral intermediate collapses.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "σ C3-N4 -> lp N4",
+          "feedbackMessage": "Expelling the NH₂ group would only give back the ester and ammonia's conjugate base, NH₂⁻, a far worse leaving group than methoxide. The intermediate expels methoxide, the weaker base, and the amide forms.",
+          "misconceptionId": "amide-nitrogen-leaves",
+          "misconceptionTag": "worse-leaving-group-expelled"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          1.55,
+          4.1
+        ],
+        "4": [
+          0.15,
+          3.65
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "14": [
+          2.6,
+          3
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "22": [
+          1.91,
+          5.53
+        ],
+        "26": [
+          3.02,
+          4.49
+        ],
+        "27": [
+          3.41,
+          5.93
+        ],
+        "30": [
+          -1.46,
+          -2.24
+        ],
+        "31": [
+          -2.67,
+          -0.14
+        ],
+        "32": [
+          -2.92,
+          -2.55
+        ],
+        "33": [
+          -3.67,
+          -1.25
+        ],
+        "62": [
+          6.9,
+          5.67
+        ],
+        "80": [
+          7.2,
+          3.62
+        ],
+        "81": [
+          8.0661855860486,
+          3.120277546510423
+        ],
+        "82": [
+          6.3338144139514,
+          4.119722453489578
+        ],
+        "91": [
+          5.9,
+          5.67
+        ]
+      }
+    },
+    "amide-and-methoxide": {
+      "hintTiers": [
+        "Methoxide is a much stronger base than ammonia. Which species in the flask now carries an extra proton?",
+        "Methoxide takes a proton from the ammonium ion made when the second ammonia acted as a base; ammonia is given back. Two arrows.",
+        "Arrow 1: from a lone pair on the methoxide oxygen (O26) to an N–H proton of the ammonium ion (H62). Arrow 2: from that N–H bond (N91–H62) onto the nitrogen (N91)."
+      ],
+      "mappedSmiles": "[C:2]12([CH:7]=[CH:21][C:20]([CH2:15][CH2:14][C:3]([NH2:4])=[O:22])([CH2:17][CH2:16]1)[CH2:19][CH3:18])[O:30][CH2:32][CH2:33][O:31]2.[O-:26][CH3:27].[H:62][NH3+:91].[O:80]([H:81])[H:82]",
+      "learnerPrompt": "Draw the last step: methoxide, a strong base, meets an acid made earlier in this reaction.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          1.55,
+          4.1
+        ],
+        "4": [
+          0.15,
+          3.65
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "14": [
+          2.6,
+          3
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "22": [
+          1.91,
+          5.53
+        ],
+        "26": [
+          7.2,
+          6.03
+        ],
+        "27": [
+          5.9,
+          5.28
+        ],
+        "30": [
+          -1.46,
+          -2.24
+        ],
+        "31": [
+          -2.67,
+          -0.14
+        ],
+        "32": [
+          -2.92,
+          -2.55
+        ],
+        "33": [
+          -3.67,
+          -1.25
+        ],
+        "62": [
+          6.9,
+          3.22
+        ],
+        "80": [
+          7.2,
+          1.17
+        ],
+        "81": [
+          8.0661855860486,
+          0.6702775465104227
+        ],
+        "82": [
+          6.3338144139514,
+          1.6697224534895772
+        ],
+        "91": [
+          5.9,
+          3.22
+        ]
+      }
+    },
+    "tetrahedral-zwitterion": {
+      "hintTiers": [
+        "The new nitrogen carries a positive charge and three N–H bonds.",
+        "A second ammonia takes one of the N–H protons. Two arrows.",
+        "Arrow 1: from the lone pair of the second ammonia (N91) to an N–H proton (H62). Arrow 2: from the N–H bond (N4–H62) onto the nitrogen (N4)."
+      ],
+      "mappedSmiles": "[C:2]12([CH:7]=[CH:21][C:20]([CH2:15][CH2:14][C:3]([NH2+:4][H:62])([O-:22])[O:26][CH3:27])([CH2:17][CH2:16]1)[CH2:19][CH3:18])[O:30][CH2:32][CH2:33][O:31]2.[O:80]([H:81])[H:82].[NH3:91]",
+      "learnerPrompt": "Draw the next step: a second ammonia acts as a base.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          1.55,
+          4.1
+        ],
+        "4": [
+          0.15,
+          3.65
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "14": [
+          2.6,
+          3
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "22": [
+          1.91,
+          5.53
+        ],
+        "26": [
+          3.02,
+          4.49
+        ],
+        "27": [
+          3.41,
+          5.93
+        ],
+        "30": [
+          -1.46,
+          -2.24
+        ],
+        "31": [
+          -2.67,
+          -0.14
+        ],
+        "32": [
+          -2.92,
+          -2.55
+        ],
+        "33": [
+          -3.67,
+          -1.25
+        ],
+        "62": [
+          -0.8020285612852643,
+          3.3439908195868795
+        ],
+        "80": [
+          7.2,
+          5.68
+        ],
+        "81": [
+          8.0661855860486,
+          5.180277546510423
+        ],
+        "82": [
+          6.3338144139514,
+          6.1797224534895765
+        ],
+        "91": [
+          5.9,
+          4.38
+        ]
+      }
+    },
+    "ketal-ester-and-ammonia": {
+      "caption": "The ketal of IV in aqueous ammonia",
+      "hintTiers": [
+        "Which carbon of the ketal ester is electrophilic now that the ketone is protected?",
+        "Ammonia's lone pair adds to the ester carbonyl carbon and the C=O π electrons go onto oxygen. Two arrows.",
+        "Arrow 1: from the lone pair of ammonia (N4) to the ester carbonyl carbon (C3), forming the new C–N bond (N4–C3). Arrow 2: from the C=O π bond (C3=O22) onto the carbonyl oxygen (O22)."
+      ],
+      "mappedSmiles": "[CH3:18][CH2:19][C:20]1([CH2:15][CH2:14][C:3](=[O:22])[O:26][CH3:27])[CH2:17][CH2:16][C:2]2([O:30][CH2:32][CH2:33][O:31]2)[CH:7]=[CH:21]1.[NH2:4][H:62].[NH3:91].[O:80]([H:81])[H:82]",
+      "learnerPrompt": "Aqueous ammonia converts the methyl ester of the ketal into a primary amide. Draw the first step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp N4 -> σ N4-C27",
+          "feedbackMessage": "An SN2 attack on the methyl group, with the carboxylate leaving, does happen with soft nucleophiles such as iodide or thiolates, but ammonia is a hard nucleophile and adds to the carbonyl carbon. Methanol, not methylamine, is the by-product.",
+          "misconceptionId": "ammonia-sn2-on-methyl",
+          "misconceptionTag": "ester-methyl-sn2"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          1.55,
+          4.1
+        ],
+        "4": [
+          5.9,
+          4.99
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "14": [
+          2.6,
+          3
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "22": [
+          1.91,
+          5.53
+        ],
+        "26": [
+          0.12,
+          3.72
+        ],
+        "27": [
+          -0.93,
+          4.79
+        ],
+        "30": [
+          -1.46,
+          -2.24
+        ],
+        "31": [
+          -2.67,
+          -0.14
+        ],
+        "32": [
+          -2.92,
+          -2.55
+        ],
+        "33": [
+          -3.67,
+          -1.25
+        ],
+        "62": [
+          6.9,
+          4.99
+        ],
+        "80": [
+          7.2,
+          2.94
+        ],
+        "81": [
+          8.0661855860486,
+          2.4402775465104227
+        ],
+        "82": [
+          6.3338144139514,
+          3.439722453489577
+        ],
+        "91": [
+          5.9,
+          1.64
+        ]
+      }
+    },
+    "water-protonates-methoxide-product": {
+      "caption": "The ketal amide VIII; water protonated the methoxide",
+      "mappedSmiles": "[C:2]12([CH:7]=[CH:21][C:20]([CH2:15][CH2:14][C:3]([NH2:4])=[O:22])([CH2:17][CH2:16]1)[CH2:19][CH3:18])[O:30][CH2:32][CH2:33][O:31]2.[O:26]([CH3:27])[H:81].[H:62][NH3+:91].[O-:80][H:82]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          1.55,
+          4.1
+        ],
+        "4": [
+          0.15,
+          3.65
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "14": [
+          2.6,
+          3
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "22": [
+          1.91,
+          5.53
+        ],
+        "26": [
+          7.2,
+          6.03
+        ],
+        "27": [
+          5.9,
+          5.28
+        ],
+        "30": [
+          -1.46,
+          -2.24
+        ],
+        "31": [
+          -2.67,
+          -0.14
+        ],
+        "32": [
+          -2.92,
+          -2.55
+        ],
+        "33": [
+          -3.67,
+          -1.25
+        ],
+        "62": [
+          6.9,
+          3.22
+        ],
+        "80": [
+          7.2,
+          1.17
+        ],
+        "81": [
+          8.0661855860486,
+          6.529722453489578
+        ],
+        "82": [
+          6.3338144139514,
+          1.6697224534895772
+        ],
+        "91": [
+          5.9,
+          3.22
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "aq. NH₃ · VIII, m.p. 64–66 °C",
+  "reactionClasses": [
+    "carbonyl",
+    "substitution",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "The ketone of the enone IV was first protected as a ketal (a cyclic acetal; drawn with ethylene glycol, the usual diol, which the paper does not name), so that ammonia cannot add to the enone. Ammonia then adds to the ester carbonyl carbon, a second ammonia takes a proton from the new N–H⁺, the tetrahedral intermediate collapses and expels methoxide, and methoxide takes the proton back from the ammonium ion, giving methanol and ammonia: nucleophilic acyl substitution by addition then elimination. The product is the ketal amide VIII (m.p. 64–66 °C); its nitrogen is the one aspidospermine has at the junction of its two nitrogen rings. Without the ketal (Stork's first attempt) ammonia adds to the enone and to the ester, giving the bicyclic lactam V, whose Fischer indole synthesis gave only the wrong, linear ring system.",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "acid": [
+      80,
+      81
+    ],
+    "base": [
+      91
+    ],
+    "esterCarbon": [
+      3
+    ],
+    "methoxyOxygen": [
+      26
+    ],
+    "carbonylOxygen": [
+      22
+    ],
+    "ammoniaNitrogen": [
+      4
+    ]
+  },
+  "previousReactionVersion": null
+}
