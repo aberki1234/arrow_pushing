@@ -1,0 +1,1180 @@
+{
+  "steps": [
+    {
+      "stepKey": "iodine-abstraction",
+      "stepKind": "radical",
+      "toStateId": "primary-radical",
+      "fromStateId": "precursor-and-tin",
+      "canonicalArrows": [
+        "rad Sn60 ~> σ Sn60-I26",
+        "σ C17-I26 ~> σ Sn60-I26",
+        "σ C17-I26 ~> rad C17"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The tin radical takes the iodine atom: a strong Sn–I bond forms and the weak C–I bond breaks evenly, leaving a primary radical on the neopentyl CH₂. A neopentyl iodide resists SN2, but radicals do not mind the crowding."
+    },
+    {
+      "stepKey": "first-cyclisation",
+      "stepKind": "radical",
+      "toStateId": "tertiary-radical",
+      "fromStateId": "primary-radical",
+      "stereoQuestion": {
+        "acceptEnantiomer": false,
+        "otherArrangements": [
+          {
+            "severity": "wrong",
+            "mappedSmiles": "[C@H:1]12[C:2]([CH3:6])[C@@H:3]([CH2:10][CH2:8][C:11]#[CH:12])[CH2:4][C@@H:5]1[CH2:13][C:14]([CH3:15])([CH3:16])[CH2:17]2.[I:26][Sn:60]([CH2:61][CH2:62][CH2:63][CH3:64])([CH2:65][CH2:66][CH2:67][CH3:68])[CH2:69][CH2:70][CH2:71][CH3:72].[Sn:73]([H:74])([CH2:75][CH2:76][CH2:77][CH3:78])([CH2:79][CH2:80][CH2:81][CH3:82])[CH2:83][CH2:84][CH2:85][CH3:86]",
+            "feedbackMessage": "This makes the new ring trans-fused to the old one. The three-carbon tether hangs from one face of the cyclopentene and can only reach the alkene carbon from that face, so the new C–C bond forms cis to it: two five-membered rings fused cis (a trans-fused bicyclo[3.3.0]octane is badly strained)."
+          }
+        ],
+        "otherArrangementMessage": "The new ring is five-membered, closed by a three-carbon tether onto the cyclopentene: it can only form cis-fused."
+      },
+      "canonicalArrows": [
+        "rad C17 ~> σ C17-C1",
+        "π C1-C2 ~> σ C17-C1",
+        "π C1-C2 ~> rad C2"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "A 5-exo cyclisation: the primary radical adds to the near carbon of the ring alkene, closing ring A cis-fused to the cyclopentane, and leaves a tertiary radical on the methyl-bearing carbon."
+    },
+    {
+      "stepKey": "second-cyclisation",
+      "stepKind": "radical",
+      "toStateId": "vinyl-radical",
+      "fromStateId": "tertiary-radical",
+      "stereoQuestion": {
+        "acceptEnantiomer": false,
+        "otherArrangements": [
+          {
+            "severity": "wrong",
+            "mappedSmiles": "[C@@H:1]12[C@@:2]3([CH3:6])[C@H:3]([CH2:4][C@@H:5]1[CH2:13][C:14]([CH3:15])([CH3:16])[CH2:17]2)[CH2:10][CH2:8][C:11]3=[CH:12].[I:26][Sn:60]([CH2:61][CH2:62][CH2:63][CH3:64])([CH2:65][CH2:66][CH2:67][CH3:68])[CH2:69][CH2:70][CH2:71][CH3:72].[Sn:73]([H:74])([CH2:75][CH2:76][CH2:77][CH3:78])([CH2:79][CH2:80][CH2:81][CH3:82])[CH2:83][CH2:84][CH2:85][CH3:86]",
+            "feedbackMessage": "This puts the new ring trans-fused, with the methyl on the same face as the hydrogen on the ring A fusion carbon. The butynyl tether can only reach the radical carbon from its own face, so ring C is cis-fused, and the methyl ends up on the other face. Since the two side chains started trans, the two ring fusions end up anti: cis-anti-cis, as in hirsutene."
+          }
+        ],
+        "otherArrangementMessage": "Again a three-carbon tether closes a five-membered ring onto a five-membered ring: cis-fused."
+      },
+      "canonicalArrows": [
+        "rad C2 ~> σ C2-C11",
+        "π C11-C12 ~> σ C2-C11",
+        "π C11-C12 ~> rad C12"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "A 5-exo-dig cyclisation: the tertiary radical adds to the near alkyne carbon, closing ring C cis-fused, with the methyl on the quaternary ring-fusion carbon. The radical is now on the exocyclic vinyl carbon. All three rings are in place."
+    },
+    {
+      "stepKey": "hydrogen-transfer",
+      "stepKind": "radical",
+      "toStateId": "hirsutene",
+      "fromStateId": "vinyl-radical",
+      "canonicalArrows": [
+        "rad C12 ~> σ C12-H74",
+        "σ Sn73-H74 ~> σ C12-H74",
+        "σ Sn73-H74 ~> rad Sn73"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The vinyl radical takes a hydrogen atom from Bu₃SnH: the exocyclic C=CH₂ of (±)-hirsutene, and a new Bu₃Sn• that abstracts iodine from the next molecule of 3. One chain, two rings, one step."
+    }
+  ],
+  "title": "Tandem radical cyclisation",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Curran's hirsutene: one tin radical chain closes two five-membered rings and makes hirsutene in a single step",
+  "references": [
+    "D. P. Curran and D. M. Rakiewicz, Tetrahedron, 1985, 41, 3943–3958 (doi:10.1016/S0040-4020(01)97175-3), p 3955: \"Hirsutene (1). A solution of 38 (37.5 mg, .113 mmol), tri-n-butyltin hydride (40 µL, .147 mmol) and AIBN (approx. 1 mg) in benzene (5.6 mL) was placed in a preheated oil bath (85 °C) and refluxed 1 h. Ethyl bromide (500 µL, excess) and AIBN (approx. 1 mg) were added and the mixture was heated an additional 1h to destroy excess tri-n-butyltin hydride\"; 14.7 mg, 64% after MPLC (pentanes); eq 1, p 3944 (the radicals 5 → 6 → 7) and p 3950 (Scheme 6; ~80% by ¹H NMR and GC)",
+    "D. P. Curran and D. M. Rakiewicz, J. Am. Chem. Soc., 1985, 107, 1448–1449 (doi:10.1021/ja00291a077), p 1449 L: \"treatment of 3 with tri-n-butyltin hydride (C₆H₆, 0.02 M, catalytic AIBN, reflux 1 h) provided a single major non-tin-containing product in ~80% yield as evidenced by GC and ¹H NMR … hirsutene in 53% yield\"; Scheme I: iodide 3 → radicals 4 → 5 → 6 → hirsutene; \"since both hexenyl radical cyclizations must proceed in a cis fashion, the S_N2′-anti opening of 2 effectively ensures the cis-anti-cis stereochemistry present in hirsutene\"",
+    "A. L. J. Beckwith, Tetrahedron, 1981, 37, 3073 (doi:10.1016/S0040-4020(01)98839-8): rates and regiochemistry of hex-5-enyl radical cyclisation (the paper's ref. 6b)"
+  ],
+  "reactionSlug": "hirsutene-tandem-radical-cyclisation",
+  "startStateId": "precursor-and-tin",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "hirsutene": {
+      "mappedSmiles": "[C@@H:1]12[C@:2]3([CH3:6])[C@H:3]([CH2:4][C@@H:5]1[CH2:13][C:14]([CH3:15])([CH3:16])[CH2:17]2)[CH2:10][CH2:8][C:11]3=[CH:12][H:74].[I:26][Sn:60]([CH2:61][CH2:62][CH2:63][CH3:64])([CH2:65][CH2:66][CH2:67][CH3:68])[CH2:69][CH2:70][CH2:71][CH3:72].[Sn:73]([CH2:75][CH2:76][CH2:77][CH3:78])([CH2:79][CH2:80][CH2:81][CH3:82])[CH2:83][CH2:84][CH2:85][CH3:86]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "2-6": "dash",
+        "1-17": "dash",
+        "3-10": "wedge",
+        "5-13": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.75,
+          1.03
+        ],
+        "2": [
+          0.75,
+          1.03
+        ],
+        "3": [
+          1.21,
+          -0.39
+        ],
+        "4": [
+          0,
+          -1.28
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          0.29,
+          2.46
+        ],
+        "8": [
+          3.18,
+          1.03
+        ],
+        "10": [
+          2.71,
+          -0.39
+        ],
+        "11": [
+          1.96,
+          1.91
+        ],
+        "12": [
+          1.96,
+          3.41
+        ],
+        "13": [
+          -2.71,
+          -0.39
+        ],
+        "14": [
+          -3.18,
+          1.03
+        ],
+        "15": [
+          -4.61,
+          0.59
+        ],
+        "16": [
+          -4.08,
+          2.23
+        ],
+        "17": [
+          -1.96,
+          1.91
+        ],
+        "26": [
+          10.03,
+          -0.61
+        ],
+        "60": [
+          10.77,
+          0.69
+        ],
+        "61": [
+          9.47,
+          1.44
+        ],
+        "62": [
+          9.26,
+          2
+        ],
+        "63": [
+          8.95,
+          1.74
+        ],
+        "64": [
+          8.88,
+          1.34
+        ],
+        "65": [
+          12.07,
+          -0.05
+        ],
+        "66": [
+          12.28,
+          -0.61
+        ],
+        "67": [
+          12.59,
+          -0.35
+        ],
+        "68": [
+          12.66,
+          0.06
+        ],
+        "69": [
+          11.52,
+          2
+        ],
+        "70": [
+          12.08,
+          2.21
+        ],
+        "71": [
+          11.82,
+          2.52
+        ],
+        "72": [
+          11.41,
+          2.59
+        ],
+        "73": [
+          23.57,
+          0.32
+        ],
+        "74": [
+          2.91,
+          3.96
+        ],
+        "75": [
+          22.27,
+          1.07
+        ],
+        "76": [
+          22.06,
+          1.63
+        ],
+        "77": [
+          21.75,
+          1.37
+        ],
+        "78": [
+          21.68,
+          0.97
+        ],
+        "79": [
+          22.82,
+          -0.98
+        ],
+        "80": [
+          22.26,
+          -1.19
+        ],
+        "81": [
+          22.52,
+          -1.5
+        ],
+        "82": [
+          22.92,
+          -1.57
+        ],
+        "83": [
+          24.32,
+          1.62
+        ],
+        "84": [
+          24.88,
+          1.83
+        ],
+        "85": [
+          24.62,
+          2.14
+        ],
+        "86": [
+          24.22,
+          2.21
+        ]
+      }
+    },
+    "vinyl-radical": {
+      "caption": "The vinyl radical (all three rings closed) + Bu₃SnI + Bu₃SnH",
+      "hintTiers": [
+        "Bu₃SnH has a weak Sn–H bond. What does a reactive vinyl radical take from it?",
+        "The vinyl radical takes the hydrogen atom from Bu₃SnH, leaving a new tin radical. Three half-arrows.",
+        "Half-arrow 1: from the unpaired electron on the vinyl carbon (C12) to a new bond with the tin hydrogen (H74). Half-arrow 2: from the Sn–H bond (Sn73–H74) to that new bond (C12–H74). Half-arrow 3: from the Sn–H bond onto tin (Sn73), its new radical."
+      ],
+      "mappedSmiles": "[C@@H:1]12[C@:2]3([CH3:6])[C@H:3]([CH2:4][C@@H:5]1[CH2:13][C:14]([CH3:15])([CH3:16])[CH2:17]2)[CH2:10][CH2:8][C:11]3=[CH:12].[I:26][Sn:60]([CH2:61][CH2:62][CH2:63][CH3:64])([CH2:65][CH2:66][CH2:67][CH3:68])[CH2:69][CH2:70][CH2:71][CH3:72].[Sn:73]([H:74])([CH2:75][CH2:76][CH2:77][CH3:78])([CH2:79][CH2:80][CH2:81][CH3:82])[CH2:83][CH2:84][CH2:85][CH3:86]",
+      "learnerPrompt": "Draw how the vinyl radical ends the sequence.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "2-6": "dash",
+        "1-17": "dash",
+        "3-10": "wedge",
+        "5-13": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.75,
+          1.03
+        ],
+        "2": [
+          0.75,
+          1.03
+        ],
+        "3": [
+          1.21,
+          -0.39
+        ],
+        "4": [
+          0,
+          -1.28
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          0.29,
+          2.46
+        ],
+        "8": [
+          3.18,
+          1.03
+        ],
+        "10": [
+          2.71,
+          -0.39
+        ],
+        "11": [
+          1.96,
+          1.91
+        ],
+        "12": [
+          1.96,
+          3.41
+        ],
+        "13": [
+          -2.71,
+          -0.39
+        ],
+        "14": [
+          -3.18,
+          1.03
+        ],
+        "15": [
+          -4.61,
+          0.59
+        ],
+        "16": [
+          -4.08,
+          2.23
+        ],
+        "17": [
+          -1.96,
+          1.91
+        ],
+        "26": [
+          10.03,
+          -0.61
+        ],
+        "60": [
+          10.77,
+          0.69
+        ],
+        "61": [
+          9.47,
+          1.44
+        ],
+        "62": [
+          9.26,
+          2
+        ],
+        "63": [
+          8.95,
+          1.74
+        ],
+        "64": [
+          8.88,
+          1.34
+        ],
+        "65": [
+          12.07,
+          -0.05
+        ],
+        "66": [
+          12.28,
+          -0.61
+        ],
+        "67": [
+          12.59,
+          -0.35
+        ],
+        "68": [
+          12.66,
+          0.06
+        ],
+        "69": [
+          11.52,
+          2
+        ],
+        "70": [
+          12.08,
+          2.21
+        ],
+        "71": [
+          11.82,
+          2.52
+        ],
+        "72": [
+          11.41,
+          2.59
+        ],
+        "73": [
+          23.57,
+          0.32
+        ],
+        "74": [
+          24.52,
+          -0.23
+        ],
+        "75": [
+          22.27,
+          1.07
+        ],
+        "76": [
+          22.06,
+          1.63
+        ],
+        "77": [
+          21.75,
+          1.37
+        ],
+        "78": [
+          21.68,
+          0.97
+        ],
+        "79": [
+          22.82,
+          -0.98
+        ],
+        "80": [
+          22.26,
+          -1.19
+        ],
+        "81": [
+          22.52,
+          -1.5
+        ],
+        "82": [
+          22.92,
+          -1.57
+        ],
+        "83": [
+          24.32,
+          1.62
+        ],
+        "84": [
+          24.88,
+          1.83
+        ],
+        "85": [
+          24.62,
+          2.14
+        ],
+        "86": [
+          24.22,
+          2.21
+        ]
+      }
+    },
+    "primary-radical": {
+      "caption": "The primary (neopentyl) radical + Bu₃SnI + Bu₃SnH",
+      "hintTiers": [
+        "The radical is a hex-5-enyl radical: the ring C=C is five atoms away. Which ring size forms fastest, and which alkene carbon does it bond to?",
+        "The radical carbon bonds to the nearer alkene carbon (the ring CH), closing a five-membered ring (5-exo); the other π electron goes to the methyl-bearing carbon. Three half-arrows.",
+        "Half-arrow 1: from the unpaired electron on the CH₂ radical (C17) to a new bond with the ring CH (C1). Half-arrow 2: from the C=C π bond (C1=C2) to that new bond (C17–C1). Half-arrow 3: from the C=C π bond onto the methyl-bearing carbon (C2), its new radical."
+      ],
+      "mappedSmiles": "[CH:1]1=[C:2]([C@H:3]([CH2:4][C@@H:5]1[CH2:13][C:14]([CH3:15])([CH3:16])[CH2:17])[CH2:10][CH2:8][C:11]#[CH:12])[CH3:6].[I:26][Sn:60]([CH2:61][CH2:62][CH2:63][CH3:64])([CH2:65][CH2:66][CH2:67][CH3:68])[CH2:69][CH2:70][CH2:71][CH3:72].[Sn:73]([H:74])([CH2:75][CH2:76][CH2:77][CH3:78])([CH2:79][CH2:80][CH2:81][CH3:82])[CH2:83][CH2:84][CH2:85][CH3:86]",
+      "learnerPrompt": "Count five atoms along the chain from the radical carbon. Draw the next step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "rad C17 ~> σ C17-C2",
+          "feedbackMessage": "Bonding to the methyl-bearing carbon would close a six-membered ring (6-endo). Hex-5-enyl radicals close the five-membered ring (5-exo) much faster, the chain reaching the near alkene carbon easily; here 6-endo would also have to bond to the more substituted carbon.",
+          "misconceptionId": "six-endo",
+          "misconceptionTag": "radical-ring-size"
+        },
+        {
+          "severity": "plausible",
+          "arrowPattern": "rad C17 ~> σ C17-H74",
+          "feedbackMessage": "Taking H from Bu₃SnH would stop everything at the open-chain product. Curran kept the tin hydride dilute (0.02 M) so that the fast intramolecular 5-exo cyclisation beats this bimolecular H transfer.",
+          "misconceptionId": "early-reduction",
+          "misconceptionTag": "radical-reduced-too-soon"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "3-10": "wedge",
+        "5-13": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.75,
+          1.03
+        ],
+        "2": [
+          0.75,
+          1.03
+        ],
+        "3": [
+          1.21,
+          -0.39
+        ],
+        "4": [
+          0,
+          -1.28
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          0.29,
+          2.46
+        ],
+        "8": [
+          3.18,
+          1.03
+        ],
+        "10": [
+          2.71,
+          -0.39
+        ],
+        "11": [
+          2.43,
+          2.33
+        ],
+        "12": [
+          1.68,
+          3.63
+        ],
+        "13": [
+          -2.71,
+          -0.39
+        ],
+        "14": [
+          -3.18,
+          1.03
+        ],
+        "15": [
+          -4.48,
+          1.78
+        ],
+        "16": [
+          -4.54,
+          0.4
+        ],
+        "17": [
+          -3.44,
+          2.51
+        ],
+        "26": [
+          5.58,
+          -1.84
+        ],
+        "60": [
+          6.88,
+          -1.09
+        ],
+        "61": [
+          7.63,
+          -2.39
+        ],
+        "62": [
+          7.53,
+          -2.98
+        ],
+        "63": [
+          7.93,
+          -2.91
+        ],
+        "64": [
+          8.19,
+          -2.6
+        ],
+        "65": [
+          6.13,
+          0.21
+        ],
+        "66": [
+          6.23,
+          0.8
+        ],
+        "67": [
+          5.83,
+          0.73
+        ],
+        "68": [
+          5.57,
+          0.42
+        ],
+        "69": [
+          8.18,
+          -0.34
+        ],
+        "70": [
+          8.77,
+          -0.44
+        ],
+        "71": [
+          8.7,
+          -0.04
+        ],
+        "72": [
+          8.39,
+          0.22
+        ],
+        "73": [
+          23.57,
+          0.32
+        ],
+        "74": [
+          24.52,
+          -0.23
+        ],
+        "75": [
+          22.27,
+          1.07
+        ],
+        "76": [
+          22.06,
+          1.63
+        ],
+        "77": [
+          21.75,
+          1.37
+        ],
+        "78": [
+          21.68,
+          0.97
+        ],
+        "79": [
+          22.82,
+          -0.98
+        ],
+        "80": [
+          22.26,
+          -1.19
+        ],
+        "81": [
+          22.52,
+          -1.5
+        ],
+        "82": [
+          22.92,
+          -1.57
+        ],
+        "83": [
+          24.32,
+          1.62
+        ],
+        "84": [
+          24.88,
+          1.83
+        ],
+        "85": [
+          24.62,
+          2.14
+        ],
+        "86": [
+          24.22,
+          2.21
+        ]
+      }
+    },
+    "tertiary-radical": {
+      "caption": "The tertiary radical (ring A closed) + Bu₃SnI + Bu₃SnH",
+      "hintTiers": [
+        "The tertiary radical is a hex-5-ynyl radical. Which alkyne carbon can it reach with a five-membered ring?",
+        "The radical carbon bonds to the near alkyne carbon, closing a five-membered ring (5-exo-dig); one π electron makes the new bond and the other is left on the terminal carbon, a vinyl radical. Three half-arrows.",
+        "Half-arrow 1: from the unpaired electron on the methyl-bearing carbon (C2) to a new bond with the near alkyne carbon (C11). Half-arrow 2: from a C≡C π bond (C11–C12) to that new bond (C2–C11). Half-arrow 3: from the same π bond onto the terminal alkyne carbon (C12)."
+      ],
+      "mappedSmiles": "[C@@H:1]12[C:2]([CH3:6])[C@@H:3]([CH2:10][CH2:8][C:11]#[CH:12])[CH2:4][C@@H:5]1[CH2:13][C:14]([CH3:15])([CH3:16])[CH2:17]2.[I:26][Sn:60]([CH2:61][CH2:62][CH2:63][CH3:64])([CH2:65][CH2:66][CH2:67][CH3:68])[CH2:69][CH2:70][CH2:71][CH3:72].[Sn:73]([H:74])([CH2:75][CH2:76][CH2:77][CH3:78])([CH2:79][CH2:80][CH2:81][CH3:82])[CH2:83][CH2:84][CH2:85][CH3:86]",
+      "learnerPrompt": "The new radical is five atoms from the alkyne. Draw the next step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "rad C2 ~> σ C2-C12",
+          "feedbackMessage": "Bonding to the far alkyne carbon would close a six-membered ring. The radical reaches the near alkyne carbon and closes ring C as a five-membered ring (5-exo), leaving the radical on the terminal carbon.",
+          "misconceptionId": "six-endo-dig",
+          "misconceptionTag": "radical-ring-size"
+        },
+        {
+          "severity": "plausible",
+          "arrowPattern": "rad C2 ~> σ C2-H74",
+          "feedbackMessage": "The tertiary radical could take H from Bu₃SnH, but at 0.02 M tin hydride the second 5-exo closure is faster, even though it turns a stable tertiary radical into a less stable vinyl radical.",
+          "misconceptionId": "early-reduction-tertiary",
+          "misconceptionTag": "radical-reduced-too-soon"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "1-17": "dash",
+        "3-10": "wedge",
+        "5-13": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.75,
+          1.03
+        ],
+        "2": [
+          0.75,
+          1.03
+        ],
+        "3": [
+          1.21,
+          -0.39
+        ],
+        "4": [
+          0,
+          -1.28
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          0.29,
+          2.46
+        ],
+        "8": [
+          3.18,
+          1.03
+        ],
+        "10": [
+          2.71,
+          -0.39
+        ],
+        "11": [
+          2.43,
+          2.33
+        ],
+        "12": [
+          1.68,
+          3.63
+        ],
+        "13": [
+          -2.71,
+          -0.39
+        ],
+        "14": [
+          -3.18,
+          1.03
+        ],
+        "15": [
+          -4.61,
+          0.59
+        ],
+        "16": [
+          -4.08,
+          2.23
+        ],
+        "17": [
+          -1.96,
+          1.91
+        ],
+        "26": [
+          10.03,
+          -0.61
+        ],
+        "60": [
+          10.77,
+          0.69
+        ],
+        "61": [
+          9.47,
+          1.44
+        ],
+        "62": [
+          9.26,
+          2
+        ],
+        "63": [
+          8.95,
+          1.74
+        ],
+        "64": [
+          8.88,
+          1.34
+        ],
+        "65": [
+          12.07,
+          -0.05
+        ],
+        "66": [
+          12.28,
+          -0.61
+        ],
+        "67": [
+          12.59,
+          -0.35
+        ],
+        "68": [
+          12.66,
+          0.06
+        ],
+        "69": [
+          11.52,
+          2
+        ],
+        "70": [
+          12.08,
+          2.21
+        ],
+        "71": [
+          11.82,
+          2.52
+        ],
+        "72": [
+          11.41,
+          2.59
+        ],
+        "73": [
+          23.57,
+          0.32
+        ],
+        "74": [
+          24.52,
+          -0.23
+        ],
+        "75": [
+          22.27,
+          1.07
+        ],
+        "76": [
+          22.06,
+          1.63
+        ],
+        "77": [
+          21.75,
+          1.37
+        ],
+        "78": [
+          21.68,
+          0.97
+        ],
+        "79": [
+          22.82,
+          -0.98
+        ],
+        "80": [
+          22.26,
+          -1.19
+        ],
+        "81": [
+          22.52,
+          -1.5
+        ],
+        "82": [
+          22.92,
+          -1.57
+        ],
+        "83": [
+          24.32,
+          1.62
+        ],
+        "84": [
+          24.88,
+          1.83
+        ],
+        "85": [
+          24.62,
+          2.14
+        ],
+        "86": [
+          24.22,
+          2.21
+        ]
+      }
+    },
+    "precursor-and-tin": {
+      "caption": "Cyclisation precursor 3 with Bu₃Sn• (from Bu₃SnH and AIBN) and Bu₃SnH",
+      "hintTiers": [
+        "Tin radicals are iodophilic: the Sn–I bond is strong and the C–I bond weak. A radical abstracts an atom in one step.",
+        "The tin radical takes the iodine atom; the C–I bond breaks evenly, one electron to the new Sn–I bond and one left on carbon. Three half-arrows.",
+        "Half-arrow 1: from tin's unpaired electron (Sn60) to a new Sn–I bond (Sn60–I26). Half-arrow 2: from the C–I bond (C17–I26) to that Sn–I bond. Half-arrow 3: from the C–I bond onto the carbon (C17), its new radical."
+      ],
+      "mappedSmiles": "[CH:1]1=[C:2]([CH3:6])[C@@H:3]([CH2:10][CH2:8][C:11]#[CH:12])[CH2:4][C@@H:5]1[CH2:13][C:14]([CH3:15])([CH3:16])[CH2:17][I:26].[Sn:60]([CH2:61][CH2:62][CH2:63][CH3:64])([CH2:65][CH2:66][CH2:67][CH3:68])[CH2:69][CH2:70][CH2:71][CH3:72].[Sn:73]([H:74])([CH2:75][CH2:76][CH2:77][CH3:78])([CH2:79][CH2:80][CH2:81][CH3:82])[CH2:83][CH2:84][CH2:85][CH3:86]",
+      "learnerPrompt": "AIBN has made a little Bu₃Sn• from Bu₃SnH. This is a radical chain: use the fish-hook arrow (one electron). Draw the first step: what does the tin radical take from 3?",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "rad Sn60 ~> σ Sn60-C17",
+          "feedbackMessage": "The tin radical does not bond to carbon: it abstracts the iodine atom, leaving a carbon radical.",
+          "misconceptionId": "tin-attacks-carbon",
+          "misconceptionTag": "wrong-atom-transferred"
+        },
+        {
+          "severity": "wrong",
+          "arrowPattern": "σ C17-I26 -> lp I26",
+          "feedbackMessage": "Ionising the C–I bond would give a primary carbocation, far too unstable. Tin hydride and AIBN run a radical chain: use half-arrows, and let the tin radical take the iodine atom.",
+          "misconceptionId": "neopentyl-ionisation",
+          "misconceptionTag": "wrong-arrow-type"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "3-10": "wedge",
+        "5-13": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.75,
+          1.03
+        ],
+        "2": [
+          0.75,
+          1.03
+        ],
+        "3": [
+          1.21,
+          -0.39
+        ],
+        "4": [
+          0,
+          -1.28
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          0.29,
+          2.46
+        ],
+        "8": [
+          3.18,
+          1.03
+        ],
+        "10": [
+          2.71,
+          -0.39
+        ],
+        "11": [
+          2.43,
+          2.33
+        ],
+        "12": [
+          1.68,
+          3.63
+        ],
+        "13": [
+          -2.71,
+          -0.39
+        ],
+        "14": [
+          -3.18,
+          1.03
+        ],
+        "15": [
+          -4.48,
+          1.78
+        ],
+        "16": [
+          -4.54,
+          0.4
+        ],
+        "17": [
+          -3.44,
+          2.51
+        ],
+        "26": [
+          -4.74,
+          3.26
+        ],
+        "60": [
+          10.77,
+          0.69
+        ],
+        "61": [
+          9.47,
+          1.44
+        ],
+        "62": [
+          9.26,
+          2
+        ],
+        "63": [
+          8.95,
+          1.74
+        ],
+        "64": [
+          8.88,
+          1.34
+        ],
+        "65": [
+          12.07,
+          1.44
+        ],
+        "66": [
+          12.66,
+          1.34
+        ],
+        "67": [
+          12.59,
+          1.74
+        ],
+        "68": [
+          12.28,
+          2
+        ],
+        "69": [
+          10.77,
+          -0.81
+        ],
+        "70": [
+          10.38,
+          -1.27
+        ],
+        "71": [
+          10.77,
+          -1.41
+        ],
+        "72": [
+          11.16,
+          -1.27
+        ],
+        "73": [
+          23.57,
+          0.32
+        ],
+        "74": [
+          24.52,
+          -0.23
+        ],
+        "75": [
+          22.27,
+          1.07
+        ],
+        "76": [
+          22.06,
+          1.63
+        ],
+        "77": [
+          21.75,
+          1.37
+        ],
+        "78": [
+          21.68,
+          0.97
+        ],
+        "79": [
+          22.82,
+          -0.98
+        ],
+        "80": [
+          22.26,
+          -1.19
+        ],
+        "81": [
+          22.52,
+          -1.5
+        ],
+        "82": [
+          22.92,
+          -1.57
+        ],
+        "83": [
+          24.32,
+          1.62
+        ],
+        "84": [
+          24.88,
+          1.83
+        ],
+        "85": [
+          24.62,
+          2.14
+        ],
+        "86": [
+          24.22,
+          2.21
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "Bu₃SnH (1.3 equiv), AIBN (cat.), C₆H₆ (0.02 M), reflux, 1 h; then EtBr, AIBN, 1 h",
+  "reactionClasses": [
+    "radical"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "The key step. AIBN (azobisisobutyronitrile) loses N₂ on heating, and its radical takes H from Bu₃SnH to give the tributyltin radical, Bu₃Sn• (initiation, not drawn). Bu₃Sn• abstracts the iodine atom from the neopentyl iodide (a strong Sn–I bond for a weak C–I bond), leaving a primary carbon radical. That radical is a hex-5-enyl radical: it adds to the ring alkene in a 5-exo cyclisation, closing ring A and leaving a tertiary radical on the methyl-bearing carbon. That radical is in turn a hex-5-ynyl radical: it adds to the alkyne, 5-exo again, closing ring C and leaving a vinyl radical, which takes a hydrogen atom from Bu₃SnH. That gives hirsutene's exocyclic C=CH₂ and a new Bu₃Sn• that carries the chain on. Both closures are five-membered and fast (hex-5-enyl radicals cyclise about 10⁵ times a second). The tin hydride is kept dilute (0.02 M) so that the radicals cyclise before they meet Bu₃SnH, which would simply reduce them. Each new ring is cis-fused, because a three-atom tether can reach only its own face of the ring it closes onto; and since the two side chains of the cyclopentene were trans (from the anti SN2′ step), the two ring fusions end up anti: the cis-anti-cis linear triquinane of hirsutene, from a monocyclic precursor in one step. Curran found the second closure works although it turns a stable tertiary radical into a less stable vinyl radical.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "Bu",
+      "mapNumbers": [
+        61,
+        62,
+        63,
+        64
+      ],
+      "attachmentMapNumber": 61
+    },
+    {
+      "groupLabel": "Bu",
+      "mapNumbers": [
+        65,
+        66,
+        67,
+        68
+      ],
+      "attachmentMapNumber": 65
+    },
+    {
+      "groupLabel": "Bu",
+      "mapNumbers": [
+        69,
+        70,
+        71,
+        72
+      ],
+      "attachmentMapNumber": 69
+    },
+    {
+      "groupLabel": "Bu",
+      "mapNumbers": [
+        75,
+        76,
+        77,
+        78
+      ],
+      "attachmentMapNumber": 75
+    },
+    {
+      "groupLabel": "Bu",
+      "mapNumbers": [
+        79,
+        80,
+        81,
+        82
+      ],
+      "attachmentMapNumber": 79
+    },
+    {
+      "groupLabel": "Bu",
+      "mapNumbers": [
+        83,
+        84,
+        85,
+        86
+      ],
+      "attachmentMapNumber": 83
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "iodide": [
+      26
+    ],
+    "tinHydride": [
+      73
+    ],
+    "tinRadical": [
+      60
+    ],
+    "vinylRadicalCarbon": [
+      12
+    ],
+    "primaryRadicalCarbon": [
+      17
+    ],
+    "tertiaryRadicalCarbon": [
+      2
+    ]
+  },
+  "previousReactionVersion": null
+}

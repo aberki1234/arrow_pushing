@@ -1,0 +1,271 @@
+{
+  "steps": [
+    {
+      "stepKey": "bromonium-ion",
+      "stepKind": "polar",
+      "toStateId": "bromonium-ion",
+      "fromStateId": "bromo-enone-and-bromine",
+      "canonicalArrows": [
+        "π C2-C3 -> σ C2-Br7",
+        "lp Br7 -> σ Br7-C3",
+        "σ Br7-Br53 -> lp Br53"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The π electrons of the C=C attack one bromine atom of Br₂ and push out the other as bromide; at the same time a lone pair of the attacked bromine bonds to the other alkene carbon. No open carbocation forms (a cation this close to the electron-withdrawing C=O would be poor): the three-membered bromonium ion shares the positive charge."
+    },
+    {
+      "stepKey": "bromide-opening",
+      "stepKind": "polar",
+      "toStateId": "tribromoketone",
+      "fromStateId": "bromonium-ion",
+      "canonicalArrows": [
+        "lp Br53 -> σ Br53-C3",
+        "σ Br7-C3 -> lp Br7"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Bromide opens the bromonium ion by an SN2 attack from the back face, so the two new bromines end up on opposite faces of the ring (anti addition). Both carbons now carry a bromine: 2,3,4-tribromocyclopentanone, II. Its stereocentres do not matter, as the next step removes two bromines."
+    },
+    {
+      "stepKey": "bromide-opening-at-c2",
+      "stepKind": "polar",
+      "toStateId": "tribromoketone-c2-opening",
+      "fromStateId": "bromonium-ion",
+      "canonicalArrows": [
+        "lp Br53 -> σ Br53-C2",
+        "σ Br7-C2 -> lp Br7"
+      ],
+      "routePreference": "accepted",
+      "explanationAfterStep": "Also correct: bromide can open the bromonium ion at the carbon next to the C=O instead. This gives 2,3,4-tribromocyclopentanone (II) too, the same constitution (a different diastereomer relative to the first bromine, which does not matter: the next step removes those stereocentres)."
+    }
+  ],
+  "title": "Addition of bromine to the enone",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Eaton's cubane: Br₂ adds across the C=C through a bromonium ion, giving the tribromoketone II",
+  "references": [
+    "P. E. Eaton and T. W. Cole, Jr., J. Am. Chem. Soc., 1964, 86, 962–964 (doi:10.1021/ja01059a072), p 962 R: \"Subsequent bromination of I in pentane–methylene chloride at 0–10° with molecular bromine produces 2,3,4-tribromocyclopentanone (II)\"; scheme p 963 L, \"Br₂\". No equivalents, time or yield for this step; the three steps to the dimer IV give \"ca. 40%\"",
+    "Mechanism (bromonium ion, anti addition): J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch. 19 (electrophilic addition to alkenes). Not in the paper"
+  ],
+  "reactionSlug": "cubane-bromine-addition",
+  "startStateId": "bromo-enone-and-bromine",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "bromonium-ion": {
+      "caption": "The bromonium ion + Br⁻",
+      "hintTiers": [
+        "The bromonium ion is a three-membered ring with a positive bromine: a good leaving group on two carbons. Which nucleophile is there?",
+        "Bromide attacks one carbon of the bromonium ring from the face opposite the ring bromine, and the C–Br⁺ bond to that carbon breaks. Two arrows.",
+        "Arrow 1: from a lone pair on bromide (Br53) to a new bond with the ring carbon further from the C=O (C3). Arrow 2: from the C3–Br7 bond onto the ring bromine (Br7)."
+      ],
+      "mappedSmiles": "[C:1]1([CH:2]2[CH:3]([CH:4]([CH2:5]1)[Br:51])[Br+:7]2)=[O:6].[Br-:53]",
+      "learnerPrompt": "Bromide is left in solution next to a strained, positively charged ring. Draw how it reacts.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.28
+        ],
+        "2": [
+          1.21,
+          -0.39
+        ],
+        "3": [
+          0.75,
+          1.03
+        ],
+        "4": [
+          -0.75,
+          1.03
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          0,
+          -2.78
+        ],
+        "7": [
+          2.21,
+          0.73
+        ],
+        "51": [
+          -2.05,
+          1.75
+        ],
+        "53": [
+          4.91,
+          0.37
+        ]
+      }
+    },
+    "tribromoketone": {
+      "mappedSmiles": "[C:1]1([CH:2]([CH:3]([CH:4]([CH2:5]1)[Br:51])[Br:53])[Br:7])=[O:6]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.28
+        ],
+        "2": [
+          1.21,
+          -0.39
+        ],
+        "3": [
+          0.75,
+          1.03
+        ],
+        "4": [
+          -0.75,
+          1.03
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          0,
+          -2.78
+        ],
+        "7": [
+          2.63,
+          -0.85
+        ],
+        "51": [
+          -2.05,
+          1.75
+        ],
+        "53": [
+          1.63,
+          2.24
+        ]
+      }
+    },
+    "bromo-enone-and-bromine": {
+      "caption": "4-Bromo-2-cyclopentenone (I) and Br₂ in pentane–CH₂Cl₂, 0–10 °C",
+      "hintTiers": [
+        "Br₂ is polarisable: as the π electrons approach, one bromine becomes electrophilic and the other leaves as bromide.",
+        "The π bond attacks one bromine atom, the Br–Br bond breaks, and that same bromine uses a lone pair to bond to the second alkene carbon: a three-membered ring. Three arrows.",
+        "Arrow 1: from the C=C π bond (C2=C3) to a new bond from the carbon next to the C=O (C2) to bromine (Br7). Arrow 2: from a lone pair on Br7 to a new bond with C3. Arrow 3: from the Br–Br bond onto the other bromine (Br53)."
+      ],
+      "mappedSmiles": "[C:1]1([CH:2]=[CH:3][CH:4]([CH2:5]1)[Br:51])=[O:6].[Br:7][Br:53]",
+      "learnerPrompt": "Bromine adds across the C=C. Draw the first step: what does the π bond attack, and what holds the positive charge afterwards?",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp O6 -> *",
+          "feedbackMessage": "The ketone oxygen is only weakly nucleophilic, and bonding it to bromine leads nowhere useful (α-bromination of a ketone needs its enol, made with acid). The electron-rich part of I that reacts with Br₂ is the C=C π bond.",
+          "misconceptionId": "carbonyl-oxygen-attacks",
+          "misconceptionTag": "carbonyl-oxygen-as-nucleophile"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.28
+        ],
+        "2": [
+          1.21,
+          -0.39
+        ],
+        "3": [
+          0.75,
+          1.03
+        ],
+        "4": [
+          -0.75,
+          1.03
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          0,
+          -2.78
+        ],
+        "7": [
+          3.61,
+          -0.37
+        ],
+        "51": [
+          -2.05,
+          1.75
+        ],
+        "53": [
+          4.91,
+          0.37
+        ]
+      }
+    },
+    "tribromoketone-c2-opening": {
+      "caption": "2,3,4-Tribromocyclopentanone (II), bromide having attacked C2",
+      "mappedSmiles": "[C:1]1([CH:2]([CH:3]([CH:4]([CH2:5]1)[Br:51])[Br:7])[Br:53])=[O:6]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.28
+        ],
+        "2": [
+          1.21,
+          -0.39
+        ],
+        "3": [
+          0.75,
+          1.03
+        ],
+        "4": [
+          -0.75,
+          1.03
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          0,
+          -2.78
+        ],
+        "7": [
+          1.63,
+          2.24
+        ],
+        "51": [
+          -2.05,
+          1.75
+        ],
+        "53": [
+          2.63,
+          -0.85
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "Br₂ · pentane–CH₂Cl₂, 0–10 °C",
+  "reactionClasses": [
+    "addition"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Molecular bromine adds across the C=C of 4-bromo-2-cyclopentenone (I). The π bond attacks one bromine atom of Br₂, pushing out the other as bromide, and the bromine that is attacked bonds to both alkene carbons at once: a three-membered bromonium ion. Bromide then opens the bromonium ion from the opposite face (anti addition), giving 2,3,4-tribromocyclopentanone (Eaton's II). The C=C of an enone is electron-poor, so this addition is slower than for a simple alkene, but bromine in pentane–dichloromethane at 0–10 °C still does it. The paper gives no configuration for the three bromine-bearing carbons and none is needed: the next step removes two of the bromines and flattens all three centres. Bromide can open the bromonium ion at either carbon; both give II (as different diastereomers, which the next step makes irrelevant).",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "alkene": [
+      2,
+      3
+    ],
+    "bromine": [
+      7,
+      53
+    ]
+  },
+  "previousReactionVersion": null
+}

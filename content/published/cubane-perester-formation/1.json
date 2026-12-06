@@ -1,0 +1,635 @@
+{
+  "steps": [
+    {
+      "stepKey": "hydroperoxide-addition",
+      "stepKind": "polar",
+      "toStateId": "tetrahedral-intermediate",
+      "fromStateId": "acid-chloride-and-hydroperoxide",
+      "canonicalArrows": [
+        "lp O74 -> σ O74-C11",
+        "π C11-O16 -> lp O16"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The hydroperoxide's OH oxygen adds to the carbonyl carbon and the C=O π electrons move onto oxygen: a tetrahedral intermediate, still carrying chlorine and with a positive charge on the oxygen that attacked."
+    },
+    {
+      "stepKey": "chloride-loss",
+      "stepKind": "polar",
+      "toStateId": "protonated-perester",
+      "fromStateId": "tetrahedral-intermediate",
+      "canonicalArrows": [
+        "lp O16 -> π C11-O16",
+        "σ C11-Cl72 -> lp Cl72"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The C=O reforms and chloride, the best leaving group, departs. What remains is the perester, still protonated on the oxygen that attacked."
+    },
+    {
+      "stepKey": "deprotonation",
+      "stepKind": "polar",
+      "toStateId": "perester",
+      "fromStateId": "protonated-perester",
+      "canonicalArrows": [
+        "lp N81 -> σ N81-H75",
+        "σ O74-H75 -> lp O74"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Pyridine takes the proton, giving the neutral t-butyl perester V and pyridinium chloride. Without a base the HCl formed would be left in the ether, where acid could decompose the perester."
+    }
+  ],
+  "title": "t-Butyl perester from the acid chloride",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Eaton's cubane: t-butyl hydroperoxide replaces the chloride, giving the perester V that will fall apart into radicals",
+  "baseLabel": "pyridine",
+  "references": [
+    "P. E. Eaton and T. W. Cole, Jr., J. Am. Chem. Soc., 1964, 86, 3157–3158 (doi:10.1021/ja01069a041), p 3158 L: \"The t-butyl perester V, prepared by reaction of the acid chloride of IV with t-butyl hydroperoxide and pyridine in anhydrous ether\"; scheme p 3158: \"(1) SOCl₂ (2) (CH₃)₃COOH–pyridine, 95%\". No equivalents, temperature or time printed",
+    "Mechanism (addition–elimination at an acyl chloride): J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch. 10. Not in the paper"
+  ],
+  "reactionSlug": "cubane-perester-formation",
+  "startStateId": "acid-chloride-and-hydroperoxide",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "perester": {
+      "mappedSmiles": "[C:1]12([C:2]3([CH:3]4[CH:4]5[CH:5]1[CH:15]1[C:12]5([C:11](=[O:16])[O:74][O:76][C:77]([CH3:78])([CH3:79])[CH3:80])[CH:13]4[CH:14]31)[Br:7])[O:30][CH2:32][CH2:33][O:31]2.[Cl-:72].[H:75][N+:81]1=[CH:82][CH:83]=[CH:84][CH:85]=[CH:86]1",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          1.85,
+          3.9
+        ],
+        "2": [
+          2.75,
+          2.75
+        ],
+        "3": [
+          2.75,
+          0.95
+        ],
+        "4": [
+          0.95,
+          0.95
+        ],
+        "5": [
+          0.95,
+          2.75
+        ],
+        "7": [
+          4.2,
+          3.05
+        ],
+        "11": [
+          -1.25,
+          -0.95
+        ],
+        "12": [
+          0,
+          0
+        ],
+        "13": [
+          1.8,
+          0
+        ],
+        "14": [
+          1.8,
+          1.8
+        ],
+        "15": [
+          0,
+          1.8
+        ],
+        "16": [
+          -2.7,
+          -0.55
+        ],
+        "30": [
+          0.9,
+          4.85
+        ],
+        "31": [
+          2.8,
+          4.85
+        ],
+        "32": [
+          1.3,
+          6.25
+        ],
+        "33": [
+          2.4,
+          6.25
+        ],
+        "72": [
+          0.5,
+          -2.3
+        ],
+        "74": [
+          -2.45,
+          -1.95
+        ],
+        "75": [
+          -3.6,
+          -3.55
+        ],
+        "76": [
+          -3.55,
+          -1
+        ],
+        "77": [
+          -5,
+          -1.4
+        ],
+        "78": [
+          -6.21,
+          -0.52
+        ],
+        "79": [
+          -6.45,
+          -1.8
+        ],
+        "80": [
+          -5.59,
+          -2.78
+        ],
+        "81": [
+          -3.6,
+          -4.6
+        ],
+        "82": [
+          -4.35,
+          -5.9
+        ],
+        "83": [
+          -3.6,
+          -7.2
+        ],
+        "84": [
+          -2.1,
+          -7.2
+        ],
+        "85": [
+          -1.35,
+          -5.9
+        ],
+        "86": [
+          -2.1,
+          -4.6
+        ]
+      }
+    },
+    "protonated-perester": {
+      "caption": "The protonated perester + Cl⁻ + pyridine",
+      "hintTiers": [
+        "Which atom carries the positive charge, and which hydrogen is on it?",
+        "Pyridine's nitrogen takes the proton from the positively charged oxygen. Two arrows.",
+        "Arrow 1: from the lone pair on pyridine's nitrogen (N81) to the hydrogen (H75). Arrow 2: from the O74–H75 bond onto O74."
+      ],
+      "mappedSmiles": "[C:1]12([C:2]3([CH:3]4[CH:4]5[CH:5]1[CH:15]1[C:12]5([C:11](=[O:16])[O+:74]([H:75])[O:76][C:77]([CH3:78])([CH3:79])[CH3:80])[CH:13]4[CH:14]31)[Br:7])[O:30][CH2:32][CH2:33][O:31]2.[Cl-:72].[N:81]1=[CH:82][CH:83]=[CH:84][CH:85]=[CH:86]1",
+      "learnerPrompt": "Pyridine is the base here. Draw the last step.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          1.85,
+          3.9
+        ],
+        "2": [
+          2.75,
+          2.75
+        ],
+        "3": [
+          2.75,
+          0.95
+        ],
+        "4": [
+          0.95,
+          0.95
+        ],
+        "5": [
+          0.95,
+          2.75
+        ],
+        "7": [
+          4.2,
+          3.05
+        ],
+        "11": [
+          -1.25,
+          -0.95
+        ],
+        "12": [
+          0,
+          0
+        ],
+        "13": [
+          1.8,
+          0
+        ],
+        "14": [
+          1.8,
+          1.8
+        ],
+        "15": [
+          0,
+          1.8
+        ],
+        "16": [
+          -2.7,
+          -0.55
+        ],
+        "30": [
+          0.9,
+          4.85
+        ],
+        "31": [
+          2.8,
+          4.85
+        ],
+        "32": [
+          1.3,
+          6.25
+        ],
+        "33": [
+          2.4,
+          6.25
+        ],
+        "72": [
+          0.5,
+          -2.3
+        ],
+        "74": [
+          -2.45,
+          -1.95
+        ],
+        "75": [
+          -2.9,
+          -3
+        ],
+        "76": [
+          -3.55,
+          -1
+        ],
+        "77": [
+          -5,
+          -1.4
+        ],
+        "78": [
+          -6.21,
+          -0.52
+        ],
+        "79": [
+          -6.45,
+          -1.8
+        ],
+        "80": [
+          -5.59,
+          -2.78
+        ],
+        "81": [
+          -3.6,
+          -4.6
+        ],
+        "82": [
+          -4.35,
+          -5.9
+        ],
+        "83": [
+          -3.6,
+          -7.2
+        ],
+        "84": [
+          -2.1,
+          -7.2
+        ],
+        "85": [
+          -1.35,
+          -5.9
+        ],
+        "86": [
+          -2.1,
+          -4.6
+        ]
+      }
+    },
+    "tetrahedral-intermediate": {
+      "caption": "The tetrahedral intermediate + pyridine",
+      "hintTiers": [
+        "Which group on the tetrahedral carbon is the best leaving group?",
+        "The negative oxygen's lone pair reforms the C=O and chloride leaves. Two arrows.",
+        "Arrow 1: from a lone pair on O16 to the C11–O16 bond. Arrow 2: from the C11–Cl72 bond onto chlorine (Cl72)."
+      ],
+      "mappedSmiles": "[C:1]12([C:2]3([CH:3]4[CH:4]5[CH:5]1[CH:15]1[C:12]5([C:11]([O-:16])([Cl:72])[O+:74]([H:75])[O:76][C:77]([CH3:78])([CH3:79])[CH3:80])[CH:13]4[CH:14]31)[Br:7])[O:30][CH2:32][CH2:33][O:31]2.[N:81]1=[CH:82][CH:83]=[CH:84][CH:85]=[CH:86]1",
+      "learnerPrompt": "Draw how the tetrahedral intermediate collapses.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          1.85,
+          3.9
+        ],
+        "2": [
+          2.75,
+          2.75
+        ],
+        "3": [
+          2.75,
+          0.95
+        ],
+        "4": [
+          0.95,
+          0.95
+        ],
+        "5": [
+          0.95,
+          2.75
+        ],
+        "7": [
+          4.2,
+          3.05
+        ],
+        "11": [
+          -1.25,
+          -0.95
+        ],
+        "12": [
+          0,
+          0
+        ],
+        "13": [
+          1.8,
+          0
+        ],
+        "14": [
+          1.8,
+          1.8
+        ],
+        "15": [
+          0,
+          1.8
+        ],
+        "16": [
+          -2,
+          0.2
+        ],
+        "30": [
+          0.9,
+          4.85
+        ],
+        "31": [
+          2.8,
+          4.85
+        ],
+        "32": [
+          1.3,
+          6.25
+        ],
+        "33": [
+          2.4,
+          6.25
+        ],
+        "72": [
+          -1.3,
+          -2.6
+        ],
+        "74": [
+          -2.45,
+          -1.95
+        ],
+        "75": [
+          -2.9,
+          -3
+        ],
+        "76": [
+          -3.55,
+          -1
+        ],
+        "77": [
+          -5,
+          -1.4
+        ],
+        "78": [
+          -6.21,
+          -0.52
+        ],
+        "79": [
+          -6.45,
+          -1.8
+        ],
+        "80": [
+          -5.59,
+          -2.78
+        ],
+        "81": [
+          -3.6,
+          -4.6
+        ],
+        "82": [
+          -4.35,
+          -5.9
+        ],
+        "83": [
+          -3.6,
+          -7.2
+        ],
+        "84": [
+          -2.1,
+          -7.2
+        ],
+        "85": [
+          -1.35,
+          -5.9
+        ],
+        "86": [
+          -2.1,
+          -4.6
+        ]
+      }
+    },
+    "acid-chloride-and-hydroperoxide": {
+      "caption": "The acid chloride of IV with t-butyl hydroperoxide and pyridine in dry ether",
+      "hintTiers": [
+        "Acid chlorides are attacked at the carbonyl carbon. The hydroperoxide has two oxygens: which one is free to bond?",
+        "The OH oxygen (not the one carrying the t-butyl group) adds to the carbonyl carbon, and the C=O π bond moves onto oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on the OH oxygen (O74) to a new bond with the carbonyl carbon (C11). Arrow 2: from the C11=O16 π bond onto O16."
+      ],
+      "mappedSmiles": "[C:1]12([C:2]3([CH:3]4[CH:4]5[CH:5]1[CH:15]1[C:12]5([C:11](=[O:16])[Cl:72])[CH:13]4[CH:14]31)[Br:7])[O:30][CH2:32][CH2:33][O:31]2.[H:75][O:74][O:76][C:77]([CH3:78])([CH3:79])[CH3:80].[N:81]1=[CH:82][CH:83]=[CH:84][CH:85]=[CH:86]1",
+      "learnerPrompt": "The hydroperoxide is the nucleophile. Draw the first step: which oxygen attacks, and where?",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp O76 -> σ O76-C11",
+          "feedbackMessage": "The oxygen carrying the t-butyl group is crowded and would end up with three bonds and no way to lose a proton. The OH oxygen attacks: after it loses its proton, the product is the neutral perester R–C(=O)–O–O–tBu.",
+          "misconceptionId": "tbu-oxygen-attacks",
+          "misconceptionTag": "wrong-oxygen-nucleophile"
+        },
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O74 -> σ O74-C11; σ C11-Cl72 -> lp Cl72",
+          "feedbackMessage": "Substitution at a C=O does not happen in one SN2-like step: the nucleophile adds to the C=O first (the π bond takes the electrons), giving a tetrahedral intermediate, and only then does chloride leave.",
+          "misconceptionId": "sn2-on-carbonyl",
+          "misconceptionTag": "concerted-acyl-substitution"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          1.85,
+          3.9
+        ],
+        "2": [
+          2.75,
+          2.75
+        ],
+        "3": [
+          2.75,
+          0.95
+        ],
+        "4": [
+          0.95,
+          0.95
+        ],
+        "5": [
+          0.95,
+          2.75
+        ],
+        "7": [
+          4.2,
+          3.05
+        ],
+        "11": [
+          -1.25,
+          -0.95
+        ],
+        "12": [
+          0,
+          0
+        ],
+        "13": [
+          1.8,
+          0
+        ],
+        "14": [
+          1.8,
+          1.8
+        ],
+        "15": [
+          0,
+          1.8
+        ],
+        "16": [
+          -2.7,
+          -0.55
+        ],
+        "30": [
+          0.9,
+          4.85
+        ],
+        "31": [
+          2.8,
+          4.85
+        ],
+        "32": [
+          1.3,
+          6.25
+        ],
+        "33": [
+          2.4,
+          6.25
+        ],
+        "72": [
+          -1.3,
+          -2.6
+        ],
+        "74": [
+          -3.6,
+          -2
+        ],
+        "75": [
+          -3.9,
+          -3
+        ],
+        "76": [
+          -4.7,
+          -1.05
+        ],
+        "77": [
+          -6.15,
+          -1.4
+        ],
+        "78": [
+          -7.33,
+          -0.48
+        ],
+        "79": [
+          -7.61,
+          -1.75
+        ],
+        "80": [
+          -6.78,
+          -2.76
+        ],
+        "81": [
+          -3.6,
+          -4.6
+        ],
+        "82": [
+          -4.35,
+          -5.9
+        ],
+        "83": [
+          -3.6,
+          -7.2
+        ],
+        "84": [
+          -2.1,
+          -7.2
+        ],
+        "85": [
+          -1.35,
+          -5.9
+        ],
+        "86": [
+          -2.1,
+          -4.6
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "t-BuOOH, pyridine · Et₂O (anhydrous)",
+  "reactionClasses": [
+    "substitution",
+    "carbonyl",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "The acid chloride of IV reacts with t-butyl hydroperoxide (t-BuOOH, tBu = tert-butyl) and pyridine in dry ether: a nucleophilic acyl substitution (addition, then elimination). The OH oxygen of the hydroperoxide adds to the carbonyl carbon (a hydroperoxide oxygen is a good nucleophile, helped by the lone pairs of the oxygen next to it, the α-effect); the tetrahedral intermediate then reforms C=O and expels chloride; pyridine takes the proton. The product is a t-butyl perester, R–C(=O)–O–O–tBu. Its O–O bond is weak: that is the point, because on heating it breaks to give radicals, and the cage loses CO₂ (next step). Eaton gives 95% for the two steps from the acid IV.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "tBu",
+      "mapNumbers": [
+        77,
+        78,
+        79,
+        80
+      ],
+      "attachmentMapNumber": 77
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "carbonylCarbon": [
+      11
+    ],
+    "pyridineNitrogen": [
+      81
+    ],
+    "hydroperoxideOxygen": [
+      74
+    ]
+  },
+  "previousReactionVersion": null
+}

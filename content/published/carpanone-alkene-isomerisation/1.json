@@ -1,0 +1,724 @@
+{
+  "steps": [
+    {
+      "stepKey": "phenol-deprotonation",
+      "stepKind": "polar",
+      "toStateId": "phenoxide",
+      "fromStateId": "allyl-phenol",
+      "canonicalArrows": [
+        "lp O50 -> σ O50-H41",
+        "σ O10-H41 -> lp O10"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "tert-Butoxide takes the phenol's proton: the O–H of a phenol is by far the most acidic proton in the molecule, so it goes first. The phenoxide stays as a potassium salt until the workup."
+    },
+    {
+      "stepKey": "benzylic-deprotonation",
+      "stepKind": "polar",
+      "toStateId": "allyl-anion",
+      "fromStateId": "phenoxide",
+      "canonicalArrows": [
+        "lp O56 -> σ O56-H40",
+        "σ C7-H40 -> lp C7"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "It is the phenoxide that loses this proton, so for a moment the molecule is a dianion, and excess base is needed (the amounts are not in the paper). Removing a proton from the ring-side CH₂ gives a carbanion that is both benzylic and allylic: its charge is shared with the ring and with the far end of the allyl unit. Only a strong base in DMSO, where tert-butoxide is poorly solvated and so very basic, can do this; it happens only to a small extent at any moment, but that is enough."
+    },
+    {
+      "stepKey": "terminal-protonation",
+      "stepKind": "polar",
+      "toStateId": "propenyl-phenoxide",
+      "fromStateId": "allyl-anion",
+      "canonicalArrows": [
+        "lp C7 -> π C7-C8",
+        "π C8-C9 -> σ C9-H63",
+        "σ O62-H63 -> lp O62"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The terminal carbon takes the proton: the double bond has moved one place, into conjugation with the aromatic ring. Because every step can run backwards, the mixture settles on the most stable alkene, the (E) isomer, with the ring and the methyl on opposite sides (the paper's trans-1-propenyl group). That geometry matters later: it decides the configuration the coupling step sets."
+    }
+  ],
+  "title": "Base-catalysed alkene isomerisation into conjugation",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Chapman's carpanone: the allyl side chain becomes the (E)-propenyl group the coupling needs",
+  "acidLabel": "t-BuOH",
+  "baseLabel": "KOt-Bu",
+  "references": [
+    "O. L. Chapman, M. R. Engel, J. P. Springer and J. C. Clardy, J. Am. Chem. Soc., 1971, 93, 6696–6698 (doi:10.1021/ja00753a073), p 6696 R – 6697 L: 'The required 2-(trans-1-propenyl)-4,5-methylenedioxyphenol (3, mp 87–88°) was prepared from 2-allyl-4,5-methylenedioxyphenol⁴ by isomerization of the double bond using potassium tert-butoxide in dimethyl sulfoxide.' Scheme p 6697 L: KO-tert-Bu, DMSO. No amounts, temperature, time or yield printed.",
+    "C. C. Price and W. H. Snyder, J. Am. Chem. Soc., 1961, 83, 1773 (doi:10.1021/ja01468a052, unsure): base-catalysed (KOt-Bu, DMSO) isomerisation of allyl ethers to propenyl ethers by deprotonation and reprotonation, cited for the mechanism only (with allyl ethers it gives mainly the cis propenyl ether; the trans product here is the paper's report; owner to check)"
+  ],
+  "reactionSlug": "carpanone-alkene-isomerisation",
+  "startStateId": "allyl-phenol",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "phenoxide": {
+      "caption": "The potassium phenoxide, with KOt-Bu and t-BuOH",
+      "hintTiers": [
+        "To move a C=C along a chain with base, which C–H must be removed first? Look for the CH₂ next to both the ring and the alkene.",
+        "The second tert-butoxide removes a proton from the CH₂ between the ring and the alkene (the benzylic, allylic carbon). Two arrows.",
+        "Arrow 1: from a lone pair on the tert-butoxide oxygen (O56) to the H on the ring-side CH₂ (H40). Arrow 2: from that C–H bond (C7–H40) onto the carbon (C7), its new lone pair."
+      ],
+      "mappedSmiles": "[C:1]1(=[C:2]([CH:3]=[C:4]2[C:5](=[CH:6]1)[O:12][CH2:13][O:11]2)[O-:10])[CH:7]([CH:8]=[CH2:9])[H:40].[H:41][O:50][C:51]([CH3:52])([CH3:53])[CH3:54].[K+:55].[O-:56][C:57]([CH3:58])([CH3:59])[CH3:60].[K+:61].[O:62]([H:63])[C:64]([CH3:65])([CH3:66])[CH3:67]",
+      "learnerPrompt": "The phenol is now a phenoxide. Draw the step that lets the double bond move.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp O56 -> σ O56-C9",
+          "feedbackMessage": "An isolated C=C has no electrophilic carbon, and tert-butoxide is too hindered to add to one. It acts as a base: to move the double bond it removes a proton from the CH₂ between the ring and the alkene.",
+          "misconceptionId": "alkoxide-adds-to-alkene",
+          "misconceptionTag": "nucleophile-on-unactivated-alkene"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          1.3,
+          0.75
+        ],
+        "2": [
+          1.3,
+          -0.75
+        ],
+        "3": [
+          0,
+          -1.5
+        ],
+        "4": [
+          -1.3,
+          -0.75
+        ],
+        "5": [
+          -1.3,
+          0.75
+        ],
+        "6": [
+          0,
+          1.5
+        ],
+        "7": [
+          2.6,
+          1.5
+        ],
+        "8": [
+          2.6,
+          3
+        ],
+        "9": [
+          3.9,
+          3.75
+        ],
+        "10": [
+          2.6,
+          -1.5
+        ],
+        "11": [
+          -2.73,
+          -1.21
+        ],
+        "12": [
+          -2.73,
+          1.21
+        ],
+        "13": [
+          -3.61,
+          0
+        ],
+        "40": [
+          3.55,
+          0.95
+        ],
+        "41": [
+          6.83,
+          3.6
+        ],
+        "50": [
+          6.44,
+          2.15
+        ],
+        "51": [
+          7.5,
+          1.09
+        ],
+        "52": [
+          8.25,
+          2.39
+        ],
+        "53": [
+          6.2,
+          0.34
+        ],
+        "54": [
+          8.8,
+          0.34
+        ],
+        "55": [
+          11.2,
+          1.31
+        ],
+        "56": [
+          6.75,
+          -0.86
+        ],
+        "57": [
+          7.5,
+          -2.16
+        ],
+        "58": [
+          8.25,
+          -0.86
+        ],
+        "59": [
+          6.2,
+          -2.91
+        ],
+        "60": [
+          8.79,
+          -2.91
+        ],
+        "61": [
+          11.19,
+          -1.94
+        ],
+        "62": [
+          7.5,
+          -6.16
+        ],
+        "63": [
+          6.2,
+          -5.41
+        ],
+        "64": [
+          8.8,
+          -5.41
+        ],
+        "65": [
+          8.05,
+          -4.11
+        ],
+        "66": [
+          9.55,
+          -4.11
+        ],
+        "67": [
+          10.1,
+          -6.16
+        ]
+      }
+    },
+    "allyl-anion": {
+      "caption": "The benzylic (allylic) carbanion",
+      "hintTiers": [
+        "The charge of an allyl anion is shared by both ends. Protonating which end gives an alkene conjugated with the ring?",
+        "The carbanion's lone pair forms the C=C next to the ring, the old C=C's electrons go to the terminal carbon, which takes the proton from t-BuOH. Three arrows.",
+        "Arrow 1: from the lone pair on the benzylic carbon (C7) to the C7–C8 bond, making it double. Arrow 2: from the C=C π bond (C8=C9) to a new bond between the terminal carbon (C9) and the alcohol's H (H63). Arrow 3: from the O–H bond of t-BuOH (O62–H63) onto oxygen (O62)."
+      ],
+      "mappedSmiles": "[C:1]1(=[C:2]([CH:3]=[C:4]2[C:5](=[CH:6]1)[O:12][CH2:13][O:11]2)[O-:10])[CH-:7][CH:8]=[CH2:9].[H:40][O:56][C:57]([CH3:58])([CH3:59])[CH3:60].[H:41][O:50][C:51]([CH3:52])([CH3:53])[CH3:54].[K+:55].[K+:61].[O:62]([H:63])[C:64]([CH3:65])([CH3:66])[CH3:67]",
+      "learnerPrompt": "Draw how the carbanion takes a proton back from tert-butanol so that the double bond has moved.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp C7 -> σ C7-H63",
+          "feedbackMessage": "That happens too, but it only gives back the allyl compound you started from. Protonating the far end instead gives a C=C conjugated with the ring, more stable; every step is reversible, so the mixture ends up there.",
+          "misconceptionId": "reprotonate-benzylic",
+          "misconceptionTag": "reverse-step"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          1.3,
+          0.75
+        ],
+        "2": [
+          1.3,
+          -0.75
+        ],
+        "3": [
+          0,
+          -1.5
+        ],
+        "4": [
+          -1.3,
+          -0.75
+        ],
+        "5": [
+          -1.3,
+          0.75
+        ],
+        "6": [
+          0,
+          1.5
+        ],
+        "7": [
+          2.6,
+          1.5
+        ],
+        "8": [
+          2.6,
+          3
+        ],
+        "9": [
+          3.9,
+          3.75
+        ],
+        "10": [
+          2.6,
+          -1.5
+        ],
+        "11": [
+          -2.73,
+          -1.21
+        ],
+        "12": [
+          -2.73,
+          1.21
+        ],
+        "13": [
+          -3.61,
+          0
+        ],
+        "40": [
+          6.83,
+          -0.86
+        ],
+        "41": [
+          6.83,
+          3.6
+        ],
+        "50": [
+          6.44,
+          2.15
+        ],
+        "51": [
+          7.5,
+          1.09
+        ],
+        "52": [
+          8.25,
+          2.39
+        ],
+        "53": [
+          6.2,
+          0.34
+        ],
+        "54": [
+          8.8,
+          0.34
+        ],
+        "55": [
+          11.2,
+          1.31
+        ],
+        "56": [
+          6.44,
+          -2.31
+        ],
+        "57": [
+          7.5,
+          -3.37
+        ],
+        "58": [
+          8.25,
+          -2.07
+        ],
+        "59": [
+          6.2,
+          -4.12
+        ],
+        "60": [
+          8.79,
+          -4.12
+        ],
+        "61": [
+          11.19,
+          -3.15
+        ],
+        "62": [
+          7.5,
+          -7.37
+        ],
+        "63": [
+          6.2,
+          -6.62
+        ],
+        "64": [
+          8.8,
+          -6.62
+        ],
+        "65": [
+          8.05,
+          -5.32
+        ],
+        "66": [
+          9.55,
+          -5.32
+        ],
+        "67": [
+          10.1,
+          -7.37
+        ]
+      }
+    },
+    "allyl-phenol": {
+      "caption": "2-Allyl-4,5-methylenedioxyphenol with KOt-Bu in DMSO (t-BuOH, formed as the base works, drawn as the proton source)",
+      "hintTiers": [
+        "Compare the acidic hydrogens: a phenol O–H, a benzylic and allylic C–H, an alkene C–H. Which is the most acidic?",
+        "tert-Butoxide removes the phenol's proton. Two arrows.",
+        "Arrow 1: from a lone pair on the tert-butoxide oxygen (O50) to the phenol H (H41). Arrow 2: from the O–H bond (O10–H41) onto the phenol oxygen (O10)."
+      ],
+      "mappedSmiles": "[H:41][O:10][C:2]1=[C:1]([CH:7]([H:40])[CH:8]=[CH2:9])[CH:6]=[C:5]2[O:12][CH2:13][O:11][C:4]2=[CH:3]1.[O-:50][C:51]([CH3:52])([CH3:53])[CH3:54].[K+:55].[O-:56][C:57]([CH3:58])([CH3:59])[CH3:60].[K+:61].[H:63][O:62][C:64]([CH3:65])([CH3:66])[CH3:67]",
+      "learnerPrompt": "Potassium tert-butoxide is a strong, hindered base. Draw the first step: which proton does it take first?",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O50 -> σ O50-H40",
+          "feedbackMessage": "This C–H proton is the one that must go for the double bond to move, but the phenol O–H is far more acidic (a phenoxide is stabilised by the ring and sits on oxygen). With excess base the phenol is deprotonated first.",
+          "misconceptionId": "ch-before-oh",
+          "misconceptionTag": "wrong-proton-removed"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          1.3,
+          0.75
+        ],
+        "2": [
+          1.3,
+          -0.75
+        ],
+        "3": [
+          0,
+          -1.5
+        ],
+        "4": [
+          -1.3,
+          -0.75
+        ],
+        "5": [
+          -1.3,
+          0.75
+        ],
+        "6": [
+          0,
+          1.5
+        ],
+        "7": [
+          2.6,
+          1.5
+        ],
+        "8": [
+          2.6,
+          3
+        ],
+        "9": [
+          3.9,
+          3.75
+        ],
+        "10": [
+          2.6,
+          -1.5
+        ],
+        "11": [
+          -2.73,
+          -1.21
+        ],
+        "12": [
+          -2.73,
+          1.21
+        ],
+        "13": [
+          -3.61,
+          0
+        ],
+        "40": [
+          3.55,
+          0.95
+        ],
+        "41": [
+          3.55,
+          -2.05
+        ],
+        "50": [
+          6.75,
+          3.6
+        ],
+        "51": [
+          7.5,
+          2.3
+        ],
+        "52": [
+          8.25,
+          3.6
+        ],
+        "53": [
+          6.2,
+          1.55
+        ],
+        "54": [
+          8.8,
+          1.55
+        ],
+        "55": [
+          11.2,
+          2.52
+        ],
+        "56": [
+          6.75,
+          0.35
+        ],
+        "57": [
+          7.5,
+          -0.95
+        ],
+        "58": [
+          8.25,
+          0.35
+        ],
+        "59": [
+          6.2,
+          -1.7
+        ],
+        "60": [
+          8.79,
+          -1.7
+        ],
+        "61": [
+          11.19,
+          -0.73
+        ],
+        "62": [
+          7.5,
+          -4.95
+        ],
+        "63": [
+          6.2,
+          -4.2
+        ],
+        "64": [
+          8.8,
+          -4.2
+        ],
+        "65": [
+          8.05,
+          -2.9
+        ],
+        "66": [
+          9.55,
+          -2.9
+        ],
+        "67": [
+          10.1,
+          -4.95
+        ]
+      }
+    },
+    "propenyl-phenoxide": {
+      "mappedSmiles": "[O-:10][C:2]1=[C:1](/[CH:7]=[CH:8]/[CH2:9][H:63])[CH:6]=[C:5]2[O:12][CH2:13][O:11][C:4]2=[CH:3]1.[H:40][O:56][C:57]([CH3:58])([CH3:59])[CH3:60].[H:41][O:50][C:51]([CH3:52])([CH3:53])[CH3:54].[K+:55].[K+:61].[O-:62][C:64]([CH3:65])([CH3:66])[CH3:67]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          1.3,
+          0.75
+        ],
+        "2": [
+          1.3,
+          -0.75
+        ],
+        "3": [
+          0,
+          -1.5
+        ],
+        "4": [
+          -1.3,
+          -0.75
+        ],
+        "5": [
+          -1.3,
+          0.75
+        ],
+        "6": [
+          0,
+          1.5
+        ],
+        "7": [
+          2.6,
+          1.5
+        ],
+        "8": [
+          2.6,
+          3
+        ],
+        "9": [
+          3.9,
+          3.75
+        ],
+        "10": [
+          2.6,
+          -1.5
+        ],
+        "11": [
+          -2.73,
+          -1.21
+        ],
+        "12": [
+          -2.73,
+          1.21
+        ],
+        "13": [
+          -3.61,
+          0
+        ],
+        "40": [
+          6.83,
+          -0.86
+        ],
+        "41": [
+          6.83,
+          3.6
+        ],
+        "50": [
+          6.44,
+          2.15
+        ],
+        "51": [
+          7.5,
+          1.09
+        ],
+        "52": [
+          8.25,
+          2.39
+        ],
+        "53": [
+          6.2,
+          0.34
+        ],
+        "54": [
+          8.8,
+          0.34
+        ],
+        "55": [
+          11.2,
+          1.31
+        ],
+        "56": [
+          6.44,
+          -2.31
+        ],
+        "57": [
+          7.5,
+          -3.37
+        ],
+        "58": [
+          8.25,
+          -2.07
+        ],
+        "59": [
+          6.2,
+          -4.12
+        ],
+        "60": [
+          8.79,
+          -4.12
+        ],
+        "61": [
+          11.19,
+          -3.15
+        ],
+        "62": [
+          6.2,
+          -7.37
+        ],
+        "63": [
+          4.85,
+          4.3
+        ],
+        "64": [
+          7.5,
+          -6.62
+        ],
+        "65": [
+          6.75,
+          -5.32
+        ],
+        "66": [
+          8.25,
+          -5.32
+        ],
+        "67": [
+          8.8,
+          -7.37
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "KOt-Bu, DMSO",
+  "reactionClasses": [
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Potassium tert-butoxide (KOt-Bu) in dimethyl sulfoxide (DMSO) is a very strong base: DMSO dissolves the potassium ion but leaves the alkoxide poorly solvated. It first takes the most acidic proton, the phenol O–H, giving a phenoxide. A second tert-butoxide then removes a proton from the CH₂ between the ring and the alkene: that carbanion is benzylic and allylic, its charge spread over the ring and both ends of the allyl unit. tert-Butanol (t-BuOH) puts a proton back on the far, terminal carbon, so the C=C moves one place along the chain into conjugation with the ring. Each step is reversible, so the mixture drains to the most stable alkene: the (E)-1-propenyl group, conjugated with the aromatic ring and with the methyl trans to it. The paper's compound 3, 2-(trans-1-propenyl)-4,5-methylenedioxyphenol (mp 87–88 °C), is the phenol after workup. The 4,5-methylenedioxy group (the five-membered O–CH₂–O ring) is the 1,3-benzodioxole found in many lignans; t-Bu is tert-butyl.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "t-Bu",
+      "mapNumbers": [
+        51,
+        52,
+        53,
+        54
+      ],
+      "attachmentMapNumber": 51
+    },
+    {
+      "groupLabel": "t-Bu",
+      "mapNumbers": [
+        57,
+        58,
+        59,
+        60
+      ],
+      "attachmentMapNumber": 57
+    },
+    {
+      "groupLabel": "t-Bu",
+      "mapNumbers": [
+        64,
+        65,
+        66,
+        67
+      ],
+      "attachmentMapNumber": 64
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    55,
+    61
+  ],
+  "atomRoleToMapNumbers": {
+    "acid": [
+      62
+    ],
+    "base": [
+      50,
+      56
+    ],
+    "phenolOxygen": [
+      10
+    ],
+    "benzylicCarbon": [
+      7
+    ],
+    "terminalCarbon": [
+      9
+    ]
+  },
+  "previousReactionVersion": null
+}

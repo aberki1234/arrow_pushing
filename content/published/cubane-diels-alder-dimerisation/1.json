@@ -1,0 +1,253 @@
+{
+  "steps": [
+    {
+      "stepKey": "diels-alder",
+      "stepKind": "polar",
+      "toStateId": "endo-dimer",
+      "fromStateId": "two-dienones",
+      "stereoQuestion": {
+        "acceptEnantiomer": true,
+        "otherArrangements": [
+          {
+            "severity": "plausible",
+            "mappedSmiles": "[C:1]1(=[O:6])[C@:2]2([Br:7])[CH:3]=[CH:4][C@@:5]1([H:21])[C@:15]1([H:23])[C:11](=[O:16])[C:12]([Br:17])=[CH:13][C@:14]21[H:22]",
+            "feedbackMessage": "This is the exo adduct: the dienophile's ring (with its C=O) points away from the new C=C, under the C=O bridge. It is not formed. In the endo transition state the C=O and C=C of the dienophile sit under the diene, where their π orbitals overlap with the diene's middle carbons (secondary orbital overlap, the Alder endo rule), so the endo dimer forms faster. Eaton needed exactly this: only in the endo dimer do the two C=C bonds sit face to face, ready for the light-induced cage closure."
+          }
+        ],
+        "otherArrangementMessage": "Both new bonds form on one face of the diene and one face of the dienophile (suprafacial on both), so the two ring-fusion hydrogens of the dienophile stay cis. Then decide which way the dienophile's ring points: under the new C=C (endo) or under the C=O bridge (exo)."
+      },
+      "canonicalArrows": [
+        "π C2-C3 -> σ C2-C14",
+        "π C4-C5 -> π C3-C4",
+        "π C14-C15 -> σ C5-C15"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "A concerted [π4s + π2s] cycloaddition: the diene's ends bond to the dienophile's two carbons on one face of each, and the diene's middle becomes the new C=C. The bromine-bearing end of the diene bonds to the dienophile carbon next to the C=CBr; the other end bonds to the carbon next to the C=O (head to head, Eaton's geometry A). The adduct is endo (Alder endo rule): the dienophile's ring sits under the new C=C, so the two C=C bonds of IV face each other, ready for the photochemical cage closure."
+    }
+  ],
+  "title": "Diels–Alder dimerisation of 2-bromocyclopentadienone",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Eaton's cubane: the dienone dimerises as it forms, giving the endo dimer IV with both C=C bonds face to face",
+  "references": [
+    "P. E. Eaton and T. W. Cole, Jr., J. Am. Chem. Soc., 1964, 86, 962–964 (doi:10.1021/ja01059a072), p 962 R: III \"which, as with the unsubstituted case, undergoes spontaneous Diels–Alder dimerization. A single dimer is obtained: over-all yield from cyclopentenone, three steps, ca. 40%, m.p. (from carbon tetrachloride) 154–155° dec.\"",
+    "P. E. Eaton and T. W. Cole, Jr., J. Am. Chem. Soc., 1964, 86, 962–964 (doi:10.1021/ja01059a072), p 963 L: \"(1) the configuration of the ring fusion should be endo as it is in the equivalent dimer of cyclopentadienone, (2) in accord with the behavior of chlorobenzoquinone, the dienophilic reactivity of III should be least at the halogen-substituted double bond ... and (3) the interactions of like dipoles should be minimized in the geometry of the transition state for Diels–Alder dimerization of III; thus, geometry A is taken as more favorable than B and, in consequence, IV as more probable than IVa\"; confirmed: \"the endo configuration is essential to the subsequent light-induced ring closure\", NMR (three vinyl protons), and the cubane formed",
+    "Endo rule (secondary orbital overlap): J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch. 34 (pericyclic reactions 1: cycloadditions). Not in the paper"
+  ],
+  "reactionSlug": "cubane-diels-alder-dimerisation",
+  "startStateId": "two-dienones",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "endo-dimer": {
+      "mappedSmiles": "[C:1]1(=[O:6])[C@:2]2([Br:7])[CH:3]=[CH:4][C@@:5]1([H:21])[C@@:15]1([H:23])[C:11](=[O:16])[C:12]([Br:17])=[CH:13][C@@:14]21[H:22]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "2-7": "wedge",
+        "5-21": "wedge",
+        "14-22": "wedge",
+        "15-23": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          1.5,
+          0
+        ],
+        "3": [
+          0.75,
+          1.6
+        ],
+        "4": [
+          -0.75,
+          1.6
+        ],
+        "5": [
+          -1.5,
+          0
+        ],
+        "6": [
+          0,
+          -0.85
+        ],
+        "7": [
+          3,
+          0
+        ],
+        "11": [
+          -1.21,
+          -3.03
+        ],
+        "12": [
+          0,
+          -3.91
+        ],
+        "13": [
+          1.21,
+          -3.03
+        ],
+        "14": [
+          0.75,
+          -1.6
+        ],
+        "15": [
+          -0.75,
+          -1.6
+        ],
+        "16": [
+          -2.55,
+          -3.6
+        ],
+        "17": [
+          0,
+          -5.41
+        ],
+        "21": [
+          -2.5,
+          0
+        ],
+        "22": [
+          1.75,
+          -1.66
+        ],
+        "23": [
+          -1.75,
+          -1.66
+        ]
+      }
+    },
+    "two-dienones": {
+      "caption": "Two molecules of 2-bromocyclopentadienone (III), as they form in ether at −20 °C",
+      "hintTiers": [
+        "A Diels–Alder reaction needs a diene and a dienophile. Each molecule has both; which C=C of the lower molecule reacts, the one with bromine or the one without?",
+        "The upper molecule's diene (its two C=C bonds) adds across the lower molecule's C=C without bromine. The bromine-bearing end of the diene bonds to the dienophile carbon next to the C=CBr, the other end to the carbon next to the C=O; the new C=C forms in the middle of the diene. Three arrows.",
+        "Arrow 1: from the diene's C=C at the bromine end (C2=C3) to a new bond from C2 to the dienophile carbon C14. Arrow 2: from the diene's other C=C (C4=C5) to the middle bond (C3–C4). Arrow 3: from the dienophile's C=C (C14=C15) to a new bond from C15 to the diene end C5."
+      ],
+      "mappedSmiles": "[C:11]1(=[O:16])[C:12]([Br:17])=[CH:13][C:14]([H:22])=[C:15]1[H:23].[C:1]1(=[O:6])[C:2]([Br:7])=[CH:3][CH:4]=[C:5]1[H:21]",
+      "learnerPrompt": "The dienone reacts with itself as soon as it forms: the upper molecule is the diene, the lower one the dienophile. Draw the single concerted step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "* -> σ C2-C15",
+          "feedbackMessage": "That joins the two molecules head to tail (Eaton's geometry B, giving IVa). Eaton argued that the dipoles of the two C=O groups (and C–Br bonds) are kept apart in the head-to-head orientation, and the cubane he finally made, substituted on opposite corners, proves it: the bromine-bearing end of the diene bonds to the dienophile carbon next to its C=CBr.",
+          "misconceptionId": "head-to-tail",
+          "misconceptionTag": "diels-alder-wrong-regiochemistry"
+        },
+        {
+          "severity": "plausible",
+          "arrowPattern": "* -> σ C13-C*",
+          "feedbackMessage": "The C=C carrying the bromine is the less reactive dienophile (as in chlorobenzoquinone, the halogen-substituted double bond reacts least): the lower molecule reacts through its other C=C, the one without bromine. The NMR of the dimer (three vinyl protons, one vinyl position carrying bromine) confirms it.",
+          "misconceptionId": "bromo-alkene-dienophile",
+          "misconceptionTag": "diels-alder-wrong-dienophile"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          -1.09,
+          2.99
+        ],
+        "2": [
+          0.37,
+          3.24
+        ],
+        "3": [
+          1.85,
+          3.28
+        ],
+        "4": [
+          1.27,
+          1.92
+        ],
+        "5": [
+          -0.21,
+          1.8
+        ],
+        "6": [
+          -2.58,
+          2.94
+        ],
+        "7": [
+          -0.08,
+          4.65
+        ],
+        "11": [
+          1.05,
+          -0.7
+        ],
+        "12": [
+          2.51,
+          -0.46
+        ],
+        "13": [
+          1.62,
+          0.73
+        ],
+        "14": [
+          0.14,
+          0.6
+        ],
+        "15": [
+          -0.44,
+          -0.76
+        ],
+        "16": [
+          1.32,
+          -2.16
+        ],
+        "17": [
+          3.99,
+          -0.43
+        ],
+        "21": [
+          -1.15,
+          1.45
+        ],
+        "22": [
+          -0.81,
+          0.5
+        ],
+        "23": [
+          -1.26,
+          -1.33
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "Et₂O, −20 °C, spontaneous",
+  "reactionClasses": [
+    "pericyclic",
+    "addition"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "2-Bromocyclopentadienone (III) cannot be kept: as soon as it forms it reacts with itself, one molecule acting as the diene and another as the dienophile, in a Diels–Alder reaction ([π4s + π2s] cycloaddition). One step, three arrows: two new σ bonds and a new C=C in the middle of the old diene. Eaton gets a single dimer (IV) and argues its structure from three rules, all confirmed later: the dienophile uses its C=C without bromine (the C=C carrying the bromine is the less reactive one, as in chlorobenzoquinone); the two molecules line up head to head so that their like dipoles (C=O, C–Br) are kept apart (his geometry A); and the adduct is endo, as for the dimer of cyclopentadienone itself. Endo means the dienophile's ring, with its C=O, lies under the diene in the transition state (secondary orbital overlap), and so in the product it sits beside the new C=C, not beside the C=O bridge. That brings the two remaining C=C bonds face to face, which the photochemical ring closure (not drawn) needs to build the cage.",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "diene": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "newBonds": [
+      2,
+      5,
+      14,
+      15
+    ],
+    "dienophile": [
+      14,
+      15
+    ]
+  },
+  "previousReactionVersion": null
+}

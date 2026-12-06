@@ -1,0 +1,251 @@
+{
+  "steps": [
+    {
+      "stepKey": "hydrogen-abstraction",
+      "stepKind": "radical",
+      "toStateId": "allyl-radical",
+      "fromStateId": "enone-and-bromine-atom",
+      "canonicalArrows": [
+        "rad Br50 ~> σ Br50-H40",
+        "σ C4-H40 ~> σ Br50-H40",
+        "σ C4-H40 ~> rad C4"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The bromine atom takes a hydrogen atom from the allylic CH₂: the H–Br bond forms from one electron of each partner, and the other electron of the C–H bond stays on carbon. That C–H bond is the weakest in the molecule because the new radical is allylic: its odd electron is shared with the alkene carbon next to the C=O."
+    },
+    {
+      "stepKey": "bromine-transfer",
+      "stepKind": "radical",
+      "toStateId": "bromo-enone",
+      "fromStateId": "allyl-radical",
+      "canonicalArrows": [
+        "rad C4 ~> σ C4-Br51",
+        "σ Br51-Br52 ~> σ C4-Br51",
+        "σ Br51-Br52 ~> rad Br52"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The allyl radical takes a bromine atom from Br₂ at the CH carbon, giving 4-bromo-2-cyclopentenone (I) and a new bromine atom, which takes a hydrogen from the next molecule of cyclopentenone. The HBr made in the first step reacts with NBS to give the next Br₂, so Br₂ stays dilute and does not add across the C=C."
+    }
+  ],
+  "title": "Allylic bromination with NBS",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Eaton's cubane: a bromine radical chain puts bromine on the allylic carbon of 2-cyclopentenone",
+  "references": [
+    "P. E. Eaton and T. W. Cole, Jr., J. Am. Chem. Soc., 1964, 86, 962–964 (doi:10.1021/ja01059a072), p 962 R: \"Radical-initiated reaction of N-bromosuccinimide with 2-cyclopentenone in carbon tetrachloride gives the 4-halogenated ketone I\" (ref. 2: C. H. DePuy, M. Isaks and K. L. Eilers, Chem. Ind. (London), 1961, 429); scheme p 963 L, \"NBS\". No initiator, temperature, time or yield is printed for this step; the three steps to the dimer IV give \"ca. 40%\"",
+    "Mechanism (bromine radical chain with Br₂ supplied by NBS + HBr, the Goldfinger mechanism): J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch. 37 (radical reactions), allylic bromination with NBS. Not in the paper; for the owner to check"
+  ],
+  "reactionSlug": "cubane-allylic-bromination",
+  "startStateId": "enone-and-bromine-atom",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "bromo-enone": {
+      "mappedSmiles": "[C:1]1([CH:2]=[CH:3][CH:4]([CH2:5]1)[Br:51])=[O:6].[H:40][Br:50].[Br:52]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.28
+        ],
+        "2": [
+          1.21,
+          -0.39
+        ],
+        "3": [
+          0.75,
+          1.03
+        ],
+        "4": [
+          -0.75,
+          1.03
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          0,
+          -2.78
+        ],
+        "40": [
+          -0.55,
+          2.4
+        ],
+        "50": [
+          0.95,
+          2.75
+        ],
+        "51": [
+          -2.05,
+          1.75
+        ],
+        "52": [
+          4.5,
+          0.2
+        ]
+      }
+    },
+    "allyl-radical": {
+      "caption": "The allylic radical + HBr + Br₂ (from NBS and HBr)",
+      "hintTiers": [
+        "What does a carbon radical take from Br₂, and what is left over?",
+        "The radical carbon takes one bromine atom of Br₂; the Br–Br bond breaks evenly, leaving a bromine atom. Three half-arrows.",
+        "Half-arrow 1: from the unpaired electron on the ring carbon (C4) to a new C–Br bond (C4–Br51). Half-arrow 2: from the Br–Br bond (Br51–Br52) to that new C–Br bond. Half-arrow 3: from the Br–Br bond onto the other bromine (Br52), the new bromine atom."
+      ],
+      "mappedSmiles": "[C:1]1([CH:2]=[CH:3][CH:4][CH2:5]1)=[O:6].[H:40][Br:50].[Br:51][Br:52]",
+      "learnerPrompt": "The radical on the ring now meets a molecule of Br₂. Draw the step that makes the product and carries the chain on.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "* ~> σ C2-Br*",
+          "feedbackMessage": "The allylic radical is shared between the ring CH and the carbon next to the C=O, so bromine could in principle go on next to the C=O. It goes on at the CH because that keeps the C=C conjugated with the C=O; bromination at C2 would leave an unconjugated ketone. Eaton's product I is the 4-bromo ketone.",
+          "misconceptionId": "bromine-at-c2",
+          "misconceptionTag": "allyl-radical-wrong-end"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.28
+        ],
+        "2": [
+          1.21,
+          -0.39
+        ],
+        "3": [
+          0.75,
+          1.03
+        ],
+        "4": [
+          -0.75,
+          1.03
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          0,
+          -2.78
+        ],
+        "40": [
+          -0.55,
+          2.4
+        ],
+        "50": [
+          0.95,
+          2.75
+        ],
+        "51": [
+          3,
+          0.2
+        ],
+        "52": [
+          4.5,
+          0.2
+        ]
+      }
+    },
+    "enone-and-bromine-atom": {
+      "caption": "2-Cyclopentenone with a bromine atom (from the initiator and NBS) and Br₂ in CCl₄",
+      "hintTiers": [
+        "A bromine atom takes the hydrogen whose C–H bond is weakest: the one whose removal leaves the most stabilised radical.",
+        "The hydrogen on the CH₂ next to the C=C (allylic) goes: the radical left behind is shared with the far end of the C=C. Three half-arrows.",
+        "Half-arrow 1: from the unpaired electron on bromine (Br50) to a new H–Br bond (Br50–H40). Half-arrow 2: from the allylic C–H bond (C4–H40) to that H–Br bond. Half-arrow 3: from the C–H bond onto the allylic carbon (C4), its new radical."
+      ],
+      "mappedSmiles": "[O:6]=[C:1]1[CH:2]=[CH:3][CH:4]([H:40])[CH2:5]1.[Br:50].[Br:51][Br:52]",
+      "learnerPrompt": "An initiator has made a few bromine atoms. This is a radical chain: use the half-arrow (one electron). Draw the first step: which hydrogen does the bromine atom take?",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "rad Br50 ~> σ Br50-C*",
+          "feedbackMessage": "A bromine atom can add to a C=C, but that addition is reversible, and here the C=C is electron-poor (conjugated with the C=O). The productive step is hydrogen abstraction from the allylic CH₂, whose C–H bond is weak because the radical formed is allylic.",
+          "misconceptionId": "bromine-adds-to-alkene",
+          "misconceptionTag": "radical-adds-instead-of-abstracting"
+        },
+        {
+          "severity": "wrong",
+          "arrowPattern": "π C2-C3 -> *",
+          "feedbackMessage": "A two-electron attack of the C=C on bromine would be the polar addition of Br₂, which Eaton uses in the next step. NBS with an initiator runs a radical chain at the allylic position, with Br₂ kept too dilute to add: draw half-arrows.",
+          "misconceptionId": "polar-bromination",
+          "misconceptionTag": "wrong-arrow-type"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.28
+        ],
+        "2": [
+          1.21,
+          -0.39
+        ],
+        "3": [
+          0.75,
+          1.03
+        ],
+        "4": [
+          -0.75,
+          1.03
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          0,
+          -2.78
+        ],
+        "40": [
+          -0.55,
+          2.4
+        ],
+        "50": [
+          0.95,
+          2.75
+        ],
+        "51": [
+          3,
+          0.2
+        ],
+        "52": [
+          4.5,
+          0.2
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "NBS, radical initiator · CCl₄",
+  "reactionClasses": [
+    "radical",
+    "substitution"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "N-Bromosuccinimide (NBS) in carbon tetrachloride brominates the allylic position of an alkene by a radical chain (the Wohl–Ziegler reaction). An initiator starts the chain (not drawn), and NBS's real job is to keep a small, steady supply of Br₂: it reacts with the HBr each cycle makes, giving Br₂ and succinimide (not drawn). Here a bromine atom takes a hydrogen from the CH₂ next to the C=C: that C–H bond is weak because the radical left behind is allylic, spread over that carbon and the far alkene carbon (next to the C=O) by conjugation with the alkene (and the C=O beyond it). The allyl radical then takes a bromine atom from Br₂ at the CH carbon, giving 4-bromo-2-cyclopentenone (Eaton's I) and a new bromine atom that carries the chain on. Bromine goes on at that carbon, not at the carbon next to the C=O, because that keeps the C=C conjugated with the ketone; because Br₂ stays dilute, it does not add across the C=C.",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "bromine": [
+      51,
+      52
+    ],
+    "allylicCarbon": [
+      4
+    ],
+    "bromineRadical": [
+      50
+    ],
+    "allylicHydrogen": [
+      40
+    ]
+  },
+  "previousReactionVersion": null
+}

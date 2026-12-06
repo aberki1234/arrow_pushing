@@ -1,0 +1,590 @@
+{
+  "steps": [
+    {
+      "stepKey": "seleniranium-formation",
+      "stepKind": "polar",
+      "toStateId": "seleniranium",
+      "fromStateId": "silyl-ester-and-phsecl",
+      "canonicalArrows": [
+        "π C1-C2 -> σ C1-Se40",
+        "lp Se40 -> σ Se40-C2",
+        "σ Se40-Cl47 -> lp Cl47"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The ring C=C attacks selenium and chloride leaves, while a lone pair on selenium bonds to the other alkene carbon: a three-membered seleniranium ion. It forms on both faces, reversibly; only the one on the face away from the side chain can be opened by it."
+    },
+    {
+      "stepKey": "lactonisation",
+      "stepKind": "polar",
+      "toStateId": "lactonium",
+      "fromStateId": "seleniranium",
+      "stereoQuestion": {
+        "acceptEnantiomer": false,
+        "otherArrangements": [
+          {
+            "severity": "wrong",
+            "mappedSmiles": "[C@@H:1]1([Se:40][C:41]2=[CH:42][CH:43]=[CH:44][CH:45]=[CH:46]2)[C@@:2]2([CH3:6])[C@H:3]([CH2:4][CH2:5]1)[CH2:10][C:8]([O:9][Si:65]([CH3:66])([CH3:67])[C:68]([CH3:69])([CH3:70])[CH3:71])=[O+:7]2.[Cl-:47]",
+            "feedbackMessage": "This puts the new C–O bond on the same face as selenium (syn) and makes the lactone trans-fused. The oxygen opens the seleniranium ion from the back, as water opens a bromonium ion, and the side chain can only reach the methyl-bearing carbon from its own face: the two five-membered rings are cis-fused."
+          }
+        ],
+        "otherArrangementMessage": "The oxygen opens the seleniranium ion from the face opposite selenium, which also makes the new lactone ring cis-fused to the five-membered ring."
+      },
+      "canonicalArrows": [
+        "lp O7 -> σ O7-C2",
+        "σ C2-Se40 -> lp Se40"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The carbonyl oxygen opens the seleniranium ion at the methyl-bearing carbon from the face opposite selenium: a five-membered ring, cis-fused to the cyclopentane, with selenium trans to the new C–O bond. The positive charge now sits on the lactone carbonyl, whose other oxygen still carries the silyl group."
+    },
+    {
+      "stepKey": "desilylation",
+      "stepKind": "polar",
+      "toStateId": "selenolactone",
+      "fromStateId": "lactonium",
+      "canonicalArrows": [
+        "lp Cl47 -> σ Cl47-Si65",
+        "σ Si65-O9 -> π C8-O9",
+        "π C8-O7 -> lp O7"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Chloride takes the silyl group as TBSCl, and the lactone C=O forms on the other oxygen: selenolactone 9, a cis-fused bicyclic γ-lactone with phenylselenyl on the carbon next to the ring fusion."
+    }
+  ],
+  "title": "Phenylselenolactonisation",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Curran's hirsutene: PhSeCl closes a γ-lactone across the ring alkene",
+  "references": [
+    "D. P. Curran and D. M. Rakiewicz, Tetrahedron, 1985, 41, 3943–3958 (doi:10.1016/S0040-4020(01)97175-3), p 3954: \"To a solution of silylester 33 (1.38 g, 5.7 mmol) in methylene chloride (40 mL) at −78 °C, under argon atmosphere, was added phenylselenyl chloride (1.38 g, 6.8 mmol). After 25 min, evaporation of the solvent followed by flash column chromatography (CH₂Cl₂) afforded 34 as a clear oil (1.00 g, 75% from 32)\"",
+    "D. P. Curran and D. M. Rakiewicz, J. Am. Chem. Soc., 1985, 107, 1448–1449 (doi:10.1021/ja00291a077), eq 1 and p 1449 L: \"crude silyl ester 8, which was directly subjected to phenyl selenolactonization\" (ref. 11: K. C. Nicolaou, S. P. Seitz, W. J. Sipio and J. F. Blount, J. Am. Chem. Soc., 1979, 101, 3884)",
+    "The paper gives no mechanism. Drawn by the standard one for selenolactonisation (seleniranium ion, anti opening by the carbonyl oxygen at the more substituted carbon); with a silyl ester, the oxygen that attacks is the C=O oxygen and chloride removes the silyl group: for the owner to check"
+  ],
+  "reactionSlug": "hirsutene-selenolactonisation",
+  "startStateId": "silyl-ester-and-phsecl",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "lactonium": {
+      "hintTiers": [
+        "The lactone's C=O⁺ still carries the silyl group on its other oxygen. What can remove a silyl group?",
+        "Chloride attacks silicon; the Si–O electrons make a new C=O, and the other C=O π electrons go onto the ring oxygen. Three arrows.",
+        "Arrow 1: from a lone pair on chloride (Cl47) to silicon (Si65), forming the new bond (Cl47–Si65). Arrow 2: from the Si–O bond (Si65–O9) to the O–C bond to the lactone carbon (O9–C8), making a C=O. Arrow 3: from the C=O⁺ π bond (C8=O7) onto the ring oxygen (O7)."
+      ],
+      "mappedSmiles": "[C@@H:1]1([Se:40][C:41]2=[CH:42][CH:43]=[CH:44][CH:45]=[CH:46]2)[C@:2]2([CH3:6])[C@H:3]([CH2:4][CH2:5]1)[CH2:10][C:8]([O:9][Si:65]([CH3:66])([CH3:67])[C:68]([CH3:69])([CH3:70])[CH3:71])=[O+:7]2.[Cl-:47]",
+      "learnerPrompt": "Draw how the silyl group comes off.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "2-6": "dash",
+        "1-40": "dash",
+        "3-10": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.75,
+          1.03
+        ],
+        "2": [
+          0.75,
+          1.03
+        ],
+        "3": [
+          1.21,
+          -0.39
+        ],
+        "4": [
+          0,
+          -1.28
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          0.29,
+          2.46
+        ],
+        "7": [
+          1.96,
+          1.91
+        ],
+        "8": [
+          3.18,
+          1.03
+        ],
+        "9": [
+          4.6,
+          1.5
+        ],
+        "10": [
+          2.71,
+          -0.39
+        ],
+        "40": [
+          -1.96,
+          1.91
+        ],
+        "41": [
+          -1.81,
+          3.41
+        ],
+        "42": [
+          -0.44,
+          4.02
+        ],
+        "43": [
+          -0.28,
+          5.51
+        ],
+        "44": [
+          -1.49,
+          6.39
+        ],
+        "45": [
+          -2.86,
+          5.78
+        ],
+        "46": [
+          -3.02,
+          4.29
+        ],
+        "47": [
+          15.1,
+          -1.14
+        ],
+        "65": [
+          5.72,
+          0.49
+        ],
+        "66": [
+          6.72,
+          1.61
+        ],
+        "67": [
+          4.72,
+          -0.62
+        ],
+        "68": [
+          6.83,
+          -0.51
+        ],
+        "69": [
+          6.91,
+          -1.1
+        ],
+        "70": [
+          7.28,
+          -0.91
+        ],
+        "71": [
+          7.43,
+          -0.53
+        ]
+      }
+    },
+    "seleniranium": {
+      "caption": "The seleniranium ion (on the face away from the side chain)",
+      "hintTiers": [
+        "Which oxygen of the side chain is a nucleophile, and which carbon of the three-membered ring carries more positive charge?",
+        "The C=O oxygen of the silyl ester attacks the methyl-bearing carbon, and its C–Se bond breaks onto selenium. Two arrows.",
+        "Arrow 1: from a lone pair on the carbonyl oxygen (O7) to the methyl-bearing carbon (C2), forming the new bond (O7–C2). Arrow 2: from the C–Se bond (C2–Se40) onto selenium (Se40)."
+      ],
+      "mappedSmiles": "[C@@H:1]12[C@:2]([C@H:3]([CH2:4][CH2:5]1)[CH2:10][C:8](=[O:7])[O:9][Si:65]([CH3:66])([CH3:67])[C:68]([CH3:69])([CH3:70])[CH3:71])([CH3:6])[Se+:40]2[C:41]1=[CH:42][CH:43]=[CH:44][CH:45]=[CH:46]1.[Cl-:47]",
+      "learnerPrompt": "Draw how the side chain closes a ring onto the seleniranium ion.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp O7 -> σ O7-C1",
+          "feedbackMessage": "Bonding the oxygen to the CH carbon would close a six-membered ring onto the less substituted end. The seleniranium ion is opened at the methyl-bearing carbon, which holds the positive charge better, and that gives the five-membered lactone.",
+          "misconceptionId": "attack-at-ch",
+          "misconceptionTag": "anti-markovnikov-opening"
+        },
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp Cl47 -> σ Cl47-C2",
+          "feedbackMessage": "Chloride can open the ring, but reversibly, and at −78 °C the side-chain oxygen, held right next to the methyl-bearing carbon, wins: an intramolecular five-membered ring closure.",
+          "misconceptionId": "chloride-opens",
+          "misconceptionTag": "intermolecular-opening"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "1-5": "dash",
+        "2-6": "wedge",
+        "3-10": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.75,
+          1.03
+        ],
+        "2": [
+          0.75,
+          1.03
+        ],
+        "3": [
+          1.21,
+          -0.39
+        ],
+        "4": [
+          0,
+          -1.28
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          0.29,
+          2.46
+        ],
+        "7": [
+          1.96,
+          1.91
+        ],
+        "8": [
+          3.18,
+          1.03
+        ],
+        "9": [
+          4.6,
+          1.5
+        ],
+        "10": [
+          2.71,
+          -0.39
+        ],
+        "40": [
+          -0.85,
+          2.03
+        ],
+        "41": [
+          -0.85,
+          3.53
+        ],
+        "42": [
+          0.45,
+          4.28
+        ],
+        "43": [
+          0.45,
+          5.78
+        ],
+        "44": [
+          -0.85,
+          6.53
+        ],
+        "45": [
+          -2.15,
+          5.78
+        ],
+        "46": [
+          -2.15,
+          4.28
+        ],
+        "47": [
+          15.1,
+          -1.14
+        ],
+        "65": [
+          5.39,
+          2.78
+        ],
+        "66": [
+          6.1,
+          1.46
+        ],
+        "67": [
+          3.89,
+          2.82
+        ],
+        "68": [
+          6.18,
+          4.06
+        ],
+        "69": [
+          6.75,
+          4.25
+        ],
+        "70": [
+          6.5,
+          4.57
+        ],
+        "71": [
+          6.09,
+          4.65
+        ]
+      }
+    },
+    "selenolactone": {
+      "mappedSmiles": "[C@@H:1]1([Se:40][C:41]2=[CH:42][CH:43]=[CH:44][CH:45]=[CH:46]2)[C@:2]2([CH3:6])[C@H:3]([CH2:4][CH2:5]1)[CH2:10][C:8](=[O:9])[O:7]2.[Si:65]([CH3:66])([CH3:67])([C:68]([CH3:69])([CH3:70])[CH3:71])[Cl:47]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "2-6": "dash",
+        "1-40": "dash",
+        "3-10": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.75,
+          1.03
+        ],
+        "2": [
+          0.75,
+          1.03
+        ],
+        "3": [
+          1.21,
+          -0.39
+        ],
+        "4": [
+          0,
+          -1.28
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          0.29,
+          2.46
+        ],
+        "7": [
+          1.96,
+          1.91
+        ],
+        "8": [
+          3.18,
+          1.03
+        ],
+        "9": [
+          4.6,
+          1.5
+        ],
+        "10": [
+          2.71,
+          -0.39
+        ],
+        "40": [
+          -1.96,
+          1.91
+        ],
+        "41": [
+          -1.81,
+          3.41
+        ],
+        "42": [
+          -0.44,
+          4.02
+        ],
+        "43": [
+          -0.28,
+          5.51
+        ],
+        "44": [
+          -1.49,
+          6.39
+        ],
+        "45": [
+          -2.86,
+          5.78
+        ],
+        "46": [
+          -3.02,
+          4.29
+        ],
+        "47": [
+          7.17,
+          1.72
+        ],
+        "65": [
+          8.01,
+          0.47
+        ],
+        "66": [
+          7,
+          -0.64
+        ],
+        "67": [
+          9.01,
+          1.59
+        ],
+        "68": [
+          9.12,
+          -0.53
+        ],
+        "69": [
+          9.2,
+          -1.12
+        ],
+        "70": [
+          9.57,
+          -0.93
+        ],
+        "71": [
+          9.72,
+          -0.55
+        ]
+      }
+    },
+    "silyl-ester-and-phsecl": {
+      "caption": "The TBS ester 8 with PhSeCl in CH₂Cl₂, −78 °C",
+      "hintTiers": [
+        "Selenium bonded to chlorine is electrophilic, like a bromine atom of Br₂. What does an alkene do with Br₂?",
+        "The alkene's π electrons attack selenium and chloride leaves; selenium bonds to both alkene carbons. Three arrows.",
+        "Arrow 1: from the ring C=C π bond (C1=C2) to selenium, forming the new bond (C1–Se40). Arrow 2: from a lone pair on selenium (Se40) to the methyl-bearing carbon (C2), forming the new bond (Se40–C2). Arrow 3: from the Se–Cl bond (Se40–Cl47) onto chlorine (Cl47)."
+      ],
+      "mappedSmiles": "[CH:1]1=[C:2]([CH3:6])[C@@H:3]([CH2:10][C:8](=[O:7])[O:9][Si:65]([CH3:66])([CH3:67])[C:68]([CH3:69])([CH3:70])[CH3:71])[CH2:4][CH2:5]1.[Se:40]([C:41]1=[CH:42][CH:43]=[CH:44][CH:45]=[CH:46]1)[Cl:47]",
+      "learnerPrompt": "Phenylselenyl chloride is added at −78 °C. Draw the first step: what does the ring alkene do?",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "3-10": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.75,
+          1.03
+        ],
+        "2": [
+          0.75,
+          1.03
+        ],
+        "3": [
+          1.21,
+          -0.39
+        ],
+        "4": [
+          0,
+          -1.28
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          0.29,
+          2.46
+        ],
+        "7": [
+          1.96,
+          1.91
+        ],
+        "8": [
+          3.18,
+          1.03
+        ],
+        "9": [
+          4.6,
+          1.5
+        ],
+        "10": [
+          2.71,
+          -0.39
+        ],
+        "40": [
+          14.35,
+          0.16
+        ],
+        "41": [
+          12.85,
+          0.16
+        ],
+        "42": [
+          12.1,
+          1.46
+        ],
+        "43": [
+          10.6,
+          1.46
+        ],
+        "44": [
+          9.85,
+          0.16
+        ],
+        "45": [
+          10.6,
+          -1.14
+        ],
+        "46": [
+          12.1,
+          -1.14
+        ],
+        "47": [
+          15.1,
+          -1.14
+        ],
+        "65": [
+          5.39,
+          2.78
+        ],
+        "66": [
+          6.1,
+          1.46
+        ],
+        "67": [
+          3.89,
+          2.82
+        ],
+        "68": [
+          6.18,
+          4.06
+        ],
+        "69": [
+          6.75,
+          4.25
+        ],
+        "70": [
+          6.5,
+          4.57
+        ],
+        "71": [
+          6.09,
+          4.65
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "PhSeCl (1.2 equiv), CH₂Cl₂, −78 °C, 25 min",
+  "reactionClasses": [
+    "addition",
+    "substitution"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Phenylselenyl chloride (PhSeCl) is an electrophilic selenium reagent, a softer cousin of Br₂. The ring alkene attacks selenium and chloride leaves, giving a three-membered seleniranium ion on the face of the ring away from the CH₂CO₂TBS side chain. The ester C=O oxygen then opens the ring at the methyl-bearing carbon, which carries more of the positive charge (Markovnikov), from the face opposite selenium (anti, as water opens a bromonium ion). That closes a five-membered lactone ring. Chloride finally takes the silyl group (TBS, tert-butyldimethylsilyl) off the other oxygen, leaving the lactone C=O. Two new stereocentres form with one arrangement: the lactone is cis-fused to the cyclopentane (a five-membered ring fused to another can only be cis here), and selenium is trans to the lactone oxygen (anti addition). Curran ran this on the crude silyl ester straight from the Claisen: 75% of selenolactone 9 over the three operations from acetate 7.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "t-Bu",
+      "mapNumbers": [
+        68,
+        69,
+        70,
+        71
+      ],
+      "attachmentMapNumber": 68
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "silicon": [
+      65
+    ],
+    "alkeneCH": [
+      1
+    ],
+    "selenium": [
+      40
+    ],
+    "carbonylOxygen": [
+      7
+    ],
+    "methylAlkeneCarbon": [
+      2
+    ]
+  },
+  "previousReactionVersion": null
+}

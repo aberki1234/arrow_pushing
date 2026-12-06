@@ -1,0 +1,654 @@
+{
+  "steps": [
+    {
+      "stepKey": "first-enolate",
+      "stepKind": "polar",
+      "toStateId": "first-enolate",
+      "fromStateId": "tribromoketone-and-amine",
+      "canonicalArrows": [
+        "lp N60 -> σ N60-H42",
+        "σ C2-H42 -> π C1-C2",
+        "π C1-O6 -> lp O6"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Diethylamine takes the most acidic hydrogen, the one on the carbon between the C=O and a bromine (both pull electrons away from it): an enolate. The bromine on the next carbon can now leave."
+    },
+    {
+      "stepKey": "first-e2",
+      "stepKind": "polar",
+      "toStateId": "dibromo-enone",
+      "fromStateId": "tribromoketone-and-amine",
+      "canonicalArrows": [
+        "lp N60 -> σ N60-H42",
+        "σ C2-H42 -> π C2-C3",
+        "σ C3-Br53 -> lp Br53"
+      ],
+      "routePreference": "accepted",
+      "explanationAfterStep": "Also accepted: the elimination drawn in one step (E2). In this ring the hydrogen and the leaving bromine are cis after anti addition of Br₂, so the stepwise route through the enolate (E1cB) is the more likely one."
+    },
+    {
+      "stepKey": "first-bromide-loss",
+      "stepKind": "polar",
+      "toStateId": "dibromo-enone",
+      "fromStateId": "first-enolate",
+      "canonicalArrows": [
+        "lp O6 -> π C1-O6",
+        "π C1-C2 -> π C2-C3",
+        "σ C3-Br53 -> lp Br53"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The enolate reforms the C=O and pushes out the bromide next door (E1cB): a new C=C conjugated with the ketone, with the bromine next to the C=O kept. Because the bromide leaves only after the proton has gone, the two need not be anti-periplanar, which matters here: after anti addition of Br₂ the hydrogen and the departing bromine sit on the same face of the ring."
+    },
+    {
+      "stepKey": "second-enolate",
+      "stepKind": "polar",
+      "toStateId": "second-enolate",
+      "fromStateId": "dibromo-enone",
+      "canonicalArrows": [
+        "lp N65 -> σ N65-H45",
+        "σ C5-H45 -> π C1-C5",
+        "π C1-O6 -> lp O6"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The second α-hydrogen goes: a cross-conjugated enolate with the remaining bromine on the carbon next to it."
+    },
+    {
+      "stepKey": "second-e2",
+      "stepKind": "polar",
+      "toStateId": "bromocyclopentadienone",
+      "fromStateId": "dibromo-enone",
+      "canonicalArrows": [
+        "lp N65 -> σ N65-H45",
+        "σ C5-H45 -> π C4-C5",
+        "σ C4-Br51 -> lp Br51"
+      ],
+      "routePreference": "accepted",
+      "explanationAfterStep": "Also accepted: the second elimination drawn in one step (E2)."
+    },
+    {
+      "stepKey": "second-bromide-loss",
+      "stepKind": "polar",
+      "toStateId": "bromocyclopentadienone",
+      "fromStateId": "second-enolate",
+      "canonicalArrows": [
+        "lp O6 -> π C1-O6",
+        "π C1-C5 -> π C4-C5",
+        "σ C4-Br51 -> lp Br51"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The second bromide leaves: 2-bromocyclopentadienone (III), two C=C bonds both conjugated with the C=O. It is a very reactive diene and dienophile at once, and at −20 °C it is already reacting with itself."
+    }
+  ],
+  "title": "Double dehydrobromination",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Eaton's cubane: diethylamine removes two molecules of HBr, giving the reactive 2-bromocyclopentadienone III",
+  "baseLabel": "Et₂NH",
+  "references": [
+    "P. E. Eaton and T. W. Cole, Jr., J. Am. Chem. Soc., 1964, 86, 962–964 (doi:10.1021/ja01059a072), p 962 R: \"Double dehydrobromination of II in absolute ether at −20° with diethylamine leads to the transient bromocyclopentadienone III which, as with the unsubstituted case, undergoes spontaneous Diels–Alder dimerization\"; scheme p 963 L, \"amine\". No equivalents or time printed; \"over-all yield from cyclopentenone, three steps, ca. 40%\"",
+    "Mechanism (E2, and E1cB for β-halo carbonyl compounds): J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch. 17 (elimination reactions). Not in the paper"
+  ],
+  "reactionSlug": "cubane-dehydrobromination",
+  "startStateId": "tribromoketone-and-amine",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "dibromo-enone": {
+      "caption": "2,4-Dibromo-2-cyclopentenone + Et₂NH₂⁺ Br⁻ + Et₂NH",
+      "hintTiers": [
+        "Which carbon next to the C=O still has hydrogens, and does its neighbour carry a bromine?",
+        "The second amine takes a hydrogen from the CH₂ next to the C=O, giving an enolate. Three arrows.",
+        "Arrow 1: from the lone pair on the second amine nitrogen (N65) to a hydrogen on the CH₂ (H45). Arrow 2: from that C–H bond (C5–H45) to the C1–C5 bond, making the enolate C=C. Arrow 3: from the C=O π bond (C1=O6) onto oxygen (O6)."
+      ],
+      "mappedSmiles": "[C:1]1([C:2](=[CH:3][CH:4]([CH:5]1[H:45])[Br:51])[Br:7])=[O:6].[H:42][NH+:60]([CH2:61][CH3:62])[CH2:63][CH3:64].[Br-:53].[NH:65]([CH2:66][CH3:67])[CH2:68][CH3:69]",
+      "learnerPrompt": "One more HBr comes off, with the second molecule of diethylamine. Draw the first step of that elimination.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.28
+        ],
+        "2": [
+          1.21,
+          -0.39
+        ],
+        "3": [
+          0.75,
+          1.03
+        ],
+        "4": [
+          -0.75,
+          1.03
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          0,
+          -2.78
+        ],
+        "7": [
+          2.63,
+          -0.85
+        ],
+        "42": [
+          9.63,
+          2.24
+        ],
+        "45": [
+          -2.64,
+          -0.85
+        ],
+        "51": [
+          -2.05,
+          1.75
+        ],
+        "53": [
+          1.63,
+          2.24
+        ],
+        "60": [
+          8.33,
+          1.49
+        ],
+        "61": [
+          7.03,
+          2.24
+        ],
+        "62": [
+          5.73,
+          1.49
+        ],
+        "63": [
+          8.33,
+          -0.01
+        ],
+        "64": [
+          9.63,
+          -0.76
+        ],
+        "65": [
+          8.32,
+          -2.91
+        ],
+        "66": [
+          7.03,
+          -2.16
+        ],
+        "67": [
+          5.73,
+          -2.91
+        ],
+        "68": [
+          9.62,
+          -2.16
+        ],
+        "69": [
+          10.92,
+          -2.91
+        ]
+      }
+    },
+    "first-enolate": {
+      "caption": "The enolate + Et₂NH₂⁺ + Et₂NH",
+      "hintTiers": [
+        "An enolate pushes electrons towards the carbon next to it. What can leave from there?",
+        "The oxygen's lone pair reforms the C=O, the enolate C=C moves one bond along, and bromide leaves the neighbouring carbon. Three arrows.",
+        "Arrow 1: from a lone pair on the oxygen (O6) to the C=O bond (C1–O6). Arrow 2: from the enolate C=C (C1=C2) to the bond to the next ring carbon (C2–C3). Arrow 3: from that carbon's C–Br bond (C3–Br53) onto bromine (Br53)."
+      ],
+      "mappedSmiles": "[C:1]1(=[C:2]([CH:3]([CH:4]([CH:5]1[H:45])[Br:51])[Br:53])[Br:7])[O-:6].[H:42][NH+:60]([CH2:61][CH3:62])[CH2:63][CH3:64].[NH:65]([CH2:66][CH3:67])[CH2:68][CH3:69]",
+      "learnerPrompt": "The enolate has a leaving group on the carbon next to it. Draw the next step.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.28
+        ],
+        "2": [
+          1.21,
+          -0.39
+        ],
+        "3": [
+          0.75,
+          1.03
+        ],
+        "4": [
+          -0.75,
+          1.03
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          0,
+          -2.78
+        ],
+        "7": [
+          2.63,
+          -0.85
+        ],
+        "42": [
+          9.63,
+          2.24
+        ],
+        "45": [
+          -2.64,
+          -0.85
+        ],
+        "51": [
+          -2.05,
+          1.75
+        ],
+        "53": [
+          1.63,
+          2.24
+        ],
+        "60": [
+          8.33,
+          1.49
+        ],
+        "61": [
+          7.03,
+          2.24
+        ],
+        "62": [
+          5.73,
+          1.49
+        ],
+        "63": [
+          8.33,
+          -0.01
+        ],
+        "64": [
+          9.63,
+          -0.76
+        ],
+        "65": [
+          8.32,
+          -2.91
+        ],
+        "66": [
+          7.03,
+          -2.16
+        ],
+        "67": [
+          5.73,
+          -2.91
+        ],
+        "68": [
+          9.62,
+          -2.16
+        ],
+        "69": [
+          10.92,
+          -2.91
+        ]
+      }
+    },
+    "second-enolate": {
+      "caption": "The second enolate + Et₂NH₂⁺",
+      "hintTiers": [
+        "Which carbon next to the enolate carbon carries a bromine?",
+        "The oxygen's lone pair reforms the C=O, the enolate C=C moves one bond along, and bromide leaves. Three arrows.",
+        "Arrow 1: from a lone pair on the oxygen (O6) to the C=O bond (C1–O6). Arrow 2: from the enolate C=C (C1=C5) to the next ring bond (C4–C5). Arrow 3: from the C–Br bond (C4–Br51) onto bromine (Br51)."
+      ],
+      "mappedSmiles": "[C:1]1([C:2](=[CH:3][CH:4]([CH:5]=1)[Br:51])[Br:7])[O-:6].[H:42][NH+:60]([CH2:61][CH3:62])[CH2:63][CH3:64].[H:45][NH+:65]([CH2:66][CH3:67])[CH2:68][CH3:69].[Br-:53]",
+      "learnerPrompt": "Again an enolate with a leaving group next door. Draw the next step.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.28
+        ],
+        "2": [
+          1.21,
+          -0.39
+        ],
+        "3": [
+          0.75,
+          1.03
+        ],
+        "4": [
+          -0.75,
+          1.03
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          0,
+          -2.78
+        ],
+        "7": [
+          2.63,
+          -0.85
+        ],
+        "42": [
+          9.63,
+          2.24
+        ],
+        "45": [
+          9.63,
+          -2.16
+        ],
+        "51": [
+          -2.05,
+          1.75
+        ],
+        "53": [
+          1.63,
+          2.24
+        ],
+        "60": [
+          8.33,
+          1.49
+        ],
+        "61": [
+          7.03,
+          2.24
+        ],
+        "62": [
+          5.73,
+          1.49
+        ],
+        "63": [
+          8.33,
+          -0.01
+        ],
+        "64": [
+          9.63,
+          -0.76
+        ],
+        "65": [
+          8.33,
+          -2.91
+        ],
+        "66": [
+          7.03,
+          -2.16
+        ],
+        "67": [
+          5.73,
+          -2.91
+        ],
+        "68": [
+          8.33,
+          -4.41
+        ],
+        "69": [
+          9.63,
+          -5.16
+        ]
+      }
+    },
+    "bromocyclopentadienone": {
+      "mappedSmiles": "[C:1]1([C:2](=[CH:3][CH:4]=[CH:5]1)[Br:7])=[O:6].[H:42][NH+:60]([CH2:61][CH3:62])[CH2:63][CH3:64].[H:45][NH+:65]([CH2:66][CH3:67])[CH2:68][CH3:69].[Br-:51].[Br-:53]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.28
+        ],
+        "2": [
+          1.21,
+          -0.39
+        ],
+        "3": [
+          0.75,
+          1.03
+        ],
+        "4": [
+          -0.75,
+          1.03
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          0,
+          -2.78
+        ],
+        "7": [
+          2.63,
+          -0.85
+        ],
+        "42": [
+          9.63,
+          2.24
+        ],
+        "45": [
+          9.63,
+          -2.16
+        ],
+        "51": [
+          -2.05,
+          1.75
+        ],
+        "53": [
+          1.63,
+          2.24
+        ],
+        "60": [
+          8.33,
+          1.49
+        ],
+        "61": [
+          7.03,
+          2.24
+        ],
+        "62": [
+          5.73,
+          1.49
+        ],
+        "63": [
+          8.33,
+          -0.01
+        ],
+        "64": [
+          9.63,
+          -0.76
+        ],
+        "65": [
+          8.33,
+          -2.91
+        ],
+        "66": [
+          7.03,
+          -2.16
+        ],
+        "67": [
+          5.73,
+          -2.91
+        ],
+        "68": [
+          8.33,
+          -4.41
+        ],
+        "69": [
+          9.63,
+          -5.16
+        ]
+      }
+    },
+    "tribromoketone-and-amine": {
+      "caption": "2,3,4-Tribromocyclopentanone (II) with diethylamine in ether, −20 °C",
+      "hintTiers": [
+        "Hydrogens next to a C=O are acidic; one α-carbon also carries a bromine, which makes its hydrogen more acidic still.",
+        "The base takes the hydrogen from the α-carbon that carries a bromine, and the C=O electrons move onto oxygen: an enolate. Three arrows.",
+        "Arrow 1: from the lone pair on the amine nitrogen (N60) to the hydrogen on the bromine-bearing α-carbon (H42). Arrow 2: from that C–H bond (C2–H42) to the C1–C2 bond, making the enolate C=C. Arrow 3: from the C=O π bond (C1=O6) onto oxygen (O6)."
+      ],
+      "mappedSmiles": "[C:1]1([C:2]([H:42])([CH:3]([CH:4]([CH:5]([H:45])1)[Br:51])[Br:53])[Br:7])=[O:6].[NH:60]([CH2:61][CH3:62])[CH2:63][CH3:64].[NH:65]([CH2:66][CH3:67])[CH2:68][CH3:69]",
+      "learnerPrompt": "Diethylamine is a base. Draw the first step: it removes the most acidic hydrogen.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp N* -> σ N*-C*",
+          "feedbackMessage": "An amine can displace bromide (SN2), but here the hydrogens next to the C=O are acidic and the product of elimination is conjugated, so diethylamine acts as a base. Take an α-hydrogen instead.",
+          "misconceptionId": "amine-substitutes",
+          "misconceptionTag": "substitution-instead-of-elimination"
+        },
+        {
+          "severity": "wrong",
+          "arrowPattern": "σ C2-Br7 -> lp Br7",
+          "feedbackMessage": "The bromine next to the C=O is the one Eaton's diene keeps: that carbon loses its hydrogen instead, and the bromine on the neighbouring carbon goes. Losing it would leave hydrogen next to the C=O, and the dimer IV has bromine there.",
+          "misconceptionId": "c2-bromine-leaves",
+          "misconceptionTag": "wrong-leaving-group"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          0,
+          -1.28
+        ],
+        "2": [
+          1.21,
+          -0.39
+        ],
+        "3": [
+          0.75,
+          1.03
+        ],
+        "4": [
+          -0.75,
+          1.03
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          0,
+          -2.78
+        ],
+        "7": [
+          2.63,
+          -0.85
+        ],
+        "42": [
+          1.92,
+          0.32
+        ],
+        "45": [
+          -2.64,
+          -0.85
+        ],
+        "51": [
+          -2.05,
+          1.75
+        ],
+        "53": [
+          1.63,
+          2.24
+        ],
+        "60": [
+          8.33,
+          1.49
+        ],
+        "61": [
+          7.03,
+          2.24
+        ],
+        "62": [
+          5.73,
+          1.49
+        ],
+        "63": [
+          9.63,
+          2.24
+        ],
+        "64": [
+          10.93,
+          1.49
+        ],
+        "65": [
+          8.32,
+          -0.66
+        ],
+        "66": [
+          7.03,
+          0.09
+        ],
+        "67": [
+          5.73,
+          -0.66
+        ],
+        "68": [
+          9.62,
+          0.09
+        ],
+        "69": [
+          10.92,
+          -0.66
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "Et₂NH · Et₂O, −20 °C",
+  "reactionClasses": [
+    "elimination",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Diethylamine (Et₂NH, Et = ethyl) removes two molecules of HBr from 2,3,4-tribromocyclopentanone (II). Each elimination takes a hydrogen from a carbon next to the C=O (an α-hydrogen, made acidic by the ketone) and a bromide from the carbon next to it (β to the C=O): first the hydrogen on the bromine-bearing α-carbon with the bromine next to it, giving a C=C that keeps the bromine next to the C=O; then a hydrogen of the CH₂ with the last ring bromine, giving the second C=C. Each is drawn as E1cB, the usual route for β-halo ketones: the base takes the acidic α-hydrogen to give an enolate, which then pushes out the bromide. That matters for the first elimination: after anti addition of Br₂ that α-hydrogen and the bromine next to it are on the same face, so a one-step anti-periplanar E2 is not possible in the ring. Drawing an elimination in one step (E2) is accepted too. The product, 2-bromocyclopentadienone (Eaton's III), is a cyclopentadienone: an antiaromatic-leaning, very reactive diene that cannot be isolated. Made at −20 °C in ether, it dimerises at once by a Diels–Alder reaction (the next step).",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "Et",
+      "mapNumbers": [
+        61,
+        62
+      ],
+      "attachmentMapNumber": 61
+    },
+    {
+      "groupLabel": "Et",
+      "mapNumbers": [
+        63,
+        64
+      ],
+      "attachmentMapNumber": 63
+    },
+    {
+      "groupLabel": "Et",
+      "mapNumbers": [
+        66,
+        67
+      ],
+      "attachmentMapNumber": 66
+    },
+    {
+      "groupLabel": "Et",
+      "mapNumbers": [
+        68,
+        69
+      ],
+      "attachmentMapNumber": 68
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "base": [
+      60,
+      65
+    ],
+    "alphaHydrogens": [
+      42,
+      45
+    ],
+    "leavingBromines": [
+      51,
+      53
+    ]
+  },
+  "previousReactionVersion": null
+}

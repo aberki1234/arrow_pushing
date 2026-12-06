@@ -1,0 +1,698 @@
+{
+  "steps": [
+    {
+      "stepKey": "oo-homolysis",
+      "stepKind": "radical",
+      "toStateId": "acyloxy-radical",
+      "fromStateId": "perester-in-cumene",
+      "canonicalArrows": [
+        "σ O74-O76 ~> rad O74",
+        "σ O74-O76 ~> rad O76"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The weak O–O bond breaks evenly (homolysis): one electron to each oxygen. The acyloxy radical stays on the cage; the t-butoxy radical sits beside it in the same solvent cage."
+    },
+    {
+      "stepKey": "concerted-fragmentation",
+      "stepKind": "radical",
+      "toStateId": "cage-radical",
+      "fromStateId": "perester-in-cumene",
+      "canonicalArrows": [
+        "σ O74-O76 ~> rad O76",
+        "σ O74-O76 ~> π C11-O74",
+        "σ C11-C12 ~> π C11-O74",
+        "σ C11-C12 ~> rad C12"
+      ],
+      "routePreference": "accepted",
+      "explanationAfterStep": "Also correct: the O–O and C–C bonds can break in one step, giving the t-butoxy radical, CO₂ and the cage radical together (a concerted two-bond fragmentation, seen for peresters whose alkyl radical is stabilised; here the stepwise path is at least as likely)."
+    },
+    {
+      "stepKey": "decarboxylation",
+      "stepKind": "radical",
+      "toStateId": "cage-radical",
+      "fromStateId": "acyloxy-radical",
+      "canonicalArrows": [
+        "rad O74 ~> π C11-O74",
+        "σ C11-C12 ~> π C11-O74",
+        "σ C11-C12 ~> rad C12"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Carbon dioxide leaves: a fragmentation driven by the strength of CO₂'s two C=O bonds and by the gain in entropy. The radical is now on the cage carbon. It cannot flatten as a normal alkyl radical would; it stays pyramidal, held by the cage."
+    },
+    {
+      "stepKey": "hydrogen-abstraction",
+      "stepKind": "radical",
+      "toStateId": "decarboxylated-ketal",
+      "fromStateId": "cage-radical",
+      "canonicalArrows": [
+        "rad C12 ~> σ C12-H88",
+        "σ C87-H88 ~> σ C12-H88",
+        "σ C87-H88 ~> rad C87"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The cage radical takes cumene's benzylic hydrogen atom: VI, with H where the carboxyl group was, and a cumyl radical, stabilised by the benzene ring, which goes on to dimerise or react with the t-butoxy radicals (not drawn)."
+    }
+  ],
+  "title": "Radical decarboxylation of the perester",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Eaton's cubane: the perester falls apart on heating; the cage radical loses CO₂ and takes a hydrogen atom from cumene",
+  "references": [
+    "P. E. Eaton and T. W. Cole, Jr., J. Am. Chem. Soc., 1964, 86, 3157–3158 (doi:10.1021/ja01069a041), p 3158 L: \"The t-butyl perester V ... undergoes ready radical fragmentation in boiling cumene. Some of the alkyl radicals thus formed (40%) combine with the connate t-butoxy radicals², but the major fraction (55%) escapes this and extracts hydrogen from the solvent to give VI, m.p. (from pentane) 64-65°\"; footnote 2: \"Evidently the combination with t-butoxy radical occurs within a solvent cage; the distribution of products is unchanged with variation in concentration.\" Scheme p 3158: \"cumene, 152°, 55%\"",
+    "Mechanism (perester homolysis, decarboxylation of acyloxy radicals, hydrogen-atom transfer): J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch. 37 (radical reactions). Not in the paper"
+  ],
+  "reactionSlug": "cubane-radical-decarboxylation",
+  "startStateId": "perester-in-cumene",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "cage-radical": {
+      "caption": "The cage radical + CO₂ + t-BuO• + cumene",
+      "hintTiers": [
+        "A reactive carbon radical takes a hydrogen atom from a weak C–H bond. Which C–H bond of cumene is weakest?",
+        "The cage radical takes the tertiary benzylic hydrogen of cumene; a cumyl radical is left. Three half-arrows.",
+        "Half-arrow 1: from the cage radical (C12) to a new C12–H88 bond. Half-arrow 2: from cumene's C87–H88 bond to that new bond. Half-arrow 3: from the C87–H88 bond onto C87, the cumyl radical."
+      ],
+      "mappedSmiles": "[C:1]12([C:2]3([CH:3]4[CH:4]5[CH:5]1[CH:15]1[C:12]5[CH:13]4[CH:14]31)[Br:7])[O:30][CH2:32][CH2:33][O:31]2.[C:11](=[O:16])=[O:74].[O:76][C:77]([CH3:78])([CH3:79])[CH3:80].[C:87]([H:88])([CH3:89])([CH3:90])[C:91]1=[CH:92][CH:93]=[CH:94][CH:95]=[CH:96]1",
+      "learnerPrompt": "The cage radical meets the solvent, cumene, far more often than anything else. Draw how 55% of it ends.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "rad C12 ~> σ C12-O76",
+          "feedbackMessage": "This really happens: Eaton found 40% of the cage radicals combine with the t-butoxy radical formed beside them, before the two can drift apart (\"within a solvent cage\"), giving the t-butyl ether. But the major fraction, 55%, escapes and takes a hydrogen atom from the solvent: that is the product VI the synthesis goes on with.",
+          "misconceptionId": "cage-recombination",
+          "misconceptionTag": "radical-combines-with-partner"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          1.85,
+          3.9
+        ],
+        "2": [
+          2.75,
+          2.75
+        ],
+        "3": [
+          2.75,
+          0.95
+        ],
+        "4": [
+          0.95,
+          0.95
+        ],
+        "5": [
+          0.95,
+          2.75
+        ],
+        "7": [
+          4.2,
+          3.05
+        ],
+        "11": [
+          -3,
+          0.9
+        ],
+        "12": [
+          0,
+          0
+        ],
+        "13": [
+          1.8,
+          0
+        ],
+        "14": [
+          1.8,
+          1.8
+        ],
+        "15": [
+          0,
+          1.8
+        ],
+        "16": [
+          -3,
+          2.4
+        ],
+        "30": [
+          0.9,
+          4.85
+        ],
+        "31": [
+          2.8,
+          4.85
+        ],
+        "32": [
+          1.3,
+          6.25
+        ],
+        "33": [
+          2.4,
+          6.25
+        ],
+        "74": [
+          -3,
+          -0.6
+        ],
+        "76": [
+          -4.3,
+          -1.45
+        ],
+        "77": [
+          -5.75,
+          -1.85
+        ],
+        "78": [
+          -6.96,
+          -0.97
+        ],
+        "79": [
+          -7.2,
+          -2.25
+        ],
+        "80": [
+          -6.34,
+          -3.23
+        ],
+        "87": [
+          1,
+          -3
+        ],
+        "88": [
+          0.83,
+          -2.02
+        ],
+        "89": [
+          2.3,
+          -2.25
+        ],
+        "90": [
+          1,
+          -4.5
+        ],
+        "91": [
+          -0.45,
+          -3.6
+        ],
+        "92": [
+          -0.69,
+          -2.12
+        ],
+        "93": [
+          -1.76,
+          -2.87
+        ],
+        "94": [
+          -1.84,
+          -4.17
+        ],
+        "95": [
+          -0.86,
+          -5.04
+        ],
+        "96": [
+          0.42,
+          -4.82
+        ]
+      }
+    },
+    "acyloxy-radical": {
+      "caption": "The acyloxy radical + t-BuO• + cumene",
+      "hintTiers": [
+        "Which small, very stable molecule could the RC(=O)O• group lose?",
+        "The cage–carboxyl C–C bond breaks evenly: one electron pairs with the oxygen's to make a second C=O (CO₂), the other stays on the cage carbon. Three half-arrows.",
+        "Half-arrow 1: from the oxygen radical (O74) to a new π bond C11=O74. Half-arrow 2: from the C11–C12 bond to that π bond. Half-arrow 3: from the C11–C12 bond onto the cage carbon (C12), its new radical."
+      ],
+      "mappedSmiles": "[C:1]12([C:2]3([CH:3]4[CH:4]5[CH:5]1[CH:15]1[C:12]5([C:11](=[O:16])[O:74])[CH:13]4[CH:14]31)[Br:7])[O:30][CH2:32][CH2:33][O:31]2.[O:76][C:77]([CH3:78])([CH3:79])[CH3:80].[C:87]([H:88])([CH3:89])([CH3:90])[C:91]1=[CH:92][CH:93]=[CH:94][CH:95]=[CH:96]1",
+      "learnerPrompt": "Acyloxy radicals lose a very stable small molecule. Draw it leaving.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          1.85,
+          3.9
+        ],
+        "2": [
+          2.75,
+          2.75
+        ],
+        "3": [
+          2.75,
+          0.95
+        ],
+        "4": [
+          0.95,
+          0.95
+        ],
+        "5": [
+          0.95,
+          2.75
+        ],
+        "7": [
+          4.2,
+          3.05
+        ],
+        "11": [
+          -1.25,
+          -0.95
+        ],
+        "12": [
+          0,
+          0
+        ],
+        "13": [
+          1.8,
+          0
+        ],
+        "14": [
+          1.8,
+          1.8
+        ],
+        "15": [
+          0,
+          1.8
+        ],
+        "16": [
+          -2,
+          0.2
+        ],
+        "30": [
+          0.9,
+          4.85
+        ],
+        "31": [
+          2.8,
+          4.85
+        ],
+        "32": [
+          1.3,
+          6.25
+        ],
+        "33": [
+          2.4,
+          6.25
+        ],
+        "74": [
+          -2.45,
+          -1.95
+        ],
+        "76": [
+          -4.3,
+          -1.45
+        ],
+        "77": [
+          -5.75,
+          -1.85
+        ],
+        "78": [
+          -6.96,
+          -0.97
+        ],
+        "79": [
+          -7.2,
+          -2.25
+        ],
+        "80": [
+          -6.34,
+          -3.23
+        ],
+        "87": [
+          1,
+          -3
+        ],
+        "88": [
+          0.83,
+          -2.02
+        ],
+        "89": [
+          2.3,
+          -2.25
+        ],
+        "90": [
+          1,
+          -4.5
+        ],
+        "91": [
+          -0.45,
+          -3.6
+        ],
+        "92": [
+          -0.69,
+          -2.12
+        ],
+        "93": [
+          -1.76,
+          -2.87
+        ],
+        "94": [
+          -1.84,
+          -4.17
+        ],
+        "95": [
+          -0.86,
+          -5.04
+        ],
+        "96": [
+          0.42,
+          -4.82
+        ]
+      }
+    },
+    "perester-in-cumene": {
+      "caption": "t-Butyl perester V heated in boiling cumene (152 °C)",
+      "hintTiers": [
+        "Which bond of the perester is weakest? Look for two electronegative atoms bonded to each other.",
+        "The O–O bond breaks evenly, one electron to each oxygen. Two half-arrows.",
+        "Half-arrow 1: from the O–O bond (O74–O76) onto O74. Half-arrow 2: from the same bond onto O76."
+      ],
+      "mappedSmiles": "[C:1]12([C:2]3([CH:3]4[CH:4]5[CH:5]1[CH:15]1[C:12]5([C:11](=[O:16])[O:74][O:76][C:77]([CH3:78])([CH3:79])[CH3:80])[CH:13]4[CH:14]31)[Br:7])[O:30][CH2:32][CH2:33][O:31]2.[C:87]([H:88])([CH3:89])([CH3:90])[C:91]1=[CH:92][CH:93]=[CH:94][CH:95]=[CH:96]1",
+      "learnerPrompt": "On heating, the weakest bond of the perester breaks evenly. Use half-arrows (one electron each) and draw that first step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "σ O74-O76 -> *",
+          "feedbackMessage": "Breaking the O–O bond with both electrons going to one oxygen would make an oxygen cation (or an acylium-like oxygen), far too unstable in non-polar cumene. Heat breaks the weak O–O bond evenly: draw two half-arrows, one to each oxygen.",
+          "misconceptionId": "heterolysis",
+          "misconceptionTag": "wrong-arrow-type"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          1.85,
+          3.9
+        ],
+        "2": [
+          2.75,
+          2.75
+        ],
+        "3": [
+          2.75,
+          0.95
+        ],
+        "4": [
+          0.95,
+          0.95
+        ],
+        "5": [
+          0.95,
+          2.75
+        ],
+        "7": [
+          4.2,
+          3.05
+        ],
+        "11": [
+          -1.25,
+          -0.95
+        ],
+        "12": [
+          0,
+          0
+        ],
+        "13": [
+          1.8,
+          0
+        ],
+        "14": [
+          1.8,
+          1.8
+        ],
+        "15": [
+          0,
+          1.8
+        ],
+        "16": [
+          -2,
+          0.2
+        ],
+        "30": [
+          0.9,
+          4.85
+        ],
+        "31": [
+          2.8,
+          4.85
+        ],
+        "32": [
+          1.3,
+          6.25
+        ],
+        "33": [
+          2.4,
+          6.25
+        ],
+        "74": [
+          -2.45,
+          -1.95
+        ],
+        "76": [
+          -3.55,
+          -1
+        ],
+        "77": [
+          -5,
+          -1.4
+        ],
+        "78": [
+          -6.21,
+          -0.52
+        ],
+        "79": [
+          -6.45,
+          -1.8
+        ],
+        "80": [
+          -5.59,
+          -2.78
+        ],
+        "87": [
+          1,
+          -3
+        ],
+        "88": [
+          0.83,
+          -2.02
+        ],
+        "89": [
+          2.3,
+          -2.25
+        ],
+        "90": [
+          1,
+          -4.5
+        ],
+        "91": [
+          -0.45,
+          -3.6
+        ],
+        "92": [
+          -0.69,
+          -2.12
+        ],
+        "93": [
+          -1.76,
+          -2.87
+        ],
+        "94": [
+          -1.84,
+          -4.17
+        ],
+        "95": [
+          -0.86,
+          -5.04
+        ],
+        "96": [
+          0.42,
+          -4.82
+        ]
+      }
+    },
+    "decarboxylated-ketal": {
+      "mappedSmiles": "[C:1]12([C:2]3([CH:3]4[CH:4]5[CH:5]1[CH:15]1[C:12]5([CH:13]4[CH:14]31)[H:88])[Br:7])[O:30][CH2:32][CH2:33][O:31]2.[C:11](=[O:16])=[O:74].[O:76][C:77]([CH3:78])([CH3:79])[CH3:80].[C:87]([CH3:89])([CH3:90])[C:91]1=[CH:92][CH:93]=[CH:94][CH:95]=[CH:96]1",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          1.85,
+          3.9
+        ],
+        "2": [
+          2.75,
+          2.75
+        ],
+        "3": [
+          2.75,
+          0.95
+        ],
+        "4": [
+          0.95,
+          0.95
+        ],
+        "5": [
+          0.95,
+          2.75
+        ],
+        "7": [
+          4.2,
+          3.05
+        ],
+        "11": [
+          -3,
+          0.9
+        ],
+        "12": [
+          0,
+          0
+        ],
+        "13": [
+          1.8,
+          0
+        ],
+        "14": [
+          1.8,
+          1.8
+        ],
+        "15": [
+          0,
+          1.8
+        ],
+        "16": [
+          -3,
+          2.4
+        ],
+        "30": [
+          0.9,
+          4.85
+        ],
+        "31": [
+          2.8,
+          4.85
+        ],
+        "32": [
+          1.3,
+          6.25
+        ],
+        "33": [
+          2.4,
+          6.25
+        ],
+        "74": [
+          -3,
+          -0.6
+        ],
+        "76": [
+          -4.3,
+          -1.45
+        ],
+        "77": [
+          -5.75,
+          -1.85
+        ],
+        "78": [
+          -6.96,
+          -0.97
+        ],
+        "79": [
+          -7.2,
+          -2.25
+        ],
+        "80": [
+          -6.34,
+          -3.23
+        ],
+        "87": [
+          1,
+          -3
+        ],
+        "88": [
+          -0.75,
+          -0.75
+        ],
+        "89": [
+          2.3,
+          -2.25
+        ],
+        "90": [
+          1,
+          -4.5
+        ],
+        "91": [
+          -0.45,
+          -3.6
+        ],
+        "92": [
+          -0.69,
+          -2.12
+        ],
+        "93": [
+          -1.76,
+          -2.87
+        ],
+        "94": [
+          -1.84,
+          -4.17
+        ],
+        "95": [
+          -0.86,
+          -5.04
+        ],
+        "96": [
+          0.42,
+          -4.82
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "cumene · 152 °C (reflux)",
+  "reactionClasses": [
+    "radical"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Heated in boiling cumene (isopropylbenzene, 152 °C), the t-butyl perester V breaks at its weak O–O bond, each oxygen keeping one electron: an acyloxy radical on the cage and a t-butoxy radical. The acyloxy radical loses carbon dioxide at once (a fragmentation, or β-scission): the C–C bond between the cage and the carboxyl carbon breaks evenly, one electron making the second C=O of CO₂ and the other staying on the cage carbon, a cubyl-type radical. The cage radical then takes a hydrogen atom from the solvent, from cumene's tertiary benzylic C–H, whose bond is weak because the cumyl radical left behind is stabilised by the benzene ring. That gives VI: the carboxyl group has been replaced by hydrogen. Eaton found that 40% of the cage radicals instead combine with the t-butoxy radical formed beside them, within the solvent cage (the product ratio did not change with concentration); 55% escape and take hydrogen from cumene. Drawing the two bond breakings as one concerted step is also accepted.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "tBu",
+      "mapNumbers": [
+        77,
+        78,
+        79,
+        80
+      ],
+      "attachmentMapNumber": 77
+    },
+    {
+      "groupLabel": "Ph",
+      "mapNumbers": [
+        91,
+        92,
+        93,
+        94,
+        95,
+        96
+      ],
+      "attachmentMapNumber": 91
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "cageCarbon": [
+      12
+    ],
+    "carboxylCarbon": [
+      11
+    ],
+    "cumeneHydrogen": [
+      88
+    ],
+    "peroxideOxygens": [
+      74,
+      76
+    ]
+  },
+  "previousReactionVersion": null
+}

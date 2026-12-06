@@ -1,0 +1,493 @@
+{
+  "steps": [
+    {
+      "stepKey": "hydroxide-addition",
+      "stepKind": "polar",
+      "toStateId": "tetrahedral-alkoxide",
+      "fromStateId": "cage-ketone-and-hydroxide",
+      "canonicalArrows": [
+        "lp O55 -> σ O55-C11",
+        "π C11-O16 -> lp O16"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Hydroxide adds to the ketone carbon, the only electrophilic carbon of the cage, and the C=O π electrons move onto oxygen: a tetrahedral alkoxide. The strained cage ketone adds hydroxide easily."
+    },
+    {
+      "stepKey": "ring-contraction",
+      "stepKind": "polar",
+      "toStateId": "acid",
+      "fromStateId": "tetrahedral-alkoxide",
+      "canonicalArrows": [
+        "lp O16 -> π C11-O16",
+        "σ C11-C15 -> σ C12-C15",
+        "σ C12-Br17 -> lp Br17"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The alkoxide reforms the C=O and a cage C–C bond shifts onto the bromine-bearing carbon as bromide leaves: a 1,2-shift with the leaving group on the carrier of the new bond, as in the benzilic acid rearrangement. The five-membered ring has become a four-membered ring, the first face of the cube, and the former ketone carbon is now a carboxylic acid on the cage."
+    },
+    {
+      "stepKey": "deprotonation",
+      "stepKind": "polar",
+      "toStateId": "carboxylate",
+      "fromStateId": "acid",
+      "canonicalArrows": [
+        "lp O57 -> σ O57-H56",
+        "σ O55-H56 -> lp O55"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Hydroxide takes the acid proton: the carboxylate is far more stable than the acid and cannot fall back, so the ring contraction is driven to completion. Acidifying the mixture in the workup (not drawn) gives the acid IV, 95%."
+    }
+  ],
+  "title": "Quasi-Favorskii ring contraction",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Eaton's cubane: hydroxide adds to the cage ketone and a cage bond shifts onto the C–Br carbon: the first cubane edge",
+  "baseLabel": "HO⁻",
+  "references": [
+    "P. E. Eaton and T. W. Cole, Jr., J. Am. Chem. Soc., 1964, 86, 3157–3158 (doi:10.1021/ja01069a041), p 3158 L: \"Hot aqueous 10% potassium hydroxide readily converts III to the acid IV, 95%, m.p. (from methylene chloride-hexane) 187-189°\"; scheme p 3158, \"10% KOH, 95%\"",
+    "P. E. Eaton and T. W. Cole, Jr., J. Am. Chem. Soc., 1964, 86, 962–964 (doi:10.1021/ja01059a072), p 963 R: \"The extrusion of the bridge carbonyl groups in the conversion V to VI can be equated mechanistically to a Favorskii reaction formulated as a benzilic acid-type rearrangement\" (ref. 9: A. C. Cope and E. S. Graham, J. Am. Chem. Soc., 1951, 73, 4702), with the scheme: OH⁻ adds to the C=O, the C–C bond shifts as Br leaves, COOH"
+  ],
+  "reactionSlug": "cubane-favorskii-ring-contraction",
+  "startStateId": "cage-ketone-and-hydroxide",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "acid": {
+      "caption": "Acid IV (still protonated) + Br⁻ + HO⁻",
+      "hintTiers": [
+        "A carboxylic acid in aqueous KOH: what happens to it?",
+        "Hydroxide takes the acid's proton. Two arrows.",
+        "Arrow 1: from a lone pair on hydroxide (O57) to the acid hydrogen (H56). Arrow 2: from the O55–H56 bond onto the acid oxygen (O55)."
+      ],
+      "mappedSmiles": "[C:1]12([C:2]3([CH:3]4[CH:4]5[CH:5]1[CH:15]1[C:12]5([C:11](=[O:16])[O:55][H:56])[CH:13]4[CH:14]31)[Br:7])[O:30][CH2:32][CH2:33][O:31]2.[Br-:17].[O-:57][H:58]",
+      "learnerPrompt": "The flask is strongly basic. Draw the last step.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          1.85,
+          3.9
+        ],
+        "2": [
+          2.75,
+          2.75
+        ],
+        "3": [
+          2.75,
+          0.95
+        ],
+        "4": [
+          0.95,
+          0.95
+        ],
+        "5": [
+          0.95,
+          2.75
+        ],
+        "7": [
+          4.2,
+          3.05
+        ],
+        "11": [
+          -1.25,
+          -0.95
+        ],
+        "12": [
+          0,
+          0
+        ],
+        "13": [
+          1.8,
+          0
+        ],
+        "14": [
+          1.8,
+          1.8
+        ],
+        "15": [
+          0,
+          1.8
+        ],
+        "16": [
+          -2.7,
+          -0.55
+        ],
+        "17": [
+          1.5,
+          -1.7
+        ],
+        "30": [
+          0.9,
+          4.85
+        ],
+        "31": [
+          2.8,
+          4.85
+        ],
+        "32": [
+          1.3,
+          6.25
+        ],
+        "33": [
+          2.4,
+          6.25
+        ],
+        "55": [
+          -1.25,
+          -2.45
+        ],
+        "56": [
+          -2.05,
+          -3.15
+        ],
+        "57": [
+          -4.2,
+          0.9
+        ],
+        "58": [
+          -5.2,
+          1.35
+        ]
+      }
+    },
+    "carboxylate": {
+      "mappedSmiles": "[C:1]12([C:2]3([CH:3]4[CH:4]5[CH:5]1[CH:15]1[C:12]5([C:11](=[O:16])[O-:55])[CH:13]4[CH:14]31)[Br:7])[O:30][CH2:32][CH2:33][O:31]2.[Br-:17].[H:56][O:57][H:58]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          1.85,
+          3.9
+        ],
+        "2": [
+          2.75,
+          2.75
+        ],
+        "3": [
+          2.75,
+          0.95
+        ],
+        "4": [
+          0.95,
+          0.95
+        ],
+        "5": [
+          0.95,
+          2.75
+        ],
+        "7": [
+          4.2,
+          3.05
+        ],
+        "11": [
+          -1.25,
+          -0.95
+        ],
+        "12": [
+          0,
+          0
+        ],
+        "13": [
+          1.8,
+          0
+        ],
+        "14": [
+          1.8,
+          1.8
+        ],
+        "15": [
+          0,
+          1.8
+        ],
+        "16": [
+          -2.7,
+          -0.55
+        ],
+        "17": [
+          1.5,
+          -1.7
+        ],
+        "30": [
+          0.9,
+          4.85
+        ],
+        "31": [
+          2.8,
+          4.85
+        ],
+        "32": [
+          1.3,
+          6.25
+        ],
+        "33": [
+          2.4,
+          6.25
+        ],
+        "55": [
+          -1.25,
+          -2.45
+        ],
+        "56": [
+          -3.29,
+          1.32
+        ],
+        "57": [
+          -4.2,
+          0.9
+        ],
+        "58": [
+          -5.2,
+          1.35
+        ]
+      }
+    },
+    "tetrahedral-alkoxide": {
+      "caption": "The tetrahedral alkoxide + HO⁻",
+      "hintTiers": [
+        "The cage carbon next to the alkoxide carbon carries a bromine, a leaving group. A bond of the alkoxide carbon can shift onto that carbon as bromide leaves (a 1,2-shift).",
+        "Three arrows at once: the alkoxide's lone pair reforms the C=O; the alkoxide carbon's bond to its other cage neighbour moves onto the bromine-bearing carbon; bromide leaves.",
+        "Arrow 1: from a lone pair on the alkoxide oxygen (O16) to the C11–O16 bond. Arrow 2: from the C11–C15 bond to a new bond from C15 to the bromine-bearing carbon (C12). Arrow 3: from the C12–Br17 bond onto bromine (Br17)."
+      ],
+      "mappedSmiles": "[C:1]12([C:2]3([CH:3]4[CH:4]5[CH:5]1[CH:15]1[C:11]([C:12]5([CH:13]4[CH:14]31)[Br:17])([O-:16])[O:55][H:56])[Br:7])[O:30][CH2:32][CH2:33][O:31]2.[O-:57][H:58]",
+      "learnerPrompt": "The alkoxide can push its electrons back down. Which bond can then move, and where can it go?",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O16 -> σ O16-C12",
+          "feedbackMessage": "The alkoxide could displace bromide from the carbon next door and close an epoxide (as in a Darzens reaction), but the alkoxide oxygen sits outside the cage and cannot reach the back of the C–Br bond, which points into the cage. The bond lined up behind the C–Br bond is the cage bond from the alkoxide carbon to its other neighbour: that is the bond that shifts. Instead the alkoxide reforms the C=O and pushes a cage C–C bond across to the bromine-bearing carbon as bromide leaves.",
+          "misconceptionId": "epoxide-closure",
+          "misconceptionTag": "alkoxide-closes-epoxide"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          1.85,
+          3.9
+        ],
+        "2": [
+          2.75,
+          2.75
+        ],
+        "3": [
+          2.75,
+          0.95
+        ],
+        "4": [
+          0.95,
+          0.95
+        ],
+        "5": [
+          0.95,
+          2.75
+        ],
+        "7": [
+          4.2,
+          3.05
+        ],
+        "11": [
+          -1.2,
+          0.9
+        ],
+        "12": [
+          0,
+          0
+        ],
+        "13": [
+          1.8,
+          0
+        ],
+        "14": [
+          1.8,
+          1.8
+        ],
+        "15": [
+          0,
+          1.8
+        ],
+        "16": [
+          -2.05,
+          -0.35
+        ],
+        "17": [
+          -1,
+          -1.15
+        ],
+        "30": [
+          0.9,
+          4.85
+        ],
+        "31": [
+          2.8,
+          4.85
+        ],
+        "32": [
+          1.3,
+          6.25
+        ],
+        "33": [
+          2.4,
+          6.25
+        ],
+        "55": [
+          -2.45,
+          1.85
+        ],
+        "56": [
+          -3.25,
+          2.55
+        ],
+        "57": [
+          -4.2,
+          0.9
+        ],
+        "58": [
+          -5.2,
+          1.35
+        ]
+      }
+    },
+    "cage-ketone-and-hydroxide": {
+      "caption": "Cage ketone-ketal III in hot 10% aqueous KOH",
+      "hintTiers": [
+        "Where is the electrophile? Look for the C=O.",
+        "Hydroxide's oxygen bonds to the ketone carbon (C11) and the C=O π bond moves onto oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on hydroxide (O55) to a new bond with the ketone carbon (C11). Arrow 2: from the C11=O16 π bond onto oxygen (O16)."
+      ],
+      "mappedSmiles": "[C:1]12([C:2]3([Br:7])[CH:3]4[CH:4]5[CH:5]1[CH:15]1[C:11](=[O:16])[C:12]5([Br:17])[CH:13]4[CH:14]31)[O:30][CH2:32][CH2:33][O:31]2.[O-:55][H:56].[O-:57][H:58]",
+      "learnerPrompt": "Hot hydroxide meets the cage ketone. Draw the first step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp O55 -> σ O55-C12",
+          "feedbackMessage": "Hydroxide cannot displace bromide from the cage carbon by SN2: it is a cage carbon, and the back of its C–Br bond points into the cage. The cage carbon cannot form a flat cation either (SN1). Hydroxide attacks the ketone carbon instead.",
+          "misconceptionId": "sn2-at-cage-carbon",
+          "misconceptionTag": "sn2-at-bridgehead"
+        },
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp O55 -> σ O55-C1",
+          "feedbackMessage": "The ketal carbon is not electrophilic in base: ketals are stable to hydroxide (that is why Eaton protected this carbonyl as a ketal). Hydroxide attacks the free ketone.",
+          "misconceptionId": "attack-ketal",
+          "misconceptionTag": "nucleophile-attacks-ketal"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          1.85,
+          3.9
+        ],
+        "2": [
+          2.75,
+          2.75
+        ],
+        "3": [
+          2.75,
+          0.95
+        ],
+        "4": [
+          0.95,
+          0.95
+        ],
+        "5": [
+          0.95,
+          2.75
+        ],
+        "7": [
+          4.2,
+          3.05
+        ],
+        "11": [
+          -1.2,
+          0.9
+        ],
+        "12": [
+          0,
+          0
+        ],
+        "13": [
+          1.8,
+          0
+        ],
+        "14": [
+          1.8,
+          1.8
+        ],
+        "15": [
+          0,
+          1.8
+        ],
+        "16": [
+          -2.05,
+          -0.35
+        ],
+        "17": [
+          -1,
+          -1.15
+        ],
+        "30": [
+          0.9,
+          4.85
+        ],
+        "31": [
+          2.8,
+          4.85
+        ],
+        "32": [
+          1.3,
+          6.25
+        ],
+        "33": [
+          2.4,
+          6.25
+        ],
+        "55": [
+          -2.45,
+          1.85
+        ],
+        "56": [
+          -3.25,
+          2.55
+        ],
+        "57": [
+          -4.2,
+          0.9
+        ],
+        "58": [
+          -5.2,
+          1.35
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "10% KOH (aq) · hot",
+  "reactionClasses": [
+    "rearrangement",
+    "carbonyl",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "The photoproduct III is a cage: the cube Eaton wants, except that two of its edges are still bridged by a one-carbon unit, the ketone carbon on one and the ketal carbon on the other. Hot aqueous potassium hydroxide removes the ketone bridge. Hydroxide adds to the ketone, and the alkoxide formed pushes back down to reform C=O while a cage bond of the former ketone carbon shifts over to the neighbouring carbon that carries the bromine, which leaves as bromide. This is the quasi-Favorskii (semibenzilic) mechanism; Eaton describes it as \"a Favorskii reaction formulated as a benzilic acid-type rearrangement\". The usual Favorskii route goes through an enolate and a cyclopropanone; here the only α-hydrogen sits on a cage carbon whose orbitals cannot line up with the C=O, so an enolate is unlikely (this reason is ours, not the paper's). The five-membered ring contracts to a four-membered ring: one face of the cube is made, and the former ketone carbon leaves the cage as a carboxylic acid on the carbon that carried the bromine. In the strong base the acid is at once deprotonated to the carboxylate, which makes the step irreversible; acid workup (not drawn) gives Eaton's acid IV in 95%.",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "hydroxide": [
+      55,
+      57
+    ],
+    "ketoneCarbon": [
+      11
+    ],
+    "bromineCarbon": [
+      12
+    ],
+    "migratingCarbon": [
+      15
+    ]
+  },
+  "previousReactionVersion": null
+}

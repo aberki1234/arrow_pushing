@@ -1,0 +1,487 @@
+{
+  "steps": [
+    {
+      "stepKey": "enolate-formation",
+      "stepKind": "polar",
+      "toStateId": "ester-enolate",
+      "fromStateId": "acetate-and-lda",
+      "canonicalArrows": [
+        "lp N57 -> σ N57-H55",
+        "σ C10-H55 -> π C10-C8",
+        "π C8-O9 -> lp O9"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "LDA takes a proton from the CH₃ next to the ester carbonyl; the C–H electrons form a C=C and the C=O π electrons go onto oxygen: the lithium ester enolate. At −78 °C with a hindered amide base, deprotonation is fast and LDA does not add to the carbonyl."
+    },
+    {
+      "caption": "TBSCl in HMPA is added (diisopropylamine set aside)",
+      "stepKey": "tbscl-added",
+      "stepKind": "change",
+      "toStateId": "enolate-and-tbscl",
+      "fromStateId": "ester-enolate",
+      "addedSpecies": "[Si:65]([CH3:66])([CH3:67])([C:68]([CH3:69])([CH3:70])[CH3:71])[Cl:72]",
+      "routePreference": "preferred",
+      "removedFragmentMapNumbers": [
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        55
+      ]
+    },
+    {
+      "stepKey": "o-silylation",
+      "stepKind": "polar",
+      "toStateId": "silyl-ketene-acetal",
+      "fromStateId": "enolate-and-tbscl",
+      "canonicalArrows": [
+        "lp O9 -> σ O9-Si65",
+        "σ Si65-Cl72 -> lp Cl72"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The enolate oxygen bonds to silicon and chloride leaves (with Li⁺, as LiCl): the silyl ketene acetal. It holds an allyl vinyl ether: C=C–O–C–C=C, with the ring's C=C as one end."
+    }
+  ],
+  "title": "Silyl ketene acetal from the acetate",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Curran's hirsutene: LDA and TBSCl turn acetate 7 into the silyl ketene acetal for an Ireland–Claisen",
+  "baseLabel": "LDA",
+  "references": [
+    "D. P. Curran and D. M. Rakiewicz, Tetrahedron, 1985, 41, 3943–3958 (doi:10.1016/S0040-4020(01)97175-3), p 3953, preparation of 34, first paragraph: iPr₂NH (1 mL, 7.14 mmol) in THF (10 mL) at 0 °C, nBuLi (6 mmol), 10 min; cooled to −78 °C; acetate 32 (833 mg, 5 mmol) in THF (4 mL) added dropwise; then t-butyldimethylsilyl chloride (964 mg, 5.4 mmol) in HMPA (5 mL); \"The turbid solution was stirred 1.5 h before quenching with ice cold water\"; the ketenesilylacetal, 1.589 g, a pale yellow liquid",
+    "D. P. Curran and D. M. Rakiewicz, J. Am. Chem. Soc., 1985, 107, 1448–1449 (doi:10.1021/ja00291a077), eq 1, p 1448 R: \"1) LDA/TBSCl\"; text p 1449 L: \"Standard Ireland ester enolate Claisen rearrangement of 7\" (ref. 10: R. E. Ireland, R. H. Mueller and A. K. Willard, J. Am. Chem. Soc., 1976, 98, 2868)"
+  ],
+  "reactionSlug": "hirsutene-silyl-ketene-acetal",
+  "startStateId": "acetate-and-lda",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "ester-enolate": {
+      "mappedSmiles": "[CH:1]1([C:2](=[CH:3][CH2:4][CH2:5]1)[CH3:6])[O:7][C:8]([O-:9])=[CH2:10].[H:55][N:57]([CH:58]([CH3:59])[CH3:60])[CH:61]([CH3:62])[CH3:63].[Li+:64]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.75,
+          1.03
+        ],
+        "2": [
+          0.75,
+          1.03
+        ],
+        "3": [
+          1.21,
+          -0.39
+        ],
+        "4": [
+          0,
+          -1.28
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          1.63,
+          2.25
+        ],
+        "7": [
+          -1.63,
+          2.25
+        ],
+        "8": [
+          -1.02,
+          3.62
+        ],
+        "9": [
+          0.47,
+          3.77
+        ],
+        "10": [
+          -1.9,
+          4.83
+        ],
+        "55": [
+          6.28,
+          0.98
+        ],
+        "57": [
+          5.33,
+          0.43
+        ],
+        "58": [
+          5.33,
+          -1.07
+        ],
+        "59": [
+          4.94,
+          -1.53
+        ],
+        "60": [
+          5.72,
+          -1.53
+        ],
+        "61": [
+          4.03,
+          1.18
+        ],
+        "62": [
+          3.82,
+          1.74
+        ],
+        "63": [
+          3.44,
+          1.08
+        ],
+        "64": [
+          10.33,
+          0
+        ]
+      }
+    },
+    "acetate-and-lda": {
+      "caption": "Acetate 7 with LDA in THF, −78 °C",
+      "hintTiers": [
+        "LDA is a strong, hindered base. Which hydrogens of the acetate are acidic?",
+        "The nitrogen takes a proton from the CH₃ next to the C=O; the C–H electrons make a C=C, and the C=O π electrons go onto oxygen. Three arrows.",
+        "Arrow 1: from the lone pair on nitrogen (N57) to the hydrogen (H55). Arrow 2: from the C–H bond (C10–H55) to the neighbouring C–C bond (C10–C8), making a C=C. Arrow 3: from the C=O π bond (C8=O9) onto the oxygen (O9)."
+      ],
+      "mappedSmiles": "[CH:1]1([O:7][C:8](=[O:9])[CH2:10][H:55])[C:2]([CH3:6])=[CH:3][CH2:4][CH2:5]1.[N-:57]([CH:58]([CH3:59])[CH3:60])[CH:61]([CH3:62])[CH3:63].[Li+:64]",
+      "learnerPrompt": "LDA is added to acetate 7 at −78 °C. Draw what it does.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "lp N57 -> σ N57-C8",
+          "feedbackMessage": "LDA's two isopropyl groups make it far too hindered to add to the ester carbonyl: it acts only as a base. It removes a proton from the CH₃ next to the C=O.",
+          "misconceptionId": "lda-adds-to-ester",
+          "misconceptionTag": "base-as-nucleophile"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.75,
+          1.03
+        ],
+        "2": [
+          0.75,
+          1.03
+        ],
+        "3": [
+          1.21,
+          -0.39
+        ],
+        "4": [
+          0,
+          -1.28
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          1.63,
+          2.25
+        ],
+        "7": [
+          -1.63,
+          2.25
+        ],
+        "8": [
+          -1.02,
+          3.62
+        ],
+        "9": [
+          0.47,
+          3.77
+        ],
+        "10": [
+          -1.9,
+          4.83
+        ],
+        "55": [
+          -1.45,
+          5.83
+        ],
+        "57": [
+          5.33,
+          0.43
+        ],
+        "58": [
+          5.33,
+          -1.07
+        ],
+        "59": [
+          4.94,
+          -1.53
+        ],
+        "60": [
+          5.72,
+          -1.53
+        ],
+        "61": [
+          6.63,
+          1.18
+        ],
+        "62": [
+          7.22,
+          1.08
+        ],
+        "63": [
+          6.84,
+          1.74
+        ],
+        "64": [
+          10.33,
+          0
+        ]
+      }
+    },
+    "enolate-and-tbscl": {
+      "caption": "The ester enolate with TBSCl in HMPA",
+      "hintTiers": [
+        "The enolate can react on carbon or on oxygen. Which atom does silicon prefer to bond to?",
+        "The enolate oxygen attacks silicon and chloride leaves. Two arrows.",
+        "Arrow 1: from a lone pair on the enolate oxygen (O9) to silicon (Si65), forming the new bond (O9–Si65). Arrow 2: from the Si–Cl bond (Si65–Cl72) onto chlorine (Cl72)."
+      ],
+      "mappedSmiles": "[CH:1]1([C:2](=[CH:3][CH2:4][CH2:5]1)[CH3:6])[O:7][C:8]([O-:9])=[CH2:10].[Li+:64].[Si:65]([CH3:66])([CH3:67])([C:68]([CH3:69])([CH3:70])[CH3:71])[Cl:72]",
+      "learnerPrompt": "TBSCl is added in HMPA. Draw how the enolate reacts with it.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "π C10-C8 -> σ C10-Si65",
+          "feedbackMessage": "Attack through carbon would give an α-silyl ester, with no C=C left for the rearrangement. Silicon forms a much stronger bond to oxygen than to carbon, and ester enolates are silylated on oxygen: a silyl ketene acetal.",
+          "misconceptionId": "c-silylation",
+          "misconceptionTag": "enolate-wrong-terminus"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.75,
+          1.03
+        ],
+        "2": [
+          0.75,
+          1.03
+        ],
+        "3": [
+          1.21,
+          -0.39
+        ],
+        "4": [
+          0,
+          -1.28
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          1.63,
+          2.25
+        ],
+        "7": [
+          -1.63,
+          2.25
+        ],
+        "8": [
+          -1.02,
+          3.62
+        ],
+        "9": [
+          0.47,
+          3.77
+        ],
+        "10": [
+          -1.9,
+          4.83
+        ],
+        "64": [
+          10.33,
+          0
+        ],
+        "65": [
+          14.03,
+          0.65
+        ],
+        "66": [
+          12.73,
+          -0.1
+        ],
+        "67": [
+          15.33,
+          1.4
+        ],
+        "68": [
+          14.78,
+          -0.65
+        ],
+        "69": [
+          14.68,
+          -1.24
+        ],
+        "70": [
+          15.08,
+          -1.17
+        ],
+        "71": [
+          15.34,
+          -0.86
+        ],
+        "72": [
+          13.28,
+          1.95
+        ]
+      }
+    },
+    "silyl-ketene-acetal": {
+      "mappedSmiles": "[CH:1]1([C:2](=[CH:3][CH2:4][CH2:5]1)[CH3:6])[O:7][C:8]([O:9][Si:65]([CH3:66])([CH3:67])[C:68]([CH3:69])([CH3:70])[CH3:71])=[CH2:10].[Li+:64].[Cl-:72]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.75,
+          1.03
+        ],
+        "2": [
+          0.75,
+          1.03
+        ],
+        "3": [
+          1.21,
+          -0.39
+        ],
+        "4": [
+          0,
+          -1.28
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          1.63,
+          2.25
+        ],
+        "7": [
+          -1.63,
+          2.25
+        ],
+        "8": [
+          -1.02,
+          3.62
+        ],
+        "9": [
+          0.47,
+          3.78
+        ],
+        "10": [
+          -1.9,
+          4.83
+        ],
+        "64": [
+          10.33,
+          0
+        ],
+        "65": [
+          1.08,
+          5.15
+        ],
+        "66": [
+          2.45,
+          4.54
+        ],
+        "67": [
+          -0.29,
+          5.76
+        ],
+        "68": [
+          1.69,
+          6.52
+        ],
+        "69": [
+          2.23,
+          6.78
+        ],
+        "70": [
+          1.93,
+          7.07
+        ],
+        "71": [
+          1.52,
+          7.1
+        ],
+        "72": [
+          13.28,
+          1.95
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "LDA (1.2 equiv), THF, −78 °C; TBSCl (1.08 equiv), HMPA, 1.5 h",
+  "reactionClasses": [
+    "acid-base",
+    "substitution"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "The acetate 7 (from the alcohol and acetic anhydride, not drawn) is the substrate of an Ireland ester enolate Claisen rearrangement, which needs the ester turned into a silyl ketene acetal first. LDA (lithium diisopropylamide, a strong, hindered, non-nucleophilic base) removes a proton from the acetyl CH₃ at −78 °C, giving the lithium ester enolate. TBSCl (tert-butyldimethylsilyl chloride, here in HMPA (hexamethylphosphoramide), a polar solvent that frees the enolate from lithium) then silylates the enolate on oxygen: silicon forms strong bonds to oxygen. The product, a silyl ketene acetal, has an O–C=C unit joined through the ester oxygen to the ring's allylic carbon: an allyl vinyl ether, ready for a [3,3] shift.",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "i-Pr",
+      "mapNumbers": [
+        58,
+        59,
+        60
+      ],
+      "attachmentMapNumber": 58
+    },
+    {
+      "groupLabel": "i-Pr",
+      "mapNumbers": [
+        61,
+        62,
+        63
+      ],
+      "attachmentMapNumber": 61
+    },
+    {
+      "groupLabel": "t-Bu",
+      "mapNumbers": [
+        68,
+        69,
+        70,
+        71
+      ],
+      "attachmentMapNumber": 68
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    64
+  ],
+  "atomRoleToMapNumbers": {
+    "base": [
+      57
+    ],
+    "silicon": [
+      65
+    ],
+    "alphaCarbon": [
+      10
+    ],
+    "carbonylCarbon": [
+      8
+    ],
+    "carbonylOxygen": [
+      9
+    ]
+  },
+  "previousReactionVersion": null
+}

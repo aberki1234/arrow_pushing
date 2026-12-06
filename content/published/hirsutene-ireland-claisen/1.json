@@ -1,0 +1,239 @@
+{
+  "steps": [
+    {
+      "stepKey": "three-three-shift",
+      "stepKind": "polar",
+      "toStateId": "silyl-ester",
+      "fromStateId": "silyl-ketene-acetal",
+      "canonicalArrows": [
+        "π C8-C10 -> σ C10-C3",
+        "π C2-C3 -> π C1-C2",
+        "σ O7-C1 -> π C8-O7"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "In one concerted step, through a six-membered cyclic transition state, the CH₂ end of the ketene acetal bonds to the ring carbon at the far end of the C=C, the ring C=C moves next to the old acetate carbon, and the O–C bond to the ring breaks to make the ester C=O. The new C–C bond forms on the face the C–O bond left from (suprafacial)."
+    }
+  ],
+  "title": "Ireland–Claisen rearrangement",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Curran's hirsutene: a [3,3] shift moves the acetate's carbon chain onto the ring and the C=C along it",
+  "references": [
+    "D. P. Curran and D. M. Rakiewicz, Tetrahedron, 1985, 41, 3943–3958 (doi:10.1016/S0040-4020(01)97175-3), p 3954, first lines: \"A solution of the above ketenesilylacetal (1.589 g) in chloroform (5 mL) was refluxed 5h. Evaporation of the solvent afforded crude 33 as a yellow liquid (1.85 g)\"; p 3949: \"Ireland ester enolate Claisen rearrangement via the t-butyldimethylsilyl ketene acetal of 32 produced crude silyl ester 33\"",
+    "D. P. Curran and D. M. Rakiewicz, J. Am. Chem. Soc., 1985, 107, 1448–1449 (doi:10.1021/ja00291a077), eq 1, p 1448 R: \"2) 60 °C\"; p 1449 L: \"Standard Ireland ester enolate Claisen rearrangement of 7 gave crude silyl ester 8\" (ref. 10: R. E. Ireland, R. H. Mueller and A. K. Willard, J. Am. Chem. Soc., 1976, 98, 2868)"
+  ],
+  "reactionSlug": "hirsutene-ireland-claisen",
+  "startStateId": "silyl-ketene-acetal",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "silyl-ester": {
+      "mappedSmiles": "[CH:1]1=[C:2]([CH3:6])[C@@H:3]([CH2:10][C:8](=[O:7])[O:9][Si:65]([CH3:66])([CH3:67])[C:68]([CH3:69])([CH3:70])[CH3:71])[CH2:4][CH2:5]1",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "3-10": "wedge"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.75,
+          1.03
+        ],
+        "2": [
+          0.75,
+          1.03
+        ],
+        "3": [
+          1.21,
+          -0.39
+        ],
+        "4": [
+          0,
+          -1.28
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          0.29,
+          2.46
+        ],
+        "7": [
+          1.96,
+          1.91
+        ],
+        "8": [
+          3.18,
+          1.03
+        ],
+        "9": [
+          4.6,
+          1.5
+        ],
+        "10": [
+          2.71,
+          -0.39
+        ],
+        "65": [
+          5.39,
+          2.78
+        ],
+        "66": [
+          6.1,
+          1.46
+        ],
+        "67": [
+          3.89,
+          2.82
+        ],
+        "68": [
+          6.18,
+          4.06
+        ],
+        "69": [
+          6.75,
+          4.25
+        ],
+        "70": [
+          6.5,
+          4.57
+        ],
+        "71": [
+          6.09,
+          4.65
+        ]
+      }
+    },
+    "silyl-ketene-acetal": {
+      "caption": "The silyl ketene acetal in chloroform",
+      "hintTiers": [
+        "Find the six atoms C=C–O–C–C=C. What pericyclic reaction does an allyl vinyl ether undergo on heating?",
+        "A [3,3]-sigmatropic shift: the CH₂ end of the ketene acetal bonds to the far carbon of the ring C=C, the ring C=C moves along, and the O–C bond to the ring breaks to make a C=O. Three arrows, drawn as one step.",
+        "Arrow 1: from the C=C π bond of the ketene acetal (C8=C10) to the far ring alkene carbon (C3), forming the new bond (C10–C3). Arrow 2: from the ring C=C π bond (C2=C3) to the neighbouring C–C bond (C1–C2), making a C=C. Arrow 3: from the O–C bond to the ring (O7–C1) to the O–C bond of the ketene acetal carbon (O7–C8), making the C=O."
+      ],
+      "mappedSmiles": "[CH:1]1([C:2](=[CH:3][CH2:4][CH2:5]1)[CH3:6])[O:7][C:8]([O:9][Si:65]([CH3:66])([CH3:67])[C:68]([CH3:69])([CH3:70])[CH3:71])=[CH2:10]",
+      "learnerPrompt": "The silyl ketene acetal is heated in chloroform (60 °C). Draw the rearrangement.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "wrong",
+          "arrowPattern": "π C8-C10 -> σ C10-C2",
+          "feedbackMessage": "Bonding to the methyl-bearing carbon would close a five-membered cyclic arrangement, not the six-membered transition state of a [3,3] shift. In a [3,3] shift the two ends of the six-atom chain bond: the CH₂ of the ketene acetal and the far carbon of the ring C=C.",
+          "misconceptionId": "attack-near-alkene-carbon",
+          "misconceptionTag": "wrong-terminus"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.75,
+          1.03
+        ],
+        "2": [
+          0.75,
+          1.03
+        ],
+        "3": [
+          1.21,
+          -0.39
+        ],
+        "4": [
+          0,
+          -1.28
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          2.22,
+          1.34
+        ],
+        "7": [
+          -0.75,
+          2.53
+        ],
+        "8": [
+          0.55,
+          3.28
+        ],
+        "9": [
+          0.55,
+          4.78
+        ],
+        "10": [
+          1.85,
+          2.53
+        ],
+        "65": [
+          1.7,
+          5.74
+        ],
+        "66": [
+          1.96,
+          4.26
+        ],
+        "67": [
+          0.29,
+          6.26
+        ],
+        "68": [
+          2.85,
+          6.7
+        ],
+        "69": [
+          3.45,
+          6.7
+        ],
+        "70": [
+          3.31,
+          7.08
+        ],
+        "71": [
+          2.96,
+          7.29
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "CHCl₃, 60 °C (reflux), 5 h",
+  "reactionClasses": [
+    "pericyclic",
+    "rearrangement"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "The silyl ketene acetal holds an allyl vinyl ether: CH₂=C(OTBS)–O–CH(ring)–C(Me)=CH. On warming (refluxing chloroform, 60 °C), six electrons move round a six-membered ring in one concerted step: a new C–C bond forms between the CH₂ end of the ketene acetal and the far carbon of the ring alkene, the O–C bond to the ring breaks, and both π bonds move along. The product is a silyl ester (TBS = tert-butyldimethylsilyl) of an acetic acid on the ring, with the ring C=C moved next to the old acetate carbon. A weak C–O σ bond is traded for a strong C–C σ bond and a C=O π bond, which drives it. The new bond forms on the same face of the ring as the C–O bond it replaces (suprafacial), so a single enantiomer of the acetate would give a single enantiomer here; the synthesis is racemic, so the new stereocentre is both. In Curran's words, this places the carbon chain so that \"the final position of the methyl group is rigidly dictated\".",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "t-Bu",
+      "mapNumbers": [
+        68,
+        69,
+        70,
+        71
+      ],
+      "attachmentMapNumber": 68
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "esterOxygen": [
+      7
+    ],
+    "vinylCarbon": [
+      10
+    ],
+    "allylicCarbon": [
+      1
+    ],
+    "ringAlkeneCarbon": [
+      3
+    ]
+  },
+  "previousReactionVersion": null
+}

@@ -1,0 +1,866 @@
+{
+  "steps": [
+    {
+      "stepKey": "pyridine-activation",
+      "stepKind": "polar",
+      "toStateId": "triflylpyridinium",
+      "fromStateId": "diol-and-reagents",
+      "canonicalArrows": [
+        "lp N65 -> σ N65-S50",
+        "σ S50-O57 -> lp O57"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Pyridine's nitrogen attacks a sulfur of triflic anhydride and triflate leaves: N-triflylpyridinium triflate, presumably the thick white mixture Curran describes before adding the diol."
+    },
+    {
+      "stepKey": "alcohol-attacks-sulfur",
+      "stepKind": "polar",
+      "toStateId": "protonated-triflate",
+      "fromStateId": "triflylpyridinium",
+      "canonicalArrows": [
+        "lp O7 -> σ O7-S50",
+        "σ S50-N65 -> lp N65"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The alcohol oxygen bonds to sulfur and pyridine leaves. The oxygen now has three bonds and a positive charge."
+    },
+    {
+      "stepKey": "deprotonation",
+      "stepKind": "polar",
+      "toStateId": "triflate",
+      "fromStateId": "protonated-triflate",
+      "canonicalArrows": [
+        "lp N72 -> σ N72-H85",
+        "σ O7-H85 -> lp O7"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Pyridine removes the proton: the primary triflate, CH₂OTf, and pyridinium triflate. The neopentyl OH is triflated the same way in the same flask (not drawn)."
+    }
+  ],
+  "title": "Triflation of the diol",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Curran's hirsutene: triflic anhydride and pyridine turn the diol's OH groups into triflates, leaving groups for iodide",
+  "baseLabel": "pyridine",
+  "references": [
+    "D. P. Curran and D. M. Rakiewicz, Tetrahedron, 1985, 41, 3943–3958 (doi:10.1016/S0040-4020(01)97175-3), p 3954: \"To a solution of pyridine (34 µL, .415 mmol) in methylene chloride (2 mL), cooled to −10 °C, was added a solution of triflic anhydride (65.8 µL, .390 mmol) in methylene chloride (1 mL). After stirring 10 min, a solution of the above diol (22 mg, 0.104 mmol) in CH₂Cl₂ (1 mL) was added to the thick white reaction mixture. After stirring an additional 1 h …\"; the ditriflate, 40 mg, 81%, \"a relatively unstable purple oil\"",
+    "D. P. Curran and D. M. Rakiewicz, J. Am. Chem. Soc., 1985, 107, 1448–1449 (doi:10.1021/ja00291a077), eq 2 (\"1) Tf₂O/pyr 2) Bu₄NI\") and p 1449 L: \"Diol 12 was then converted to the diiodide 13 via the intermediate ditriflate (64%)\" (ref. 14: R. W. Binkley, M. G. Ambrose and D. G. Hehemann, J. Org. Chem., 1980, 45, 4387)",
+    "The paper gives no mechanism. Drawn through N-triflylpyridinium triflate, which the printed order of addition (pyridine and Tf₂O first, a thick white mixture) points to: for the owner to check"
+  ],
+  "reactionSlug": "hirsutene-triflation",
+  "startStateId": "diol-and-reagents",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "triflate": {
+      "mappedSmiles": "[CH:1]1=[C:2]([C@H:3]([CH2:4][C@@H:5]1[CH2:13][C:14]([CH3:15])([CH3:16])[CH2:17][OH:18])[CH2:10][CH2:8][O:7][S:50](=[O:51])(=[O:52])[C:53]([F:54])([F:55])[F:56])[CH3:6].[O-:57][S:58](=[O:59])(=[O:60])[C:61]([F:62])([F:63])[F:64].[N:65]1=[CH:66][CH:67]=[CH:68][CH:69]=[CH:70]1.[N+:72]1(=[CH:73][CH:74]=[CH:75][CH:76]=[CH:77]1)[H:85]",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "3-10": "wedge",
+        "5-13": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.75,
+          1.03
+        ],
+        "2": [
+          0.75,
+          1.03
+        ],
+        "3": [
+          1.21,
+          -0.39
+        ],
+        "4": [
+          0,
+          -1.28
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          0.29,
+          2.46
+        ],
+        "7": [
+          1.96,
+          1.91
+        ],
+        "8": [
+          3.18,
+          1.03
+        ],
+        "10": [
+          2.71,
+          -0.39
+        ],
+        "13": [
+          -2.71,
+          -0.39
+        ],
+        "14": [
+          -3.18,
+          1.03
+        ],
+        "15": [
+          -4.48,
+          1.78
+        ],
+        "16": [
+          -4.54,
+          0.4
+        ],
+        "17": [
+          -3.44,
+          2.51
+        ],
+        "18": [
+          -4.74,
+          3.26
+        ],
+        "50": [
+          1.96,
+          3.41
+        ],
+        "51": [
+          3.26,
+          2.66
+        ],
+        "52": [
+          0.66,
+          4.16
+        ],
+        "53": [
+          2.71,
+          4.71
+        ],
+        "54": [
+          3.27,
+          4.92
+        ],
+        "55": [
+          3.01,
+          5.23
+        ],
+        "56": [
+          2.61,
+          5.3
+        ],
+        "57": [
+          9.62,
+          -0.23
+        ],
+        "58": [
+          8.32,
+          -0.98
+        ],
+        "59": [
+          7.73,
+          -0.88
+        ],
+        "60": [
+          7.72,
+          -1.04
+        ],
+        "61": [
+          7.76,
+          -1.2
+        ],
+        "62": [
+          7.85,
+          -1.35
+        ],
+        "63": [
+          7.97,
+          -1.47
+        ],
+        "64": [
+          8.11,
+          -1.54
+        ],
+        "65": [
+          18.02,
+          0
+        ],
+        "66": [
+          17.27,
+          1.3
+        ],
+        "67": [
+          15.77,
+          1.3
+        ],
+        "68": [
+          15.02,
+          0
+        ],
+        "69": [
+          15.77,
+          -1.3
+        ],
+        "70": [
+          17.27,
+          -1.3
+        ],
+        "72": [
+          23.42,
+          0
+        ],
+        "73": [
+          22.67,
+          1.3
+        ],
+        "74": [
+          21.17,
+          1.3
+        ],
+        "75": [
+          20.42,
+          0
+        ],
+        "76": [
+          21.17,
+          -1.3
+        ],
+        "77": [
+          22.67,
+          -1.3
+        ],
+        "85": [
+          24.52,
+          0
+        ]
+      }
+    },
+    "diol-and-reagents": {
+      "caption": "Diol 12 with triflic anhydride and pyridine (CH₂Cl₂, −10 °C)",
+      "hintTiers": [
+        "Triflic anhydride is a very reactive electrophile at sulfur. Which molecule here reacts with it first?",
+        "Pyridine's nitrogen attacks a sulfur and the S–O–S bond breaks, releasing triflate. Two arrows.",
+        "Arrow 1: from the lone pair on the pyridine nitrogen (N65) to sulfur (S50), forming the new bond (N65–S50). Arrow 2: from the S–O bond to the bridging oxygen (S50–O57) onto that oxygen (O57)."
+      ],
+      "mappedSmiles": "[CH:1]1=[C:2]([CH3:6])[C@@H:3]([CH2:10][CH2:8][O:7][H:85])[CH2:4][C@@H:5]1[CH2:13][C:14]([CH3:15])([CH3:16])[CH2:17][OH:18].[C:53]([F:54])([F:55])([F:56])[S:50](=[O:51])(=[O:52])[O:57][S:58](=[O:59])(=[O:60])[C:61]([F:62])([F:63])[F:64].[N:65]1=[CH:66][CH:67]=[CH:68][CH:69]=[CH:70]1.[N:72]1=[CH:73][CH:74]=[CH:75][CH:76]=[CH:77]1",
+      "learnerPrompt": "Pyridine and triflic anhydride are mixed first at −10 °C, and a thick white mixture forms. Draw that first step.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O7 -> σ O7-S50",
+          "feedbackMessage": "An alcohol can attack triflic anhydride directly, but here pyridine and Tf₂O were mixed first, and the diol was added only after the thick white mixture (N-triflylpyridinium triflate) had formed. Start with pyridine.",
+          "misconceptionId": "alcohol-first",
+          "misconceptionTag": "order-of-addition"
+        }
+      ],
+      "bondToWedgeStyle": {
+        "3-10": "wedge",
+        "5-13": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.75,
+          1.03
+        ],
+        "2": [
+          0.75,
+          1.03
+        ],
+        "3": [
+          1.21,
+          -0.39
+        ],
+        "4": [
+          0,
+          -1.28
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          0.29,
+          2.46
+        ],
+        "7": [
+          1.96,
+          1.91
+        ],
+        "8": [
+          3.18,
+          1.03
+        ],
+        "10": [
+          2.71,
+          -0.39
+        ],
+        "13": [
+          -2.71,
+          -0.39
+        ],
+        "14": [
+          -3.18,
+          1.03
+        ],
+        "15": [
+          -4.48,
+          1.78
+        ],
+        "16": [
+          -4.54,
+          0.4
+        ],
+        "17": [
+          -3.44,
+          2.51
+        ],
+        "18": [
+          -4.74,
+          3.26
+        ],
+        "50": [
+          9.62,
+          1.27
+        ],
+        "51": [
+          8.12,
+          1.27
+        ],
+        "52": [
+          9.62,
+          2.77
+        ],
+        "53": [
+          11.12,
+          1.27
+        ],
+        "54": [
+          11.58,
+          0.88
+        ],
+        "55": [
+          11.72,
+          1.27
+        ],
+        "56": [
+          11.58,
+          1.66
+        ],
+        "57": [
+          9.62,
+          -0.23
+        ],
+        "58": [
+          8.32,
+          -0.98
+        ],
+        "59": [
+          7.73,
+          -0.88
+        ],
+        "60": [
+          7.72,
+          -1.04
+        ],
+        "61": [
+          7.76,
+          -1.2
+        ],
+        "62": [
+          7.85,
+          -1.35
+        ],
+        "63": [
+          7.97,
+          -1.47
+        ],
+        "64": [
+          8.11,
+          -1.54
+        ],
+        "65": [
+          18.02,
+          0
+        ],
+        "66": [
+          17.27,
+          1.3
+        ],
+        "67": [
+          15.77,
+          1.3
+        ],
+        "68": [
+          15.02,
+          0
+        ],
+        "69": [
+          15.77,
+          -1.3
+        ],
+        "70": [
+          17.27,
+          -1.3
+        ],
+        "72": [
+          23.42,
+          0
+        ],
+        "73": [
+          22.67,
+          1.3
+        ],
+        "74": [
+          21.17,
+          1.3
+        ],
+        "75": [
+          20.42,
+          0
+        ],
+        "76": [
+          21.17,
+          -1.3
+        ],
+        "77": [
+          22.67,
+          -1.3
+        ],
+        "85": [
+          2.21,
+          2.98
+        ]
+      }
+    },
+    "triflylpyridinium": {
+      "hintTiers": [
+        "The sulfur on the pyridinium nitrogen is very electrophilic, and pyridine is a good leaving group. Which atom of the diol is the nucleophile?",
+        "The alcohol oxygen attacks sulfur and the S–N bond breaks, releasing pyridine. Two arrows.",
+        "Arrow 1: from a lone pair on the alcohol oxygen (O7) to sulfur (S50), forming the new bond (O7–S50). Arrow 2: from the S–N bond (S50–N65) onto the pyridine nitrogen (N65)."
+      ],
+      "mappedSmiles": "[CH:1]1=[C:2]([C@H:3]([CH2:4][C@@H:5]1[CH2:13][C:14]([CH3:15])([CH3:16])[CH2:17][OH:18])[CH2:10][CH2:8][O:7][H:85])[CH3:6].[S:50](=[O:51])(=[O:52])([C:53]([F:54])([F:55])[F:56])[N+:65]1=[CH:66][CH:67]=[CH:68][CH:69]=[CH:70]1.[O-:57][S:58](=[O:59])(=[O:60])[C:61]([F:62])([F:63])[F:64].[N:72]1=[CH:73][CH:74]=[CH:75][CH:76]=[CH:77]1",
+      "learnerPrompt": "Now the diol is added. Draw how the OH on the two-carbon chain reacts.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "3-10": "wedge",
+        "5-13": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.75,
+          1.03
+        ],
+        "2": [
+          0.75,
+          1.03
+        ],
+        "3": [
+          1.21,
+          -0.39
+        ],
+        "4": [
+          0,
+          -1.28
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          0.29,
+          2.46
+        ],
+        "7": [
+          1.96,
+          1.91
+        ],
+        "8": [
+          3.18,
+          1.03
+        ],
+        "10": [
+          2.71,
+          -0.39
+        ],
+        "13": [
+          -2.71,
+          -0.39
+        ],
+        "14": [
+          -3.18,
+          1.03
+        ],
+        "15": [
+          -4.48,
+          1.78
+        ],
+        "16": [
+          -4.54,
+          0.4
+        ],
+        "17": [
+          -3.44,
+          2.51
+        ],
+        "18": [
+          -4.74,
+          3.26
+        ],
+        "50": [
+          10.08,
+          0
+        ],
+        "51": [
+          10.08,
+          1.5
+        ],
+        "52": [
+          10.08,
+          -1.5
+        ],
+        "53": [
+          11.58,
+          0
+        ],
+        "54": [
+          12.04,
+          -0.39
+        ],
+        "55": [
+          12.18,
+          0
+        ],
+        "56": [
+          12.04,
+          0.39
+        ],
+        "57": [
+          19.52,
+          1.07
+        ],
+        "58": [
+          18.22,
+          0.32
+        ],
+        "59": [
+          17.63,
+          0.42
+        ],
+        "60": [
+          17.62,
+          0.26
+        ],
+        "61": [
+          17.66,
+          0.1
+        ],
+        "62": [
+          17.75,
+          -0.05
+        ],
+        "63": [
+          17.87,
+          -0.17
+        ],
+        "64": [
+          18.01,
+          -0.24
+        ],
+        "65": [
+          8.58,
+          0
+        ],
+        "66": [
+          7.83,
+          1.3
+        ],
+        "67": [
+          6.33,
+          1.3
+        ],
+        "68": [
+          5.58,
+          0
+        ],
+        "69": [
+          6.33,
+          -1.3
+        ],
+        "70": [
+          7.83,
+          -1.3
+        ],
+        "72": [
+          23.42,
+          0
+        ],
+        "73": [
+          22.67,
+          1.3
+        ],
+        "74": [
+          21.17,
+          1.3
+        ],
+        "75": [
+          20.42,
+          0
+        ],
+        "76": [
+          21.17,
+          -1.3
+        ],
+        "77": [
+          22.67,
+          -1.3
+        ],
+        "85": [
+          2.21,
+          2.98
+        ]
+      }
+    },
+    "protonated-triflate": {
+      "hintTiers": [
+        "The oxygen is positively charged and still carries its hydrogen. What removes it?",
+        "The second pyridine takes the proton from the oxygen. Two arrows.",
+        "Arrow 1: from the lone pair on the second pyridine's nitrogen (N72) to the hydrogen (H85). Arrow 2: from the O–H bond (O7–H85) onto the oxygen (O7)."
+      ],
+      "mappedSmiles": "[CH:1]1=[C:2]([C@H:3]([CH2:4][C@@H:5]1[CH2:13][C:14]([CH3:15])([CH3:16])[CH2:17][OH:18])[CH2:10][CH2:8][O+:7]([S:50](=[O:51])(=[O:52])[C:53]([F:54])([F:55])[F:56])[H:85])[CH3:6].[O-:57][S:58](=[O:59])(=[O:60])[C:61]([F:62])([F:63])[F:64].[N:65]1=[CH:66][CH:67]=[CH:68][CH:69]=[CH:70]1.[N:72]1=[CH:73][CH:74]=[CH:75][CH:76]=[CH:77]1",
+      "learnerPrompt": "Draw the last step.",
+      "stereoMeaning": "racemic",
+      "bondToWedgeStyle": {
+        "3-10": "wedge",
+        "5-13": "dash"
+      },
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.75,
+          1.03
+        ],
+        "2": [
+          0.75,
+          1.03
+        ],
+        "3": [
+          1.21,
+          -0.39
+        ],
+        "4": [
+          0,
+          -1.28
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          0.29,
+          2.46
+        ],
+        "7": [
+          1.96,
+          1.91
+        ],
+        "8": [
+          3.18,
+          1.03
+        ],
+        "10": [
+          2.71,
+          -0.39
+        ],
+        "13": [
+          -2.71,
+          -0.39
+        ],
+        "14": [
+          -3.18,
+          1.03
+        ],
+        "15": [
+          -4.48,
+          1.78
+        ],
+        "16": [
+          -4.54,
+          0.4
+        ],
+        "17": [
+          -3.44,
+          2.51
+        ],
+        "18": [
+          -4.74,
+          3.26
+        ],
+        "50": [
+          1.96,
+          3.41
+        ],
+        "51": [
+          3.26,
+          2.66
+        ],
+        "52": [
+          0.66,
+          4.16
+        ],
+        "53": [
+          2.71,
+          4.71
+        ],
+        "54": [
+          3.27,
+          4.92
+        ],
+        "55": [
+          3.01,
+          5.23
+        ],
+        "56": [
+          2.61,
+          5.3
+        ],
+        "57": [
+          9.62,
+          -0.23
+        ],
+        "58": [
+          8.32,
+          -0.98
+        ],
+        "59": [
+          7.73,
+          -0.88
+        ],
+        "60": [
+          7.72,
+          -1.04
+        ],
+        "61": [
+          7.76,
+          -1.2
+        ],
+        "62": [
+          7.85,
+          -1.35
+        ],
+        "63": [
+          7.97,
+          -1.47
+        ],
+        "64": [
+          8.11,
+          -1.54
+        ],
+        "65": [
+          18.02,
+          0
+        ],
+        "66": [
+          17.27,
+          1.3
+        ],
+        "67": [
+          15.77,
+          1.3
+        ],
+        "68": [
+          15.02,
+          0
+        ],
+        "69": [
+          15.77,
+          -1.3
+        ],
+        "70": [
+          17.27,
+          -1.3
+        ],
+        "72": [
+          23.42,
+          0
+        ],
+        "73": [
+          22.67,
+          1.3
+        ],
+        "74": [
+          21.17,
+          1.3
+        ],
+        "75": [
+          20.42,
+          0
+        ],
+        "76": [
+          21.17,
+          -1.3
+        ],
+        "77": [
+          22.67,
+          -1.3
+        ],
+        "85": [
+          2,
+          0.81
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "Tf₂O (3.75 equiv), pyridine (4.0 equiv), CH₂Cl₂, −10 °C, 10 min; then the diol, 1 h",
+  "reactionClasses": [
+    "substitution",
+    "acid-base"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "After the not-drawn steps (the THP acetal removed with pPTS in ethanol, and the acid reduced to the CH₂OH with DIBAL, diisobutylaluminium hydride), diol 12 has two primary alcohols: one on the two-carbon chain and one on the neopentyl chain. Both must become iodides. Curran first made both into triflates (OTf, trifluoromethanesulfonates, among the best leaving groups). Triflic anhydride (Tf₂O) was added to pyridine first, giving a thick white mixture: N-triflylpyridinium triflate, a still more reactive sulfonylating agent. The alcohol oxygen attacks its sulfur and pyridine leaves (a substitution at sulfur), and a second pyridine removes the O–H proton. The neopentyl OH, though next to a quaternary carbon, reacts the same way: the reaction happens at sulfur and oxygen, away from the crowded carbon. The ditriflate (81%, an unstable purple oil) was then heated with Bu₄NI to give the diiodide 13 (not drawn).",
+  "abbreviatedGroups": [
+    {
+      "groupLabel": "CF₃",
+      "mapNumbers": [
+        53,
+        54,
+        55,
+        56
+      ],
+      "attachmentMapNumber": 53
+    },
+    {
+      "groupLabel": "Tf",
+      "mapNumbers": [
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "attachmentMapNumber": 58
+    }
+  ],
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "base": [
+      72
+    ],
+    "sulfur": [
+      50
+    ],
+    "alcoholOxygen": [
+      7
+    ],
+    "pyridineNitrogen": [
+      65
+    ]
+  },
+  "previousReactionVersion": null
+}

@@ -1,0 +1,489 @@
+{
+  "steps": [
+    {
+      "stepKey": "attack-on-sulfur",
+      "stepKind": "polar",
+      "toStateId": "chlorosulfite",
+      "fromStateId": "acid-and-thionyl-chloride",
+      "canonicalArrows": [
+        "lp O55 -> σ O55-S70",
+        "σ S70-Cl72 -> lp Cl72"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The acid's OH oxygen bonds to sulfur and a chloride leaves: substitution at sulfur. The oxygen is now positively charged and bonded to S(=O)Cl, which makes it an excellent leaving group."
+    },
+    {
+      "stepKey": "chloride-addition",
+      "stepKind": "polar",
+      "toStateId": "tetrahedral-intermediate",
+      "fromStateId": "chlorosulfite",
+      "canonicalArrows": [
+        "lp Cl72 -> σ Cl72-C11",
+        "π C11-O16 -> lp O16"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "Chloride adds to the carbonyl carbon: a tetrahedral intermediate carrying both the new chlorine and the chlorosulfite leaving group."
+    },
+    {
+      "stepKey": "collapse",
+      "stepKind": "polar",
+      "toStateId": "acid-chloride",
+      "fromStateId": "tetrahedral-intermediate",
+      "canonicalArrows": [
+        "lp O16 -> π C11-O16",
+        "σ C11-O55 -> lp O55"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The intermediate collapses: the C=O reforms and chlorosulfurous acid leaves. It decomposes to SO₂ and HCl (not drawn), which escape as gases. The acid chloride of IV is ready for the perester."
+    }
+  ],
+  "title": "Acid chloride with thionyl chloride",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Eaton's cubane: thionyl chloride turns the cage acid IV into its acid chloride, ready for the perester",
+  "references": [
+    "P. E. Eaton and T. W. Cole, Jr., J. Am. Chem. Soc., 1964, 86, 3157–3158 (doi:10.1021/ja01069a041), p 3158 L: \"The t-butyl perester V, prepared by reaction of the acid chloride of IV with t-butyl hydroperoxide and pyridine in anhydrous ether\"; scheme p 3158: IV → V, \"(1) SOCl₂ (2) (CH₃)₃COOH–pyridine, 95%\". No conditions for the SOCl₂ step are printed",
+    "Mechanism (acid chloride from SOCl₂): J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch. 10 (nucleophilic substitution at the carbonyl group), thionyl chloride. Not in the paper; for the owner to check"
+  ],
+  "reactionSlug": "cubane-acid-chloride",
+  "startStateId": "acid-and-thionyl-chloride",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "acid-chloride": {
+      "mappedSmiles": "[C:1]12([C:2]3([CH:3]4[CH:4]5[CH:5]1[CH:15]1[C:12]5([C:11](=[O:16])[Cl:72])[CH:13]4[CH:14]31)[Br:7])[O:30][CH2:32][CH2:33][O:31]2.[OH:55][S:70](=[O:71])[Cl:73]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          1.85,
+          3.9
+        ],
+        "2": [
+          2.75,
+          2.75
+        ],
+        "3": [
+          2.75,
+          0.95
+        ],
+        "4": [
+          0.95,
+          0.95
+        ],
+        "5": [
+          0.95,
+          2.75
+        ],
+        "7": [
+          4.2,
+          3.05
+        ],
+        "11": [
+          -1.25,
+          -0.95
+        ],
+        "12": [
+          0,
+          0
+        ],
+        "13": [
+          1.8,
+          0
+        ],
+        "14": [
+          1.8,
+          1.8
+        ],
+        "15": [
+          0,
+          1.8
+        ],
+        "16": [
+          -2.7,
+          -0.55
+        ],
+        "30": [
+          0.9,
+          4.85
+        ],
+        "31": [
+          2.8,
+          4.85
+        ],
+        "32": [
+          1.3,
+          6.25
+        ],
+        "33": [
+          2.4,
+          6.25
+        ],
+        "55": [
+          0.45,
+          -2.75
+        ],
+        "70": [
+          1.95,
+          -3.05
+        ],
+        "71": [
+          1.95,
+          -4.55
+        ],
+        "72": [
+          -1.3,
+          -2.6
+        ],
+        "73": [
+          3.3,
+          -2.35
+        ]
+      }
+    },
+    "chlorosulfite": {
+      "caption": "The protonated acyl chlorosulfite + Cl⁻",
+      "hintTiers": [
+        "Which carbon is attached to the positively charged oxygen and to a C=O?",
+        "Chloride adds to the carbonyl carbon and the C=O π bond moves onto oxygen. Two arrows.",
+        "Arrow 1: from a lone pair on chloride (Cl72) to a new bond with the carbonyl carbon (C11). Arrow 2: from the C11=O16 π bond onto oxygen (O16)."
+      ],
+      "mappedSmiles": "[C:1]12([C:2]3([CH:3]4[CH:4]5[CH:5]1[CH:15]1[C:12]5([C:11](=[O:16])[OH+:55][S:70](=[O:71])[Cl:73])[CH:13]4[CH:14]31)[Br:7])[O:30][CH2:32][CH2:33][O:31]2.[Cl-:72]",
+      "learnerPrompt": "The chloride ion is free, and the carbonyl carbon is now very electrophilic. Draw the next step.",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          1.85,
+          3.9
+        ],
+        "2": [
+          2.75,
+          2.75
+        ],
+        "3": [
+          2.75,
+          0.95
+        ],
+        "4": [
+          0.95,
+          0.95
+        ],
+        "5": [
+          0.95,
+          2.75
+        ],
+        "7": [
+          4.2,
+          3.05
+        ],
+        "11": [
+          -1.25,
+          -0.95
+        ],
+        "12": [
+          0,
+          0
+        ],
+        "13": [
+          1.8,
+          0
+        ],
+        "14": [
+          1.8,
+          1.8
+        ],
+        "15": [
+          0,
+          1.8
+        ],
+        "16": [
+          -2.7,
+          -0.55
+        ],
+        "30": [
+          0.9,
+          4.85
+        ],
+        "31": [
+          2.8,
+          4.85
+        ],
+        "32": [
+          1.3,
+          6.25
+        ],
+        "33": [
+          2.4,
+          6.25
+        ],
+        "55": [
+          -1.25,
+          -2.45
+        ],
+        "70": [
+          0.3,
+          -3.05
+        ],
+        "71": [
+          0.3,
+          -4.55
+        ],
+        "72": [
+          -3.4,
+          -2.3
+        ],
+        "73": [
+          -0.85,
+          -4.05
+        ]
+      }
+    },
+    "tetrahedral-intermediate": {
+      "caption": "The tetrahedral intermediate",
+      "hintTiers": [
+        "A tetrahedral intermediate reforms its C=O and expels the best leaving group. Which is it: chloride or the chlorosulfite?",
+        "The negative oxygen's lone pair reforms the C=O and the bond to the positive oxygen breaks, the chlorosulfite leaving as neutral HO–S(=O)Cl. Two arrows.",
+        "Arrow 1: from a lone pair on O16 to the C11–O16 bond. Arrow 2: from the C11–O55 bond onto O55."
+      ],
+      "mappedSmiles": "[C:1]12([C:2]3([CH:3]4[CH:4]5[CH:5]1[CH:15]1[C:12]5([C:11]([O-:16])([OH+:55][S:70](=[O:71])[Cl:73])[Cl:72])[CH:13]4[CH:14]31)[Br:7])[O:30][CH2:32][CH2:33][O:31]2",
+      "learnerPrompt": "Draw how the tetrahedral intermediate collapses.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "σ C11-Cl72 -> lp Cl72",
+          "feedbackMessage": "Expelling chloride would just undo the last step. The other leaving group, the protonated chlorosulfite, is far better: it leaves as a neutral molecule that then falls apart into SO₂ and HCl, gases that escape, so the reaction cannot reverse.",
+          "misconceptionId": "chloride-leaves-again",
+          "misconceptionTag": "worse-leaving-group-expelled"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          1.85,
+          3.9
+        ],
+        "2": [
+          2.75,
+          2.75
+        ],
+        "3": [
+          2.75,
+          0.95
+        ],
+        "4": [
+          0.95,
+          0.95
+        ],
+        "5": [
+          0.95,
+          2.75
+        ],
+        "7": [
+          4.2,
+          3.05
+        ],
+        "11": [
+          -1.25,
+          -0.95
+        ],
+        "12": [
+          0,
+          0
+        ],
+        "13": [
+          1.8,
+          0
+        ],
+        "14": [
+          1.8,
+          1.8
+        ],
+        "15": [
+          0,
+          1.8
+        ],
+        "16": [
+          -2.7,
+          -0.55
+        ],
+        "30": [
+          0.9,
+          4.85
+        ],
+        "31": [
+          2.8,
+          4.85
+        ],
+        "32": [
+          1.3,
+          6.25
+        ],
+        "33": [
+          2.4,
+          6.25
+        ],
+        "55": [
+          -1.25,
+          -2.45
+        ],
+        "70": [
+          0.3,
+          -3.05
+        ],
+        "71": [
+          0.3,
+          -4.55
+        ],
+        "72": [
+          -2.55,
+          -1.9
+        ],
+        "73": [
+          -0.85,
+          -4.05
+        ]
+      }
+    },
+    "acid-and-thionyl-chloride": {
+      "caption": "Acid IV with thionyl chloride",
+      "hintTiers": [
+        "Sulfur in SOCl₂ is electrophilic and carries two chlorides that can leave. Which oxygen of the acid will end up leaving the carbon?",
+        "The acid's OH oxygen attacks sulfur and one chloride leaves. Two arrows.",
+        "Arrow 1: from a lone pair on the OH oxygen (O55) to a new bond with sulfur (S70). Arrow 2: from the S70–Cl72 bond onto chlorine (Cl72)."
+      ],
+      "mappedSmiles": "[C:1]12([C:2]3([CH:3]4[CH:4]5[CH:5]1[CH:15]1[C:12]5([C:11](=[O:16])[OH:55])[CH:13]4[CH:14]31)[Br:7])[O:30][CH2:32][CH2:33][O:31]2.[S:70](=[O:71])([Cl:72])[Cl:73]",
+      "learnerPrompt": "Thionyl chloride first turns the acid's OH into a good leaving group. Draw that step: which atom of the acid attacks, and what does it attack?",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "lp O16 -> σ O16-S70",
+          "feedbackMessage": "The C=O oxygen is the more nucleophilic oxygen of an acid, and some textbooks start this way; here we draw the OH oxygen attacking, because that oxygen is the one that leaves with sulfur in the end, so its bond to sulfur is made directly. Draw the OH oxygen attacking sulfur.",
+          "misconceptionId": "carbonyl-oxygen-attacks-sulfur",
+          "misconceptionTag": "wrong-oxygen-nucleophile"
+        },
+        {
+          "severity": "wrong",
+          "arrowPattern": "* -> σ Cl*-C11",
+          "feedbackMessage": "There is no free chloride yet, and the acid's C=O is not electrophilic enough to be attacked by chloride while OH is the leaving group (hydroxide leaves badly). Thionyl chloride first converts the OH into a good leaving group.",
+          "misconceptionId": "chloride-first",
+          "misconceptionTag": "acid-attacked-directly"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          1.85,
+          3.9
+        ],
+        "2": [
+          2.75,
+          2.75
+        ],
+        "3": [
+          2.75,
+          0.95
+        ],
+        "4": [
+          0.95,
+          0.95
+        ],
+        "5": [
+          0.95,
+          2.75
+        ],
+        "7": [
+          4.2,
+          3.05
+        ],
+        "11": [
+          -1.25,
+          -0.95
+        ],
+        "12": [
+          0,
+          0
+        ],
+        "13": [
+          1.8,
+          0
+        ],
+        "14": [
+          1.8,
+          1.8
+        ],
+        "15": [
+          0,
+          1.8
+        ],
+        "16": [
+          -2.7,
+          -0.55
+        ],
+        "30": [
+          0.9,
+          4.85
+        ],
+        "31": [
+          2.8,
+          4.85
+        ],
+        "32": [
+          1.3,
+          6.25
+        ],
+        "33": [
+          2.4,
+          6.25
+        ],
+        "55": [
+          -1.25,
+          -2.45
+        ],
+        "70": [
+          1,
+          -3.5
+        ],
+        "71": [
+          1,
+          -5
+        ],
+        "72": [
+          2.45,
+          -3.1
+        ],
+        "73": [
+          -0.25,
+          -4.35
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "SOCl₂",
+  "reactionClasses": [
+    "substitution",
+    "carbonyl"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Thionyl chloride (SOCl₂) converts a carboxylic acid into its acid chloride. The acid's OH oxygen attacks sulfur and pushes out one chloride, turning the OH into a very good leaving group (a protonated chlorosulfite). The chloride ion then adds to the carbonyl carbon, and the tetrahedral intermediate collapses, reforming C=O and expelling chlorosulfurous acid (HO–S(=O)–Cl), which falls apart to SO₂ and HCl (not drawn): two gases, so nothing can come back. Eaton prints only \"(1) SOCl₂\" in the scheme and \"the acid chloride of IV\" in the text: no solvent, temperature or yield of its own (the two steps to the perester V give 95%).",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [],
+  "atomRoleToMapNumbers": {
+    "sulfur": [
+      70
+    ],
+    "chloride": [
+      72
+    ],
+    "acidOxygen": [
+      55
+    ],
+    "carbonylCarbon": [
+      11
+    ]
+  },
+  "previousReactionVersion": null
+}

@@ -1,0 +1,323 @@
+{
+  "steps": [
+    {
+      "stepKey": "sigmatropic-shift",
+      "stepKind": "polar",
+      "toStateId": "diimine",
+      "fromStateId": "ene-hydrazine",
+      "canonicalArrows": [
+        "π C7-C2 -> σ C7-C8",
+        "σ N34-N1 -> π C2-N34",
+        "π C13-C8 -> π C13-N1"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "In one concerted step the N–N bond breaks, the ring-junction carbon bonds to the free ortho carbon of the aryl ring, and two C=N bonds form: one on the former hydrazone carbon, one on the aryl ring, which has lost its aromaticity. The ring-junction carbon is now quaternary: aspidospermine's spiro carbon."
+    }
+  ],
+  "title": "Fischer indole synthesis 2: the [3,3] sigmatropic shift",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Stork's aspidospermine: the ene-hydrazine rearranges, joining the aryl ring to the ring-junction carbon and breaking the N–N bond",
+  "references": [
+    "G. Stork and J. E. Dolfini, J. Am. Chem. Soc., 1963, 85, 2872–2873 (doi:10.1021/ja00901a061), p 2873 L: \"Cyclization of the o-methoxyphenylhydrazone of XII with hot acetic acid\"; footnote 5: \"The mechanism of the Fischer indole synthesis has been discussed by R. B. Carlin and E. E. Fisher, J. Am. Chem. Soc., 70, 3421 (1948)\"; footnote 9 on the equilibration at the two centres marked by asterisks",
+    "Mechanism not drawn in the paper; drawn as the standard Robinson mechanism ([3,3] shift of the ene-hydrazine; B. Robinson, Chem. Rev., 1963, 63, 373, doi:10.1021/cr60224a003; J. Clayden, N. Greeves and S. Warren, Organic Chemistry, 2nd edn, Oxford University Press, 2012, ch. 30). Many texts draw the [3,3] on the N-protonated ene-hydrazine; the neutral one is drawn here: for the owner to check"
+  ],
+  "reactionSlug": "aspidospermine-sigmatropic-rearrangement",
+  "startStateId": "ene-hydrazine",
+  "formatVersion": 1,
+  "difficultyTier": 3,
+  "stateIdToState": {
+    "diimine": {
+      "mappedSmiles": "[NH:1]=[C:13]1[CH:8]([C:7]23[C:2]([CH2:16][CH2:17][C:20]4([CH2:15][CH2:14][CH2:3][NH+:4]([CH2:5][CH2:6]2)[CH:21]34)[CH2:19][CH3:18])=[NH:34])[CH:9]=[CH:10][CH:11]=[C:12]1[O:28][CH3:29].[O-:80][C:82](=[O:83])[CH3:84]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          -4.72,
+          -2.25
+        ],
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          1.3,
+          3.75
+        ],
+        "4": [
+          0,
+          3
+        ],
+        "5": [
+          -1.32,
+          3.73
+        ],
+        "6": [
+          -1.55,
+          2.25
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "8": [
+          -3.09,
+          0.1
+        ],
+        "9": [
+          -3.29,
+          1.58
+        ],
+        "10": [
+          -4.68,
+          2.15
+        ],
+        "11": [
+          -5.87,
+          1.23
+        ],
+        "12": [
+          -5.66,
+          -0.26
+        ],
+        "13": [
+          -4.27,
+          -0.82
+        ],
+        "14": [
+          2.6,
+          3
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "28": [
+          -6.41,
+          -1.56
+        ],
+        "29": [
+          -7.91,
+          -1.56
+        ],
+        "34": [
+          -1.85,
+          -2.15
+        ],
+        "80": [
+          8.5,
+          2
+        ],
+        "82": [
+          7.2,
+          2.75
+        ],
+        "83": [
+          7.2,
+          4.25
+        ],
+        "84": [
+          5.9,
+          2
+        ]
+      }
+    },
+    "ene-hydrazine": {
+      "caption": "The ene-hydrazine in hot acetic acid",
+      "hintTiers": [
+        "Find the six-atom chain from the C=C carbon at the ring junction, through both nitrogens, to an ortho carbon of the aryl ring. Which σ bond in the middle is weakest?",
+        "The N–N bond breaks, a C–C bond forms between the ring-junction carbon and the ortho carbon that carries a hydrogen, and both π bonds move over by one position. Three arrows.",
+        "Arrow 1: from the C=C (C7=C2) to the ortho carbon (C8), forming the new C–C bond (C7–C8). Arrow 2: from the N–N bond (N34–N1) to make a new C=N π bond (C2=N34). Arrow 3: from the aryl C=C next to nitrogen (C13=C8) to make a new C=N π bond (C13=N1)."
+      ],
+      "mappedSmiles": "[CH3:18][CH2:19][C:20]12[CH2:15][CH2:14][CH2:3][NH+:4]3[CH2:5][CH2:6][C:7]([CH:21]13)=[C:2]([NH:34][NH:1][C:13]5=[CH:8][CH:9]=[CH:10][CH:11]=[C:12]5[O:28][CH3:29])[CH2:16][CH2:17]2.[CH3:84][C:82](=[O:83])[O-:80]",
+      "learnerPrompt": "Draw the key step of the Fischer indole synthesis, a concerted rearrangement through six atoms.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "π C7-C2 -> σ C7-C12",
+          "feedbackMessage": "The other ortho carbon carries the methoxy group. A [3,3] shift there would leave a carbon with no hydrogen to lose, so the ring could not become aromatic again (such \"abnormal\" Fischer products are known, but they are side products). The ortho carbon that carries a hydrogen reacts, and its proton is lost in the rearomatisation that follows.",
+          "misconceptionId": "shift-to-methoxy-carbon",
+          "misconceptionTag": "fischer-ortho-choice"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          -3.9,
+          -2.24
+        ],
+        "2": [
+          -1.3,
+          -0.75
+        ],
+        "3": [
+          1.3,
+          3.75
+        ],
+        "4": [
+          0,
+          3
+        ],
+        "5": [
+          -1.32,
+          3.73
+        ],
+        "6": [
+          -1.55,
+          2.25
+        ],
+        "7": [
+          -1.3,
+          0.75
+        ],
+        "8": [
+          -3.56,
+          -0.07
+        ],
+        "9": [
+          -3.76,
+          1.41
+        ],
+        "10": [
+          -5.15,
+          1.98
+        ],
+        "11": [
+          -6.34,
+          1.06
+        ],
+        "12": [
+          -6.13,
+          -0.43
+        ],
+        "13": [
+          -4.74,
+          -0.99
+        ],
+        "14": [
+          2.6,
+          3
+        ],
+        "15": [
+          2.6,
+          1.5
+        ],
+        "16": [
+          0,
+          -1.5
+        ],
+        "17": [
+          1.3,
+          -0.75
+        ],
+        "18": [
+          3.9,
+          -0.75
+        ],
+        "19": [
+          2.6,
+          0
+        ],
+        "20": [
+          1.3,
+          0.75
+        ],
+        "21": [
+          0,
+          1.5
+        ],
+        "28": [
+          -6.88,
+          -1.73
+        ],
+        "29": [
+          -8.38,
+          -1.73
+        ],
+        "34": [
+          -2.6,
+          -1.5
+        ],
+        "80": [
+          8.5,
+          2
+        ],
+        "82": [
+          7.2,
+          2.75
+        ],
+        "83": [
+          7.2,
+          4.25
+        ],
+        "84": [
+          5.9,
+          2
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "hot AcOH",
+  "reactionClasses": [
+    "pericyclic",
+    "rearrangement"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "The heart of the Fischer indole synthesis is a [3,3] sigmatropic rearrangement, the nitrogen version of a Cope or Claisen rearrangement. The ene-hydrazine contains a 1,5-diene-like chain of six atoms: the C=C carbon, the carbon bonded to nitrogen, the two nitrogens, the aryl carbon bonded to nitrogen and the free ortho carbon of the ring. In one concerted step the weak N–N bond breaks, a new C–C bond forms between the ends of the chain, and the π bonds shift: the products are an imine on the former hydrazone carbon and a second imine on the (now non-aromatic) aryl ring. The new C–C bond turns the ring-junction carbon into a quaternary carbon, the spiro centre of aspidospermine. Of the two ortho carbons, only the one carrying hydrogen reacts productively: the methoxy-bearing one could not lose a proton to regain aromaticity. The paper does not discuss the configuration made here; it says the indolenine forms under conditions that equilibrate the two centres concerned (footnote 9), so no stereochemistry is drawn until then. The ring then regains aromaticity by losing the proton on the new sp³ carbon (a tautomerisation like the ene-hydrazine formation, not drawn).",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    80,
+    82,
+    83,
+    84
+  ],
+  "atomRoleToMapNumbers": {
+    "nitrogenA": [
+      34
+    ],
+    "nitrogenB": [
+      1
+    ],
+    "ipsoCarbon": [
+      13
+    ],
+    "orthoCarbon": [
+      8
+    ],
+    "alkeneCarbon": [
+      7
+    ],
+    "hydrazoneCarbon": [
+      2
+    ]
+  },
+  "previousReactionVersion": null
+}

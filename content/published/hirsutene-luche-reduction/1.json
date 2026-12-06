@@ -1,0 +1,293 @@
+{
+  "steps": [
+    {
+      "stepKey": "cerium-binds-oxygen",
+      "stepKind": "polar",
+      "toStateId": "cerium-complex",
+      "fromStateId": "enone-and-reagents",
+      "canonicalArrows": [
+        "lp O7 -> σ O7-Ce50"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "A lone pair on the carbonyl oxygen bonds to cerium(III), a hard Lewis acid. The C=O is now more polarised, and its carbon, the hard end of the enone, is the more electrophilic."
+    },
+    {
+      "stepKey": "hydride-transfer",
+      "stepKind": "polar",
+      "toStateId": "cerium-alkoxide",
+      "fromStateId": "cerium-complex",
+      "canonicalArrows": [
+        "σ B55-H56 -> σ C1-H56",
+        "π C1-O7 -> lp O7"
+      ],
+      "routePreference": "preferred",
+      "explanationAfterStep": "The hydride moves from boron to the carbonyl carbon and the C=O π electrons go onto oxygen, which stays on cerium: a cerium alkoxide of 2-methylcyclopent-2-en-1-ol. Attack on either face of the flat carbonyl gives both enantiomers: the synthesis is racemic."
+    }
+  ],
+  "title": "Luche reduction of the enone",
+  "authors": [
+    {
+      "url": null,
+      "name": "Maksim"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "subtitle": "Curran's hirsutene: NaBH₄ and CeCl₃ reduce 2-methylcyclopentenone to the allylic alcohol",
+  "references": [
+    "D. P. Curran and D. M. Rakiewicz, J. Am. Chem. Soc., 1985, 107, 1448–1449 (doi:10.1021/ja00291a077), p 1448 R: \"2-Methylcyclopentenone was reduced (NaBH₄, CeCl₃) and acetylated to produce 7\"; no solvent, temperature or time printed",
+    "D. P. Curran and D. M. Rakiewicz, Tetrahedron, 1985, 41, 3943–3958 (doi:10.1016/S0040-4020(01)97175-3), p 3949 and Scheme 5: \"Employing 2-methylcyclopentenone, known Luche reduction (NaBH₄, CeCl₃) and acetylation produced acetate 32\"; no experimental for this step",
+    "Not in the paper: solvent, temperature and time. The papers cite A. B. Smith III et al., J. Am. Chem. Soc., 1982, 104, 4015 (C85 ref. 9a) for the preparation of this alcohol, and J.-L. Luche, J. Am. Chem. Soc., 1978, 100, 2226 (doi:10.1021/ja00475a040): the method the paper cites (its ref. 9b); the mechanism drawn (cerium on the carbonyl oxygen, then hydride) is the standard one, not the paper's"
+  ],
+  "reactionSlug": "hirsutene-luche-reduction",
+  "startStateId": "enone-and-reagents",
+  "formatVersion": 1,
+  "difficultyTier": 2,
+  "stateIdToState": {
+    "cerium-complex": {
+      "hintTiers": [
+        "Which carbon of the activated enone does a hard nucleophile like hydride attack: the carbonyl carbon or the far end of the C=C?",
+        "A B–H bond of borohydride gives its hydride to the carbonyl carbon, and the C=O π electrons go onto oxygen. Two arrows.",
+        "Arrow 1: from the B–H bond (B55–H56) to the carbonyl carbon (C1), forming the new bond (C1–H56). Arrow 2: from the C=O π bond (C1=O7) onto the oxygen (O7)."
+      ],
+      "mappedSmiles": "[C:1]1([C:2](=[CH:3][CH2:4][CH2:5]1)[CH3:6])=[O+:7][Ce-:50]([Cl:51])([Cl:52])[Cl:53].[Na+:54].[BH3-:55][H:56]",
+      "learnerPrompt": "Now draw the hydride delivery.",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "σ B55-H56 -> σ C3-H56",
+          "feedbackMessage": "Hydride at the far end of the C=C is 1,4-addition, which plain NaBH₄ partly gives with enones and would end at the saturated ketone. With cerium on the oxygen, hydride attacks the carbonyl carbon (1,2-addition), keeping the C=C that the next steps need.",
+          "misconceptionId": "hydride-to-beta-carbon",
+          "misconceptionTag": "conjugate-addition"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.75,
+          1.03
+        ],
+        "2": [
+          0.75,
+          1.03
+        ],
+        "3": [
+          1.21,
+          -0.39
+        ],
+        "4": [
+          0,
+          -1.28
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          1.63,
+          2.25
+        ],
+        "7": [
+          -1.63,
+          2.25
+        ],
+        "50": [
+          -1.02,
+          3.62
+        ],
+        "51": [
+          -0.41,
+          4.99
+        ],
+        "52": [
+          -2.39,
+          4.23
+        ],
+        "53": [
+          0.35,
+          3.01
+        ],
+        "54": [
+          9.03,
+          0
+        ],
+        "55": [
+          11.43,
+          -0.37
+        ],
+        "56": [
+          12.39,
+          0.17
+        ]
+      }
+    },
+    "cerium-alkoxide": {
+      "mappedSmiles": "[C:1]1([C:2](=[CH:3][CH2:4][CH2:5]1)[CH3:6])([O:7][Ce-:50]([Cl:51])([Cl:52])[Cl:53])[H:56].[Na+:54].[BH3:55]",
+      "stereoMeaning": "racemic",
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.75,
+          1.03
+        ],
+        "2": [
+          0.75,
+          1.03
+        ],
+        "3": [
+          1.21,
+          -0.39
+        ],
+        "4": [
+          0,
+          -1.28
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          1.63,
+          2.25
+        ],
+        "7": [
+          -1.63,
+          2.25
+        ],
+        "50": [
+          -1.02,
+          3.62
+        ],
+        "51": [
+          -0.41,
+          4.99
+        ],
+        "52": [
+          -2.39,
+          4.23
+        ],
+        "53": [
+          0.35,
+          3.01
+        ],
+        "54": [
+          9.03,
+          0
+        ],
+        "55": [
+          11.43,
+          -0.37
+        ],
+        "56": [
+          -1.83,
+          0.84
+        ]
+      }
+    },
+    "enone-and-reagents": {
+      "caption": "2-Methylcyclopent-2-enone with CeCl₃ and NaBH₄",
+      "hintTiers": [
+        "Cerium(III) is a Lewis acid. Which atom of the enone has lone pairs to give it?",
+        "The carbonyl oxygen gives a lone pair to cerium. One arrow.",
+        "Arrow 1: from a lone pair on the carbonyl oxygen (O7) to cerium (Ce50), forming the new bond (O7–Ce50)."
+      ],
+      "mappedSmiles": "[O:7]=[C:1]1[C:2]([CH3:6])=[CH:3][CH2:4][CH2:5]1.[Ce:50]([Cl:51])([Cl:52])[Cl:53].[Na+:54].[H:56][BH3-:55]",
+      "learnerPrompt": "Cerium(III) chloride and sodium borohydride are added to the enone. Draw the first step: what does the cerium do?",
+      "stereoMeaning": "racemic",
+      "misconceptions": [
+        {
+          "severity": "plausible",
+          "arrowPattern": "σ B55-H56 -> σ C1-H56",
+          "feedbackMessage": "Borohydride can reduce the C=O on its own, but with an enone it also gives 1,4-addition. In a Luche reduction cerium binds the carbonyl oxygen first: start there.",
+          "misconceptionId": "hydride-before-cerium",
+          "misconceptionTag": "skip-activation"
+        }
+      ],
+      "mapNumberToCoordinates": {
+        "1": [
+          -0.75,
+          1.03
+        ],
+        "2": [
+          0.75,
+          1.03
+        ],
+        "3": [
+          1.21,
+          -0.39
+        ],
+        "4": [
+          0,
+          -1.28
+        ],
+        "5": [
+          -1.21,
+          -0.39
+        ],
+        "6": [
+          1.63,
+          2.25
+        ],
+        "7": [
+          -1.63,
+          2.25
+        ],
+        "50": [
+          5.33,
+          0
+        ],
+        "51": [
+          4.03,
+          -0.75
+        ],
+        "52": [
+          6.63,
+          -0.75
+        ],
+        "53": [
+          5.33,
+          1.5
+        ],
+        "54": [
+          9.03,
+          0
+        ],
+        "55": [
+          11.43,
+          -0.37
+        ],
+        "56": [
+          12.39,
+          0.17
+        ]
+      }
+    }
+  },
+  "conditionsLabel": "NaBH₄, CeCl₃",
+  "reactionClasses": [
+    "carbonyl",
+    "addition"
+  ],
+  "reactionVersion": 1,
+  "mechanismSummary": "Curran's route starts from 2-methylcyclopent-2-enone, a five-membered ring that will become the middle ring of hirsutene. Cerium(III) chloride, a hard Lewis acid, binds the carbonyl oxygen; borohydride then delivers a hydride to the carbonyl carbon (1,2-addition), and the C=O π electrons go onto oxygen: a cerium alkoxide, which the work-up turns into 2-methylcyclopent-2-en-1-ol (not drawn: the paper prints no work-up). Borohydride alone also adds to the far end of the C=C of an enone (1,4-addition); with CeCl₃ (the Luche conditions) the hard carbonyl carbon is attacked almost exclusively. The new stereocentre forms on either face: the alcohol is racemic, and so is hirsutene. Curran then acetylated the alcohol (acetic anhydride, not drawn).",
+  "dailyPuzzleEligible": false,
+  "spectatorMapNumbers": [
+    54
+  ],
+  "atomRoleToMapNumbers": {
+    "boron": [
+      55
+    ],
+    "cerium": [
+      50
+    ],
+    "hydride": [
+      56
+    ],
+    "carbonylCarbon": [
+      1
+    ],
+    "carbonylOxygen": [
+      7
+    ]
+  },
+  "previousReactionVersion": null
+}
