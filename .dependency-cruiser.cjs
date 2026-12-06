@@ -21,6 +21,7 @@ const tiersLowestFirst = [
       "masterChallengeFiles",
       "catalogue",
       "weeklyReturn",
+      "learnerReports",
     ],
   ],
   ["drawing", ["moleculeDrawing"]],
@@ -38,6 +39,7 @@ const tiersLowestFirst = [
       "startHere",
       "masterWeeks",
       "siteData",
+      "learnerReportSending",
       "learnerSite",
     ],
   ],
@@ -46,7 +48,7 @@ const tiersLowestFirst = [
     ["chemistryToolkit", "reactionLinting", "catalogueBuilding", "draftSync", "buildTools"],
   ],
   ["create", ["reactionEditing", "reactionEditor", "editorFileServer"]],
-  ["server", ["reactionDatabase", "weeklyReturnCounters", "backendServer"]],
+  ["server", ["reactionDatabase", "weeklyReturnCounters", "learnerReportStore", "backendServer"]],
 ];
 
 // Folders with ordered subfolders (folders of 10 or more files). Such a folder keeps no files of

@@ -17,6 +17,8 @@ const COMPLETE_ENVIRONMENT = {
   GOOGLE_CLIENT_ID: "1234-abc.apps.googleusercontent.com",
   GOOGLE_CLIENT_SECRET: "google-client-secret",
   LEARNER_SITE_ADDRESS: "https://arrowpushing.com/",
+  FEEDBACK_ISSUE_REPOSITORY: "owner/arrow_pushing",
+  FEEDBACK_ISSUE_TOKEN: "issue-token",
   EDITOR_FILES_FOLDER: "/srv/editor",
   PORT: "10000",
 };
@@ -47,6 +49,7 @@ describe("reading the settings", () => {
         },
       },
       deploy: { repository: "owner/mech_training", dispatchToken: "dispatch-token" },
+      feedbackIssues: { repository: "owner/arrow_pushing", token: "issue-token" },
       learnerSiteAddress: "https://arrowpushing.com",
       editorFilesFolder: "/srv/editor",
       port: 10000,
@@ -62,14 +65,18 @@ describe("reading the settings", () => {
       EDITOR_FILES_FOLDER: editorFilesFolder,
       PORT: port,
       LEARNER_SITE_ADDRESS: learnerSiteAddress,
+      FEEDBACK_ISSUE_REPOSITORY: feedbackRepository,
+      FEEDBACK_ISSUE_TOKEN: feedbackToken,
       ...required
     } = COMPLETE_ENVIRONMENT;
     expect([deployRepository, dispatchToken, googleClientId, googleClientSecret]).toHaveLength(4);
     expect([editorFilesFolder, port, learnerSiteAddress]).toHaveLength(3);
+    expect([feedbackRepository, feedbackToken]).toHaveLength(2);
     const settings = readServerSettings(required);
     expect(settings.signIn.google).toBeNull();
     expect(settings).toMatchObject({
       deploy: null,
+      feedbackIssues: null,
       learnerSiteAddress: null,
       editorFilesFolder: "build/editor",
       port: 3000,
@@ -115,6 +122,9 @@ describe("refusing settings", () => {
     );
     expect(settingsProblem({ ...COMPLETE_ENVIRONMENT, GOOGLE_CLIENT_SECRET: " " })).toContain(
       "GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET",
+    );
+    expect(settingsProblem({ ...COMPLETE_ENVIRONMENT, FEEDBACK_ISSUE_TOKEN: "" })).toContain(
+      "FEEDBACK_ISSUE_REPOSITORY and FEEDBACK_ISSUE_TOKEN",
     );
   });
 

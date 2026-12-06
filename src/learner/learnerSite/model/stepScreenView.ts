@@ -3,6 +3,7 @@
  * canvas, the feedback panel and the drawing of the current state. Pure, so the Svelte
  * components only render it.
  */
+import type { ReactionContext } from "../../../core/learnerReports/learnerReportCheck.js";
 import { formingAtomChoicePrompt } from "../../stepSession/arrowDescriptions.js";
 import { graphOf } from "../../../core/attemptAssessment/preparedReaction.js";
 import { reactionScale } from "../../../drawing/moleculeDrawing/shared/drawingLayout.js";
@@ -121,17 +122,36 @@ export function stepTiles(session: StepSession): StepTile[] {
   return [...doneTiles, ...aheadTiles];
 }
 
-/** "Step 2 of 3": the arrow step being drawn (or just done) and the route's length so far. */
-export function stepCounterText(session: StepSession): string {
+/** The arrow step being drawn (or just done), from 1, and the route's length so far. */
+function stepPositionOf(session: StepSession): { stepNumber: number; stepCount: number } {
   const taken = session.stepResults.length;
-  const total = taken + stepsAhead(session);
+  const stepCount = taken + stepsAhead(session);
   const current =
     session.phase === "drawing" ||
     session.phase === "changeEvent" ||
     session.phase === "stereoQuestion"
       ? taken + 1
       : taken;
-  return `Step ${String(Math.min(current, total))} of ${String(total)}`;
+  return { stepNumber: Math.min(current, stepCount), stepCount };
+}
+
+/** "Step 2 of 3": the arrow step being drawn (or just done) and the route's length so far. */
+export function stepCounterText(session: StepSession): string {
+  const { stepNumber, stepCount } = stepPositionOf(session);
+  return `Step ${String(stepNumber)} of ${String(stepCount)}`;
+}
+
+/** What a learner report from this step screen attaches (docs/SPEC.md §5, "Feedback form"). */
+export function reactionContextOf(session: StepSession): ReactionContext {
+  const { stepNumber, stepCount } = stepPositionOf(session);
+  return {
+    reactionSlug: session.reaction.reactionSlug,
+    versionNumber: session.reaction.reactionVersion,
+    mode: session.mode,
+    // At least step 1 of 1, so the context always passes the server's check.
+    stepNumber: Math.max(1, stepNumber),
+    stepCount: Math.max(1, stepCount, stepNumber),
+  };
 }
 
 /** The instruction under the canvas. */

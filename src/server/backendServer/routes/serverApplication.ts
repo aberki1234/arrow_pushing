@@ -5,7 +5,8 @@
  *
  * Cross-site requests: the session cookie is SameSite=Lax, so other sites' POSTs carry no session;
  * Hono's csrf() also refuses (403) a form-type POST whose Origin is not the server's own, except
- * the learner site's weekly return ping (weeklyReturnRoutes.ts), and Better Auth checks the Origin
+ * the learner site's weekly return ping (weeklyReturnRoutes.ts) and learner reports
+ * (learnerReportRoutes.ts), and Better Auth checks the Origin
  * of its own POSTs.
  *
  * Request size: an API body over MAXIMUM_REQUEST_BYTES is refused (413) before any route reads it,
@@ -27,6 +28,7 @@ import {
 import { accountRoutes } from "./accountRoutes.js";
 import { contributorRoutes } from "./contributorRoutes.js";
 import { reactionRoutes } from "./reactionRoutes.js";
+import { learnerReportRoutes } from "./learnerReportRoutes.js";
 import { crossSiteRequestAllowed, weeklyReturnRoutes } from "./weeklyReturnRoutes.js";
 import { refusalBody, refusalHttpStatus } from "../requests/refusalAnswers.js";
 import type { ServerDependencies, ServerEnvironment } from "../settings/serverDependencies.js";
@@ -72,6 +74,7 @@ export function createServerApplication(dependencies: ServerDependencies): Hono<
   application.route("/api", reactionRoutes(dependencies, authentication));
   application.route("/api", contributorRoutes(dependencies, authentication));
   application.route("/api", weeklyReturnRoutes(dependencies, authentication));
+  application.route("/api", learnerReportRoutes(dependencies, authentication));
   application.all("/api/*", (context) => context.json({ error: "no such API route" }, 404));
   // Without a built editor (tests, the API alone) every other address is 404.
   if (existsSync(settings.editorFilesFolder)) {

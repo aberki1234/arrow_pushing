@@ -15,6 +15,10 @@
 import { CamelCasePlugin, type ColumnType, type Generated, type Kysely } from "kysely";
 import type { PingRefusalKind } from "../../../core/weeklyReturn/weeklyReturnTables.js";
 import type { DeviceArrival } from "../../../core/weeklyReturn/weeklyReturnPing.js";
+import type {
+  LearnerReportType,
+  ReactionContext,
+} from "../../../core/learnerReports/learnerReportCheck.js";
 
 export type SiteRole = "contributor" | "reviewer" | "owner" | "blocked";
 
@@ -148,6 +152,19 @@ export interface WeeklyReturnRefusalCountsTable {
   refusalCount: number;
 }
 
+/** One learner report from the feedback form (learnerReportStore/learnerReportRows.ts). */
+export interface LearnerReportsTable {
+  readonly id: Generated<number>;
+  reportType: LearnerReportType;
+  message: string;
+  screenshotDataUrl: string | null;
+  /** JSONB: the core ReactionContext, keys as sent. */
+  reactionContext: JsonColumn<ReactionContext> | null;
+  pageAddress: string | null;
+  githubIssueNumber: number | null;
+  receivedAt: TimestampWithDefault;
+}
+
 export interface AppliedMigrationsTable {
   migrationName: string;
   appliedAt: TimestampWithDefault;
@@ -165,6 +182,7 @@ export interface ArrowpushTables {
   "arrowpush.accessTokens": AccessTokensTable;
   "arrowpush.weeklyReturnPingCounts": WeeklyReturnPingCountsTable;
   "arrowpush.weeklyReturnRefusalCounts": WeeklyReturnRefusalCountsTable;
+  "arrowpush.learnerReports": LearnerReportsTable;
   "arrowpush.appliedMigrations": AppliedMigrationsTable;
 }
 

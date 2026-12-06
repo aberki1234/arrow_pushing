@@ -23,13 +23,15 @@ import type { ListedReactionFile } from "./reactionFileStoreInterface.js";
 /** As reactionDatabase/reactions/reactionVersions.ts. */
 export const MAXIMUM_OPEN_DRAFTS = 20;
 
-export type CreateSection = "mine" | "review" | "users" | "weeklyReturn" | "account";
+export type CreateSection =
+  "mine" | "review" | "users" | "weeklyReturn" | "learnerReports" | "account";
 
 export const CREATE_SECTION_TO_LABEL: Readonly<Record<CreateSection, string>> = {
   mine: "Your mechanisms",
   review: "Review",
   users: "Users",
   weeklyReturn: "Weekly return",
+  learnerReports: "Feedback",
   account: "Your account",
 };
 
@@ -178,12 +180,20 @@ export function changesRequestedBanner(
     : `A reviewer asked for changes to ${String(requested.length)} of your mechanisms`;
 }
 
+/** The owner-only sections, shown by OwnerSectionPage.svelte. */
+export function isOwnerSection(
+  section: CreateSection,
+): section is "users" | "weeklyReturn" | "learnerReports" {
+  return section === "users" || section === "weeklyReturn" || section === "learnerReports";
+}
+
 export function createSections(siteActions: readonly string[]): CreateSection[] {
   return [
     "mine",
     ...(siteActions.includes("review") ? (["review"] as const) : []),
     ...(siteActions.includes("manageUsers") ? (["users"] as const) : []),
     ...(siteActions.includes("seeWeeklyReturn") ? (["weeklyReturn"] as const) : []),
+    ...(siteActions.includes("seeLearnerReports") ? (["learnerReports"] as const) : []),
   ];
 }
 

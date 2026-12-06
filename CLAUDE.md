@@ -12,7 +12,8 @@ Do not change agreed decisions without asking; update `docs/SPEC.md` and `docs/s
   once the owner agrees it, and is ticked in the pipeline when built). `custom-decks.md` /
   `custom-decks.html` = pipeline item 2's plan and prototype findings (agreed); `first-visit.md` / `first-visit.html` =
   pipeline items 1 and 19's plan (Start here, keeping progress; a proposal). `transition-metals.md` / `transition-metals.html` = the
-  first piece of pipeline item 14 (d electrons as nonbonding electrons, Cu and Cr; agreed 2026-12-05). Keep each pair in sync.
+  first piece of pipeline item 14 (d electrons as nonbonding electrons, Cu and Cr; agreed 2026-12-05). `feedback-form.md` /
+  `feedback-form.html` = pipeline item 23's plan (the learner feedback form and GitHub issues; agreed 2026-12-06). Keep each pair in sync.
 - Documents meant for the user to read are written as **HTML** (a `.md` copy for the assistant may sit beside them).
 - Real build follows the user's global strict-TDD protocol and global "Code conventions" (naming, lint, complexity).
   Build order and progress: `docs/schema-design.md` §10.
@@ -56,7 +57,8 @@ Do not change agreed decisions without asking; update `docs/SPEC.md` and `docs/s
     and types), `startHereFiles/` (the Start here schema and types), `masterChallengeFiles/` (the Master challenge
     and queue schemas and types), `catalogue/` (reading `catalogue.json`, reaction version refs, the Master
     calendar),
-    `weeklyReturn/` (the weekly return ping: UTC ISO weeks, the ping and the server's check, the owner page's tables).
+    `weeklyReturn/` (the weekly return ping: UTC ISO weeks, the ping and the server's check, the owner page's tables),
+    `learnerReports/` (the feedback form's learner report: the server's check, the GitHub issue's text).
   - `drawing/`: `moleculeDrawing/` (state → SVG primitives and pick targets, curved-arrow geometry, the scheme).
   - `learner/`: `stepSession/` (taps → arrows, a run through a reaction, scoring, snapshots, feedback text),
     `weeklyReturnPing/` (the device's attempted weeks, spotting a check, sending the ping), `learnerProgress/` (`localStorage` progress, export / import), `dailyPuzzle/` (today's puzzle, streak, share
@@ -66,7 +68,8 @@ Do not change agreed decisions without asking; update `docs/SPEC.md` and `docs/s
     making and changing them, their progress and Next in deck, deck links), `startHere/` (Start here's tutorial
     guidance: expected taps, refusals, rings, the coach's text), `masterWeeks/` (Master: a learner's step progress,
     score, weekly streak and strip), `siteData/` (loading the
-    catalogue and reaction files), `learnerSite/` (Svelte 5 + Vite app; `make site` → `build/site/`, `make dev`).
+    catalogue and reaction files), `learnerReportSending/` (the feedback form's request, sending it, screenshot
+    sizes), `learnerSite/` (Svelte 5 + Vite app; `make site` → `build/site/`, `make dev`).
   - `tooling/`: `chemistryToolkit/` (RDKit.js: atoms, 2D layout and coordinate seeding, a structure as written),
     `reactionLinting/` (the linter, reactions, tracks, mistake families and Master files; state atom checks; command
     line `npx tsx src/tooling/reactionLinting/shell/runFromShell.ts
@@ -85,7 +88,8 @@ Do not change agreed decisions without asking; update `docs/SPEC.md` and `docs/s
     server's reading and saving of `content/reactions/`).
   - `server/`: `reactionDatabase/` (8c: Postgres via Kysely, schema `arrowpush`; SQL migrations, drafts, versions,
     publishing, export, import; tests on PGlite with `testSupport/temporaryDatabase.ts`), `weeklyReturnCounters/`
-    (the weekly return ping's counters, per-address rate limit, receiving a ping), `backendServer/`.
+    (the weekly return ping's counters, per-address rate limit, receiving a ping), `learnerReportStore/` (learner
+    reports: saving, listing, deleting, opening the GitHub issue, rate limit and daily cap), `backendServer/`.
 
   `testSupport/` (fixture reading for tests) sits outside the tiers. Tests sit beside the code as `*.test.ts`; Svelte
   component tests start with `// @vitest-environment jsdom`. Tests that load RDKit.js get it once with

@@ -25,10 +25,17 @@
  *   DEPLOY_DISPATCH_TOKEN     workflow Publish starts, and a token allowed to start it.
  *   LEARNER_SITE_ADDRESS      Optional: the learner site's address, "https://arrowpushing.com", the
  *                             one other site allowed to send the weekly return ping
- *                             (docs/SPEC.md §5); without it the ping route accepts nothing.
+ *                             (docs/SPEC.md §5) and learner reports; without it the ping and
+ *                             feedback routes accept nothing.
+ *   FEEDBACK_ISSUE_REPOSITORY Optional, together: "owner/name" of the repository where learner
+ *   FEEDBACK_ISSUE_TOKEN      reports open issues (docs/SPEC.md §5, "Feedback form"), and a
+ *                             fine-grained token with Issues read and write on it only; without
+ *                             them reports are only saved.
  *   EDITOR_FILES_FOLDER       Optional: the built editor (default "build/editor").
  *   PORT                      Optional: the port to listen on (default 3000; Render sets it).
  */
+
+import type { IssueSettings } from "../../learnerReportStore/githubIssueOpening.js";
 
 /** The minimum length of BETTER_AUTH_SECRET (Better Auth's own advice). */
 export const MINIMUM_SECRET_LENGTH = 32;
@@ -50,6 +57,8 @@ export interface DeploySettings {
 }
 
 export interface ServerSettings {
+  /** null when learner reports open no issues (FEEDBACK_ISSUE_REPOSITORY not set). */
+  readonly feedbackIssues: IssueSettings | null;
   readonly databaseUrl: string;
   /** Without a trailing slash. */
   readonly publicBaseUrl: string;
@@ -154,6 +163,7 @@ function settingsProblems(environment: Environment): string[] {
 const VARIABLE_PAIRS = [
   ["DEPLOY_REPOSITORY", "DEPLOY_DISPATCH_TOKEN"],
   ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"],
+  ["FEEDBACK_ISSUE_REPOSITORY", "FEEDBACK_ISSUE_TOKEN"],
 ] as const;
 
 function pairProblems(environment: Environment): string[] {
@@ -161,6 +171,13 @@ function pairProblems(environment: Environment): string[] {
     ([first, second]) =>
       (trimmedValue(environment, first) !== "") !== (trimmedValue(environment, second) !== ""),
   ).map(([first, second]) => `set both ${first} and ${second}, or neither`);
+}
+
+function feedbackIssueSettings(environment: Environment): IssueSettings | null {
+  const repository = trimmedValue(environment, "FEEDBACK_ISSUE_REPOSITORY");
+  return repository === ""
+    ? null
+    : { repository, token: trimmedValue(environment, "FEEDBACK_ISSUE_TOKEN") };
 }
 
 /** The settings from `environment` (process.env). Throws ServerSettingsError with the problems. */
@@ -192,6 +209,7 @@ export function readServerSettings(environment: Environment): ServerSettings {
       repository === ""
         ? null
         : { repository, dispatchToken: trimmedValue(environment, "DEPLOY_DISPATCH_TOKEN") },
+    feedbackIssues: feedbackIssueSettings(environment),
     learnerSiteAddress:
       trimmedValue(environment, "LEARNER_SITE_ADDRESS").replace(/\/+$/, "") || null,
     editorFilesFolder: editorFilesFolder === "" ? DEFAULT_EDITOR_FILES_FOLDER : editorFilesFolder,

@@ -222,7 +222,7 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--accent-sof
     <div class="order">
       <div class="phase now">
         <h3><span>M1</span>Keep the learners who arrive</h3>
-        <ul><li>#1 Guided first session</li><li>#19 Keeping progress</li></ul>
+        <ul><li>#1 Guided first session</li><li>#19 Keeping progress</li><li>#23 Feedback from the site</li></ul>
         <p>Both agreed, complexity 1. Plan written 5 Dec (<a href="first-visit.html">first-visit.html</a>); then built test first.</p>
         <div class="ask">Owner: try the mockup on your phone; run the Reddit check on Android (plan §5).</div>
         <div class="metric">Done when: a new visitor lands on Start here, finishes 3–4 reactions and is offered a deck; an app’s own browser shows the “open in your browser” notice. Watch cohort week 1.</div>
@@ -490,6 +490,11 @@ const ITEMS = [
     value: "A learner who loses their progress loses their streak, mastery and Review items, the things that bring them back, and is counted as a new device, so week-1 return also reads low.",
     cost: "Recognising the in-app browsers that can be recognised, one call, two small notices. Check on a device whether a Home Screen copy on iOS starts with empty storage; if so, pair the suggestion with export and import.",
     dep: "None. Pairs with #15." },
+  { id: "feedback", n: 23, phase: 1, done: false, name: "Feedback from the site", short: "Feedback", status: "agreed", v: 3, c: 2,
+    what: "Agreed 6 Dec (spec §5, Feedback form). Plan: docs/feedback-form.html. A Feedback button and a “Report a problem with this reaction” link open a form (type, message, optional screenshot, the reaction attached); the server saves the report and opens a public GitHub issue labelled needs-triage, as SynthWriter does; you see reports and screenshots on a Feedback page in Create.",
+    value: "Learners who hit a wrong mechanism or a bug can say so without a GitHub account, so content errors that push them away get fixed sooner; a learner whose report is answered has a reason to come back.",
+    cost: "An anonymous route with a rate limit and a daily issue cap, one table, a form, an owner page, two skills.",
+    dep: "None." },
   { id: "conditions", n: 6, phase: 2, done: true, name: "Conditions shown prominently", short: "Conditions", status: "agreed", v: 3, c: 1,
     what: "The step screen shows the conditions beside the reaction at reading size (SPEC §3). Built 5 Dec: the cards’ scheme above the canvas (prototype variant A), fitted so the whole reaction is on a phone’s screen.",
     value: "Every track gains, and the challenge format (conditions given, outcome hidden) relies on the conditions being read first.",

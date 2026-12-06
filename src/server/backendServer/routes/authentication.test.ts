@@ -247,6 +247,7 @@ describe("the session", () => {
         "review",
         "manageUsers",
         "seeWeeklyReturn",
+        "seeLearnerReports",
         "keepUnlimitedDrafts",
       ],
     });

@@ -48,7 +48,7 @@ export async function emptyAllTables(connection: DatabaseConnection): Promise<vo
     "TRUNCATE arrowpush.access_tokens, arrowpush.reviews, arrowpush.sessions, " +
       "arrowpush.accounts, arrowpush.verifications, arrowpush.reaction_versions, " +
       "arrowpush.reactions, arrowpush.users, arrowpush.weekly_return_ping_counts, " +
-      "arrowpush.weekly_return_refusal_counts;",
+      "arrowpush.weekly_return_refusal_counts, arrowpush.learner_reports;",
   );
 }
 

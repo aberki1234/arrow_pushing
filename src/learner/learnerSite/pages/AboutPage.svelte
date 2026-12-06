@@ -3,7 +3,8 @@
   // the running site be offered; the two licences (code AGPL-3.0-or-later, reaction content
   // CC BY-SA 4.0); the credits; how to contribute; and privacy: exactly what the weekly return
   // ping sends (docs/SPEC.md §5), with a link to its toggle on the Progress page, and that a
-  // Create account can be deleted (docs/SPEC.md §6, "Account deletion").
+  // Create account can be deleted (docs/SPEC.md §6, "Account deletion"), and what the feedback
+  // form sends (docs/SPEC.md §5, "Feedback form").
   import { SOURCE_CODE_ADDRESS } from "../model/siteNavigation.js";
   import { siteRouteHash } from "../model/siteRoutes.js";
 
@@ -108,6 +109,13 @@
       turn the message off on the <a href={siteRouteHash({ routeName: "progress" })}>
         Progress page
       </a>.
+    </p>
+    <p>
+      The Feedback form sends only what you see in it: the type, your message, a screenshot if you
+      attach one, the reaction you were on if you report from it, and the page's address on this
+      site. Your message is posted publicly as an issue on GitHub; the screenshot is not, and only
+      the site's owner sees it, who can delete it. Your network address is used only to limit how
+      many reports one network can send in an hour, and is never stored.
     </p>
     <p>
       If you sign in to Create to write reactions, you can delete your account there, under Your

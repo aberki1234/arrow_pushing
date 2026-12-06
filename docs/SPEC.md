@@ -521,6 +521,28 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
     Understated: a link opened without a check, or by someone already using the site, is not counted.
   - **Not covered:** per-attempt data (wrong arrows, misconceptions matched) for research or the corpus. That needs
     a separate **opt-in** setting, off until the learner turns it on, and ethics approval first; not decided.
+- **Feedback form (owner, 2026-12-06; pipeline item 23; plan `docs/feedback-form.md`, defaults there open to
+  change):** learners report a wrong mechanism, a bug or an idea from the site, with no account and no GitHub
+  account, following SynthWriter's feedback widget. Term: a **learner report** (`docs/schema-design.md` §0;
+  "feedback" stays the validator's).
+  - **Where:** **Feedback** in the shared top bar, just left of About (learner site only; hidden without a server
+    address), and **Report a problem with this reaction** under the feedback panel on the step screen, which sets
+    the type and attaches the **reaction context** (slug, version, mode, step of steps).
+  - **The form:** type (Problem with a reaction · Bug in the site · Suggestion · Other), a message (1–5,000
+    characters), an optional screenshot (pasted or picked; scaled on the device to ≤ 1,600 px and < 600 KB), the
+    attached context, and the notice "Your message is posted publicly as a GitHub issue (the screenshot isn't).
+    Don't include your name or email." **No contact field** (owner). After sending, a link to the issue.
+  - **The server:** `POST /api/feedback` from the learner site's origin, no session: checked
+    (`core/learnerReports/`), **5 per address per hour** (in memory), a hidden **honeypot** field, saved in
+    `arrowpush.learner_reports` (no address), then a **GitHub issue on the public repository** (owner),
+    best-effort, at most **20 a UTC day**: the message in a code fence (no mentions, links or images), the
+    context, labels `feedback`, `needs-triage` and the type; the screenshot stays in the database.
+    `FEEDBACK_ISSUE_REPOSITORY` and `FEEDBACK_ISSUE_TOKEN`, both or neither.
+  - **Feedback page:** owner-only in Create beside Weekly return (`seeLearnerReports`): the reports, newest
+    first, with screenshot, context, issue link and Delete.
+  - The About page's privacy note says what the form sends, that the message becomes a public issue and that the
+    address is used only for the hourly limit. Triage: the `triage-feedback` and `implement-approved-feedback`
+    skills (`.claude/skills/`), ported from SynthWriter.
 - **Daily mode (decided 2026-11-25, item 7b):** each step is worth **3 points**, −1 per wrong check, −1 per hint, never
   below 0. After the 3rd wrong check the step is **missed** (0 points, 🟥): its arrows are shown dashed and the puzzle
   continues from the textbook step's result. Hints cost a point (the third shows ghost arrows). The name and subtitle

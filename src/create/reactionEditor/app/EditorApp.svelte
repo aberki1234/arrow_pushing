@@ -41,6 +41,7 @@
   import ReviewQueue from "../pages/ReviewQueue.svelte";
   import ReviewScreen from "../pages/ReviewScreen.svelte";
   import { type CreateSection, createSections, type SubmitControls } from "../model/reviewView.js";
+  import { isOwnerSection } from "../model/reviewView.js";
   import StageStepper from "../components/StageStepper.svelte";
   import OwnerSectionPage from "../pages/OwnerSectionPage.svelte";
   import StartStage from "../workspaces/StartStage.svelte";
@@ -410,7 +411,7 @@
     {/if}
   {:else if view === "home" && section === "account" && contributing && signedInUser}
     <AccountPage client={contributing} user={signedInUser} {goToAddress} />
-  {:else if view === "home" && (section === "users" || section === "weeklyReturn") && contributing}
+  {:else if view === "home" && isOwnerSection(section) && contributing}
     <OwnerSectionPage ownerSection={section} client={contributing} />
   {:else if view === "home"}
     <CreateHome

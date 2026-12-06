@@ -6,6 +6,7 @@
  */
 import type { ReactionDocument } from "../../reactionEditing/draft/reactionDraft.js";
 import type { WeeklyReturnCountsAnswer } from "../../../core/weeklyReturn/weeklyReturnTables.js";
+import type { LearnerReport } from "../../../core/learnerReports/learnerReportCheck.js";
 
 export type SignInProvider = "github" | "google";
 
@@ -94,4 +95,17 @@ export interface ContributorClient {
   setRole(userId: string, siteRole: EditableRole): Promise<RequestOutcome>;
   /** The owner's Weekly return page's counters (docs/SPEC.md §5). */
   weeklyReturnCounts(): Promise<WeeklyReturnCountsAnswer>;
+  /** The owner's Feedback page: learner reports newest first, before a report id for more. */
+  learnerReports(beforeId: number | null): Promise<ListedLearnerReport[]>;
+  deleteLearnerReport(reportId: number): Promise<RequestOutcome>;
+}
+
+/** One learner report as GET /api/learner-reports answers it (docs/SPEC.md §5, "Feedback form"). */
+export interface ListedLearnerReport extends LearnerReport {
+  readonly reportId: number;
+  readonly githubIssueNumber: number | null;
+  /** The issue's page on GitHub, or null without one. */
+  readonly issueAddress: string | null;
+  /** ISO 8601. */
+  readonly receivedAt: string;
 }

@@ -34,6 +34,7 @@ export function testServerSettings(overrides: Partial<ServerSettings> = {}): Ser
       google: { clientId: "test-google-client-id", clientSecret: "test-google-client-secret" },
     },
     deploy: { repository: "owner/learner-site", dispatchToken: "test-dispatch-token" },
+    feedbackIssues: { repository: "owner/learner-site", token: "test-issue-token" },
     learnerSiteAddress: TEST_LEARNER_SITE_ADDRESS,
     editorFilesFolder: "build/editor-not-built-in-tests",
     port: 3000,

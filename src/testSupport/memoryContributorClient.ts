@@ -60,7 +60,13 @@ function accountAndOwnerCalls(
   calls: string[],
 ): Pick<
   ContributorClient,
-  "signOut" | "deleteAccount" | "users" | "setRole" | "weeklyReturnCounts"
+  | "signOut"
+  | "deleteAccount"
+  | "users"
+  | "setRole"
+  | "weeklyReturnCounts"
+  | "learnerReports"
+  | "deleteLearnerReport"
 > {
   return {
     signOut: (): Promise<void> => {
@@ -75,5 +81,7 @@ function accountAndOwnerCalls(
     setRole: () => Promise.resolve({ outcome: "done" }),
     weeklyReturnCounts: () =>
       Promise.resolve({ pingCounters: [], refusalCounters: [], currentIsoWeek: "2026-W49" }),
+    learnerReports: () => Promise.resolve([]),
+    deleteLearnerReport: () => Promise.resolve({ outcome: "done" }),
   };
 }

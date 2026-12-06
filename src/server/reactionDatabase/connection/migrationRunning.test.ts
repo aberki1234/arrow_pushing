@@ -33,6 +33,7 @@ beforeEach(async () => {
 const TABLE_NAMES = [
   "access_tokens",
   "accounts",
+  "learner_reports",
   "reaction_versions",
   "reactions",
   "reviews",
@@ -53,6 +54,7 @@ describe("applying the migrations", () => {
       "0005_weekly_return_counters.sql",
       "0006_reassigning_published_authors.sql",
       "0007_shared_link_arrival.sql",
+      "0008_learner_reports.sql",
     ]);
     expect(await applyMigrations(connection)).toEqual([]);
   });
