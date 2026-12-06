@@ -8,6 +8,11 @@
  *   step-reaction-repeated  (error)   a reaction is the reaction of two steps.
  *   step-not-published      (warning) a step's reaction is not published; the catalogue build
  *                                     keeps the challenge out of the queue until it is.
+ *   reagent-step-at-end     (error)   a step preparing a reagent is the first or last step: the
+ *                                     map has no step before it to start from, or none after it
+ *                                     to use the reagent.
+ *   reagent-step-not-drawn  (error)   a step preparing a reagent has not-drawn arrows: they would
+ *                                     have no structure on the line to point at.
  * Rules on the queue file
  *   schema-violation        (error)   the file breaks schema/masterQueue.schema.json.
  *   queued-challenge-missing (error)  a queued slug has no challenge file.
@@ -40,7 +45,7 @@ export function lintMasterChallenge(
   }
   const challenge = challengeDocument as MasterChallengeDocument; // schema-valid just above
   const seenSlugs = new Set<string>();
-  return challenge.steps.flatMap((step, stepPosition) => {
+  const stepFindings = challenge.steps.flatMap((step, stepPosition) => {
     const where = ["steps", stepPosition, "reactionSlug"];
     const findings: LintFinding[] = [];
     if (seenSlugs.has(step.reactionSlug)) {
@@ -60,6 +65,36 @@ export function lintMasterChallenge(
       );
     }
     return findings;
+  });
+  return [...stepFindings, ...reagentStepFindings(challenge)];
+}
+
+function reagentStepFindings(challenge: MasterChallengeDocument): LintFinding[] {
+  const lastPosition = challenge.steps.length - 1;
+  return challenge.steps.flatMap((step, stepPosition) => {
+    if (step.preparesReagent !== true) {
+      return [];
+    }
+    const where = ["steps", stepPosition, "preparesReagent"];
+    if (stepPosition === 0 || stepPosition === lastPosition) {
+      return [
+        lintError(
+          "reagent-step-at-end",
+          where,
+          "a step preparing a reagent needs a step before it and one after it to use it",
+        ),
+      ];
+    }
+    const hasNotDrawn = step.notDrawnBefore !== undefined || step.notDrawnAfter !== undefined;
+    return hasNotDrawn
+      ? [
+          lintError(
+            "reagent-step-not-drawn",
+            where,
+            "a step preparing a reagent has no structure on the map for not-drawn arrows",
+          ),
+        ]
+      : [];
   });
 }
 

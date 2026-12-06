@@ -12,7 +12,8 @@ by eye; the script marks them "(not-drawn arrow between: check it is exactly …
 protonation only (an alkoxide handed to a step that starts from the alcohol) is the unprinted
 aqueous workup, which is not drawn (owner, 2026-12-05) and is reported but passes. Stereo is
 compared as relative configuration (racemic), map numbers and explicit H ignored. Exits 1 on any
-unexplained difference.
+unexplained difference. A step that prepares a reagent (preparesReagent) is checked apart: its
+product must be one of the next step's starting molecules.
 """
 import json, os, sys
 from rdkit import Chem
@@ -65,11 +66,40 @@ challenge = json.load(open(sys.argv[1]))
 folder = sys.argv[2]
 files = [json.load(open(os.path.join(folder, s["reactionSlug"] + ".json"))) for s in challenge["steps"]]
 bad = 0
-for k in range(len(files) - 1):
+
+
+def fragments(smiles):
+    params = Chem.SmilesParserParams(); params.removeHs = False
+    mol = Chem.MolFromSmiles(smiles, params) or Chem.MolFromSmiles(smiles, sanitize=False)
+    return [largest(Chem.MolToSmiles(f)) for f in Chem.GetMolFrags(mol, asMols=True, sanitizeFrags=False)]
+
+
+# A step that prepares a reagent (preparesReagent) is off the map's line: its product must be one of the next
+# step's starting molecules, and the line runs from the step before it to the step after it.
+line = []
+for k, step in enumerate(challenge["steps"]):
+    if step.get("preparesReagent"):
+        if 0 < k < len(files) - 1:
+            made = largest(product_of(files[k]))
+            starts = fragments(files[k + 1]["stateIdToState"][files[k + 1]["startStateId"]]["mappedSmiles"])
+            flat = lambda smi: Chem.MolToSmiles(Chem.MolFromSmiles(smi), isomericSmiles=False)
+            used = any(same(made, f) for f in starts)
+            constitution = used or any(flat(made) == flat(f) for f in starts)
+            bad += 0 if constitution else 1
+            verdict = ("used in the next step's start" if used else
+                       "used in the next step's start, but its stereo marks differ there: check" if constitution else
+                       f"NOT in the next step's start\n    {made}")
+            print(f"step {k + 1} prepares a reagent: {verdict}")
+        else:
+            bad += 1
+            print(f"step {k + 1} prepares a reagent but is the first or last step")
+        continue
+    line.append(k)
+for k, j in zip(line, line[1:]):
     out = largest(product_of(files[k]))
-    nxt = largest(files[k + 1]["stateIdToState"][files[k + 1]["startStateId"]]["mappedSmiles"])
-    between = challenge["steps"][k].get("notDrawnAfter", []) + challenge["steps"][k + 1].get("notDrawnBefore", [])
-    label = f"step {k + 1} → {k + 2}"
+    nxt = largest(files[j]["stateIdToState"][files[j]["startStateId"]]["mappedSmiles"])
+    between = challenge["steps"][k].get("notDrawnAfter", []) + challenge["steps"][j].get("notDrawnBefore", [])
+    label = f"step {k + 1} → {j + 1}"
     if same(out, nxt):
         print(f"{label}: same" + (f"  (but a not-drawn arrow sits between: {between})" if between else ""))
     elif protonation_only(out, nxt) and not between:

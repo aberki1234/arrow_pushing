@@ -59,6 +59,10 @@
         "notDrawnAfter": {
           "description": "Routine steps after this step's product (on the last step: towards the target), drawn the same way.",
           "$ref": "#/$defs/conditionLines"
+        },
+        "preparesReagent": {
+          "description": "The step makes a reagent that the next step uses (the iminium ion of an organocatalyst), drawing only the molecules that react. The map keeps it off the line: its product is drawn small on its arrow, which leads straight on to the next step's arrow. Not on the first or last step, and without not-drawn arrows.",
+          "const": true
         }
       }
     },

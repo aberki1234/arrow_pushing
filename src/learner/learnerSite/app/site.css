@@ -1539,6 +1539,12 @@ details.level > summary::-webkit-details-marker {
   display: flex;
   align-items: center;
 }
+/* A reagent made by a step (preparesReagent), small on that step's arrow. */
+.master-reagent {
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+}
 .master-structure.target .master-species {
   outline: 2px solid var(--accent-soft);
   outline-offset: 6px;

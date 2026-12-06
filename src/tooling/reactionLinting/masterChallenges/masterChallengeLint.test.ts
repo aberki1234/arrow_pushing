@@ -45,6 +45,31 @@ describe("lintMasterChallenge", () => {
   });
 });
 
+test("a step preparing a reagent sits between two steps, without not-drawn arrows", () => {
+  const published = new Set([...PUBLISHED, "third", "fourth"]);
+  const middle = [
+    { reactionSlug: "sn2-hydroxide-bromomethane" },
+    { reactionSlug: "wittig-methylenation-cyclohexanone", preparesReagent: true },
+    { reactionSlug: "third" },
+  ];
+  expect(lintMasterChallenge({ ...ROUTE, steps: middle }, published)).toEqual([]);
+  const misplaced = [
+    { reactionSlug: "sn2-hydroxide-bromomethane", preparesReagent: true },
+    {
+      reactionSlug: "wittig-methylenation-cyclohexanone",
+      preparesReagent: true,
+      notDrawnAfter: ["TBAF"],
+    },
+    { reactionSlug: "third" },
+    { reactionSlug: "fourth", preparesReagent: true },
+  ];
+  expect(ruleAt(lintMasterChallenge({ ...ROUTE, steps: misplaced }, published))).toEqual([
+    "error reagent-step-at-end /steps/0/preparesReagent",
+    "error reagent-step-not-drawn /steps/1/preparesReagent",
+    "error reagent-step-at-end /steps/3/preparesReagent",
+  ]);
+});
+
 describe("lintMasterQueue", () => {
   const files = new Set(["example-route", "example-cascade"]);
 

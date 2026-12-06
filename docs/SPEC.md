@@ -73,7 +73,9 @@ next state, with origin/verdict tracking.
       columns by the map's width (`masterMapColumnCount`), a snake of rows (left to right, then right to left) joined
       by a down arrow under each row's last structure, with its conditions beside it; in one column every arrow points
       down (`masterMapLayout`). Each structure is its substrate or product alone (reagents are in the conditions,
-      by-products are left out). A route ending on its last product shows the target in that place: structures, "not drawn" arrows (dashed, with their
+      by-products are left out). A step that prepares the next step's reagent (`preparesReagent`, owner, 2026-12-06,
+      from minfiensine's iminium ion: its file draws only the reacting molecules) is kept off the line: its product is
+      drawn small on its arrow once done, and that arrow leads straight on to the next step's. A route ending on its last product shows the target in that place: structures, "not drawn" arrows (dashed, with their
       conditions) and the playable steps as buttons on their arrows, with their conditions. Below it, **Your run**:
       one row per step with its score tiles and the total. The **debrief** opens below once every step is done, with
       Share and when the next week opens.

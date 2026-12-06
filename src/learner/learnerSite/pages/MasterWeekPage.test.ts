@@ -10,6 +10,7 @@ import { type Catalogue, readCatalogue } from "../../../core/catalogue/catalogue
 import {
   PROGRESS_STORAGE_KEY,
   emptyProgress,
+  readProgress,
   withRun,
   writeProgress,
 } from "../../learnerProgress/learnerProgress.js";
@@ -80,6 +81,43 @@ test("a done step is named on the map and in Your run; the next step opens", () 
   expect(within(map).getByText("SN2 substitution")).toBeTruthy();
   expect(within(map).getByRole("link", { name: /Step 2/ })).toBeTruthy();
   expect(screen.getByText("3 / 3")).toBeTruthy();
+});
+
+test("a step that prepares a reagent draws its product on its arrow once done", () => {
+  const reagentState = masterCatalogue().reactions[0]?.startState;
+  const catalogue = readCatalogue({
+    ...exampleLearnCatalogue(),
+    masterChallenges: [
+      {
+        ...ROUTE,
+        steps: [
+          ROUTE.steps[0],
+          { ...ROUTE.steps[1], preparesReagent: true, productState: reagentState },
+          ROUTE.steps[0],
+        ],
+      },
+    ],
+    weekStartToMasterChallengeSlug: { "2026-11-29": "route" },
+    unshownMasterChallengeSlugs: [],
+  });
+  const reagentName = { name: "Reagent made in step 2" };
+  saveStepRun(1);
+  const { unmount } = render(MasterWeekPage, { props: { catalogue } });
+  expect(screen.queryByRole("img", reagentName)).toBeNull();
+  unmount();
+  const run = runOf("wittig-methylenation-cyclohexanone@1", "2026-12-01T10:00:00Z", [
+    stepOf("firstTry"),
+  ]);
+  writeProgress(
+    browserStorage,
+    withRun(readProgress(browserStorage), {
+      ...run,
+      mode: "master",
+      masterStepRef: "2026-11-29/2",
+    }),
+  );
+  render(MasterWeekPage, { props: { catalogue } });
+  expect(screen.getByRole("img", reagentName)).toBeTruthy();
 });
 
 test("a finished week shows Share and the debrief", () => {

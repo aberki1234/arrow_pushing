@@ -97,6 +97,7 @@ function mapLines(runs: readonly RunRecord[]): string[] {
         return [
           `step ${String(item.stepNumber)} ${item.status} ${item.conditionsLabel ?? ""}`,
           `${item.reactionTitle ?? "(unnamed)"} ${item.stepHash}`,
+          ...(item.preparesReagent ? [`reagent ${item.reagentState?.mappedSmiles ?? "?"}`] : []),
         ].join(" ");
     }
   });
@@ -155,6 +156,67 @@ test("a step's start is drawn after the previous step's not-drawn arrows, too", 
     "structure [C:1]second",
     "step",
   ]);
+});
+
+// MacMillan's minfiensine (owner, 2026-12-06): the catalyst and propynal form the iminium ion
+// that the next step's diene reacts with. Its file draws only the reacting molecules, so the
+// map keeps it off the line: its product rides on its arrow, and the next arrow follows.
+const withReagent: CatalogueMasterChallenge = {
+  ...ROUTE,
+  steps: [
+    ROUTE.steps[0] as CatalogueMasterChallenge["steps"][number],
+    { reactionSlug: "second", preparesReagent: true, productState: state("[C:1]reagent") },
+    ROUTE.steps[2] as CatalogueMasterChallenge["steps"][number],
+  ],
+};
+const linesOf = (runs: readonly RunRecord[]): string[] =>
+  masterRouteMap(
+    CATALOGUE,
+    withReagent,
+    "2026-12-06",
+    masterWeekProgress(withReagent, "2026-12-06", runs),
+  ).map((item) => {
+    if (item.itemKind === "step") {
+      const reagent = item.preparesReagent
+        ? ` reagent ${item.reagentState?.mappedSmiles ?? "?"}`
+        : "";
+      return `step ${String(item.stepNumber)}${reagent}`;
+    }
+    return item.itemKind === "structure"
+      ? `structure ${item.state?.mappedSmiles ?? "?"}`
+      : item.itemKind;
+  });
+
+test("a reagent step: not on the line; its product is on its arrow once done", () => {
+  expect(linesOf([doneRun("2026-12-06/1")]).slice(0, 5)).toEqual([
+    "structure [C:1]first",
+    "step 1",
+    "structure [C:1]first-product",
+    "step 2 reagent ?",
+    "notDrawn",
+  ]);
+  const done = linesOf([doneRun("2026-12-06/1"), doneRun("2026-12-06/2")]);
+  expect(done.slice(3, 6)).toEqual([
+    "step 2 reagent [C:1]reagent",
+    "notDrawn",
+    "structure [C:1]third",
+  ]);
+});
+
+test("a reagent step: its arrow and the next step's share one place in the layout", () => {
+  const third = { reactionSlug: "third", productState: state("[C:1]third-product") };
+  const plain: CatalogueMasterChallenge = {
+    ...withReagent,
+    steps: [withReagent.steps[0], withReagent.steps[1], third].filter((step) => step !== undefined),
+  };
+  const progress = masterWeekProgress(plain, "2026-12-06", []);
+  const cells = masterMapLayout(masterRouteMap(CATALOGUE, plain, "2026-12-06", progress), 3);
+  const kinds = cells.map((cell) =>
+    cell.cellKind === "structure"
+      ? "structure"
+      : cell.arrows.map((arrow) => arrow.itemKind).join("+"),
+  );
+  expect(kinds).toEqual(["structure", "step", "structure", "step+step", "structure"]);
 });
 
 test("a route ending on its last product shows the target there, not in a cell of its own", () => {
