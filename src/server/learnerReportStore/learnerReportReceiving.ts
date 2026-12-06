@@ -15,9 +15,17 @@ import type { ReactionDatabase } from "../reactionDatabase/model/databaseTables.
 import { checkLearnerReport } from "../../core/learnerReports/learnerReportCheck.js";
 import { learnerReportIssueOf } from "../../core/learnerReports/learnerReportIssue.js";
 import type { AddressRateLimiter } from "../weeklyReturnCounters/addressRateLimit.js";
-import { type IssueFetchFunction, type IssueSettings, openGithubIssue } from "./githubIssueOpening.js";
+import {
+  type IssueFetchFunction,
+  type IssueSettings,
+  openGithubIssue,
+} from "./githubIssueOpening.js";
 import type { LearnerReport } from "../../core/learnerReports/learnerReportCheck.js";
-import { countIssuesOpenedOnUtcDay, recordIssueNumber, saveLearnerReport } from "./learnerReportRows.js";
+import {
+  countIssuesOpenedOnUtcDay,
+  recordIssueNumber,
+  saveLearnerReport,
+} from "./learnerReportRows.js";
 
 /** 5 reports per address per hour: plenty for one person, little for a flood. */
 export const LEARNER_REPORTS_PER_ADDRESS_PER_HOUR = 5;

@@ -139,3 +139,31 @@ test("a tab with a label shows it after its name", () => {
   expect(master.textContent.replace(/\s+/g, " ").trim()).toBe("Master New");
   expect(screen.getByRole("link", { name: "Practice" }).textContent.trim()).toBe("Practice");
 });
+
+describe("the Feedback button (docs/SPEC.md §5, Feedback form)", () => {
+  test("sits just left of About when the site can send reports, and opens the form", async () => {
+    let feedbackOpenings = 0;
+    render(SiteHeader, {
+      props: {
+        tabs: learnerTabs,
+        about: aboutLink(""),
+        currentTab: null,
+        brandHref: "#/",
+        onFeedback: () => {
+          feedbackOpenings += 1;
+        },
+      },
+    });
+    const feedback = screen.getByRole("button", { name: "Feedback" });
+    expect(feedback.nextElementSibling?.textContent.trim()).toBe("About");
+    await fireEvent.click(feedback);
+    expect(feedbackOpenings).toBe(1);
+  });
+
+  test("is left out without onFeedback (Create, or a build without a server)", () => {
+    render(SiteHeader, {
+      props: { tabs: learnerTabs, about: aboutLink(""), currentTab: null, brandHref: "#/" },
+    });
+    expect(screen.queryByRole("button", { name: "Feedback" })).toBeNull();
+  });
+});

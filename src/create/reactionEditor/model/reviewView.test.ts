@@ -8,6 +8,7 @@ import type { ListedReactionFile } from "./reactionFileStoreInterface.js";
 import {
   changesRequestedBanner,
   createSections,
+  isOwnerSection,
   deleteDraftQuestion,
   isDeletableDraft,
   openDraftsLine,
@@ -156,6 +157,14 @@ describe("Create's sub-navigation", () => {
       "review",
       "users",
       "weeklyReturn",
+    ]);
+    expect(createSections(["seeWeeklyReturn", "seeLearnerReports"]).filter(isOwnerSection)).toEqual(
+      ["weeklyReturn", "learnerReports"],
+    );
+    expect(createSections(["seeWeeklyReturn", "seeLearnerReports"])).toEqual([
+      "mine",
+      "weeklyReturn",
+      "learnerReports",
     ]);
   });
 });

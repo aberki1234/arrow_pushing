@@ -12,7 +12,8 @@
  *                                        the route is then left out). Readable by the learner
  *                                        site (CORS).
  *   GET    /api/learner-reports          the owner only (seeLearnerReports): {learnerReports},
- *                                        newest first, LEARNER_REPORTS_PER_PAGE at a time;
+ *                                        newest first, LEARNER_REPORTS_PER_PAGE at a time, each
+ *                                        with its issueAddress (null without an issue);
  *                                        ?beforeId=<report id> for the next page.
  *   DELETE /api/learner-reports/:reportId  the owner only: 204, or 404 when there is none.
  */
@@ -29,6 +30,7 @@ import {
   type LearnerReportReceiver,
   receiveLearnerReport,
 } from "../../learnerReportStore/learnerReportReceiving.js";
+import type { IssueSettings } from "../../learnerReportStore/githubIssueOpening.js";
 import { type Authentication, requireSignIn } from "./authentication.js";
 import type { ServerDependencies, ServerEnvironment } from "../settings/serverDependencies.js";
 
@@ -52,6 +54,16 @@ function parsedBody(bodyText: string): unknown {
 /** The report id in a path or query, or null when it is not a positive whole number. */
 function reportIdOf(text: string | undefined): number | null {
   return text !== undefined && POSITIVE_WHOLE_NUMBER.test(text) ? Number(text) : null;
+}
+
+/** The issue's page on GitHub, or null without an issue. */
+function issueAddressOf(
+  feedbackIssues: IssueSettings | null,
+  issueNumber: number | null,
+): string | null {
+  return issueNumber === null || feedbackIssues === null
+    ? null
+    : `https://github.com/${feedbackIssues.repository}/issues/${String(issueNumber)}`;
 }
 
 function addSendingRoute(routes: Hono<ServerEnvironment>, dependencies: ServerDependencies): void {
@@ -85,11 +97,7 @@ function addSendingRoute(routes: Hono<ServerEnvironment>, dependencies: ServerDe
     if (receipt.receiptKind === "refused") {
       return context.json({ error: receipt.refusalReason }, 400);
     }
-    const issueAddress =
-      receipt.issueNumber === null || feedbackIssues === null
-        ? null
-        : `https://github.com/${feedbackIssues.repository}/issues/${String(receipt.issueNumber)}`;
-    return context.json({ issueAddress }, 201);
+    return context.json({ issueAddress: issueAddressOf(feedbackIssues, receipt.issueNumber) }, 201);
   });
 }
 
@@ -104,10 +112,15 @@ function addOwnerRoutes(
   routes.get("/learner-reports", async (context) => {
     await requireSiteAction(database, context.get("signedInUser").userId, "seeLearnerReports");
     const beforeId = reportIdOf(context.req.query("beforeId"));
-    const learnerReports = await listLearnerReports(database, {
+    const storedReports = await listLearnerReports(database, {
       limit: LEARNER_REPORTS_PER_PAGE,
       beforeId,
     });
+    const { feedbackIssues } = dependencies.settings;
+    const learnerReports = storedReports.map((storedReport) => ({
+      ...storedReport,
+      issueAddress: issueAddressOf(feedbackIssues, storedReport.githubIssueNumber),
+    }));
     return context.json({ learnerReports });
   });
   routes.delete("/learner-reports/:reportId", async (context) => {

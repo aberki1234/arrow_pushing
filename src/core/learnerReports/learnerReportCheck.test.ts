@@ -11,7 +11,8 @@ import {
 } from "./learnerReportCheck.js";
 
 const ONE_PIXEL_PNG =
-  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=";
+  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4" +
+  "2mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=";
 
 const reactionReport = {
   reportType: "reaction",
@@ -86,7 +87,7 @@ describe("refused reports", () => {
     ["no message", { reportType: "bug" }, "message is required"],
     ["a blank message", { reportType: "bug", message: "   \n " }, "message is required"],
     ["an extra field", { reportType: "bug", message: "x", email: "a@b.c" }, "unexpected field"],
-  ])("%s", (_name, body, reasonStart) => {
+  ])("%s", (caseName, body, reasonStart) => {
     expect(refusalOf(body)).toContain(reasonStart);
   });
 
@@ -100,10 +101,12 @@ describe("refused reports", () => {
     ["not a data URL", { dataUrl: "https://example.com/a.png" }],
     ["broken base64", { dataUrl: "data:image/png;base64,abc$def" }],
     ["not an object", ONE_PIXEL_PNG],
-  ])("a screenshot that is %s", (_name, screenshot) => {
+  ])("a screenshot that is %s", (caseName, screenshot) => {
     expect(refusalOf({ reportType: "bug", message: "x", screenshot })).toContain("screenshot");
   });
+});
 
+describe("refused screenshots, reaction contexts and page addresses", () => {
   test("a screenshot over the size limit", () => {
     const base64Length = Math.ceil(((SCREENSHOT_MAX_BYTES + 3) * 4) / 3 / 4) * 4;
     const dataUrl = `data:image/png;base64,${"A".repeat(base64Length)}`;
@@ -118,7 +121,7 @@ describe("refused reports", () => {
     ["an unknown mode", { mode: "speedrun" }],
     ["a step past the last", { stepNumber: 5 }],
     ["a fractional step count", { stepCount: 2.5 }],
-  ])("a reaction context with %s", (_name, change) => {
+  ])("a reaction context with %s", (caseName, change) => {
     const reactionContext = { ...reactionReport.reactionContext, ...change };
     expect(refusalOf({ reportType: "reaction", message: "x", reactionContext })).toContain(
       "reactionContext",

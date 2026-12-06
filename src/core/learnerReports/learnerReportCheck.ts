@@ -202,7 +202,13 @@ export function checkLearnerReport(body: unknown): LearnerReportCheckOutcome {
   const screenshot = screenshotOf(body["screenshot"]);
   const reactionContext = reactionContextOf(body["reactionContext"]);
   const pageAddress = pageAddressOf(body["pageAddress"]);
-  const refusalReason = firstRefusal([reportType, message, screenshot, reactionContext, pageAddress]);
+  const refusalReason = firstRefusal([
+    reportType,
+    message,
+    screenshot,
+    reactionContext,
+    pageAddress,
+  ]);
   if (refusalReason !== null) {
     return { reportVerdict: "refused", refusalReason };
   }

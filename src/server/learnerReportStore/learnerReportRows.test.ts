@@ -70,7 +70,9 @@ describe("saving and listing", () => {
   test("newest first, at most the limit, and the next page before a report id", async () => {
     const ids = [];
     for (const hour of [8, 9, 10]) {
-      ids.push(await saveLearnerReport(database, bareReport, new Date(Date.UTC(2026, 11, 6, hour))));
+      ids.push(
+        await saveLearnerReport(database, bareReport, new Date(Date.UTC(2026, 11, 6, hour))),
+      );
     }
     const firstPage = await listLearnerReports(database, { limit: 2, beforeId: null });
     expect(firstPage.map((row) => row.reportId)).toEqual([ids[2], ids[1]]);
@@ -88,8 +90,16 @@ describe("the issue number", () => {
   });
 
   test("issues opened on a UTC day: only reports of that day with an issue", async () => {
-    const yesterday = await saveLearnerReport(database, bareReport, new Date("2026-12-05T23:59:59Z"));
-    const withIssue = await saveLearnerReport(database, bareReport, new Date("2026-12-06T00:00:00Z"));
+    const yesterday = await saveLearnerReport(
+      database,
+      bareReport,
+      new Date("2026-12-05T23:59:59Z"),
+    );
+    const withIssue = await saveLearnerReport(
+      database,
+      bareReport,
+      new Date("2026-12-06T00:00:00Z"),
+    );
     await saveLearnerReport(database, bareReport, new Date("2026-12-06T12:00:00Z"));
     await recordIssueNumber(database, yesterday, 1);
     await recordIssueNumber(database, withIssue, 2);

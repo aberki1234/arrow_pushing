@@ -7,7 +7,10 @@ import { openGithubIssue, type IssueFetchFunction } from "./githubIssueOpening.j
 const ISSUE_SETTINGS = { repository: "owner/arrow_pushing", token: "github_pat_secret" };
 const ISSUE = { title: "[bug] x", body: "body\n", labels: ["feedback", "needs-triage", "bug"] };
 
-function answeringFetch(status: number, answer: unknown): {
+function answeringFetch(
+  status: number,
+  answer: unknown,
+): {
   fetchFunction: IssueFetchFunction;
   requests: { url: string; init: RequestInit | undefined }[];
 } {
@@ -27,7 +30,7 @@ describe("openGithubIssue", () => {
     expect(request?.url).toBe("https://api.github.com/repos/owner/arrow_pushing/issues");
     expect(request?.init?.method).toBe("POST");
     expect(request?.init?.headers).toMatchObject({ authorization: "Bearer github_pat_secret" });
-    expect(JSON.parse(String(request?.init?.body))).toEqual(ISSUE);
+    expect(JSON.parse(request?.init?.body as string)).toEqual(ISSUE);
   });
 
   test("a refusal from GitHub gives null", async () => {

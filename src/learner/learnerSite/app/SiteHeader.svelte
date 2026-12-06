@@ -5,7 +5,8 @@
   // goes back to Your mechanisms without reloading the page, and onSignOut while someone is
   // signed in, for a Sign out button beside Theme, with Your account (onYourAccount) just before
   // it. About (the source code, licences and credits)
-  // sits just left of Theme.
+  // sits just left of Theme. The learner site passes onFeedback for a Feedback button just left of
+  // About (docs/SPEC.md §5, "Feedback form").
   import { saveTheme } from "../io/sharedTheme.js";
   import { brandMarkGeometry } from "../model/brandMark.js";
   import type { NavigationTab, NavigationTabName } from "../model/siteNavigation.js";
@@ -18,6 +19,7 @@
     onCurrentTab,
     onSignOut,
     onYourAccount,
+    onFeedback,
   }: {
     tabs: readonly NavigationTab[];
     /** The About link (siteNavigation.ts aboutLink). */
@@ -30,6 +32,8 @@
     onSignOut?: (() => void) | undefined;
     /** Create, while someone is signed in: open Your account (deleting the account). */
     onYourAccount?: (() => void) | undefined;
+    /** The learner site, when it can send learner reports: open the feedback form. */
+    onFeedback?: (() => void) | undefined;
   } = $props();
 
   const mark = brandMarkGeometry();
@@ -137,6 +141,18 @@
       {/if}
       {#if onSignOut !== undefined}
         <button class="iconbtn" type="button" onclick={onSignOut}>Sign out</button>
+      {/if}
+      {#if onFeedback !== undefined}
+        <button
+          class="iconbtn"
+          type="button"
+          onclick={() => {
+            closeMenu();
+            onFeedback();
+          }}
+        >
+          Feedback
+        </button>
       {/if}
       <a
         class="tab"

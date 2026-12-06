@@ -35,6 +35,8 @@
     writeProgress,
   } from "../../learnerProgress/learnerProgress.js";
   import { masterNewLabelShown } from "../../masterWeeks/masterWeeks.js";
+  import FeedbackForm from "../workspaces/FeedbackForm.svelte";
+  import { learnerReportSender, openFeedbackForm } from "../io/feedbackFormOpening.js";
 
   const {
     createAddress = null,
@@ -86,7 +88,20 @@
 </script>
 
 <AppBrowserBar />
-<SiteHeader {tabs} about={aboutLink("")} {currentTab} brandHref="#/" />
+<SiteHeader
+  {tabs}
+  about={aboutLink("")}
+  {currentTab}
+  brandHref="#/"
+  onFeedback={learnerReportSender === null
+    ? undefined
+    : () => {
+        openFeedbackForm({ reportType: "bug", reactionContext: null, reactionTitle: null });
+      }}
+/>
+{#if learnerReportSender !== null}
+  <FeedbackForm send={learnerReportSender} />
+{/if}
 <main class="wrap">
   <!-- About needs no catalogue: the source code is offered even if the reactions fail to load. -->
   {#if route.routeName === "about"}

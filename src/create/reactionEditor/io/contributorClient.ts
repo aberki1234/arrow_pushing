@@ -1,7 +1,7 @@
 /**
  * The built editor's calls for contributors and review (backendServer/routes/contributorRoutes.ts,
  * and the sign-in providers): Submit for review, the reviewer's notes, the review queue and a
- * review, the owner's Users and Weekly return pages, and deleting one's own account
+ * review, the owner's Users, Weekly return and Feedback pages, and deleting one's own account
  * (accountRoutes.ts). Same address as the editor, so the
  * browser sends the session cookie.
  */
@@ -9,6 +9,7 @@ import type { ReactionDocument } from "../../reactionEditing/draft/reactionDraft
 import type { WeeklyReturnCountsAnswer } from "../../../core/weeklyReturn/weeklyReturnTables.js";
 import type {
   ContributorClient,
+  ListedLearnerReport,
   QueuedSubmission,
   RefusedRequest,
   RequestOutcome,
@@ -123,10 +124,13 @@ export function contributorClient(fetchFunction: typeof fetch = fetch): Contribu
   };
 }
 
-/** The owner's calls: the Users page and the Weekly return page. */
+/** The owner's calls: the Users page, the Weekly return page and the Feedback page. */
 function ownerRequests(
   request: (path: string, init?: RequestInit) => Promise<Answer>,
-): Pick<ContributorClient, "users" | "setRole" | "weeklyReturnCounts"> {
+): Pick<
+  ContributorClient,
+  "users" | "setRole" | "weeklyReturnCounts" | "learnerReports" | "deleteLearnerReport"
+> {
   return {
     users: async () => bodyOf(await request("/api/users")) as SiteUser[],
     setRole: async (userId, siteRole) =>
@@ -138,5 +142,14 @@ function ownerRequests(
       ),
     weeklyReturnCounts: async () =>
       bodyOf(await request("/api/weekly-return")) as WeeklyReturnCountsAnswer,
+    learnerReports: async (beforeId): Promise<ListedLearnerReport[]> => {
+      const query = beforeId === null ? "" : `?beforeId=${String(beforeId)}`;
+      const answer = bodyOf(await request(`/api/learner-reports${query}`)) as {
+        learnerReports: ListedLearnerReport[];
+      };
+      return answer.learnerReports;
+    },
+    deleteLearnerReport: async (reportId) =>
+      outcomeOf(await request(`/api/learner-reports/${String(reportId)}`, { method: "DELETE" })),
   };
 }

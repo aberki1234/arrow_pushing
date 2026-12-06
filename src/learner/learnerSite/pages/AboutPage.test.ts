@@ -89,3 +89,17 @@ test("the privacy note says the browser's name is read on the device only (SPEC 
   expect(privacyText).toContain("reads your browser's name on your device");
   expect(privacyText).toContain("sends nothing about it");
 });
+
+test("the privacy note says what the feedback form sends and that the message is public", () => {
+  render(AboutPage, { props: { createAddress: null } });
+  const privacy = screen.getByRole("heading", { name: "Privacy" }).closest("section");
+  const privacyText = (privacy?.textContent ?? "").replace(/\s+/g, " ");
+  for (const statement of [
+    "The Feedback form sends only what you see in it",
+    "Your message is posted publicly as an issue on GitHub",
+    "the screenshot is not, and only the site's owner sees it",
+    "is never stored",
+  ]) {
+    expect(privacyText).toContain(statement);
+  }
+});

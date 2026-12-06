@@ -28,6 +28,7 @@ import {
   feedbackPanelText,
   ringedTargetsOf,
   stepActionBarResultLineOf,
+  reactionContextOf,
   stepCounterText,
   stepTiles,
 } from "./stepScreenView.js";
@@ -69,6 +70,19 @@ describe("tiles and counter", () => {
       "ahead",
     ]);
     expect(stepCounterText(helped)).toBe("Step 1 of 3");
+  });
+});
+
+describe("the reaction context for the feedback form", () => {
+  test("the reaction, its version, the run mode and the step being drawn", () => {
+    const done = continueToNextState(continueToNextState(aldolFirstStepChecked()));
+    expect(reactionContextOf(done)).toEqual({
+      reactionSlug: "aldol-addition-base",
+      versionNumber: done.reaction.reactionVersion,
+      mode: "practice",
+      stepNumber: 2,
+      stepCount: 3,
+    });
   });
 });
 

@@ -19,6 +19,7 @@ import {
   ISSUES_PER_UTC_DAY,
   LEARNER_REPORTS_PER_ADDRESS_PER_HOUR,
   type LearnerReportReceiver,
+  type LearnerReportRequest,
   receiveLearnerReport,
 } from "./learnerReportReceiving.js";
 
@@ -49,8 +50,9 @@ interface FakeGithub {
 function fakeGithub(firstIssueNumber = 100): FakeGithub {
   const issueBodies: string[] = [];
   let nextIssueNumber = firstIssueNumber;
-  const fetchFunction: IssueFetchFunction = (_url, init) => {
-    issueBodies.push(String(init?.body));
+  const fetchFunction: IssueFetchFunction = (url, init) => {
+    expect(url).toBe("https://api.github.com/repos/o/r/issues");
+    issueBodies.push(init?.body as string);
     const answer = JSON.stringify({ number: nextIssueNumber });
     nextIssueNumber += 1;
     return Promise.resolve(new Response(answer, { status: 201 }));
@@ -70,7 +72,7 @@ function receiverWith(github: FakeGithub | null): LearnerReportReceiver {
   };
 }
 
-function requestOf(body: unknown, clientAddress = "203.0.113.5") {
+function requestOf(body: unknown, clientAddress = "203.0.113.5"): LearnerReportRequest {
   return { clientAddress, body, receivedAt: RECEIVED_AT };
 }
 
@@ -100,7 +102,9 @@ describe("an accepted report", () => {
     expect(receipt).toEqual({ receiptKind: "sent", issueNumber: null });
     expect(await listLearnerReports(database, { limit: 5, beforeId: null })).toHaveLength(1);
   });
+});
 
+describe("an accepted report when no issue is opened", () => {
   test("when GitHub fails it is still saved and still sent", async () => {
     const failingGithub: FakeGithub = {
       fetchFunction: () => Promise.reject(new Error("offline")),
@@ -116,7 +120,13 @@ describe("an accepted report", () => {
     for (let index = 0; index < ISSUES_PER_UTC_DAY; index += 1) {
       const reportId = await saveLearnerReport(
         database,
-        { reportType: "bug", message: "x", screenshotDataUrl: null, reactionContext: null, pageAddress: null },
+        {
+          reportType: "bug",
+          message: "x",
+          screenshotDataUrl: null,
+          reactionContext: null,
+          pageAddress: null,
+        },
         RECEIVED_AT,
       );
       await recordIssueNumber(database, reportId, index + 1);
@@ -146,7 +156,7 @@ describe("reports not kept", () => {
     expect(github.issueBodies).toEqual([]);
   });
 
-  test("over the hourly limit for one address: rate limited; another address still passes", async () => {
+  test("over the hourly limit for one address: rate limited; another still passes", async () => {
     const receiver = receiverWith(null);
     for (let index = 0; index < LEARNER_REPORTS_PER_ADDRESS_PER_HOUR; index += 1) {
       await receiveLearnerReport(receiver, requestOf(VALID_BODY));

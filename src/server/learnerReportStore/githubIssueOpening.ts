@@ -1,7 +1,7 @@
 /**
- * Opening a learner report's GitHub issue (docs/SPEC.md §5, "Feedback form") through GitHub's REST
- * API, with a fine-grained token allowed Issues read and write on that repository only. Best-effort:
- * the report is already saved, so a failure gives null and never throws.
+ * Opening a learner report's GitHub issue (docs/SPEC.md §5, "Feedback form") through GitHub's
+ * REST API, with a fine-grained token allowed Issues read and write on that repository only.
+ * Best-effort: the report is already saved, so a failure gives null and never throws.
  */
 import type { LearnerReportIssue } from "../../core/learnerReports/learnerReportIssue.js";
 import { isRecord } from "../../core/jsonValues/jsonValues.js";

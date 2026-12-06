@@ -38,7 +38,9 @@ export async function saveLearnerReport(
       message: learnerReport.message,
       screenshotDataUrl: learnerReport.screenshotDataUrl,
       reactionContext:
-        learnerReport.reactionContext === null ? null : JSON.stringify(learnerReport.reactionContext),
+        learnerReport.reactionContext === null
+          ? null
+          : JSON.stringify(learnerReport.reactionContext),
       pageAddress: learnerReport.pageAddress,
       receivedAt,
     })
@@ -64,7 +66,9 @@ export async function countIssuesOpenedOnUtcDay(
   database: ReactionDatabase,
   moment: Date,
 ): Promise<number> {
-  const dayStart = new Date(Math.floor(moment.getTime() / MILLISECONDS_PER_DAY) * MILLISECONDS_PER_DAY);
+  const dayStart = new Date(
+    Math.floor(moment.getTime() / MILLISECONDS_PER_DAY) * MILLISECONDS_PER_DAY,
+  );
   const dayEnd = new Date(dayStart.getTime() + MILLISECONDS_PER_DAY);
   const { issueCount } = await database
     .selectFrom("arrowpush.learnerReports")

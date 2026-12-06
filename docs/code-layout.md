@@ -20,12 +20,12 @@ the same subfolder, or in a folder without subfolders, may import each other fre
 
 | Tier | Folders, lowest first | What it holds |
 | --- | --- | --- |
-| **core** | jsonValues, arrowNotation, stateGraphs, reactionFiles, attemptAssessment, stereoQuestions, trackFiles, mistakeFamilyFiles, starterDeckFiles, startHereFiles, masterChallengeFiles, catalogue, weeklyReturn | The domain model and the reaction, track and mistake-families file formats. Pure, shared by everything. |
+| **core** | jsonValues, arrowNotation, stateGraphs, reactionFiles, attemptAssessment, stereoQuestions, trackFiles, mistakeFamilyFiles, starterDeckFiles, startHereFiles, masterChallengeFiles, catalogue, weeklyReturn, learnerReports | The domain model and the reaction, track and mistake-families file formats. Pure, shared by everything. |
 | **drawing** | moleculeDrawing | Turning states into SVG drawings. Pure. |
-| **learner** | stepSession, weeklyReturnPing, learnerProgress, dailyPuzzle, learnerStatistics, spacedReview, learnTracks, customDecks, startHere, masterWeeks, siteData, learnerSite | Everything the learner site needs, from a step session to the Svelte app. Never reaches RDKit.js or Node. |
+| **learner** | stepSession, weeklyReturnPing, learnerProgress, dailyPuzzle, learnerStatistics, spacedReview, learnTracks, customDecks, startHere, masterWeeks, siteData, learnerReportSending, learnerSite | Everything the learner site needs, from a step session to the Svelte app. Never reaches RDKit.js or Node. |
 | **tooling** | chemistryToolkit, reactionLinting, catalogueBuilding, draftSync, buildTools | RDKit.js and the Node tools that check, build and push content. |
 | **create** | reactionEditing, reactionEditor, editorFileServer | The authoring decisions and the Create app. |
-| **server** | reactionDatabase, weeklyReturnCounters, backendServer | Postgres and the HTTP server. |
+| **server** | reactionDatabase, weeklyReturnCounters, learnerReportStore, backendServer | Postgres and the HTTP server. |
 
 Tooling sits above learner on purpose: the tier order alone keeps RDKit.js, the linter, Create and the server out of
 the learner site (the `learner-site-never-loads-node-tools` rule says the same, as a second check).
@@ -109,6 +109,16 @@ What each subfolder holds:
   kind lives: migration `0005_weekly_return_counters.sql` and its table types in `reactionDatabase/`,
   `backendServer/routes/weeklyReturnRoutes.ts`, the hook in `learnerSite/model/learnerRun.ts`, the toggle on
   `ProgressPage.svelte`, the privacy note on `AboutPage.svelte`, and `reactionEditor/pages/WeeklyReturnPage.svelte`.
+
+- **The feedback form** (docs/SPEC.md §5, "Feedback form") has one folder per tier, as the ping:
+  `core/learnerReports/` (checking a learner report, its GitHub issue's text), `learner/learnerReportSending/`
+  (the request from the form, sending it, the attached line, screenshot sizes) and
+  `server/learnerReportStore/` (the rows, opening the issue, receiving a report with the rate limit and daily
+  cap; it reuses `weeklyReturnCounters/addressRateLimit.ts`). The thin pieces: migration
+  `0008_learner_reports.sql` and its table type, `backendServer/routes/learnerReportRoutes.ts`,
+  `learnerSite/workspaces/FeedbackForm.svelte`, `learnerSite/io/feedbackFormOpening.ts` and
+  `screenshotShrinking.ts`, the button in `SiteHeader.svelte` and the link in `StepPlay.svelte`, the privacy
+  note on About, and Create's `reactionEditor/pages/LearnerReportsPage.svelte`.
 
 - **Decks** (SPEC §5, "Decks"): the `Deck` type and its merge on import sit in `learner/learnerProgress/` (which
   stores them); making and changing decks, their progress and deck links in `learner/customDecks/`; the starter

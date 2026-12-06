@@ -48,12 +48,12 @@
 
 <h2 id="tiers">Tiers</h2>
 <div class="stack">
-  <div class="band pure"><b>core</b><span>jsonValues · arrowNotation · stateGraphs · reactionFiles · attemptAssessment · stereoQuestions · trackFiles · mistakeFamilyFiles · starterDeckFiles · startHereFiles · masterChallengeFiles · catalogue · weeklyReturn</span></div>
+  <div class="band pure"><b>core</b><span>jsonValues · arrowNotation · stateGraphs · reactionFiles · attemptAssessment · stereoQuestions · trackFiles · mistakeFamilyFiles · starterDeckFiles · startHereFiles · masterChallengeFiles · catalogue · weeklyReturn · learnerReports</span></div>
   <div class="band pure"><b>drawing</b><span>moleculeDrawing</span></div>
-  <div class="band comp"><b>learner</b><span>stepSession · weeklyReturnPing · learnerProgress · dailyPuzzle · learnerStatistics · spacedReview · learnTracks · customDecks · startHere · masterWeeks · siteData · learnerSite</span></div>
+  <div class="band comp"><b>learner</b><span>stepSession · weeklyReturnPing · learnerProgress · dailyPuzzle · learnerStatistics · spacedReview · learnTracks · customDecks · startHere · masterWeeks · siteData · learnerReportSending · learnerSite</span></div>
   <div class="band glue"><b>tooling</b><span>chemistryToolkit · reactionLinting · catalogueBuilding · draftSync · buildTools</span></div>
   <div class="band comp"><b>create</b><span>reactionEditing · reactionEditor · editorFileServer</span></div>
-  <div class="band glue"><b>server</b><span>reactionDatabase · weeklyReturnCounters · backendServer</span></div>
+  <div class="band glue"><b>server</b><span>reactionDatabase · weeklyReturnCounters · learnerReportStore · backendServer</span></div>
 </div>
 <p class="muted">Highest at the top. Each tier may import only the tiers below it.</p>
 <table><thead><tr><th>Tier</th><th>What it holds</th></tr></thead><tbody>
@@ -111,6 +111,7 @@
 <h2 id="notes">Placement notes</h2>
 <ul>
   <li><b>The weekly return ping</b> (<a href="spec.html#architecture">spec §5</a>) has one folder per tier, holding nothing else: <code>core/weeklyReturn/</code> (UTC weeks, the ping and the server's check on it, the owner page's tables), <code>learner/weeklyReturnPing/</code> (the device's attempted weeks, spotting a check, sending the ping; it sits below <code>learnerProgress/</code>, which stores the weeks and merges them on import) and <code>server/weeklyReturnCounters/</code> (the counters, the per-address rate limit, receiving a ping). The thin connecting pieces stay where their kind lives: migration <code>0005_weekly_return_counters.sql</code> and its table types, <code>backendServer/routes/weeklyReturnRoutes.ts</code>, the hook in <code>learnerRun.ts</code>, the toggle on the Progress page, the privacy note on About, and Create's <code>WeeklyReturnPage.svelte</code>.</li>
+  <li><b>The feedback form</b> (<a href="spec.html#architecture">spec §5</a>) is laid out the same way: <code>core/learnerReports/</code> (checking a report, the GitHub issue's text), <code>learner/learnerReportSending/</code> (the request from the form, sending it, screenshot sizes) and <code>server/learnerReportStore/</code> (saving reports, opening the issue, the rate limit and daily cap). The thin pieces: migration <code>0008_learner_reports.sql</code>, <code>learnerReportRoutes.ts</code>, the form and its io in the learner site, the top-bar button and the step screen's link, the privacy note, and Create's <code>LearnerReportsPage.svelte</code>.</li>
   <li><code>coordinateSeeding.ts</code> (laying out a state's 2D coordinates with RDKit.js) lives in <code>tooling/chemistryToolkit/</code>: both the linter's <code>seed-coordinates</code> command and <code>reactionEditing</code> use it, so it must sit below both.</li>
   <li><code>stateAtomConsistency.ts</code> lives in <code>tooling/reactionLinting/</code> (its only user), so <code>core/</code> never needs RDKit.js.</li>
   <li><code>lintRequests.ts</code> (the lint worker's request protocol) lives with the worker in <code>reactionEditor/</code>.</li>

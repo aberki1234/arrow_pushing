@@ -30,6 +30,7 @@
     destinationsOf,
     drawingScaleOf,
     feedbackPanelText,
+    reactionContextOf,
     ringedTargetsOf,
     stateDrawingOf,
     tappedPlaceOf,
@@ -37,6 +38,7 @@
   import { shareHashOf } from "../model/shareLink.js";
   import type { TappedPlace } from "../../stepSession/arrowPicking.js";
   import type { TutorialCoach } from "../../startHere/tutorialGuidance.js";
+  import { learnerReportSender, openFeedbackForm } from "../io/feedbackFormOpening.js";
 
   const {
     session,
@@ -315,10 +317,28 @@
       checkPulses={coach?.checkPulses ?? false}
     />
     <FeedbackPanel feedback={feedbackPanelText(session)} />
+    {#if learnerReportSender !== null}
+      <button
+        class="linkish muted small report-reaction"
+        type="button"
+        onclick={() => {
+          openFeedbackForm({
+            reportType: "reaction",
+            reactionContext: reactionContextOf(session),
+            reactionTitle: heading,
+          });
+        }}
+      >
+        Report a problem with this reaction
+      </button>
+    {/if}
   </aside>
 </div>
 
 <style>
+  .report-reaction {
+    justify-self: start;
+  }
   .coach {
     background: var(--accent-soft);
     border-radius: 12px;

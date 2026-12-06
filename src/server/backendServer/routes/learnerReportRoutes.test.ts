@@ -32,7 +32,9 @@ const fakeGithubFetch: FetchFunction = (url) => {
   return Promise.resolve(new Response(JSON.stringify({ number: 42 }), { status: 201 }));
 };
 
-function newApplication(learnerSiteAddress: string | null = TEST_LEARNER_SITE_ADDRESS) {
+function newApplication(
+  learnerSiteAddress: string | null = TEST_LEARNER_SITE_ADDRESS,
+): ReturnType<typeof createServerApplication> {
   return createServerApplication({
     database: connection.database,
     settings: testServerSettings({ learnerSiteAddress }),
@@ -77,7 +79,7 @@ async function ownerCookie(): Promise<string> {
 }
 
 describe("POST /api/feedback", () => {
-  it("saves the report, opens the issue and answers its address (201), readable by the site", async () => {
+  it("saves it, opens the issue, answers its address (201), readable by the site", async () => {
     const response = await sendReport(VALID_REPORT);
     expect(response.status).toBe(201);
     expect(response.headers.get("access-control-allow-origin")).toBe(TEST_LEARNER_SITE_ADDRESS);
@@ -97,7 +99,7 @@ describe("POST /api/feedback", () => {
     expect((await sendReport("not json")).status).toBe(400);
   });
 
-  it("refuses a report from any other site (403), and every report without the site's address", async () => {
+  it("refuses another site (403), and every report without the site's address", async () => {
     expect((await sendReport(VALID_REPORT, { origin: "https://evil.example" })).status).toBe(403);
     expect((await sendReport(VALID_REPORT, { app: newApplication(null) })).status).toBe(403);
   });
@@ -126,7 +128,11 @@ describe("the owner's learner reports", () => {
       learnerReports: Record<string, unknown>[];
     };
     expect(learnerReports).toEqual([
-      expect.objectContaining({ message: VALID_REPORT.message, githubIssueNumber: 42 }),
+      expect.objectContaining({
+        message: VALID_REPORT.message,
+        githubIssueNumber: 42,
+        issueAddress: "https://github.com/owner/learner-site/issues/42",
+      }),
     ]);
   });
 
