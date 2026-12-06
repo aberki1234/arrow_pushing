@@ -60,8 +60,8 @@ Add a plan table to the sources file. For each operation decide:
   `src/core/stateGraphs/stateGraph.ts` (only Cr, Cu and Os are d-block metals, their d electrons a
   tappable "dⁿ" chip) and every arrow against what the picking rules offer (the rules are listed
   at the top of `src/learner/stepSession/newBondDestinations.ts`; step 4 proves each arrow). Known
-  refusals: a new bond between atoms three bonds apart (a four-membered ring: a 6π→cyclobutene or
-  [2+2] closure); a new bond to an atom that cannot take one (a methyl carbon, water's oxygen);
+  refusals: a new bond between atoms three bonds apart (a four-membered ring), except a 6π/8π
+  electrocyclic closure or a [2+2] between two facing C=C bonds (butadiene→cyclobutene stays out); a new bond to an atom that cannot take one (a methyl carbon, water's oxygen);
   metals other than Cr, Cu and Os as reacting atoms; one-electron (fish-hook) arrows on a metal.
   Anything unsupported is a **blocker**: list it with the smallest app change that would fix it,
   or the not-drawn fallback, and ask the owner. App changes follow the repo's strict TDD. A

@@ -21,7 +21,10 @@
  *     reductive elimination of B–Y (docs/transition-metals.md).
  *   - Y three bonds away (a four-membered ring): kept only from a π source, as a 6π or 8π
  *     electrocyclic closure: Y ends a conjugated triene or tetraene that starts with the source
- *     bond (a cyclooctatriene's 6π closure). Otherwise left out (butadiene's own C1–C4).
+ *     bond (a cyclooctatriene's 6π closure); or as a [2+2] between two facing C=C bonds: Y is one
+ *     end of another C=C whose far end Z is four bonds from A, so A–Z closes the cyclobutane too
+ *     (Eaton's cubane cage closure). Otherwise left out (butadiene's own C1–C4, a 1,5-diene's
+ *     C2–C5).
  *   - Four or more bonds away: kept (a ring closure).
  *   - Nothing from a hydrogen a drawn arrow is already bonding to something else (a base taking
  *     it), and no bond a drawn arrow already forms. None of this depends on the order the arrows
@@ -251,9 +254,38 @@ function isOffered(
   // whose ends are three bonds apart across the ring). Butadiene's own closure to cyclobutene is
   // not offered: it would clutter every diene (a Diels–Alder) for a reaction rarely drawn.
   if (distance === 3) {
-    return isPiSource && endsConjugatedPolyene(graph, former, other, target);
+    return (
+      isPiSource &&
+      (endsConjugatedPolyene(graph, former, other, target) ||
+        facesAlkene(graph, other, target, distancesFromFormer))
+    );
   }
   return distance >= SMALLEST_RING_CLOSURE_DISTANCE;
+}
+
+/** How far apart the far ends of two C=C bonds are when a [2+2] between them is offered. */
+const TWO_PLUS_TWO_FAR_END_DISTANCE = 4;
+
+/**
+ * Whether `target` (three bonds from the source's forming end) is one end of a C=C whose far end is
+ * four bonds from the source's other end `other`, so the two C=C bonds can close a cyclobutane (an
+ * intramolecular [2+2]). The far end must not lie between them (butadiene) and must not be five
+ * bonds away (a 1,5-diene's crossed closure, not offered).
+ */
+function facesAlkene(
+  graph: StateGraph,
+  other: number,
+  target: number,
+  distancesFromFormer: ReadonlyMap<number, number>,
+): boolean {
+  const targetDistance = distancesFromFormer.get(target) ?? 0;
+  const distancesFromOther = bondDistancesFrom(graph, other);
+  return neighboursOf(graph, target).some(
+    (farEnd) =>
+      graph.bondToOrder.get(bondKey(target, farEnd)) === 2 &&
+      (distancesFromFormer.get(farEnd) ?? 0) > targetDistance &&
+      distancesFromOther.get(farEnd) === TWO_PLUS_TWO_FAR_END_DISTANCE,
+  );
 }
 
 /** The fewest and most π bonds an offered electrocyclic closure joins the ends of (6π, 8π). */
