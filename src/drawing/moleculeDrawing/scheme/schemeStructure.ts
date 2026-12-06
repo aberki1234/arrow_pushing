@@ -5,7 +5,8 @@
  *
  * Not drawn as atoms: an abbreviated group's other atoms, and an explicit (mapped) hydrogen
  * bonded to one other atom, which the mechanism needs but skeletal formulas fold away: it is
- * counted with that atom's hydrogens instead (left out on a carbon, "OH" on an oxygen).
+ * counted with that atom's hydrogens instead (left out on a carbon, "OH" on an oxygen). A hydrogen
+ * whose bond is wedged or dashed is drawn, as skeletal formulas draw a ring-fusion H.
  */
 import { stateGraphFromMappedSmiles } from "../../../core/stateGraphs/mappedSmilesReading.js";
 import {
@@ -70,8 +71,20 @@ export interface Structure {
   readonly mapNumberToFoldedHydrogens: ReadonlyMap<number, number>;
 }
 
-/** The atom an explicit hydrogen is folded into: its only neighbour, unless that is a hydrogen. */
-function foldedInto(graph: StateGraph, mapNumber: number): number | null {
+type WedgeTable = SchemeStateFields["bondToWedgeStyle"];
+
+function isWedged(wedges: WedgeTable, first: number, second: number): boolean {
+  const table = wedges ?? {};
+  return (
+    `${String(first)}-${String(second)}` in table || `${String(second)}-${String(first)}` in table
+  );
+}
+
+/**
+ * The atom an explicit hydrogen is folded into: its only neighbour, unless that is a hydrogen or
+ * their bond is wedged or dashed.
+ */
+function foldedInto(graph: StateGraph, mapNumber: number, wedges: WedgeTable): number | null {
   if (graph.mapNumberToAtom.get(mapNumber)?.element !== "H") {
     return null;
   }
@@ -83,14 +96,15 @@ function foldedInto(graph: StateGraph, mapNumber: number): number | null {
   const isFoldable =
     neighbours.length === 1 &&
     onlyNeighbour !== undefined &&
-    graph.mapNumberToAtom.get(onlyNeighbour)?.element !== "H";
+    graph.mapNumberToAtom.get(onlyNeighbour)?.element !== "H" &&
+    !isWedged(wedges, mapNumber, onlyNeighbour);
   return isFoldable ? onlyNeighbour : null;
 }
 
-function foldedHydrogens(graph: StateGraph): Map<number, number> {
+function foldedHydrogens(graph: StateGraph, wedges: WedgeTable): Map<number, number> {
   const mapNumberToCount = new Map<number, number>();
   for (const mapNumber of graph.mapNumberToAtom.keys()) {
-    const into = foldedInto(graph, mapNumber);
+    const into = foldedInto(graph, mapNumber, wedges);
     if (into !== null) {
       mapNumberToCount.set(into, (mapNumberToCount.get(into) ?? 0) + 1);
     }
@@ -104,9 +118,12 @@ export function structureOf(
 ): Structure {
   const graph = stateGraphFromMappedSmiles(state.mappedSmiles);
   const plan = stateDisplayPlan(graph, [], abbreviatedGroups);
-  const mapNumberToFoldedHydrogens = foldedHydrogens(graph);
+  const wedges = state.bondToWedgeStyle;
+  const mapNumberToFoldedHydrogens = foldedHydrogens(graph, wedges);
   const folded = new Set(
-    [...graph.mapNumberToAtom.keys()].filter((mapNumber) => foldedInto(graph, mapNumber) !== null),
+    [...graph.mapNumberToAtom.keys()].filter(
+      (mapNumber) => foldedInto(graph, mapNumber, wedges) !== null,
+    ),
   );
   const isDrawn = (mapNumber: number): boolean =>
     !plan.hiddenMapNumbers.has(mapNumber) && !folded.has(mapNumber);
