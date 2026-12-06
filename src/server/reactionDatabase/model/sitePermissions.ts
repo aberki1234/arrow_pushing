@@ -6,7 +6,8 @@
  *   owner        everything but deleting their own account (deleteOwnAccount: the owner's account
  *                keeps the published work of deleted accounts): the only one who publishes their
  *                own versions directly (without a review), who manages users (the Users page),
- *                who sees the Weekly return page (seeWeeklyReturn) and who may keep any number
+ *                who sees the Weekly return page (seeWeeklyReturn) and the Feedback page's
+ *                learner reports (seeLearnerReports), and who may keep any number
  *                of open drafts (keepUnlimitedDrafts; everyone else has MAXIMUM_OPEN_DRAFTS).
  *   reviewer     sees every reaction and reviews others' submissions, publishing them or
  *                requesting changes (never their own: submissions.ts); their own versions go
@@ -27,6 +28,7 @@ export type SiteAction =
   | "review"
   | "manageUsers"
   | "seeWeeklyReturn"
+  | "seeLearnerReports"
   | "keepUnlimitedDrafts"
   | "deleteOwnAccount";
 
@@ -38,6 +40,7 @@ export const SITE_ACTIONS: readonly SiteAction[] = [
   "review",
   "manageUsers",
   "seeWeeklyReturn",
+  "seeLearnerReports",
   "keepUnlimitedDrafts",
   "deleteOwnAccount",
 ];

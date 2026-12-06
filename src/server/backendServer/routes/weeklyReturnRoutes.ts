@@ -14,6 +14,9 @@
  *   GET  /api/weekly-return       the owner only (seeWeeklyReturn): {pingCounters,
  *                                 refusalCounters, currentIsoWeek}, for the Weekly return page.
  *
+ * crossSiteRequestAllowed also lets the learner site through to the feedback form's route
+ * (learnerReportRoutes.ts).
+ *
  * The client address for the rate limit is Cloudflare's CF-Connecting-IP (as for sign-in); it is
  * held in memory for the hour and never stored.
  */
@@ -31,6 +34,7 @@ import {
   receiveWeeklyReturnPing,
 } from "../../weeklyReturnCounters/pingReceiving.js";
 import { type Authentication, requireSignIn } from "./authentication.js";
+import { LEARNER_REPORT_ROUTE } from "./learnerReportRoutes.js";
 import type { ServerDependencies, ServerEnvironment } from "../settings/serverDependencies.js";
 
 export const WEEKLY_RETURN_PING_ROUTE = "/api/weekly-return-ping";
@@ -39,6 +43,9 @@ export const WEEKLY_RETURN_PING_ROUTE = "/api/weekly-return-ping";
 const UNKNOWN_CLIENT_ADDRESS = "unknown";
 
 const PING_RECEIPT_TO_HTTP_STATUS = { counted: 204, impossible: 400, rateLimited: 429 } as const;
+
+/** The routes the learner site may POST to: the ping and the feedback form's learner reports. */
+const LEARNER_SITE_ROUTES = [WEEKLY_RETURN_PING_ROUTE, LEARNER_REPORT_ROUTE];
 
 /** Whether a request from `origin` to `path` may pass Hono's cross-site check (csrf()). */
 export function crossSiteRequestAllowed(
@@ -53,7 +60,7 @@ export function crossSiteRequestAllowed(
   return (
     learnerSiteAddress !== null &&
     origin === learnerSiteAddress &&
-    path === WEEKLY_RETURN_PING_ROUTE
+    LEARNER_SITE_ROUTES.includes(path)
   );
 }
 

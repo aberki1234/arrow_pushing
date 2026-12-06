@@ -69,11 +69,12 @@ async function sendPing(
 }
 
 describe("the cross-site check", () => {
-  it("lets the learner site through to the ping route only", () => {
+  it("lets the learner site through to the ping and feedback routes only", () => {
     const learner = TEST_LEARNER_SITE_ADDRESS;
     expect(crossSiteRequestAllowed(learner, WEEKLY_RETURN_PING_ROUTE, TEST_BASE_URL, learner)).toBe(
       true,
     );
+    expect(crossSiteRequestAllowed(learner, "/api/feedback", TEST_BASE_URL, learner)).toBe(true);
     expect(crossSiteRequestAllowed(learner, "/api/reactions/x/draft", TEST_BASE_URL, learner)).toBe(
       false,
     );

@@ -50,3 +50,9 @@ services:
         sync: false
       - key: DEPLOY_DISPATCH_TOKEN
         sync: false
+      # Optional, together: where learner reports open issues, and a fine-grained token with
+      # Issues read and write on that repository only (docs/SPEC.md §5, "Feedback form").
+      - key: FEEDBACK_ISSUE_REPOSITORY
+        sync: false
+      - key: FEEDBACK_ISSUE_TOKEN
+        sync: false
