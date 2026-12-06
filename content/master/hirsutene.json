@@ -1,0 +1,121 @@
+{
+ "formatVersion": 1,
+ "challengeSlug": "hirsutene",
+ "title": "Hirsutene (Curran, 1985)",
+ "goal": "Make the linear triquinane hirsutene from 2-methylcyclopentenone: build a cyclopentene with two side chains trans to each other, then close the other two rings in one radical step.",
+ "steps": [
+  {
+   "reactionSlug": "hirsutene-luche-reduction",
+   "notDrawnAfter": [
+    "Ac₂O"
+   ]
+  },
+  {
+   "reactionSlug": "hirsutene-silyl-ketene-acetal"
+  },
+  {
+   "reactionSlug": "hirsutene-ireland-claisen"
+  },
+  {
+   "reactionSlug": "hirsutene-selenolactonisation"
+  },
+  {
+   "reactionSlug": "hirsutene-selenoxide-elimination"
+  },
+  {
+   "reactionSlug": "hirsutene-cuprate-sn2-prime",
+   "notDrawnAfter": [
+    "10% NaOH; H₂SO₄ to pH ~3; pPTS (cat.), EtOH, heat, 4 h",
+    "DIBAL (5.4 equiv), THF, −78 → 25 °C, 7 h"
+   ]
+  },
+  {
+   "reactionSlug": "hirsutene-triflation",
+   "notDrawnAfter": [
+    "the other OH, triflated the same way",
+    "Bu₄NI (5.5 equiv), C₆H₆, reflux, 2 h"
+   ]
+  },
+  {
+   "reactionSlug": "hirsutene-acetylide-alkylation",
+   "notDrawnAfter": [
+    "Bu₄NF, THF, 2 h"
+   ]
+  },
+  {
+   "reactionSlug": "hirsutene-tandem-radical-cyclisation"
+  }
+ ],
+ "targetState": {
+  "mappedSmiles": "[C@@H:1]12[C@:2]3([CH3:6])[C@H:3]([CH2:4][C@@H:5]1[CH2:13][C:14]([CH3:15])([CH3:16])[CH2:17]2)[CH2:10][CH2:8][C:11]3=[CH2:12]",
+  "mapNumberToCoordinates": {
+   "1": [
+    -0.75,
+    1.03
+   ],
+   "2": [
+    0.75,
+    1.03
+   ],
+   "3": [
+    1.21,
+    -0.39
+   ],
+   "4": [
+    0.0,
+    -1.28
+   ],
+   "5": [
+    -1.21,
+    -0.39
+   ],
+   "6": [
+    0.29,
+    2.46
+   ],
+   "8": [
+    3.18,
+    1.03
+   ],
+   "10": [
+    2.71,
+    -0.39
+   ],
+   "11": [
+    1.96,
+    1.91
+   ],
+   "12": [
+    1.96,
+    3.41
+   ],
+   "13": [
+    -2.71,
+    -0.39
+   ],
+   "14": [
+    -3.18,
+    1.03
+   ],
+   "15": [
+    -4.61,
+    0.59
+   ],
+   "16": [
+    -4.08,
+    2.23
+   ],
+   "17": [
+    -1.96,
+    1.91
+   ]
+  },
+  "bondToWedgeStyle": {
+   "2-6": "dash",
+   "5-13": "dash",
+   "3-10": "wedge",
+   "1-17": "dash"
+  }
+ },
+ "debrief": "In 1985 Dennis Curran and Donna Rakiewicz (University of Pittsburgh) made racemic hirsutene, the parent of the hirsutane sesquiterpenes, three five-membered rings fused in a row (a linear triquinane), cis-anti-cis. Until then rings like these were usually built one after another. Curran's idea was to build only the middle ring and let one radical chain close the two outer rings, borrowing the hex-5-enyl radical cyclisation, then almost unused for fused cyclopentanes.\n\n**A cyclopentene with two trans side chains.** A Luche reduction and acetylation turn 2-methylcyclopentenone into an allylic acetate. Its Ireland–Claisen rearrangement moves a CH₂CO₂ unit onto the ring and fixes where the methyl will end up; a selenolactonisation and selenoxide elimination then give a cis-fused vinyl lactone. An organocopper reagent opens it by SN2′-anti: the new neopentyl side chain arrives on the face opposite the lactone oxygen, trans to the acetic acid chain.\n\n**Two handles told apart.** Both side-chain alcohols become iodides (via the triflates), and one equivalent of an acetylide picks the unhindered one: the neopentyl iodide, too crowded for SN2, stays for the radical step.\n\n**The tandem cyclisation.** With Bu₃SnH and a little AIBN (dilute, 0.02 M), the tin radical takes the iodine; the primary radical closes ring A (5-exo), the tertiary radical so formed closes ring C onto the alkyne (5-exo-dig), and the vinyl radical takes H from Bu₃SnH: hirsutene in one step (about 80% by GC and NMR, 53–64% isolated). Each closure is forced to be cis-fused, and because the side chains were trans, the two fusions are anti: the SN2′-anti step had already decided hirsutene's stereochemistry.\n\nNot drawn: the acetylation (Ac₂O), the side chain's preparation (3-bromo-2,2-dimethylpropan-1-ol and dihydropyran with pPTS (pyridinium p-toluenesulfonate), 95%; its organolithium from lithium naphthalenide and its organocopper from CuBr·Me₂S), the THP removal (pPTS, ethanol), the DIBAL reduction of the acid to the diol, the second triflation, the iodide displacements (Bu₄NI) and the TMS removal (Bu₄NF; CsF in the communication).\n\nReferences: D. P. Curran and D. M. Rakiewicz, *J. Am. Chem. Soc.* **1985**, *107*, 1448–1449 (doi:10.1021/ja00291a077); full paper: *Tetrahedron* **1985**, *41*, 3943–3958 (doi:10.1016/S0040-4020(01)97175-3)."
+}

@@ -1,5 +1,9 @@
 {
   "formatVersion": 1,
-  "challengeSlugs": ["periplanone-b", "endiandric-acids", "longifolene", "methyl-homosecodaphniphyllate"],
+  "challengeSlugs": [
+    "periplanone-b", "endiandric-acids", "longifolene", "methyl-homosecodaphniphyllate",
+    "aspidospermine", "porantherine", "lycopodine", "luciduline", "hirsutene", "cubane",
+    "minfiensine", "carpanone"
+  ],
   "challengeSlugToWeekCount": { "periplanone-b": 2 }
 }

@@ -1,0 +1,137 @@
+{
+ "formatVersion": 1,
+ "challengeSlug": "carpanone",
+ "title": "Carpanone (Chapman, 1971)",
+ "goal": "Make the lignan carpanone, six rings and five adjacent stereocentres, from a simple allyl phenol in two operations: the second, in one pot, builds the whole skeleton.",
+ "steps": [
+  {
+   "reactionSlug": "carpanone-alkene-isomerisation"
+  },
+  {
+   "reactionSlug": "carpanone-phenoxyl-radical-coupling",
+   "notDrawnBefore": [
+    "Pd(II) oxidises 3 (conditions of step 2)"
+   ]
+  },
+  {
+   "reactionSlug": "carpanone-hetero-diels-alder"
+  }
+ ],
+ "targetState": {
+  "mappedSmiles": "[CH3:29][C@H:28]1/[CH:27]=[C:21]2/[C:22](=[O:30])[CH:23]=[C:24]3[O:31][CH2:33][O:32][C@:25]34[C@H:26]2[C@H:7]([C@@H:8]1[CH3:9])[C:1]1=[C:2]([O:10]4)[CH:3]=[C:4]2[O:11][CH2:13][O:12][C:5]2=[CH:6]1",
+  "mapNumberToCoordinates": {
+   "1": [
+    1.3,
+    0.75
+   ],
+   "2": [
+    1.3,
+    -0.75
+   ],
+   "3": [
+    0.0,
+    -1.5
+   ],
+   "4": [
+    -1.3,
+    -0.75
+   ],
+   "5": [
+    -1.3,
+    0.75
+   ],
+   "6": [
+    0.0,
+    1.5
+   ],
+   "7": [
+    2.6,
+    1.5
+   ],
+   "8": [
+    2.6,
+    3.0
+   ],
+   "9": [
+    1.3,
+    3.75
+   ],
+   "10": [
+    2.6,
+    -1.5
+   ],
+   "11": [
+    -2.73,
+    -1.21
+   ],
+   "12": [
+    -2.73,
+    1.21
+   ],
+   "13": [
+    -3.61,
+    0.0
+   ],
+   "21": [
+    5.2,
+    1.5
+   ],
+   "22": [
+    6.5,
+    0.75
+   ],
+   "23": [
+    6.5,
+    -0.75
+   ],
+   "24": [
+    5.2,
+    -1.5
+   ],
+   "25": [
+    3.9,
+    -0.75
+   ],
+   "26": [
+    3.9,
+    0.75
+   ],
+   "27": [
+    5.2,
+    3.0
+   ],
+   "28": [
+    3.9,
+    3.75
+   ],
+   "29": [
+    3.9,
+    5.25
+   ],
+   "30": [
+    7.79,
+    1.5
+   ],
+   "31": [
+    5.46,
+    -2.98
+   ],
+   "32": [
+    3.64,
+    -2.23
+   ],
+   "33": [
+    4.12,
+    -3.65
+   ]
+  },
+  "bondToWedgeStyle": {
+   "28-29": "wedge",
+   "25-32": "dash",
+   "8-9": "dash",
+   "7-1": "wedge",
+   "26-21": "wedge"
+  }
+ },
+ "debrief": "In 1971 Orville Chapman's group at Iowa State made carpanone, a lignan from the bark of the carpano tree. It has six rings and five contiguous stereocentres, yet the whole skeleton came from a simple phenol in a single pot, in 46% yield of crystals. The paper is a classic of biomimetic synthesis and of what later came to be called cascade (domino) reactions: one operation forming several bonds in a row, each step setting up the next.\n\n**The phenol.** 2-Allyl-4,5-methylenedioxyphenol (prepared by the method of the paper's ref. 4, not described in this paper) is isomerised with potassium tert-butoxide in DMSO to the (E)-propenyl phenol 3.\n\n**The one-pot cascade.** Palladium(II) chloride and sodium acetate in aqueous methanol oxidise the phenol. Two units couple at the far carbon of their propenyl side chains, giving the bis(o-quinone methide) 2; its two halves then undergo an intramolecular hetero-Diels–Alder reaction with inverse electron demand (the electron-poor o-quinone methide as the diene, an electron-rich enol ether C=C of the other half as the dienophile). Chapman chose Pd(II) because a divalent metal could hold two phenoxides together and take two electrons at once. He argued that only the C₂-symmetric coupling product can fold into carpanone, and that its folded shape (4) makes the cycloaddition easy, so the stereochemistry of all five centres is set when the first bond forms. An X-ray structure confirmed it.\n\n**Afterwards.** Carpanone became a test bed for oxidative couplings: later syntheses ran the same cascade with other oxidants.\n\nReference: O. L. Chapman, M. R. Engel, J. P. Springer and J. C. Clardy, *J. Am. Chem. Soc.* **1971**, *93*, 6696–6698 (doi:10.1021/ja00753a073)."
+}

@@ -1,0 +1,117 @@
+{
+ "formatVersion": 1,
+ "challengeSlug": "luciduline",
+ "title": "(+)-Luciduline (Oppolzer, 1978)",
+ "goal": "Build the Lycopodium alkaloid (+)-luciduline from (R)-3-methylcyclohexanone, letting its one stereocentre set all the others.",
+ "steps": [
+  {
+   "reactionSlug": "luciduline-alpha-sulfenylation"
+  },
+  {
+   "reactionSlug": "luciduline-sulfide-oxidation"
+  },
+  {
+   "reactionSlug": "luciduline-sulfoxide-elimination"
+  },
+  {
+   "reactionSlug": "luciduline-diels-alder"
+  },
+  {
+   "reactionSlug": "luciduline-oxime-formation"
+  },
+  {
+   "reactionSlug": "luciduline-cyanoborohydride-reduction"
+  },
+  {
+   "reactionSlug": "luciduline-nitrone-formation"
+  },
+  {
+   "reactionSlug": "luciduline-nitrone-cycloaddition"
+  },
+  {
+   "reactionSlug": "luciduline-n-methylation",
+   "notDrawnAfter": [
+    "LiAlH₄, THF, 25 °C, 4.5 h; sat. aq. Na₂CO₃"
+   ]
+  },
+  {
+   "reactionSlug": "luciduline-jones-oxidation",
+   "notDrawnAfter": [
+    "10% aq. NaHSO₃; 4 N NaOH"
+   ]
+  }
+ ],
+ "targetState": {
+  "mappedSmiles": "[C@H:1]12[CH2:2][C@@H:3]([CH2:4][C@H:10]3[CH2:5][C:6]([C@H:7]([CH2:8][C@@H:9]13)[CH2:16][N:14]2[CH3:18])=[O:15])[CH3:12]",
+  "mapNumberToCoordinates": {
+   "1": [
+    0.0,
+    0.0
+   ],
+   "2": [
+    1.65,
+    0.52
+   ],
+   "3": [
+    0.72,
+    -0.88
+   ],
+   "4": [
+    0.52,
+    -2.38
+   ],
+   "5": [
+    -2.69,
+    -2.53
+   ],
+   "6": [
+    -4.03,
+    -2.64
+   ],
+   "7": [
+    -2.9,
+    -1.5
+   ],
+   "8": [
+    -1.55,
+    -1.91
+   ],
+   "9": [
+    -0.16,
+    -1.6
+   ],
+   "10": [
+    -1.24,
+    -2.95
+   ],
+   "12": [
+    2.38,
+    -0.78
+   ],
+   "14": [
+    -1.34,
+    0.52
+   ],
+   "15": [
+    -5.17,
+    -2.33
+   ],
+   "16": [
+    -2.79,
+    0.05
+   ],
+   "18": [
+    -1.34,
+    1.71
+   ]
+  },
+  "bondToWedgeStyle": {
+   "1-2": "wedge",
+   "10-4": "wedge",
+   "9-8": "dash",
+   "7-16": "wedge",
+   "3-12": "wedge"
+  }
+ },
+ "debrief": "In 1976 Wolfgang Oppolzer and Martin Petrzilka in Geneva made racemic luciduline, an alkaloid of the club moss *Lycopodium lucidulum*, and in 1978 they made the natural (+)-enantiomer by the same route: seven steps and 33% overall from the enone 12. The route was a showcase for a reaction Oppolzer championed: the **intramolecular nitrone–alkene cycloaddition**.\n\n**One stereocentre controls the rest.** The route starts from (R)-3-methylcyclohexanone, bought optically pure (it can also be made from the terpene (+)-pulegone). Sulfenylation with LDA and PhSSPh, oxidation to the sulfoxide and syn elimination place the C=C bond cleanly, giving (R)-5-methylcyclohex-2-enone. Butadiene then adds with SnCl₄ from the face away from the methyl group, giving the cis-fused octalone 13a; every later stereocentre follows from these three.\n\n**Rescuing the wrong isomer.** The Lewis acid epimerised much of 13a into the more stable trans isomer 13b. Oppolzer noticed that 13a forms its oxime faster, so he added hydroxylamine to the mixture over 17.5 h in strongly basic methanol, where the two ketones interconvert: 13a was trapped as the oxime as fast as it formed, and the mixture gave the cis oxime in 60%.\n\n**The key step.** Cyanoborohydride at pH 3–4 reduced the oxime from its outer face to the hydroxylamine 4. Heated with paraformaldehyde, 4 formed a nitrone, a 1,3-dipole, which added at once across the alkene of the other ring: two rings and two stereocentres in one step, and only one of the two possible regioisomers (87%). The cycloaddition does the work of a Mannich reaction, the biosynthetic way to such alkaloids: once the N–O bond is cut, it has made a 1,3-amino alcohol, which oxidation turns into the β-amino ketone a Mannich reaction would give.\n\n**Finishing.** N-Methylation with methyl fluorosulfonate, reductive cleavage of the N–O bond with LiAlH₄ (not drawn: the app cannot yet offer a hydride attacking that oxygen) and Jones oxidation of the alcohol gave (+)-luciduline, identical with the natural alkaloid, including its optical rotation.\n\nReferences: W. Oppolzer and M. Petrzilka, *Helv. Chim. Acta* **1978**, *61*, 2755–2762 (doi:10.1002/hlca.19780610802); preliminary communication (racemic): *J. Am. Chem. Soc.* **1976**, *98*, 6722–6723 (doi:10.1021/ja00437a062)."
+}
