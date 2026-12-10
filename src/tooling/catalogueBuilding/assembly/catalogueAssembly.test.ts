@@ -224,21 +224,25 @@ describe("assembleCatalogue", () => {
     expect(catalogueSchemaViolationPaths(catalogue)).toEqual([]);
   });
 
-  it("a later build keeps every date and appends", () => {
+  it("a later build keeps the dates up to tomorrow and fills the rest again", () => {
     const previous = firstBuild([standInVersion("sn2@1"), standInVersion("aldol@1")]);
     const publishedVersions = ["sn2@1", "aldol@1", "sn2@2", "e2@1"].map((ref) =>
       standInVersion(ref),
     );
     const catalogue = assembleCatalogue(publishedVersions, previous, "2026-12-20", BUILT_AT);
     const calendar = catalogue.dateToDailyReactionVersionRef;
-    const previousCalendar = previous.dateToDailyReactionVersionRef;
-    for (const [day, ref] of Object.entries(previousCalendar)) {
-      expect(calendar[day]).toBe(ref);
+    const keptDates = Object.keys(previous.dateToDailyReactionVersionRef).filter(
+      (day) => day <= "2026-12-21",
+    );
+    for (const day of keptDates) {
+      expect(calendar[day]).toBe(previous.dateToDailyReactionVersionRef[day]);
     }
-    const appendedRefs = Object.entries(calendar)
-      .filter(([day]) => !(day in previousCalendar))
+    const filledRefs = Object.entries(calendar)
+      .filter(([day]) => day > "2026-12-21")
       .map(([, ref]) => ref);
-    expect(new Set(appendedRefs)).toEqual(new Set(["sn2@2", "aldol@1", "e2@1"]));
+    expect(filledRefs[0]).toBe("e2@1");
+    expect(new Set(filledRefs)).toEqual(new Set(["sn2@2", "aldol@1", "e2@1"]));
+    expect(Object.keys(calendar).at(-1)).toBe("2027-02-18");
   });
 
   it("refuses an invalid previous catalogue", () => {

@@ -64,7 +64,7 @@ next state, with origin/verdict tracking.
       before the next Sunday 00:00 UTC; finishing an earlier week from the Archive marks its tile done but does not
       repair the streak.
     - **Files (owner, 2026-12-05, option 3):** a track-style file per challenge, `content/master/<challengeSlug>.json`,
-      and a starter-decks-style queue, `content/masterQueue.json`; the calendar follows the daily's rule but fixes
+      and a starter-decks-style queue, `content/masterQueue.json`; the calendar follows the daily's rule: it fixes
       only weeks that have started. A challenge can be set to run for several weeks in a row
       (`challengeSlugToWeekCount` in the queue; owner, 2026-12-05: Periplanone B runs two weeks, its first being a
       day long); each repeated week is a fresh run. Details: `docs/schema-design.md` §6.3.
@@ -102,7 +102,7 @@ next state, with origin/verdict tracking.
       reaction also used by a shown challenge, or already played by the daily, is not hidden.
     - **The bank is a queue (variant C's model, reusing the daily calendar's design):** challenges are kept in one
       ordered list with no dates. Each new week takes the next challenge not yet shown, and the week is then frozen
-      in an append-only calendar, as the daily's is. To change the order, the owner reorders the entries not yet
+      in an append-only calendar, as the daily's started days are. To change the order, the owner reorders the entries not yet
       shown; no dates are pinned. The catalogue build warns when fewer than 4 challenges are left unscheduled; if
       the queue runs out, Master says there is no new challenge this week and points to the Archive.
     - **As built (2026-12-05; the assistant's choices where the above left it open, for the owner to confirm):**
@@ -736,8 +736,10 @@ reactions, track `electrophilic-aromatic-substitution`, problem sets in this ord
   itself; rules and ids in `docs/schema-design.md` §3.5.
 - **Catalogue build** (item 6, built 2026-11-25; ported to TypeScript in item 8.0): `src/tooling/catalogueBuilding/` turns published reaction files into
   `catalogue.json` (with the daily calendar) and content-hashed reaction files; the browser reads it with
-  `src/core/catalogue/`. The calendar is frozen and append-only, filled in whole cycles 60 days ahead, and the daily
-  puzzle follows the **learner's local date**. Rules: `docs/schema-design.md` §6.
+  `src/core/catalogue/`. The calendar keeps every date up to tomorrow and fills the next 60 days again at each
+  build, least recently played first (owner, 2026-12-10: it used to freeze future dates too, so the first build's
+  four reactions filled two months), and the daily puzzle follows the **learner's local date**. Rules:
+  `docs/schema-design.md` §6.
 - **Visual editor from the start** (needed for community content):
   1. author draws/pastes start state (embedded sketcher — e.g. Ketcher, Apache-2.0 — for **initial structures only**; it has no curved arrows);
   2. author draws arrows with our own SVG layer; editor **applies them to generate the next state** (no hand-drawing every intermediate);

@@ -92,7 +92,7 @@ it("a new build writes the catalogue and one hashed file per version", async () 
   expect(expectedPaths).toHaveLength(exampleReactionPaths().length);
 });
 
-it("a later build keeps the calendar and adds a new version", async () => {
+it("a later build keeps the calendar up to tomorrow and adds a new version", async () => {
   const previousCataloguePath = join(await firstSite(), "catalogue.json");
   const secondVersion = copyExampleReaction(folder, SN2_SLUG, {
     reactionVersion: 2,
@@ -115,7 +115,9 @@ it("a later build keeps the calendar and adds a new version", async () => {
   const catalogue = readJsonFile(join(outputFolder, "catalogue.json"));
   const calendar = calendarOf(catalogue);
   for (const [day, ref] of Object.entries(previousCalendar)) {
-    expect(calendar[day]).toBe(ref);
+    if (day <= "2026-12-21") {
+      expect(calendar[day]).toBe(ref);
+    }
   }
   expect(Object.values(calendar)).toContain(`${SN2_SLUG}@2`);
   const entries = catalogue.reactions as {
