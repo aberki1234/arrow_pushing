@@ -23,7 +23,7 @@ import {
 import { endOfPreferredRoute } from "../../../core/reactionFiles/preferredRoute.js";
 import type { ReactionFile } from "../../../core/reactionFiles/reactionFile.js";
 import { CatalogueBuildError } from "../naming/catalogueBuildErrors.js";
-import { appendedDailyCalendar } from "../naming/dailyCalendar.js";
+import { extendedDailyCalendar } from "../naming/dailyCalendar.js";
 import type { PublishedVersion } from "./publishedVersions.js";
 import {
   reactionVersionRef,
@@ -286,7 +286,7 @@ export function assembleCatalogue(
   const tagToFamily =
     mistakeFamilies === undefined ? undefined : tagToMistakeFamilySlugOf(mistakeFamilies);
   const notForDaily = masterWithheld?.notForDaily ?? new Set<string>();
-  const dateToDailyReactionVersionRef = appendedDailyCalendar(
+  const dateToDailyReactionVersionRef = extendedDailyCalendar(
     previousDateToRef,
     eligibleVersionRefs(publishedVersions).filter(
       (ref) => !notForDaily.has(splitReactionVersionRef(ref)[0]),

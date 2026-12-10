@@ -546,8 +546,8 @@ match an authored message, are a strict part of a known arrow set, or give a min
 The cards' fields (item 11) come from each slug's latest version; a track's `showcaseProductState` is the state where
 its showcase reaction's preferred route ends (`reactionFiles/preferredRoute.ts`). About 2 kB per reaction.
 
-The **daily calendar is a list in the build that only grows**. It is not `hash(date) mod N`, which would reshuffle past
-and future days whenever a reaction is added. Built (item 6, 2026-11-25; in TypeScript since item 8.0) as `src/tooling/catalogueBuilding/`
+The **daily calendar is a list in the build whose shown days never change**. It is not `hash(date) mod N`, which would
+reshuffle past days whenever a reaction is added. Built (item 6, 2026-11-25; in TypeScript since item 8.0) as `src/tooling/catalogueBuilding/`
 (`npx tsx src/tooling/catalogueBuilding/shell/runFromShell.ts build FILE... --out DIR (--previous-catalogue FILE |
 --start-new-calendar)`); the
 browser reads it with `src/core/catalogue/`. Decided 2026-11-25:
@@ -559,14 +559,19 @@ browser reads it with `src/core/catalogue/`. Decided 2026-11-25:
   catalogue) is the sha256 of the served file. Only the catalogue build computes hashes.
 * **The calendar's memory is the previous `catalogue.json`** (`--previous-catalogue`). Without one the build refuses
   unless `--start-new-calendar` is given; a new calendar starts on the build date (UTC unless `--build-date`).
-* **Frozen, append only.** Every date already in the calendar is kept, past or future, and a ref there is never
-  upgraded to a newer version. Dates are appended after the last one, with no gap.
-* **Whole cycles.** The build appends whole cycles until the last date is at least build date + 60
-  (`DAILY_CALENDAR_DAYS_AHEAD`), so each build starts a fresh cycle and no cycle boundary is stored. A cycle shows
-  each eligible reaction once, ordered by the sha256 hex digest of `"<cycle start date>:<slug>"`; if the reaction
-  that ended the calendar would come first, the first two swap (no repeat on consecutive days, unless only one
-  reaction is eligible). Appended dates use each slug's latest version; a slug is eligible when its **latest**
-  version is `dailyPuzzleEligible`. No eligible reaction with dates to fill is an error.
+* **Kept up to tomorrow (owner, 2026-12-10).** Every date up to build date + 1 (`DAILY_CALENDAR_DAYS_KEPT_AHEAD`:
+  learners ahead of UTC are already on tomorrow) is kept, and a ref there is never upgraded to a newer version.
+  Later dates were never shown and are dropped. (Until 2026-12-10 future dates were frozen too, filled in whole
+  cycles: the first build, with four eligible reactions, filled two months with those four, and a reaction
+  published later waited a whole cycle of the pool.)
+* **Filled again, least recently played first.** The build fills from the day after the last kept date (with no gap)
+  through build date + 60 (`DAILY_CALENDAR_DAYS_AHEAD`). Reactions not played on a kept date come first, ordered by
+  the sha256 hex digest of the slug; then the others by their last kept date, oldest first. The order is taken in
+  turn and starts again when it runs out, so every eligible reaction is played once before any repeats, and the
+  reaction that ended the kept dates comes last (no repeat on consecutive days, unless only one reaction is
+  eligible). A build that adds nothing leaves the filled days as they were. Filled dates use each slug's latest
+  version; a slug is eligible when its **latest** version is `dailyPuzzleEligible`. No eligible reaction with dates
+  to fill is an error.
 * **The learner's local date** picks the daily puzzle (each learner's own midnight); a date outside the calendar
   has no puzzle (`null`). The slug in the catalogue reveals the daily reaction's name to anyone reading the network
   traffic; accepted for v1.
@@ -693,8 +698,8 @@ Option 3 of the owner's choice: each new file copies an existing pattern. **A fi
   the challenge once per week still to run. Lint `week-count-not-queued`: a count for a challenge not in the queue.
 * **The calendar, the daily's rule:** `catalogue.json` gains `weekStartToMasterChallengeSlug` (`"2026-12-06": "…"`,
   the key a Sunday in UTC; `null` for a week that started with nothing queued), kept with the same memory
-  (`--previous-catalogue`), frozen and append-only. Unlike the daily, the build fixes **only weeks that have
-  started**; the catalogue also carries the queue's remaining slugs in order, **`unshownMasterChallengeSlugs`**, and
+  (`--previous-catalogue`), frozen and append-only. As the daily fixes only days that have started, the build
+  fixes **only weeks that have started**; the catalogue also carries the queue's remaining slugs in order, **`unshownMasterChallengeSlugs`**, and
   the browser takes a week after the last frozen one from there (the first unshown slug the week after, and so on)
   when no build has fixed it yet. So no weekly deploy is needed, a week never changes once shown, and every later
   entry can still be reordered. The build warns when fewer than 4 queued challenges are left unshown; with none
